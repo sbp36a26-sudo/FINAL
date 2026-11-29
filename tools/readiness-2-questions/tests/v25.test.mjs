@@ -76,7 +76,7 @@ ok(C.LEVELS.ready.name === 'Ready to start a pilot', 'O5: the top verdict keeps 
 // method lists the team judgement (O1 to O4)
 const meth = L.method(L.evaluate(PAT.C[0], TQ)).join('\n');
 ok(/at least half the must-haves at Yes/.test(meth) && /at least half the questions for this use case that you answered at Yes/.test(meth) && /“Don’t know yet” or “Planned” in step 2 keeps the top verdict back/.test(meth) /* v2.8.2 (owner): renamed answers, no "held back" */ && /“None of these fits”/.test(meth) && /question 2, 3, 4 or 5/.test(meth), 'method names the v2.5 (and v2.6) team judgement');
-ok(!/v2\.5/.test(meth) && meth.includes('Version v2.8.2 (rules unchanged since v2.6).') /* v2.8.2 (owner): version */, 'v2.8.0: the method shows one version string and no "rules v2.5"');
+ok(!/v2\.5/.test(meth) && meth.includes('Version v2.8.3 (rules unchanged since v2.6).') /* v2.8.2 (owner): version */, 'v2.8.0: the method shows one version string and no "rules v2.5"');
 
 // ---------- BUILD NOW 5 / O6: tailored tasks read as the team-worded question ----------
 const r5 = finished(F, D, 'fo-4'); r5.T[GX[0].id] = 'n'; r5.T[GX[1].id] = 'pl'; r5.TBy[GX[1].id] = '2027-02-01'; r5.T[GX[2].id] = 'k'; r5.T[GX[7].id] = 'pl';

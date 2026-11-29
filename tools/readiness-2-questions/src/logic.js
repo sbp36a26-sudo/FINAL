@@ -587,6 +587,7 @@
     var today = env.today || localIso();
     ev.items.forEach(function (it) { it.overdue = !!(it.by && realDate(it.by) && it.by < today); }); // a "by when" date that has passed
     var type = (C.TYPES.filter(function (t) { return t[0] === H.type; })[0] || [])[1] || '', role = (C.ROLES.filter(function (t) { return t[0] === H.role; })[0] || [])[1] || '';
+    if (H.role === 'other' && H.roleOther && H.roleOther.trim()) role = H.roleOther.trim(); // v2.8.3
     var o = { rules: RULES, level: ev.level, ev: ev,
       title: 'Can AI solve your problems? Result',
       hotel: [H.name, type, H.country === 'Other' ? C.COUNTRY_LABEL.Other : H.country].filter(Boolean).join(' · '),

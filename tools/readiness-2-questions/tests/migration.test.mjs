@@ -42,7 +42,7 @@ ok(F.OLD_KEY === 'hftp-readiness2-v1' && F.KEY === 'hftp-readiness2q-v1' && F.V 
   ok(eq(info.olderList, { kept: x.kept, fresh: x.fresh }) && x.kept === 8 && x.fresh === 4, 'the page is told: 8 answers kept, 4 questions new (v2.8.2, owner: a stored "k" is Don’t know yet and is kept)');
   ok(r.step === 'tailored', 'it opens on step 5 (its result needs the new questions first): ' + r.step);
   ok(eq(r.A, noK(c.A)) && eq(r.By, c.By) && r.A.m5 === 'pl' && r.By.m5 === '2027-02-01', 'must-have answers and dates migrate as they are; must-have 5\'s answer is kept');
-  ok(eq(r.Q, c.Q) && r.qv === c.qv && eq(r.hotel, c.hotel), 'hotel profile and step 2 migrate as they are');
+  ok(eq(r.Q, c.Q) && r.qv === c.qv && eq(r.hotel, { name: c.hotel.name, role: c.hotel.role, roleOther: '', type: c.hotel.type, country: c.hotel.country }) /* v2.8.3 */, 'hotel profile and step 2 migrate as they are');
   ok(r.useName === QU['gx-2'].name && r.tqSig === TQ.uses['gx-2'].sig, 'the use case is recognised by its old catalogue name (hash) and takes the new name and signature');
   // the first unanswered step-5 question
   const first = TQ.uses['gx-2'].qs.find(q => !OK[r.T[q.id]]);

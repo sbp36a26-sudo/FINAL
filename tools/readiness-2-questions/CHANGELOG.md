@@ -1,5 +1,17 @@
 # Changelog: Can AI solve your problems? (formerly "Do you need AI?"; questions-only, readiness-2-questions)
 
+## v2.8.3 (29 Nov 2026): two changes from the coach's feedback. Published to GitHub Pages; the claude.ai artifact is not republished.
+
+Kept as they were: step order, use cases, questions, answers, scoring rules, cut-offs, the sensitive-area cap.
+1. Step 1: choosing "Other" as your role opens a short optional text box ("Your role, in a few words", at most 32 characters). The
+   text is kept with the check (saved files too), cleared when another role is chosen, shown as "Filled in by" on the result and
+   in the PDF, and sent to the Sheet as `other: <text>` in the existing `role` column (fits its 40 characters; no new column, so
+   the Apps Script needs no change).
+2. Cover: a bold line under the question count: "Plan on two or three sittings: some answers need the GM, finance or IT, so stop,
+   ask them and come back." (When the browser keeps nothing: "… so use Copy saved check before you close the page.") It replaces
+   "You can stop and come back."
+Tests: new `tests/v283.test.mjs`; older suites updated for the version and the new `roleOther` field.
+
 ## v2.8.2 (26 Nov 2026): the owner's twelve fixes on the live tool. Published to GitHub Pages; the claude.ai artifact is not republished.
 
 Kept as they were (owner): step order, use cases, questions, scoring rules, cut-offs, the sensitive-area cap.

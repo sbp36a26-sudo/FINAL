@@ -50,7 +50,7 @@ s = F.reduce(s, 'begin', null, env).store; ok(F.cur(s).step === 'hotel', 'begin 
 ok(!F.reduce(s, 'next', null, env).ok, 'hotel: Next refused without the type');
 ok(!F.reduce(s, 'hotel', { k: 'type', v: 'castle' }, env).ok && !F.reduce(s, 'hotel', { k: 'role', v: 'king' }, env).ok && !F.reduce(s, 'hotel', { k: 'country', v: 'Narnia' }, env).ok && !F.reduce(s, 'hotel', { k: 'x', v: 'y' }, env).ok, 'hotel: junk values refused');
 s = drive(s, [['hotel', { k: 'type', v: 'managed' }], ['hotel', { k: 'name', v: 'Hotel Alpenblick' }], ['hotel', { k: 'role', v: 'gm' }], ['hotel', { k: 'country', v: 'Switzerland' }], ['next']]).store;
-ok(F.cur(s).step === 'q' && eq(F.cur(s).hotel, { name: 'Hotel Alpenblick', role: 'gm', type: 'managed', country: 'Switzerland' }), 'hotel filled → q');
+ok(F.cur(s).step === 'q' && eq(F.cur(s).hotel, { name: 'Hotel Alpenblick', role: 'gm', roleOther: '', type: 'managed', country: 'Switzerland' }), 'hotel filled → q');
 ok(!F.reduce(s, 'answer', { id: 'm1', value: 'y' }, env).ok && !F.reduce(s, 'hotel', { k: 'type', v: 'group' }, env).ok && !F.reduce(s, 'use', 'none', env).ok, 'answers only on their own step');
 ok(!F.reduce(s, 'next', null, env).ok, 'q: Next refused with nothing answered');
 ok(!F.reduce(s, 'answer', { id: 'q1', value: 'k' }, env).ok, 'q: a stored "k" is not an answer to the five questions (v2.7.1)');
@@ -125,7 +125,7 @@ r = F.reduce(s, 'preselect', 'hr-2', env); ok(r.ok && r.store.cur !== idA && r.s
 pr = drive(F.reduce(F.blankStore(), 'preselect', 'hr-2', env).store, [['begin'], ['hotel', { k: 'type', v: 'group' }], ['next']].concat(F.QIDS.map(id => ['answer', { id, value: id === 'q1' ? 'n' : 'y' }]), [['next']], F.MUST_IDS.map(id => ['answer', { id, value: 'y' }]), [['next']])).rec;
 ok(pr.step === 'where' && pr.use === 'hr-2' && F.flowNext('where', 'next', F.ctxOf(pr, env)) === 'tailored', 'the preselected use case is still chosen when step 4 is reached');
 // shared hotel profile
-r = F.reduce(F.blankStore(), 'profile', { name: 'Hotel Meridian', country: 'France', type: 'group' }, env); ok(r.ok && eq(F.cur(r.store).hotel, { name: 'Hotel Meridian', role: '', type: 'group', country: 'France' }), 'profile fills empty hotel fields');
+r = F.reduce(F.blankStore(), 'profile', { name: 'Hotel Meridian', country: 'France', type: 'group' }, env); ok(r.ok && eq(F.cur(r.store).hotel, { name: 'Hotel Meridian', role: '', roleOther: '', type: 'group', country: 'France' }), 'profile fills empty hotel fields');
 ok(!F.reduce(s, 'profile', { name: 'Other', country: 'France', type: 'group' }, env).ok, 'profile never overwrites what is there');
 // v2.8.1 (inventory D3): no share machine and no share events
 ok(['share', 'shared', 'unshared'].every(e => !F.reduce(s, e, { named: true, at: '2026-11-24T10:00:00Z' }, env).ok) && !('shareSig' in F) && !('SHARE' in F) && !('share' in F.cur(s)) && !('sharedAt' in F.cur(s)), 'no share events, fields or machine');

@@ -72,10 +72,10 @@ const strs = f => (rd(f).match(/'(?:[^'\\\n]|\\.)*'/g) || []).join('\n');
 ok(!['src/app.js', 'src/content.js', 'src/logic.js', 'src/pdf.js'].some(f => /\b(90|99)\b/.test(strs(f))) && !/\b(90|99) use cases\b/.test(rd('src/page.html')), 'B9: no string in the code types "90" or "99"');
 ok(L.shareLines(L.MUST.m1, TQ)[0].includes('needed for 90 of the 90 use cases analysed (of 98)'), 'B9: "needed for n of the 90 use cases analysed (of 98)"');
 ok(!/C-R-I-S-P|C R I S P|CRISP/.test(html) && /id="q-head">' \+ esc\(C\.STEP2_HEAD\)/.test(app) && C.STEP2_HEAD === 'Should this problem be solved by AI?' && eq(C.QUESTIONS.map(q => q.title), ['Needs judgement', 'Return', 'Information to learn from', 'Safety net', 'Proof']), 'B10: no C-R-I-S-P; the heading and the five plain names');
-ok(C.VERSION === '2.8.2' && C.VERSION_LINE === 'v2.8.2 (rules unchanged since v2.6)', 'version 2.8.2, shown as "v2.8.2 (rules unchanged since v2.6)"'); // v2.8.2 (owner)
+ok(C.VERSION === '2.8.3' && C.VERSION_LINE === 'v2.8.3 (rules unchanged since v2.6)', 'version 2.8.2, shown as "v2.8.2 (rules unchanged since v2.6)"'); // v2.8.2 (owner)
 { const meth = L.method(L.evaluate(finished(F, D, 'gx-2'), TQ)).join('\n');
-  ok(!/rules v2\.5|Rules v2\.6/i.test(meth) && meth.includes('Version v2.8.2 (rules unchanged since v2.6).') /* v2.8.2 */, 'the method shows one version string; no "rules v2.5"'); }
-ok(html.includes('<title>Can AI solve your problems?</title>') && html.includes('data-version="2.8.2"') && P.LINE.includes('Version v2.8.2 (rules unchanged since v2.6).'), 'page title, footer and PDF line carry the version'); // v2.8.2 (owner)
+  ok(!/rules v2\.5|Rules v2\.6/i.test(meth) && meth.includes('Version v2.8.3 (rules unchanged since v2.6).') /* v2.8.2 */, 'the method shows one version string; no "rules v2.5"'); }
+ok(html.includes('<title>Can AI solve your problems?</title>') && html.includes('data-version="2.8.3"') && P.LINE.includes('Version v2.8.3 (rules unchanged since v2.6).'), 'page title, footer and PDF line carry the version'); // v2.8.2 (owner)
 // ---------- commit 4: B1 (downloads), B6 (new check), B7 (saved checks) ----------
 { const env2 = (await import('./load.mjs')).envOf(D, F);
   let s = F.blankStore(); const id0 = s.cur;

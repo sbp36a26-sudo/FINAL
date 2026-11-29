@@ -56,7 +56,7 @@ for (const d of D.cat.depts) for (const u of d.uses) for (const [k, s] of Object
     ok(count(toolT, 'Ask an adviser before a pilot') === (SENS.includes(u.id) ? 1 : 0), tag + ' ' + kind + ' PDF: adviser line once for a sensitive use case (' + count(toolT, 'Ask an adviser before a pilot') + ')');
     ok(!/held back/i.test(t), tag + ' ' + kind + ' PDF: no "Held back"');
     ok(!grading.test(t), tag + ' ' + kind + ' PDF: no internal grading');
-    ok(/v2\.8\.2/.test(t), tag + ' ' + kind + ' PDF: version 2.8.2');
+    ok(/v2\.8\.3/.test(t), tag + ' ' + kind + ' PDF: version 2.8.3'); // v2.8.3
     ok(!/Not sure|Planned, not done yet/.test(toolT), tag + ' ' + kind + ' PDF: old answer words gone');
     if (kind === 'result' && k === 'yes') {
       const srcB = pm.blocks.filter(b => b.k === 'src');

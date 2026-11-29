@@ -29,6 +29,7 @@
   'use strict';
   var V = 4, KEY = 'hftp-readiness2q-v1', OLD_KEY = 'hftp-readiness2-v1'; // v2.7.0: version 4 (new question ids), own key; v2.6.1's key is read once
   var LG = root.R2Logic, QV = LG.QV; // v2.6: the step 2 question set and legacyQ live with the rules
+  var ROLE_OTHER_MAX = 32; // v2.8.3: 'other: ' + 32 characters fits the Sheet's 40-character role column
   var STEPS = ['start', 'hotel', 'q', 'stop', 'must', 'where', 'tailored', 'result'];
   var ORDER = ['start', 'hotel', 'q', 'must', 'where', 'tailored', 'result']; // the main line ('stop' is a side end)
   var FLOW = {
@@ -70,7 +71,7 @@
   /* v2.8.1: no share fields (the hub-era sharing is gone, inventory D3, council BUILD NOW 9); records and files saved earlier that
      carry them still open (cleanRec ignores them). noProfile (inventory M1): set by "A different hotel"; the shared hotel profile
      never fills this check (a field typed only later would otherwise bring the old hotel's other fields back). */
-  function blank(id) { return { id: id || newId(), step: 'start', qv: QV, Qnew: [], hotel: { name: '', role: '', type: '', country: '' }, Q: {}, A: {}, By: {}, cat: '', dept: '', use: '', useName: '', from: '', tqSig: '', T: {}, TBy: {}, snaps: [], updated: '' }; }
+  function blank(id) { return { id: id || newId(), step: 'start', qv: QV, Qnew: [], hotel: { name: '', role: '', roleOther: '', type: '', country: '' }, Q: {}, A: {}, By: {}, cat: '', dept: '', use: '', useName: '', from: '', tqSig: '', T: {}, TBy: {}, snaps: [], updated: '' }; }
   function copy(r) {
     var o = { id: r.id, step: r.step, qv: QV, Qnew: (r.Qnew || []).slice(), hotel: Object.assign({}, r.hotel), Q: Object.assign({}, r.Q), A: Object.assign({}, r.A), By: Object.assign({}, r.By), cat: r.cat, dept: r.dept, use: r.use, useName: r.useName || '', from: r.from === 'link' ? 'link' : '', tqSig: r.tqSig || '',
       T: Object.assign({}, r.T), TBy: Object.assign({}, r.TBy), snaps: (r.snaps || []).slice(), updated: r.updated || '' };
@@ -159,7 +160,7 @@
   function cleanRec(r, env, info, opt) { // eslint-disable-line no-unused-vars
     r = obj(r); if (!okId(r.id)) return null;
     var o = blank(r.id), H = obj(r.hotel), Q = obj(r.Q), A = obj(r.A), By = obj(r.By), Tt = obj(r.T), TBy = obj(r.TBy);
-    o.hotel.name = str(H.name, 120); o.hotel.type = TYPES.indexOf(H.type) >= 0 ? H.type : ''; o.hotel.role = ROLES.indexOf(H.role) >= 0 ? H.role : '';
+    o.hotel.name = str(H.name, 120); o.hotel.type = TYPES.indexOf(H.type) >= 0 ? H.type : ''; o.hotel.role = ROLES.indexOf(H.role) >= 0 ? H.role : ''; o.hotel.roleOther = o.hotel.role === 'other' ? str(H.roleOther, ROLE_OTHER_MAX) : ''; // v2.8.3
     o.hotel.country = typeof H.country === 'string' && (!env || !env.countries || env.countries.indexOf(H.country) >= 0) ? str(H.country, 40) : '';
     /* v2.6: a record without qv QV holds step 2 in the old meaning: turned round here, once (o.qv is set by blank()). */
     var legacy = r.qv !== QV, LQ = legacy ? LG.legacyQ(Q) : { Q: Q, dropped: [] };
@@ -262,12 +263,15 @@
     function done(r2) { if (DATED[ev]) r2.updated = (env && env.now) || new Date().toISOString(); return { store: withRec(store, r2), ok: true }; }
     switch (ev) {
       case 'hotel': {
-        if (rec.step !== 'hotel' || !arg || ['name', 'role', 'type', 'country'].indexOf(arg.k) < 0 || typeof arg.v !== 'string') return no;
+        if (rec.step !== 'hotel' || !arg || ['name', 'role', 'roleOther', 'type', 'country'].indexOf(arg.k) < 0 || typeof arg.v !== 'string') return no;
         var val = arg.v;
         if (arg.k === 'type' && val && TYPES.indexOf(val) < 0) return no;
         if (arg.k === 'role' && val && ROLES.indexOf(val) < 0) return no;
         if (arg.k === 'country' && val && env && env.countries && env.countries.indexOf(val) < 0) return no;
-        r = copy(rec); r.hotel[arg.k] = arg.k === 'name' ? val.slice(0, 120) : val; return done(r);
+        if (arg.k === 'roleOther' && rec.hotel.role !== 'other') return no; // v2.8.3 (coach): the box is there only for "Other"
+        r = copy(rec); r.hotel[arg.k] = arg.k === 'name' ? val.slice(0, 120) : arg.k === 'roleOther' ? val.slice(0, ROLE_OTHER_MAX) : val;
+        if (arg.k === 'role' && val !== 'other') r.hotel.roleOther = '';
+        return done(r);
       }
       case 'answer': {
         var id = arg && arg.id, v = arg && arg.value; r = copy(rec);

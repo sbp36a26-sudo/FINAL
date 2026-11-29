@@ -547,7 +547,7 @@
       '<section class="panel intro" id="intro-how"><h2>How to use it</h2>' +
       '<p>Think of <b>one problem</b> in your hotel, for example “we answer the same guest emails all day”. Then go through five steps:</p>' +
       /* v2.8.1 (council BUILD NOW 6): 5 + 10 + the fewest and the most step-5 questions, from the data */
-      '<p class="meta" id="cover-count" data-min="' + (F.QIDS.length + F.MUST_IDS.length + range[0]) + '" data-max="' + (F.QIDS.length + F.MUST_IDS.length + range[1]) + '">' + esc(C.COVER_COUNT.replace('{min}', F.QIDS.length + F.MUST_IDS.length + range[0]).replace('{max}', F.QIDS.length + F.MUST_IDS.length + range[1]) + (storage === 'blocked' ? '' : ' ' + C.COVER_BACK)) + '</p><ol class="journey">' +
+      '<p class="meta" id="cover-count" data-min="' + (F.QIDS.length + F.MUST_IDS.length + range[0]) + '" data-max="' + (F.QIDS.length + F.MUST_IDS.length + range[1]) + '">' + esc(C.COVER_COUNT.replace('{min}', F.QIDS.length + F.MUST_IDS.length + range[0]).replace('{max}', F.QIDS.length + F.MUST_IDS.length + range[1])) + '</p><p class="sittings" id="cover-sittings"><b>' + esc(storage === 'blocked' ? C.COVER_SITTINGS_FILE : C.COVER_SITTINGS) + '</b></p><ol class="journey">' +
       '<li><b>About your hotel</b><span>How it is run, and if you like its name, your role and the country.</span></li>' +
       '<li><b>' + esc(C.STEP2_HEAD) + '</b><span>Five short questions. If fixed rules can do the job, the tool says so and stops there.</span></li>' +
       '<li><b>Must-haves</b><span>' + esc(C.MUST_COVER) + '</span></li>' +
@@ -570,7 +570,8 @@
       '<label class="fld' + (need ? ' missing' : '') + '" id="box-type"><span>How the hotel is run</span><select id="h-type" data-h="type">' + opt('', 'Choose', H.type) + C.TYPES.map(function (t) { return opt(t[0], t[1], H.type); }).join('') + '</select>' +
       (need ? '<p class="needline" role="alert">Choose one to continue</p>' : '') + '<span class="meta">In a managed or franchised hotel the owner approves spending.</span></label>' +
       '<label class="fld"><span>Hotel name (optional)</span><input type="text" id="h-name" data-h="name" value="' + esc(H.name) + '" autocomplete="organization" maxlength="120"><span class="meta">Only for your own report.</span></label>' +
-      '<label class="fld"><span>Your role (optional)</span><select id="h-role" data-h="role">' + opt('', 'Choose', H.role) + C.ROLES.map(function (t) { return opt(t[0], t[1], H.role); }).join('') + '</select></label>' +
+      '<label class="fld"><span>Your role (optional)</span><select id="h-role" data-h="role">' + opt('', 'Choose', H.role) + C.ROLES.map(function (t) { return opt(t[0], t[1], H.role); }).join('') + '</select>' +
+        (H.role === 'other' ? '<input type="text" id="h-role-other" data-h="roleOther" value="' + esc(H.roleOther || '') + '" maxlength="32" placeholder="' + esc(C.ROLE_OTHER_HINT) + '" aria-label="Your role, in a few words">' : '') + '</label>' + // v2.8.3 (coach)
       '<label class="fld"><span>Country (optional)</span><select id="h-country" data-h="country">' + opt('', 'Choose', H.country) + C.COUNTRIES.map(function (c) { return opt(c, C.COUNTRY_LABEL[c] || c, H.country); }).join('') + '</select><span class="meta">Only for your own report.</span></label>' +
       '</div></section>' +
       nav('Back', 'Next: is this an AI problem?');
@@ -993,7 +994,7 @@
     else if (t.id === 'file-open') { if (t.files && t.files[0]) loadRecord(t.files[0]); t.value = ''; }
     else if (t.matches('input[data-nosend]')) setNoSend(t.checked);
   });
-  document.addEventListener('input', function (e) { var t = e.target; if (t.matches && t.matches('input[data-h="name"]')) send('hotel', { k: 'name', v: t.value }, { quiet: true }); });
+  document.addEventListener('input', function (e) { var t = e.target; if (t.matches && t.matches('input[data-h="name"], input[data-h="roleOther"]')) send('hotel', { k: t.getAttribute('data-h'), v: t.value }, { quiet: true }); });
   document.addEventListener('toggle', function (e) { var d = e.target; if (d && d.getAttribute && d.getAttribute('data-fold') && !d.hasAttribute('data-print-open')) { var k = d.getAttribute('data-fold'), was = !!ui.open[k]; ui.open[k] = d.open; if (d.open && !was) ease(d.querySelector(':scope > .morebody, :scope > .foldbody'), 4, 150); } }, true);
   /* Print (audit, "unverified"): a closed fold prints nothing, so the result's folds (vendor questions, every answer,
      the working-out) are opened for printing and closed again afterwards. */

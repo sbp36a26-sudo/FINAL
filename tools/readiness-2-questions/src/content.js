@@ -266,7 +266,7 @@
   var NOTHING_ELSE = 'Nothing else to fix.';
   /* B3: the score's label. B10: the five plain names (no letters). Version: one string on the page, the PDF and the files. */
   var SCORE_OF = 'of points from all questions';
-  var VERSION = '2.8.2', VERSION_LINE = 'v2.8.2 (rules unchanged since v2.6)';
+  var VERSION = '2.8.3', VERSION_LINE = 'v2.8.3 (rules unchanged since v2.6)';
   /* BUILD NOW 11: under the top verdict. No source gives a pilot length for hotels, so the weeks are marked as the team's suggestion. */
   var PILOT_GLOSS = 'A pilot: a trial with one team or one outlet, for a set time (for example 8 to 12 weeks, the team’s suggestion), measured against the number from must-have 3.';
   /* BUILD NOW 7: under must-haves 3 and 7 when step 2 says otherwise (no blocking). */
@@ -352,6 +352,10 @@
   var DL_STARTED = 'Download started: {name}. If no file appears, use Copy plan or Open printable page below.'; // v2.8.1 (council BUILD NOW 4)
   /* v2.8.1 (council BUILD NOW 6): how much there is to answer, from the data: 5 + 10 + the fewest and the most step-5 questions */
   var COVER_COUNT = 'In all, {min} to {max} questions, depending on the use case.', COVER_BACK = 'You can stop and come back.';
+  /* v2.8.3 (coach, 29 Nov 2026): say up front that a check takes more than one sitting; the box under "Other" role */
+  var COVER_SITTINGS = 'Plan on two or three sittings: some answers need the GM, finance or IT, so stop, ask them and come back.';
+  var COVER_SITTINGS_FILE = 'Plan on two or three sittings: some answers need the GM, finance or IT. This browser is not keeping answers, so use Copy saved check before you close the page.';
+  var ROLE_OTHER_HINT = 'Your role, in a few words';
   /* v2.8.1: the public build's data notice (owner, 26 Nov 2026). Plain words; passes the banned-word scan of the tests. */
   var PUB = {
     COVER_HEAD: 'Your answers help our research',
@@ -397,6 +401,6 @@
     SYSTEMS: SYSTEMS, SYSTEMS_FALLBACK: SYSTEMS_FALLBACK,
     ALSO_STEP2: ALSO_STEP2, SENS_BOX: SENS_BOX, SENS_BOX_MORE: SENS_BOX_MORE, ADVISER: ADVISER, NOTHING_ELSE: NOTHING_ELSE, SCORE_OF: SCORE_OF, VERSION: VERSION, VERSION_LINE: VERSION_LINE,
     ALMOST_FEW_MUST: ALMOST_FEW_MUST, READY_FEW_TAIL: READY_FEW_TAIL, NONE_ALMOST: NONE_ALMOST, HOLD: HOLD, BOX: BOX, PILOT_GLOSS: PILOT_GLOSS, Q_CHANGED: Q_CHANGED, Q_NEW_LINE: Q_NEW_LINE, CONSIST: CONSIST,
-    DL_STARTED: DL_STARTED, COVER_COUNT: COVER_COUNT, COVER_BACK: COVER_BACK, PUB: PUB };
+    DL_STARTED: DL_STARTED, COVER_COUNT: COVER_COUNT, COVER_BACK: COVER_BACK, COVER_SITTINGS: COVER_SITTINGS, COVER_SITTINGS_FILE: COVER_SITTINGS_FILE, ROLE_OTHER_HINT: ROLE_OTHER_HINT, PUB: PUB };
   if (typeof module !== 'undefined' && module.exports) module.exports = root.R2Content;
 })(typeof self !== 'undefined' ? self : globalThis);

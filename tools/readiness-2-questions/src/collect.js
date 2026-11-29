@@ -9,6 +9,7 @@
    Content-Type text/plain, credentials 'omit', keepalive), and navigator.sendBeacon when fetch is missing, throws or fails.
    Failures are silent and never stop the tool. An empty url sends nothing. The opt-out ("Don't send my answers") is kept per
    browser under OPT_KEY (localStorage, else this page's memory) and is read at every send, so it is respected at once. */
+/* v2.8.3 (coach): role "other" with typed text is sent as "other: <text>" (at most 39 characters). */
 (function (root) {
   'use strict';
   var OPT_KEY = 'hftp-readiness2q-nosend', MAX_BYTES = 50000;
@@ -22,7 +23,7 @@
     var H = (rec && rec.hotel) || {}, use = rec && rec.use ? String(rec.use) : '';
     return {
       check_id: str(rec && rec.id, 60), event: event, step: STEP_NO[x.step] || str(x.step, 20), version: str(x.version, 20), at: x.now || new Date().toISOString(),
-      hotel_type: str(H.type, 40), role: str(H.role, 40), country: str(H.country, 60), hotel_name: str(H.name, 120).trim(),
+      hotel_type: str(H.type, 40), role: H.role === 'other' && str(H.roleOther, 32).trim() ? 'other: ' + str(H.roleOther, 32).trim() : str(H.role, 40), country: str(H.country, 60), hotel_name: str(H.name, 120).trim(),
       use_case: str(use, 20), verdict: str(x.verdict || '', 20), score: typeof x.score === 'number' && isFinite(x.score) ? x.score : null,
       step2: words(rec && rec.Q, x.qIds, Q_WORD), must: words(rec && rec.A, x.mustIds, A_WORD), answers: words(rec && rec.T, x.tailIds, A_WORD)
     };
