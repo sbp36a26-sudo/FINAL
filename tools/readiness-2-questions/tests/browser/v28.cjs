@@ -89,7 +89,7 @@ async function run(p, vp, use, o, tag) {
     {
       const { ctx, p } = await mk(b, vp); const tag = vn + ' hr-1';
       await scan(p, tag + ' cover');
-      ok((await p.textContent('#foot-version')).includes('Version v2.8.2 (rules unchanged since v2.6).'), tag + ': the footer shows the version');
+      ok((await p.textContent('#foot-version')).includes('Version v2.8.3 (rules unchanged since v2.6).'), tag + ': the footer shows the version');
       const s = await run(p, vp, 'hr-1', { name: 'Hotel Alpha' }, tag);
       ok(s.step === 'result' && s.level === 'almost' && s.pct === 100 && JSON.stringify(s.held) === '["sensitive"]', tag + ': all Yes → Almost ready at 100%, held (sensitive)');
       const t = await toolText(p, '#view');
