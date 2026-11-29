@@ -112,7 +112,7 @@ async function seed(p, rec, step) {
     ok(count(res, 'Ask an adviser before a pilot') <= (SENS.includes(u) ? 1 : 0) && (!SENS.includes(u) || count(res, 'Ask an adviser before a pilot') === 1), tag + ': "Ask an adviser before a pilot" once for a sensitive use case, never otherwise', count(res, 'Ask an adviser before a pilot'));
     ok(count(all, DISC) === 1, tag + ': the disclaimer once on the result page', count(all, DISC));
     ok(!/held back/i.test(all), tag + ': no "Held back"');
-    ok(/2\.8\.2/.test(await p.textContent('#foot-version')), tag + ': version 2.8.2 in the footer');
+    ok(/2\.8\.3/.test(await p.textContent('#foot-version')), tag + ': version 2.8.3 in the footer');
     ok((await p.textContent('#hdr')).includes('Hotel Spoonbill'), tag + ': the hotel name in the result header');
     if (k === 'no') {
       const box = await p.$eval('#result', e => e.innerText);

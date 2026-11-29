@@ -172,7 +172,7 @@ async function run(p, vp, use, o, tag) {
       ok(plan.startsWith('Can AI solve your problems? · ') && plan.includes(DISCLAIMER) && !DONTKNOW.test(plan) && bannedHits(plan).length === 0, tag + ': Copy plan puts the plan text on the clipboard');
       await click(p, '#copy-saved'); await p.waitForFunction(() => window.__clip.length === 2);
       const saved = JSON.parse(await p.evaluate(() => window.__clip[1]));
-      ok(saved.kind === 'hftp-do-you-need-ai' && saved.version === '2.8.2' && saved.check.use === 'fo-4', tag + ': Copy saved check puts the check (JSON, version 2.8.2) on the clipboard');
+      ok(saved.kind === 'hftp-do-you-need-ai' && saved.version === '2.8.3' && saved.check.use === 'fo-4', tag + ': Copy saved check puts the check (JSON, version 2.8.3) on the clipboard');
       await click(p, '#print-open'); await p.waitForSelector('#printbar');
       ok(await p.evaluate(() => document.getElementById('app').classList.contains('printview')) && !(await p.locator('#actions').isVisible()) && await p.evaluate(() => document.querySelector('#answers').open && document.querySelector('#how').open), tag + ': Open printable page: the print view (actions hidden, every fold open)');
       ok((await p.textContent('#printbar')).includes('press Ctrl+P (Cmd+P on a Mac)'), tag + ': it tells the person to press Ctrl+P');

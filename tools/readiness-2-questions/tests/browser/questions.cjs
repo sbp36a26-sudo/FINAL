@@ -146,7 +146,7 @@ async function run(p, use, tailFn, tag) {
       const [dlf] = await Promise.all([p.waitForEvent('download'), click(p, '#save-file')]);
       const ff = path.join(TMP, vpName + '-' + use + '.json'); await dlf.saveAs(ff);
       const doc = JSON.parse(fs.readFileSync(ff, 'utf8'));
-      ok(doc.kind === 'hftp-do-you-need-ai' && doc.v === 4 && doc.version === '2.8.2' && doc.check.use === use && bannedHits(JSON.stringify(doc)).length === 0, tag + ': Save as file: a v4 file of this check, 0 banned terms');
+      ok(doc.kind === 'hftp-do-you-need-ai' && doc.v === 4 && doc.version === '2.8.3' && doc.check.use === use && bannedHits(JSON.stringify(doc)).length === 0, tag + ': Save as file: a v4 file of this check, 0 banned terms');
       const before = await st(p);
       await click(p, '#new-check'); await click(p, '#new-same'); await p.locator('#file-open').setInputFiles(ff);
       await p.waitForSelector('#import-yes'); await click(p, '#import-yes');
@@ -221,7 +221,7 @@ async function run(p, use, tailFn, tag) {
     ok(/Head of the department using it:|General manager:|Finance:|IT:/.test(t) && t.includes('Questions for the vendor:') && t.includes(DISCLAIMER) && bannedHits(t).length === 0, 'clipboard refused: Copy plan opens the copy box with the plan text');
     await click(p, '#copy-saved'); await p.waitForSelector('#copybox[data-from="saved"]');
     const j = JSON.parse(await p.inputValue('#copytext'));
-    ok(j.kind === 'hftp-do-you-need-ai' && j.check.use === 'rm-1' && j.version === '2.8.2', 'clipboard refused: Copy saved check opens the copy box with the check as JSON');
+    ok(j.kind === 'hftp-do-you-need-ai' && j.check.use === 'rm-1' && j.version === '2.8.3', 'clipboard refused: Copy saved check opens the copy box with the check as JSON');
     count('copy fallback', true);
     ok(!p._errs.length, 'copy fallback: no page errors: ' + p._errs.join(' | '));
     await ctx.close();
