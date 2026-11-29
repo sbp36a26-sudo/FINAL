@@ -265,7 +265,7 @@ const CASES = {
     const { ctx, p } = await page(b);
     const h1 = async () => p.$$eval('h1', e => e.map(x => x.textContent.trim()));
     const out = [];
-    const cover = await p.textContent('#cover-count');
+    const cover = await p.textContent('#cover-count'), sittings = await p.textContent('#cover-sittings');
     out.push(['cover', await h1()]);
     await p.click('#begin'); out.push(['1', await h1()]); await p.selectOption('#h-type', 'independent'); await p.click('#next'); out.push(['2', await h1()]);
     for (const q of ['q1-n', 'q2-y', 'q3-y', 'q4-y', 'q5-y']) await p.click('label[for="a-' + q + '"]');
@@ -274,7 +274,7 @@ const CASES = {
     await p.click('#next'); out.push(['result', await h1()]);
     await p.click('#edit'); await p.click('#next'); await p.click('label[for="a-q1-y"]'); await p.click('#next'); out.push(['stop', await h1()]);
     ok(out.every(x => x[1].length === 1), 'BUILD NOW 5: exactly one h1 on the cover, steps 1 to 5, the result and the stop screen', out);
-    ok(/^In all, 21 to 27 questions, depending on the use case\.$/.test(cover.trim()) && /two or three sittings/.test(await p.textContent('#cover-sittings')), 'BUILD NOW 6: the cover\'s count (v2.8.3: the sittings line stands apart)', cover);
+    ok(/^In all, 21 to 27 questions, depending on the use case\.$/.test(cover.trim()) && /two or three sittings/.test(sittings), 'BUILD NOW 6: the cover\'s count (v2.8.3: the sittings line stands apart)', cover);
     await ctx.close();
   }
 };
