@@ -10,3 +10,8 @@ Read before using:
 - Search depth was limited: the Firecrawl and Context.dev credits ran out early, so more vendors probably exist.
 - No Wikipedia and no AIHA material was used.
 - it-4 was not searched (it already had six vendors).
+
+## Second list: Grok (received 7 Dec 2026)
+
+`grok_hotel_ai_vendors_2026-12-07.xlsx`: 261 rows, 224 vendors, all 99 use cases. Automatic check of its 246 proof links on 7 Dec 2026: 226 open, 20 blocked to automated reading (403), none dead. On the pages that open, the vendor's name is on the page for 236 of 238 rows, and an AI term is on the page for 185 of 188 rows marked "AI stated: yes" (the misses load content by script). Not yet checked: that each page supports the use case it is listed under, and the named European customers. 190 rows have no confirmed head-office country; 52 rows are marked "AI not stated".
+Overlap: 40 vendors are already in the catalogue, 62 are also in our own search, 122 appear only in Grok's list.
