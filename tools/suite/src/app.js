@@ -213,7 +213,7 @@
   function ans(name, list, cur, attr) {
     return '<div class="chips" role="radiogroup">' + list.map(function (o) {
       var id = 'x-' + name.replace(/[^\w-]/g, '_') + '-' + o[0];
-      return '<label class="chip sm' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + esc(name) + '" value="' + o[0] + '" ' + attr + '="' + esc(name) + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>';
+      return '<label class="chip' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + esc(name) + '" value="' + o[0] + '" ' + attr + '="' + esc(name) + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>';
     }).join('') + '</div>';
   }
   function offLine(id) {
@@ -326,10 +326,10 @@
           (ev.sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
           (top.length ? '<h3>' + esc(RL.firstLabel(top.length)) + '</h3><ol class="acts">' + top.map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol>' : '<p class="small">Nothing open for this idea’s own questions.</p>') +
           (ha.length ? '<p class="small">Plus the ' + ha.length + ' hotel-wide must-have ' + (ha.length === 1 ? 'action' : 'actions') + ' above.</p>' : '') +
-          (acts.length > 3 ? '<details class="fold tiny"><summary>All ' + acts.length + ' open points</summary><ol class="acts">' + acts.slice(3).map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol></details>' : '') +
-          '<details class="fold tiny"><summary>Questions for the vendor</summary><ul>' + vq.map(function (q) { return '<li>' + esc(typeof q === 'string' ? q : q.q || q.text || '') + '</li>'; }).join('') + '</ul></details>' +
-          (x.id === HR.OWN ? '<details class="fold tiny"><summary>Is it an AI problem? Your answers</summary>' + ownAnswers() + '</details>' : '') +
-          (x.id === HR.OWN ? '' : '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
+          (acts.length > 3 ? '<details class="fold"><summary>All ' + acts.length + ' open points</summary><ol class="acts">' + acts.slice(3).map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol></details>' : '') +
+          '<details class="fold"><summary>Questions for the vendor</summary><ul>' + vq.map(function (q) { return '<li>' + esc(typeof q === 'string' ? q : q.q || q.text || '') + '</li>'; }).join('') + '</ul></details>' +
+          (x.id === HR.OWN ? '<details class="fold"><summary>Is it an AI problem? Your answers</summary>' + ownAnswers() + '</details>' : '') +
+          (x.id === HR.OWN ? '' : '<details class="fold"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
       }).join('') +
       '<p class="small">' + esc(RC.DISCLAIMER) + ' The verdicts use the same rules as the earlier readiness check; the cut-offs are the team’s judgement and not yet tested with hotels.</p>' +
       '<div class="nav"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="btn" data-go="impl">Continue to implementation</button></div>' +

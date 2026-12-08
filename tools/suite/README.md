@@ -1,4 +1,6 @@
-# Hotel AI guide (`tools/suite/`), v0.4.0
+# Hotel AI guide (`tools/suite/`), v0.4.1
+
+v0.4.1 (8 Dec 2026, owner): readiness and implementation use the strategy's type scale and style: answer buttons at full size (16 px), body and table text 16 px, hints 14.4 px, labels 12 px, the idea name as an h3 like the strategy's, result folds like "How we placed you", and the coloured bar on top of every readiness and implementation panel.
 
 v0.4.0 (8 Dec 2026, owner): **today scored by area.** Each of the five areas takes the best AI tool that works well there (0 where none does); "today" is the plain average of the five areas, so AI in one area only keeps a hotel low overall, and a working tool can never lower the score. Tool areas (DRAFT, `config.js` aiTools): chatbot and translation → guest communication; pricing and upselling → revenue; review replies → marketing; staff ChatGPT → admin; "Other" → the area the GM picks (step 4 asks). The brief's worked example now reads today 7 (review replies 33 in marketing, the other four areas 0), not 17.
 
