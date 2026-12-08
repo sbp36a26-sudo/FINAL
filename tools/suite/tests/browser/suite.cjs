@@ -60,11 +60,44 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const pdfPath = (shots || '/tmp') + '/strategy.pdf'; await dl.saveAs(pdfPath);
   ok(dl.suggestedFilename() === 'hotel-test_ai-strategy.pdf' && fs.statSync(pdfPath).size > 20000, 'PDF downloads (' + dl.suggestedFilename() + ')');
   await pg.click('text=Continue to readiness');
-  ok(await pg.locator('.p2 .recs li').count() === 5, 'readiness lists the 5 ideas');
-  if (shots) await pg.screenshot({ path: shots + '/7-readiness.png', fullPage: true });
-  await pg.click('.p2 .recs li >> nth=1 >> a');
-  await pg.waitForLoadState('load'); await pg.waitForTimeout(800);
-  ok(/res-2|reservation emails/i.test(await pg.textContent('body')), 'the live readiness check opens with the idea chosen');
+  ok(await pg.isVisible('text=Your strategy suggests 5 ideas'), 'readiness cover names the 5 ideas');
+  if (shots) await pg.screenshot({ path: shots + '/r0-cover.png', fullPage: true });
+  await pg.click('text=Start the check');
+  ok(await pg.locator('.idea.on').count() === 5, 'step 1: the 5 recommended ideas are ticked');
+  await pg.uncheck('#i-hk-4');                                  // remove one
+  await pg.click('summary:has-text("Guest Experience")'); await pg.check('#i-gx-3'); // add one outside the target (Explore)
+  ok(await pg.isVisible('.off'), 'off-strategy warning on an idea outside the target');
+  await pg.click('[data-keep="gx-3"]'); ok(!(await pg.isVisible('.off')), 'Keep it hides the warning');
+  ok((await pg.textContent('.count')).includes('5 ideas'), 'counter: 5 ideas');
+  if (shots) await pg.screenshot({ path: shots + '/r1-ideas.png', fullPage: true });
+  await pg.click('[data-ract=next]');
+  await pg.click('[data-ract=next]'); ok(await pg.isVisible('.warnline'), 'step 2: unanswered questions are named');
+  for (const q of ['q1', 'q2', 'q3', 'q4', 'q5']) await pg.check('#x-' + q + '-' + (q === 'q1' ? 'n' : 'y'), { force: true });
+  if (shots) await pg.screenshot({ path: shots + '/r2-ai.png', fullPage: true });
+  await pg.click('[data-ract=next]');
+  ok(await pg.isVisible('text=Your systems (from your strategy): Mews, Channel manager'), 'must-have 4 shows the systems from the strategy');
+  for (let i = 1; i <= 10; i++) await pg.check('#x-m' + i + '-' + (i === 2 ? 'n' : 'y'), { force: true });
+  if (shots) await pg.screenshot({ path: shots + '/r3-musts.png', fullPage: true });
+  await pg.click('[data-ract=next]');
+  ok(await pg.locator('.tab').count() === 5, 'step 4: one tab per idea');
+  // answer every question of the first two ideas Yes, leave the rest
+  for (let k = 0; k < 2; k++) { const names = await pg.$$eval('.p2 fieldset input[value=y]', els => els.map(e => e.id)); for (const id of names) await pg.check('#' + id, { force: true }); await pg.click('[data-ract=nextIdea]'); }
+  ok(/\d+ of \d+/.test(await pg.textContent('.tab >> nth=0 >> .tp')), 'tabs show progress');
+  if (shots) await pg.screenshot({ path: shots + '/r4-questions.png', fullPage: true });
+  while (await pg.isVisible('[data-ract=nextIdea]')) await pg.click('[data-ract=nextIdea]');
+  await pg.click('text=See my readiness');
+  ok((await pg.textContent('.headline')) === 'Not ready yet', 'hotel-wide: Not ready yet (budget is No)');
+  ok(await pg.locator('.ovw tbody tr').count() === 5, 'overview: 5 ideas');
+  ok(/Budget/i.test(await pg.textContent('.acts >> nth=0')), 'hotel-wide action: the budget');
+  ok(await pg.locator('.ovw .offm').count() === 1, 'overview marks the idea outside the target');
+  const prof2 = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
+  ok(prof2.readiness && prof2.readiness.uses.length === 5 && prof2.readiness.hotel === 'notready' && prof2.strategy, 'profile keeps strategy and readiness');
+  if (shots) await pg.screenshot({ path: shots + '/r5-result.png', fullPage: true });
+  const [dl2] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download readiness (PDF)')]);
+  const pdf2 = (shots || '/tmp') + '/readiness.pdf'; await dl2.saveAs(pdf2);
+  ok(dl2.suggestedFilename() === 'hotel-test_ai-readiness.pdf' && fs.statSync(pdf2).size > 20000, 'readiness PDF downloads');
+  await pg.click('text=Continue to implementation'); ok(await pg.isVisible('h1:text("Implementation")'), 'continues to implementation');
+  await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ovw'), 'header returns to the readiness result');
   // franchise: brand warning and head office role
   await pg.goto(base + '/suite/'); await pg.click('#hdr [data-go=strategy]'); await pg.click('text=Change my answers'); await pg.check('#r-structure-franchise', { force: true });
   ok(await pg.locator('[name=role]').count() === 5, 'franchise: 5 role options');

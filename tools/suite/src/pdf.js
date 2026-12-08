@@ -72,5 +72,64 @@
     var slug = (a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
     doc.save(slug + '_ai-strategy.pdf');
   }
-  root.HGPdf = { build: build, strategy: strategy };
+
+  /* The readiness PDF: summary page (hotel, hotel-wide verdict, overview, hotel-wide actions), then one section per idea. Flowing
+     text with page breaks; footer "page n of N" and the disclaimer on every page. */
+  function readinessDoc(C, S, HR, RL, RC, TQ, st, names, jspdf, font) {
+    var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 18, TW = W - 2 * M, TOP = 18, BOT = 276, y = TOP, FACE = 'helvetica';
+    if (font && font.regular && font.bold) {
+      doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
+      doc.addFileToVFS('rs-bold.ttf', font.bold); doc.addFont('rs-bold.ttf', 'RS', 'bold'); FACE = 'RS';
+    }
+    var BLUE = [31, 110, 140], LV = { ready: [31, 111, 67], almost: [126, 87, 0], notready: [163, 57, 42], noinfo: [95, 100, 109] };
+    function f(stl, sz, col) { doc.setFont(FACE, stl); doc.setFontSize(sz); var c = col || COL.ink; doc.setTextColor(c[0], c[1], c[2]); }
+    function lh(sz) { return sz * 0.3528 * 1.32; }
+    function room(h) { if (y + h > BOT) { doc.addPage(); y = TOP; } }
+    function para(t, sz, stl, col, x, w) { x = x || M; w = w || TW; f(stl || 'normal', sz, col); var ls = doc.splitTextToSize(safe(t), w); ls.forEach(function (l) { room(lh(sz)); doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
+    function head(t, sz) { room(14); y += 3; para(t, sz || 13, 'bold'); y += 1; }
+    function list(items) { items.forEach(function (it, i) { var y0 = y; room(lh(9.5) * 2); f('bold', 9.5, BLUE); doc.text(String(i + 1), M, y + lh(9.5) * 0.75); if (it.tag) para(it.tag, 7.5, 'normal', COL.ink3, M + 6, TW - 6); para(it.text, 9.5, 'normal', COL.ink, M + 6, TW - 6); y += 1.5; }); }
+    var r = st.r, a = st.a, h = HR.hotel(r, TQ), ha = HR.hotelActions(h), rows = HR.overview(r, TQ), who = function (k) { return RC.WHO[k] || k; };
+    var tq = st.done ? S.score(C, a).target.q : '';
+    f('bold', 8, BLUE); doc.text('HFTP · HOTEL AI GUIDE · 2 OF 3: AI READINESS', M, y); y += 5;
+    para('Your AI readiness' + (a.name ? ': ' + a.name : ''), 20, 'bold');
+    para([C.countries[a.country], S.label(C.structures, a.structure), S.label(C.pms, a.pms), tq ? 'AI target: ' + C.quadrants[tq].name : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
+    para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3);
+    y += 4; f('bold', 8, COL.ink3); doc.text('YOUR HOTEL', M, y + 3); y += 5;
+    para(RC.LEVELS[h.level].name, 17, 'bold', LV[h.level]); para(h.reason, 9.5); if (HR.stopped(r)) { y += 1; para(RC.STOP.head + ' You chose to go on, so no idea can reach "' + RC.LEVELS.ready.name + '".', 9, 'normal', LV.almost); }
+    head('Your ideas');
+    rows.forEach(function (x) {
+      room(10); var y0 = y, off = HR.offStrategy(C, x.id, tq);
+      para(names[x.id] || x.id, 9.5, 'bold', COL.ink, M, TW - 62);
+      if (off) para('Outside your target (' + C.quadrants[off].name + ')', 7.5, 'normal', COL.amber, M, TW - 62);
+      f('bold', 9, LV[x.ev.level]); doc.text(safe(RC.LEVELS[x.ev.level].name), W - M - 58, y0 + 3.6);
+      f('normal', 9, COL.ink2); doc.text(x.ev.pct == null ? '-' : x.ev.pct + '%', W - M, y0 + 3.6, { align: 'right' });
+      y += 1.5; doc.setDrawColor(222, 220, 212); doc.setLineWidth(0.2); doc.line(M, y, W - M, y); y += 2;
+    });
+    head('For the whole hotel: do these first');
+    if (ha.length) list(ha.map(function (x) { return { tag: who(x.who) + ' · ' + x.word, text: x.text }; })); else para('Every must-have is in place.', 9.5);
+    rows.forEach(function (x) {
+      doc.addPage(); y = TOP; var ev = x.ev, acts = HR.ideaActions(ev);
+      f('bold', 8, BLUE); doc.text('IDEA', M, y); y += 4;
+      para(names[x.id] || x.id, 15, 'bold');
+      para(RC.LEVELS[ev.level].name + (ev.pct == null ? '' : ' · Score: ' + ev.pct + '%'), 12, 'bold', LV[ev.level]);
+      if (ev.kind === 'mustNo' || ev.kind === 'fewMust') para('Held back by the must-haves for the whole hotel (page 1).', 9.5, 'bold');
+      else { if (ev.box) para(ev.box, 9.5, 'bold'); para(ev.reasonShown || ev.reason, 9.5); }
+      if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.amber); }
+      head('What to do for this idea', 11);
+      if (acts.length) list(acts.map(function (q) { return { tag: who(q.who) + ' · ' + q.word, text: q.text }; })); else para('Nothing open for this idea\'s own questions.', 9.5);
+      if (ha.length) para('Plus the hotel-wide must-have actions on page 1.', 8.5, 'normal', COL.ink3);
+      head('Questions for the vendor', 11);
+      list(RL.vendorQs(HR.rec(r, x.id), ev).map(function (q) { return { text: typeof q === 'string' ? q : (q.q || q.text || '') }; }));
+    });
+    var n = doc.getNumberOfPages();
+    for (var i = 1; i <= n; i++) { doc.setPage(i); doc.setDrawColor(222, 220, 212); doc.setLineWidth(0.2); doc.line(M, 282, W - M, 282); f('normal', 7, COL.ink3); doc.text(doc.splitTextToSize(safe(RC.DISCLAIMER + ' ' + C.disclaimer), TW - 22), M, 286); doc.text('Page ' + i + ' of ' + n, W - M, 286, { align: 'right' }); }
+    return doc;
+  }
+  function readiness(C, S, HR, RL, RC, TQ, st, names) {
+    var fe = document.getElementById('hg-font'), font = null; try { font = fe ? JSON.parse(fe.textContent) : null; } catch (e) { font = null; }
+    var doc = readinessDoc(C, S, HR, RL, RC, TQ, st, names, window.jspdf, font);
+    var slug = (st.a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
+    doc.save(slug + '_ai-readiness.pdf');
+  }
+  root.HGPdf = { build: build, strategy: strategy, readinessDoc: readinessDoc, readiness: readiness };
 })(typeof window !== 'undefined' ? window : globalThis);

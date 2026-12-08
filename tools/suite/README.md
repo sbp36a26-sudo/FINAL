@@ -1,4 +1,4 @@
-# Hotel AI guide (`tools/suite/`), v0.1.0
+# Hotel AI guide (`tools/suite/`), v0.2.0
 
 The new main flow for HFTP: **1 AI strategy → 2 AI readiness → 3 Implementation**, sharing one hotel profile. Built from the
 handoff brief of the "Hotel tools" planning project (`spec/HANDOFF_BRIEF_2026-12-08.md`; read it first).
@@ -11,7 +11,7 @@ Live (after a push to `main`): https://sbp36a26-sudo.github.io/FINAL/suite/. The
 |---|---|
 | Shell | Three sections in the header (green strategy, blue readiness, amber implementation) |
 | 1 AI strategy | Built in full: 21 questions in 5 steps, scoring, results page (headline, reason, matrix, quadrant text and example, the other three, "How we placed you", brand warning, 3–5 recommended use cases), one-page PDF |
-| 2 AI readiness | Built on the **live tool** (`tools/readiness-2-questions`, v2.8.3; owner choice 8 Dec 2026, not readiness-3). The section lists the strategy's ideas, each linking to `../#use=<id>`, which opens the live check with that idea chosen; name and country carry over through the profile. Several ideas per check, prefill and requirements cards are the next round. |
+| 2 AI readiness | **v0.2.0: several ideas in one check**, built on the live tool's own rules and texts (`tools/readiness-2-questions/src/content.js` and `logic.js` are loaded unchanged; base chosen by the owner 8 Dec 2026). Steps: 1 choose ideas (the strategy's ideas ticked and tagged "Recommended", all 98 by department, counter and the "two or three" note, off-strategy warning with Keep it / Remove it / Change my strategy) → 2 the five "Is it an AI problem?" questions once (question 1 Yes = the live stop text; the GM may go on, then no idea reaches the top verdict) → 3 the ten must-haves once for the hotel (must-have 4 shows the systems from the strategy as a hint, never as an answer) → 4 each idea's own questions, one tab per idea with progress → result: hotel-wide verdict (must-haves and the five questions), overview (best verdict first, ideas outside the target marked), hotel-wide must-have actions once, a card per idea (verdict, score, reason, its own top 3 actions, vendor questions, answers), readiness PDF (summary page plus one page per idea). Each idea's verdict and score equal what the live tool gives for one check with the same answers (tested). The earlier single-idea check stays linked. |
 | 3 Implementation | Placeholder that says what is coming |
 | Shared profile | `hftp-hotel-profile-v1` extended with new optional fields (no new key, no tool changed): see `tools/hub/CONTRACTS.md` §3 |
 
@@ -26,8 +26,10 @@ Nothing is sent anywhere: answers stay in `localStorage` (`hftp-hotel-guide-v1` 
 | `src/app.js`, `src/style.css`, `src/page.html` | The page (same colour tokens and fonts as the live readiness check) |
 | `src/pdf.js` | Strategy PDF (jsPDF and Register Sans inlined, no CDN) |
 | `build.mjs` | `node tools/suite/build.mjs` → `public/index.html`. Reads use-case names from the live tool's data and fails if the mapping names one it lacks. |
+| `src/readiness.js` | Several ideas in one check, on top of the live tool's `R2Logic` (shared answers once, per-idea scoring, hotel-wide verdict, overview, off-strategy) |
+| `tests/readiness.test.mjs` | `node --test tools/suite/tests/readiness.test.mjs` (8 tests, incl. "each idea scores exactly as the live tool") |
 | `tests/strategy.test.mjs` | `node --test tools/suite/tests/strategy.test.mjs` (14 tests, incl. the brief's worked example: target 65/67 Orchestrate, today 17/60 Integrate) |
-| `tests/browser/suite.cjs` | `node tools/suite/tests/browser/suite.cjs` (27 checks, served as Pages serves it; `SHOTS=<dir>` for screenshots) |
+| `tests/browser/suite.cjs` | `node tools/suite/tests/browser/suite.cjs` (42 checks, served as Pages serves it; `SHOTS=<dir>` for screenshots) |
 
 Rebuild and run both tests before a commit. The Pages workflow publishes `tools/readiness-2-questions/public` at `/` and `tools/suite/public` at `/suite/`.
 
@@ -41,6 +43,12 @@ Rebuild and run both tests before a commit. The Pages workflow publishes `tools/
 - **Profile**: structure is written always; `type` and `model` (read by the live tool and the AI Register) only when empty. Old profiles: `owned/managed/franchised` and `independent/managed` map to the new structures; `group` is asked again.
 - **Role "Other"** opens a text box, as in the live tool (coach feedback).
 - **Design**: the live tool's tokens and system fonts (no external font), with the brief's Playbook greens, blues and ambers for the three sections. Montserrat was not added: it would need an external font or a bundled file; say if you want it.
+
+## Readiness: choices made (say if you want them changed)
+
+- The five AI-problem answers apply to **every** chosen idea (the brief's draft applied them only to ideas the GM added; the strategy does not actually test its ideas, so that would hide a check).
+- Each idea's score includes the must-haves, as in the live tool; an idea held back only by a hotel-wide must-have says so instead of repeating the reason.
+- Not built yet, because they need data the project does not have: **requirements cards with tags** (open item 16: ~113 questions to tag), the brief's gate prefills (G_ACT, G_PAID, G_LINK exist in readiness-3, not in the live tool's data). "Questions for the vendor" (the live tool's own) stands in for now.
 
 ## Still open (from the brief, section 10)
 

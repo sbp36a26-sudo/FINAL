@@ -7,6 +7,7 @@ import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
+import { catalogueModel, tqModel } from '../readiness-2-questions/build.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = p => readFileSync(join(here, p), 'utf8');
@@ -16,18 +17,22 @@ export function buildPage() {
   const C = ctx.HG_CFG;
   const Q = JSON.parse(read('../readiness-2-questions/data/usecase_questions_only.json'));
   const names = Object.fromEntries(Q.use_cases.filter(u => !u.removed).map(u => [u.id, u.name]));
+  const RQ = p => JSON.parse(read('../readiness-2-questions/data/' + p));
+  const TQ = tqModel(Q, RQ('must-meta.json'), RQ('v27-sigs.json').sigs, RQ('actions_questions_only.json').actions);
+  const cat = catalogueModel(read('../use-case-catalogue/index.html'), Q);
+  const depts = cat.depts.map(d => ({ id: d.id, name: d.name, uses: d.uses.map(u => u.id) }));
   const mapped = Object.values(C.mapping).flatMap(m => Object.values(m).flat());
   const bad = mapped.filter(id => !names[id]);
   if (bad.length) throw new Error('config.js mapping names use cases the readiness check does not have: ' + bad.join(' '));
   const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
-  const data = `<script type="application/json" id="hg-data">${json({ names })}</script>`;
+  const data = `<script type="application/json" id="hg-data">${json({ names, depts })}</script>\n<script type="application/json" id="hg-tq">${json(TQ)}</script>`;
   const font = { regular: readFileSync(join(here, '../register/fonts/rs-regular.ttf')).toString('base64'), bold: readFileSync(join(here, '../register/fonts/rs-bold.ttf')).toString('base64') };
   const fontBlock = `<script type="application/json" id="hg-font">${JSON.stringify(font)}</script>`;
   const safe = x => x.replace(/<\/script/gi, '<\\/script');
   const pub = 'window.HG_PUBLIC = ' + json({ readinessUrl: '../' }) + '; // the readiness check lives one folder up on GitHub Pages';
   let html = read('src/page.html');
   for (const [mark, text] of [['/*__STYLE__*/', read('src/style.css')], ['<!--__DATA__-->', data + '\n' + fontBlock], ['/*__JSPDF__*/', safe(read('../assessment/lib/jspdf.umd.min.js'))],
-    ['/*__PUBLIC__*/', pub], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
+    ['/*__PUBLIC__*/', pub], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__RCONTENT__*/', safe(read('../readiness-2-questions/src/content.js'))], ['/*__RLOGIC__*/', safe(read('../readiness-2-questions/src/logic.js'))], ['/*__READY__*/', safe(read('src/readiness.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
     if (!html.includes(mark)) throw new Error('src/page.html: missing ' + mark);
     html = html.replace(mark, () => text);
   }
