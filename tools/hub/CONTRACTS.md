@@ -158,6 +158,18 @@ One JSON object per browser, shared by the AI Register, the AI Act guide and "Do
   reps?, size?, type?: 'independent' | 'group' | 'managed', updatedAt: ISO string, from: 'register' | 'readiness' | 'ai-act-guide' }
 ```
 
+**Added 8 Dec 2026 by the Hotel AI guide (`tools/suite`, `from: 'strategy'`), all optional, no other tool changed:**
+
+```
+{ structure?: 'owner-operated' | 'management-company' | 'franchise' | 'soft-brand-consortium', role?: 'gm' | 'owner' | 'dept' | 'head-office' | 'other', roleOther?,
+  rooms?: '0-50' | '50-100' | '100-200' | '200-300' | '300-plus', class?: 'economy' | 'midscale' | 'upscale' | 'luxury', location?: 'city' | 'resort' | 'rural' | 'airport',
+  fnb?: 'yes' | 'no', spa?: 'yes' | 'no', pms?: <id in tools/suite/src/config.js>, systems?: [ids], connected?: 'none' | 'some' | 'most', aiTools?: { <id>: 'works' | 'not' },
+  strategy?: { service, pain: [5 area ids, biggest headache first], departments: [ids], ambition: { <area>: 0-3 }, connectivity: 0-3,
+               today: { agency, conn, quadrant }, target: { agency, conn, quadrant }, recommended: [use ids], at } }
+```
+
+The guide fills only empty answers from the profile. Old values are read as: `model` owned → owner-operated, managed → management-company, franchised → franchise; else `type` independent → owner-operated, managed → management-company; `group` is asked again. It writes `type` (independent / managed) and `model` (owned / managed / franchised) only when they are empty, so the live readiness check and the AI Register keep working as before.
+
 State machine per app: `absent` → (the app's hotel form is filled) → `written` (merge: the app writes only the fields it owns and keeps the others) → `adopted` by the next app on load, which fills only **empty** fields of its own hotel. No app deletes the key; example/demo hotels are never written. There is no version field beyond the `-v1` in the key: a breaking change needs a new key (`-v2`) and a read-once migration from `-v1` in every app.
 
 ---

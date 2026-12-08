@@ -1,0 +1,112 @@
+/* Hotel AI guide: every option, number and text of the strategy section in one place (handoff brief, 8 Dec 2026).
+   Marked here:  AGREED = decided by the team in interviews;  DRAFT = proposed, build as default, easy to change;  OPEN = undecided,
+   a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
+(function (root) {
+  var CFG = {
+    version: '0.1.0',
+
+    /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
+    rooms: [['0-50', '0–50'], ['50-100', '50–100'], ['100-200', '100–200'], ['200-300', '200–300'], ['300-plus', '300 or more']],
+    classes: [['economy', 'Economy'], ['midscale', 'Midscale'], ['upscale', 'Upscale'], ['luxury', 'Luxury']],
+    locations: [['city', 'City'], ['resort', 'Resort'], ['rural', 'Rural'], ['airport', 'Airport']],
+    /* OPEN item 9 (EU-27 only, or also EEA, Switzerland, UK). Fallback: the same 29 countries as the live readiness check
+       (EU-27 + Switzerland + United Kingdom), so the two tools agree. */
+    countries: { AT: 'Austria', BE: 'Belgium', BG: 'Bulgaria', HR: 'Croatia', CY: 'Cyprus', CZ: 'Czechia', DK: 'Denmark', EE: 'Estonia', FI: 'Finland', FR: 'France', DE: 'Germany', GR: 'Greece', HU: 'Hungary', IE: 'Ireland', IT: 'Italy', LV: 'Latvia', LT: 'Lithuania', LU: 'Luxembourg', MT: 'Malta', NL: 'Netherlands', PL: 'Poland', PT: 'Portugal', RO: 'Romania', SK: 'Slovakia', SI: 'Slovenia', ES: 'Spain', SE: 'Sweden', CH: 'Switzerland', GB: 'United Kingdom' },
+    structures: [['owner-operated', 'Owner-operated'], ['management-company', 'Run by a management company'], ['franchise', 'Franchise'], ['soft-brand-consortium', 'Soft brand or consortium']],
+    roles: [['gm', 'General manager'], ['owner', 'Owner'], ['dept', 'Department head'], ['head-office', 'Head office'], ['other', 'Other']],
+    /* AGREED: role options depend on structure. DRAFT rule (OPEN item 11). */
+    rolesByStructure: {
+      'owner-operated': ['gm', 'owner', 'dept', 'other'],
+      'management-company': ['gm', 'owner', 'dept', 'head-office', 'other'],
+      franchise: ['gm', 'owner', 'dept', 'head-office', 'other'],
+      'soft-brand-consortium': ['gm', 'owner', 'dept', 'head-office', 'other']
+    },
+    roleOtherMax: 32,
+
+    /* ---------- Step 2. What matters to you ---------- */
+    service: [['self', 'Self-service', 'Guests like to do things themselves: online check-in, chat, no queue.'], ['standard', 'Standard', 'A friendly, efficient service.'], ['high-touch', 'High-touch', 'Guests expect a person who knows them.']],
+    areas: [['guest', 'Guest communication'], ['revenue', 'Revenue & distribution'], ['ops', 'Operations & staffing'], ['admin', 'Admin & finance'], ['marketing', 'Marketing']],
+    departments: [['fo', 'Front office'], ['res', 'Reservations'], ['rm', 'Revenue'], ['hk', 'Housekeeping'], ['fb', 'F&B'], ['sales', 'Sales & events'], ['mkt', 'Marketing'], ['hr', 'HR'], ['fin', 'Finance']],
+    /* DRAFT: which readiness use cases belong to each ticked department (by use-case id prefix, or a full id). */
+    deptUses: { fo: ['fo', 'gx'], res: ['res'], rm: ['rm'], hk: ['hk'], fb: ['fb', 'kc'], sales: ['sm-2', 'sm-7'], mkt: ['sm'], hr: ['hr'], fin: ['fa', 'pr'] },
+
+    /* ---------- Step 3. Your systems today ---------- */
+    /* OPEN item 1: the PMS list for Europe and which have an open API or marketplace (sets the +20 bonus). DRAFT list and flags,
+       to be checked by the team before release. */
+    pms: [
+      ['opera-onprem', 'Oracle Opera (on-premise)', false],
+      ['opera-cloud', 'Oracle Opera Cloud', true],
+      ['mews', 'Mews', true],
+      ['apaleo', 'Apaleo', true],
+      ['protel-onprem', 'Protel (on-premise)', false],
+      ['protel-air', 'Protel Air (cloud)', true],
+      ['cloudbeds', 'Cloudbeds', true],
+      ['roomraccoon', 'RoomRaccoon', true],
+      ['sabeeapp', 'SabeeApp', true],
+      ['guestline', 'Guestline', true],
+      ['clock', 'Clock PMS+', true],
+      ['other', 'Other PMS', false],
+      ['none', 'No PMS', false]
+    ],
+    systems: [['channel-manager', 'Channel manager'], ['booking-engine', 'Booking engine'], ['pos', 'Point of sale (POS)'], ['crm', 'Guest database (CRM)'], ['rms', 'Revenue management system (RMS)'], ['messaging', 'Guest messaging'], ['housekeeping-app', 'Housekeeping app'], ['accounting', 'Accounting']],
+    connected: [['none', 'None', 'We type data in twice'], ['some', 'Some', 'A few systems pass data on'], ['most', 'Most', 'Most systems pass data on by themselves']],
+
+    /* ---------- Step 4. AI you already use ---------- */
+    /* OPEN item 2: agency defaults per category (0 / 33 / 67). DRAFT values. */
+    aiTools: [['chatbot', 'Guest chatbot', 67], ['pricing', 'Revenue or pricing tool', 67], ['reviews', 'Review replies', 33], ['translation', 'Translation', 33], ['chatgpt', 'Staff using ChatGPT or similar', 0], ['upselling', 'Upselling', 67], ['other', 'Other', 33]],
+
+    /* ---------- Step 5. Your ambition (scenario wording DRAFT, horizon DRAFT: OPEN item 12) ---------- */
+    horizon: 'in two to three years',
+    agencyStops: ['AI drafts, we decide', 'AI proposes, we approve with one click', 'AI acts, we check afterwards', 'AI acts alone within limits we set'],
+    scenarios: {
+      guest: 'A guest asks on WhatsApp at 23:00 for a late checkout.',
+      revenue: 'Demand for next Saturday suddenly jumps.',
+      ops: 'Two room attendants call in sick at 07:00.',
+      admin: '40 supplier invoices arrive at month end.',
+      marketing: 'A new weekend package needs promoting.'
+    },
+    connScenario: 'A guest books a spa treatment through the chatbot.',
+    connStops: ['Tools work alone: staff re-type it', 'Some tools pass it on', 'Most tools pass it on', 'Tools share data and act together (PMS, POS, housekeeping all updated)'],
+
+    /* ---------- Scoring (whole block DRAFT; OPEN items 4 and 10) ---------- */
+    stopValues: [0, 33, 67, 100],
+    rankWeights: [5, 4, 3, 2, 1],
+    cut: 50,
+    connToday: { none: 0, some: 40, most: 80 },
+    openApiBonus: 20,
+    notReallyWeight: 0, // OPEN item 10: "Not really" tools are ignored (weight 0); set 0.5 for half weight
+
+    /* ---------- Quadrants (names AGREED; paragraphs and examples DRAFT, examples invented: OPEN item 6) ---------- */
+    quadrants: {
+      explore: { name: 'Explore', text: 'AI helps your team write, translate and think, one tool at a time. People decide everything. Low risk, quick to start, a good way to learn what works.', example: 'A 35-room rural owner-operated hotel uses ChatGPT to draft review replies and a translation tool for guest emails. The owner reads and sends each one.' },
+      automate: { name: 'Automate', text: 'Single tools take over clear, repetitive tasks on their own, within limits you set. Staff step in only for exceptions.', example: 'A 60-room midscale city hotel lets its pricing tool publish rates between a set minimum and maximum, and a WhatsApp assistant answers routine questions 24/7, handing over when stuck.' },
+      integrate: { name: 'Integrate', text: 'Your systems share data, so AI can suggest across departments. People still make the call.', example: 'A 120-room upscale resort links PMS, POS and CRM. AI suggests a personal upsell for each arrival; the front desk decides whether to offer it.' },
+      orchestrate: { name: 'Orchestrate', text: 'Connected AI agents act together across your systems. People set the rules and review the results.', example: 'A 220-room city hotel: when a group cancels, AI updates the forecast, reprices, reopens channels and adjusts housekeeping rosters. The revenue manager reviews each morning.' }
+    },
+    exampleNote: 'Example made up for illustration; real European hotel examples will replace it.',
+
+    /* ---------- Recommended use cases (DRAFT mapping; OPEN items 7 and 15: only these 40 of 99 have a quadrant) ---------- */
+    pick: [2, 2, 1, 0, 0], // per pain area in rank order; a dropped pick passes to the next area
+    mapping: {
+      guest: { explore: ['gx-3', 'gx-1'], automate: ['gx-2', 'res-1'], integrate: ['gx-4', 'gx-5'], orchestrate: ['fo-4', 'res-2'] },
+      revenue: { explore: ['rm-4', 'rm-3'], automate: ['rm-2', 'rm-9'], integrate: ['rm-1', 'res-5'], orchestrate: ['rm-5', 'res-3'] },
+      ops: { explore: ['gm-6', 'hr-3'], automate: ['hk-6', 'me-2'], integrate: ['hr-1', 'kc-4'], orchestrate: ['hk-4', 'me-1'] },
+      admin: { explore: ['gm-2', 'gm-3'], automate: ['fa-1', 'pr-3'], integrate: ['gm-1', 'fa-4'], orchestrate: ['fa-3', 'fa-5'] },
+      marketing: { explore: ['sm-1', 'sm-4'], automate: ['sm-5', 'sm-2'], integrate: ['sm-3', 'sm-7'], orchestrate: ['res-4', 'res-7'] }
+    },
+    needsRestaurant: ['fb', 'kc'], // prefixes dropped when the hotel has no restaurant or bar
+    needsSpa: ['rm-8'],
+    /* DRAFT: service promise. Self-service: guest-facing conversation-replacing use cases move up. High-touch: staff-time-freeing
+       ones move up and guest bots get a "keep a person in the loop" note. */
+    guestBots: ['gx-2', 'res-1', 'gx-5', 'res-4', 'fo-4', 'res-7'],
+    staffTime: ['hk-6', 'hr-1', 'gm-6', 'gm-3', 'fa-1', 'pr-3', 'fa-3', 'fa-5', 'gm-2', 'res-2', 'gx-3', 'me-2'],
+    loopNote: 'Keep a person in the loop: your guests expect a personal touch.',
+
+    /* ---------- Results texts (DRAFT) ---------- */
+    brandWarning: 'Your hotel follows brand or management standards. They may decide which systems you use and whether guest-facing AI needs approval. Check with your brand or management company before choosing a vendor.',
+    softBrandNote: 'Your soft brand or consortium may have preferred suppliers or rules for guest-facing tools. Worth a quick check before choosing a vendor.',
+    disclaimer: 'Student prototype by EHL SBP Group 36 for HFTP. Scoring and texts are drafts, not yet tested with hotels. Your answers stay in this browser.'
+  };
+  root.HG_CFG = CFG;
+  if (typeof module !== 'undefined' && module.exports) module.exports = CFG;
+})(typeof window !== 'undefined' ? window : globalThis);

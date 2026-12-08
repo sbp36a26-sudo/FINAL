@@ -1,0 +1,76 @@
+/* Hotel AI guide: the strategy summary PDF (one A4 page). jsPDF and the "Register Sans" font are inlined by build.mjs. */
+(function (root) {
+  var COL = { ink: [23, 38, 43], ink2: [71, 76, 85], ink3: [99, 103, 111], line: [222, 220, 212], green: [46, 125, 91], greenS: [226, 240, 232], amber: [154, 91, 16], amberS: [250, 239, 213], cell: [245, 244, 239] };
+  function safe(t) { return String(t == null ? '' : t).replace(/[→←↑↓]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...'); }
+
+  function build(C, S, a, sc, recs, names, jspdf, font) {
+    var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 18, TW = W - 2 * M, y = 18, FACE = 'helvetica';
+    if (font && font.regular && font.bold) {
+      doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
+      doc.addFileToVFS('rs-bold.ttf', font.bold); doc.addFont('rs-bold.ttf', 'RS', 'bold'); FACE = 'RS';
+    }
+    function f(st, sz, col) { doc.setFont(FACE, st); doc.setFontSize(sz); var c = COL[col || 'ink']; doc.setTextColor(c[0], c[1], c[2]); }
+    function lh(sz) { return sz * 0.3528 * 1.3; }
+    function para(t, x, w, sz, st, col) { f(st, sz, col); var ls = doc.splitTextToSize(safe(t), w); ls.forEach(function (l) { doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
+    function fill(c) { c = COL[c]; doc.setFillColor(c[0], c[1], c[2]); }
+    function stroke(c, w) { c = COL[c]; doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(w); }
+    var L = S.label, Q = C.quadrants[sc.target.q];
+
+    f('bold', 8, 'green'); doc.text('HFTP · HOTEL AI GUIDE · 1 OF 3: AI STRATEGY', M, y); y += 5;
+    para('Your AI strategy' + (a.name ? ': ' + a.name : ''), M, TW, 20, 'bold');
+    y += 1;
+    var hotel = [L(C.rooms, a.rooms) + ' rooms', L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), L(C.pms, a.pms)].filter(Boolean).join(' · ');
+    para(hotel, M, TW, 9, 'normal', 'ink3');
+    para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, TW, 9, 'normal', 'ink3');
+    y += 4;
+
+    // matrix (left) and target box (right)
+    var mx = M, my = y, ms = 70, h2 = ms / 2, pos = { explore: [0, 1], automate: [1, 1], integrate: [0, 0], orchestrate: [1, 0] };
+    S.QUADS.forEach(function (q) { var p = pos[q]; fill(q === sc.target.q ? 'greenS' : 'cell'); doc.rect(mx + p[0] * h2, my + p[1] * h2, h2, h2, 'F'); f(q === sc.target.q ? 'bold' : 'normal', 8, q === sc.target.q ? 'green' : 'ink3'); doc.text(C.quadrants[q].name, mx + p[0] * h2 + h2 / 2, my + p[1] * h2 + (p[1] ? h2 - 3 : 5), { align: 'center' }); });
+    stroke('line', 0.3); doc.rect(mx, my, ms, ms); doc.line(mx + h2, my, mx + h2, my + ms); doc.line(mx, my + h2, mx + ms, my + h2);
+    function px(v) { return mx + v / 100 * ms; } function py(v) { return my + (100 - v) / 100 * ms; }
+    var tx = px(sc.target.agency), ty = py(sc.target.conn), dx = px(sc.today.agency), dy = py(sc.today.conn), d = Math.hypot(tx - dx, ty - dy);
+    if (d > 6) { stroke('ink2', 0.35); doc.setLineDashPattern([1.2, 1], 0); var ux = (tx - dx) / d, uy = (ty - dy) / d; doc.line(dx + ux * 2.5, dy + uy * 2.5, tx - ux * 4, ty - uy * 4); doc.setLineDashPattern([], 0); }
+    stroke('ink', 0.5); doc.setFillColor(255, 255, 255); doc.circle(dx, dy, 1.8, 'FD'); fill('green'); doc.circle(tx, ty, 3, 'F');
+    f('normal', 7, 'ink3'); doc.text('AI suggests', mx, my + ms + 4); doc.text('AI decides', mx + ms, my + ms + 4, { align: 'right' });
+    doc.text('Standalone', mx - 2, my + ms, { angle: 90 }); doc.text('Interconnected', mx - 2, my + doc.getTextWidth('Interconnected'), { angle: 90 });
+    stroke('ink', 0.4); doc.setFillColor(255, 255, 255); doc.circle(mx + 1.2, my + ms + 7.3, 1.1, 'FD'); fill('green'); doc.circle(mx + 15, my + ms + 7.3, 1.6, 'F');
+    f('normal', 7, 'ink3'); doc.text('today', mx + 3.2, my + ms + 8.3); doc.text('target', mx + 17.5, my + ms + 8.3);
+
+    var bx = M + ms + 10, bw = TW - ms - 10; y = my;
+    f('bold', 8, 'green'); doc.text('YOUR AI TARGET', bx, y + 3); y += 5;
+    para(Q.name, bx, bw, 18, 'bold', 'green'); y += 1;
+    para(S.reason(C, a, sc), bx, bw, 9.5, 'normal', 'ink'); y += 2;
+    para(Q.text, bx, bw, 9, 'normal', 'ink2'); y += 1.5;
+    para('Example: ' + Q.example, bx, bw, 8.5, 'normal', 'ink2');
+    para(C.exampleNote, bx, bw, 7, 'normal', 'ink3'); y += 1.5;
+    para('Target: ' + sc.target.agency + ' on "how much AI decides", ' + sc.target.conn + ' on "how connected". Today: ' + sc.today.agency + ' and ' + sc.today.conn + ' (' + C.quadrants[sc.today.q].name + '). Both lines are cut at 50.', bx, bw, 8, 'normal', 'ink3');
+    y = Math.max(y, my + ms + 12) + 4;
+
+    var brand = a.structure === 'management-company' || a.structure === 'franchise' ? C.brandWarning : a.structure === 'soft-brand-consortium' ? C.softBrandNote : '';
+    if (brand) { var y0 = y; f('normal', 9); var bl = doc.splitTextToSize(safe(brand), TW - 10), bh = bl.length * lh(9) + 6; fill('amberS'); doc.rect(M, y0, TW, bh, 'F'); fill('amber'); doc.rect(M, y0, 1.2, bh, 'F'); y = y0 + 3; para(brand, M + 5, TW - 10, 9, 'normal', 'ink'); y = y0 + bh + 5; }
+
+    para('AI ideas to check next', M, TW, 13, 'bold'); y += 0.5;
+    para('From your target and your biggest headaches (' + S.rankOf(C, a).slice(0, 2).map(function (r) { return L(C.areas, r).toLowerCase(); }).join(', ') + ').', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
+    recs.forEach(function (r, i) {
+      f('bold', 9.5, 'green'); doc.text(String(i + 1), M, y + lh(9.5) * 0.75);
+      para(names[r.id] || r.id, M + 6, TW - 6, 9.5, 'bold');
+      para(L(C.areas, r.area) + (r.loop ? '. ' + C.loopNote : ''), M + 6, TW - 6, 8, 'normal', 'ink3'); y += 1.5;
+    });
+    y += 3;
+    para('Next step', M, TW, 11, 'bold');
+    para('Check each idea in the readiness check (section 2): it shows what your hotel needs in place and what to ask vendors.', M, TW, 9, 'normal', 'ink2');
+
+    stroke('line', 0.2); doc.line(M, 282, W - M, 282);
+    f('normal', 7, 'ink3'); doc.text(doc.splitTextToSize(safe(C.disclaimer + ' Hotel AI guide v' + C.version + '.'), TW), M, 286);
+    return doc;
+  }
+
+  function strategy(C, S, a, sc, recs, names) {
+    var fe = document.getElementById('hg-font'), font = null; try { font = fe ? JSON.parse(fe.textContent) : null; } catch (e) { font = null; }
+    var doc = build(C, S, a, sc, recs, names, window.jspdf, font);
+    var slug = (a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
+    doc.save(slug + '_ai-strategy.pdf');
+  }
+  root.HGPdf = { build: build, strategy: strategy };
+})(typeof window !== 'undefined' ? window : globalThis);

@@ -1,0 +1,284 @@
+/* Hotel AI guide: the page. Shell with three sections (AI strategy · AI readiness · Implementation); strategy is built here, readiness
+   opens the live readiness check, implementation is announced. Logic in strategy.js, every number and text in config.js. */
+(function () {
+  'use strict';
+  var C = window.HG_CFG, S = window.HGStrategy;
+  var KEY = 'hftp-hotel-guide-v1', PROFILE = 'hftp-hotel-profile-v1';
+  var READINESS_URL = (window.HG_PUBLIC && window.HG_PUBLIC.readinessUrl) || '../';
+  var NAMES = JSON.parse(document.getElementById('hg-data').textContent).names;
+  var view = document.getElementById('view'), hdr = document.getElementById('hdr');
+  var STEPS = ['Your hotel', 'What matters to you', 'Your systems today', 'AI you already use', 'Your ambition'];
+  var MIN = ['1.5', '1', '1.5', '1', '1.5'];
+
+  var st = load(), storageOk = true;
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function L(list, id) { return S.label(list, id); }
+  function ucName(id) { return NAMES[id] || id; }
+
+  // ---------- storage ----------
+  function fresh() { return { v: 1, a: S.blank(), screen: 'cover', pre: [], done: false, showMissing: 0 }; }
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { storageOk = false; }
+    if (!s || s.v !== 1 || !s.a) s = fresh();
+    var b = S.blank(); Object.keys(b).forEach(function (k) { if (!(k in s.a)) s.a[k] = b[k]; });
+    s.showMissing = 0;
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { storageOk = false; } }
+  function readProfile() { try { var p = JSON.parse(localStorage.getItem(PROFILE) || 'null'); return p && typeof p === 'object' ? p : null; } catch (e) { return null; } }
+  function writeProfile(sc, recs) {
+    try { localStorage.setItem(PROFILE, JSON.stringify(S.toProfile(C, readProfile(), st.a, sc, recs, new Date().toISOString()))); } catch (e) { /* stays in this page */ }
+  }
+
+  // ---------- header: the three sections ----------
+  function renderHdr() {
+    var sec = st.screen === 'readiness' ? 2 : st.screen === 'impl' ? 3 : 1;
+    var items = [[1, 'AI strategy', 'strategy'], [2, 'AI readiness', 'readiness'], [3, 'Implementation', 'impl']];
+    hdr.innerHTML = '<p class="kicker">HFTP · Hotel AI guide</p>' +
+      '<nav class="sections" aria-label="Sections"><ol>' + items.map(function (it) {
+        return '<li class="sec sec' + it[0] + (it[0] === sec ? ' on' : '') + (it[0] === 1 && st.done ? ' done' : '') + '"><button type="button" data-go="' + it[2] + '"' + (it[0] === sec ? ' aria-current="step"' : '') + '><span class="n">' + it[0] + '</span> ' + it[1] + '</button></li>';
+      }).join('') + '</ol></nav>';
+  }
+
+  // ---------- small builders ----------
+  function preTag(k) { return st.pre.indexOf(k) >= 0 ? ' <span class="tag pre">From your earlier answers</span>' : ''; }
+  function miss(k) { return st.showMissing && S.missing(C, st.a, st.showMissing).indexOf(k) >= 0 ? ' missing' : ''; }
+  function radios(name, list, cur, k, opts) {
+    opts = opts || {};
+    return '<div class="chips' + (opts.cards ? ' cards' : '') + '" role="radiogroup">' + list.map(function (o) {
+      var id = 'r-' + name + '-' + o[0];
+      return '<label class="chip' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + name + '" value="' + esc(o[0]) + '" data-k="' + k + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span>' + (o[2] && typeof o[2] === 'string' ? '<span class="cs">' + esc(o[2]) + '</span>' : '') + '</label>';
+    }).join('') + '</div>';
+  }
+  function field(k, n, title, body, hint, pk) {
+    return '<fieldset class="q' + miss(k) + '" data-field="' + esc(k) + '"><legend><span class="qn">' + n + '</span> ' + esc(title) + preTag(pk || k) + '</legend>' + (hint ? '<p class="hint">' + esc(hint) + '</p>' : '') + body + '</fieldset>';
+  }
+  function yesNo(name, cur) { return radios(name, [['yes', 'Yes'], ['no', 'No']], cur, name); }
+  function progress(i) {
+    return '<div class="prog" aria-label="Step ' + i + ' of 5"><div class="bar"><span style="width:' + Math.round(i / 6 * 100) + '%"></span></div>' +
+      '<ol class="steps">' + STEPS.concat(['Your AI strategy']).map(function (t, j) { return '<li class="' + (j + 1 === i ? 'on' : j + 1 < i ? 'past' : '') + '">' + esc(t) + '</li>'; }).join('') + '</ol></div>';
+  }
+  function navBtns(i) {
+    var m = st.showMissing === i ? S.missing(C, st.a, i) : [];
+    return (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') +
+      '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="next">' + (i === 5 ? 'See my AI strategy' : 'Next') + '</button></div>';
+  }
+
+  // ---------- screens ----------
+  function cover() {
+    var started = st.a.rooms || st.a.service || st.a.pms;
+    return '<section class="panel cover"><h1>Set your AI strategy</h1>' +
+      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and three to five AI ideas to check next.</p>' +
+      '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
+      '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
+        : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
+      (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
+      '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p></section>';
+  }
+  function step1() {
+    var a = st.a, roles = S.roleOptions(C, a.structure);
+    var countries = Object.keys(C.countries).sort(function (x, y) { return C.countries[x].localeCompare(C.countries[y]); });
+    return '<section class="panel">' + progress(1) + '<h2>Your hotel</h2>' +
+      '<div class="q' + '"><label class="lbl" for="f-name">Hotel name <span class="opt">(optional, for your PDF)</span>' + preTag('name') + '</label><input id="f-name" data-k="name" maxlength="80" value="' + esc(a.name) + '" autocomplete="organization"></div>' +
+      field('rooms', 1, 'How many rooms?', radios('rooms', C.rooms, a.rooms, 'rooms'), '', 'rooms') +
+      field('class', 2, 'Class', radios('cls', C.classes, a.cls, 'cls'), 'Class of service, not star rating.', 'cls') +
+      field('location', 3, 'Location', radios('location', C.locations, a.location, 'location'), '', 'location') +
+      field('country', 4, 'Country', '<select id="f-country" data-k="country"><option value="">Choose a country</option>' + countries.map(function (c) { return '<option value="' + c + '"' + (c === a.country ? ' selected' : '') + '>' + esc(C.countries[c]) + '</option>'; }).join('') + '</select>') +
+      field('restaurant or bar', 5, 'Restaurant or bar?', yesNo('fnb', a.fnb), '', 'fnb') +
+      field('spa', 6, 'Spa?', yesNo('spa', a.spa), '', 'spa') +
+      field('how your hotel is run', 7, 'How is your hotel run?', radios('structure', C.structures, a.structure, 'structure'), '', 'structure') +
+      field('your role', 8, 'Your role', radios('role', roles, a.role, 'role') +
+        (a.role === 'other' ? '<label class="lbl sub" for="f-roleother">What do you do? <span class="opt">(optional)</span></label><input id="f-roleother" data-k="roleOther" maxlength="' + C.roleOtherMax + '" value="' + esc(a.roleOther) + '">' : ''), '', 'role') +
+      navBtns(1) + '</section>';
+  }
+  function step2() {
+    var a = st.a, rank = S.rankOf(C, a);
+    return '<section class="panel">' + progress(2) + '<h2>What matters to you</h2>' +
+      field('service', 9, 'What service do your guests expect?', radios('service', C.service, a.service, 'service', { cards: true })) +
+      field('ranking', 10, 'Rank these areas from biggest headache to smallest', '<ol class="rank">' + rank.map(function (r, i) {
+        return '<li><span class="rk">' + (i + 1) + '</span><span class="rn">' + esc(L(C.areas, r)) + '</span><span class="rb"><button type="button" class="mini" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' up">↑</button><button type="button" class="mini" data-down="' + i + '"' + (i < rank.length - 1 ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' down">↓</button></span></li>';
+      }).join('') + '</ol>' + (a.rankSet ? '<p class="okline">Order saved. Move an area to change it.</p>' : '<button type="button" class="btn ghost small" data-act="rankok">This order is right</button>'), 'Use the arrows. Your biggest headache counts most in your target.') +
+      field('departments', 11, 'Which departments feel it most?', '<div class="chips">' + C.departments.map(function (d) {
+        var on = a.depts.indexOf(d[0]) >= 0;
+        return '<label class="chip' + (on ? ' on' : '') + '" for="d-' + d[0] + '"><input type="checkbox" id="d-' + d[0] + '" data-dept="' + d[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(d[1]) + '</span></label>';
+      }).join('') + '</div>', 'Tick any. Optional.') +
+      navBtns(2) + '</section>';
+  }
+  function step3() {
+    var a = st.a;
+    return '<section class="panel">' + progress(3) + '<h2>Your systems today</h2>' +
+      field('PMS', 12, 'Which property management system (PMS)?', '<select id="f-pms" data-k="pms"><option value="">Choose your PMS</option>' + C.pms.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === a.pms ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>', 'Pick the version you use: on-premise (installed at the hotel) or cloud.', 'pms') +
+      field('systems', 13, 'Which other systems do you use?', '<div class="chips">' + C.systems.map(function (s) {
+        var on = a.systems.indexOf(s[0]) >= 0;
+        return '<label class="chip' + (on ? ' on' : '') + '" for="s-' + s[0] + '"><input type="checkbox" id="s-' + s[0] + '" data-sys="' + s[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(s[1]) + '</span></label>';
+      }).join('') + '</div>', 'Tick all you have.', 'systems') +
+      field('how connected', 14, 'How connected are they?', radios('connected', C.connected, a.connected, 'connected', { cards: true }), '', 'connected') +
+      navBtns(3) + '</section>';
+  }
+  function step4() {
+    var a = st.a;
+    return '<section class="panel">' + progress(4) + '<h2>AI you already use</h2>' +
+      field('tools', 15, 'Which AI tools do you use, and do they work well?', '<ul class="tools">' + C.aiTools.map(function (t) {
+        var on = Object.prototype.hasOwnProperty.call(a.tools, t[0]), r = a.tools[t[0]] || '';
+        return '<li class="' + (on ? 'on' : '') + (on && st.showMissing === 4 && !r ? ' missing' : '') + '"><label class="tick" for="t-' + t[0] + '"><input type="checkbox" id="t-' + t[0] + '" data-tool="' + t[0] + '"' + (on ? ' checked' : '') + '> ' + esc(t[1]) + '</label>' +
+          (on ? '<span class="rate" role="radiogroup" aria-label="' + esc(t[1]) + ': does it work well?">' + [['works', 'Works well'], ['not', 'Not really']].map(function (o) {
+            return '<label class="chip sm' + (r === o[0] ? ' on' : '') + '"><input type="radio" name="rate-' + t[0] + '" data-rate="' + t[0] + '" value="' + o[0] + '"' + (r === o[0] ? ' checked' : '') + '><span class="cl">' + o[1] + '</span></label>';
+          }).join('') + '</span>' : '') + '</li>';
+      }).join('') + '</ul>', 'Tick the ones you use. None yet? Just go on.' + preTagText('tools')) +
+      navBtns(4) + '</section>';
+  }
+  function preTagText(k) { return st.pre.indexOf(k) >= 0 ? ' (Filled in from your earlier answers.)' : ''; }
+  function step5() {
+    var a = st.a, rank = S.rankOf(C, a);
+    var stops = C.agencyStops.map(function (t, i) { return [i, t]; });
+    function scale(name, cur, list) {
+      return '<div class="scale" role="radiogroup">' + list.map(function (o) {
+        var id = 'a-' + name + '-' + o[0], on = cur === o[0];
+        return '<label class="stop' + (on ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="amb-' + name + '" value="' + o[0] + '" data-amb="' + name + '"' + (on ? ' checked' : '') + '><span class="sn">' + (o[0] + 1) + '</span><span class="st">' + esc(o[1]) + '</span></label>';
+      }).join('') + '</div>';
+    }
+    return '<section class="panel">' + progress(5) + '<h2>Your ambition</h2>' +
+      '<p class="hint">For each situation, pick how you would like it handled ' + esc(C.horizon) + '. Areas are in your headache order.</p>' +
+      rank.map(function (r, i) { return field(L(C.areas, r), 16 + i, L(C.areas, r), '<p class="scen">' + esc(C.scenarios[r]) + '</p>' + scale(r, a.ambition[r], stops)); }).join('') +
+      field('connectivity', 21, 'How connected should your tools be?', '<p class="scen">' + esc(C.connScenario) + '</p>' + scale('conn', a.conn, C.connStops.map(function (t, i) { return [i, t]; }))) +
+      navBtns(5) + '</section>';
+  }
+
+  // ---------- results ----------
+  function matrixSvg(sc) {
+    var W = 300, P = 34, X = function (v) { return P + v / 100 * W; }, Y = function (v) { return P + (100 - v) / 100 * W; };
+    var tq = sc.target.q, qx = { explore: [0, 0], automate: [1, 0], integrate: [0, 1], orchestrate: [1, 1] };
+    var cells = S.QUADS.map(function (q) {
+      var c = qx[q], x = P + c[0] * W / 2, y = P + (1 - c[1]) * W / 2;
+      return '<rect x="' + x + '" y="' + y + '" width="' + W / 2 + '" height="' + W / 2 + '" class="cell' + (q === tq ? ' tgt' : '') + '"/>' +
+        '<text x="' + (x + W / 4) + '" y="' + (y + (c[1] ? 22 : W / 2 - 12)) + '" class="ql' + (q === tq ? ' on' : '') + '" text-anchor="middle">' + C.quadrants[q].name + '</text>';
+    }).join('');
+    var tx = X(sc.target.agency), ty = Y(sc.target.conn), dx = X(sc.today.agency), dy = Y(sc.today.conn), d = Math.hypot(tx - dx, ty - dy);
+    var arrow = d > 18 ? (function () { var ux = (tx - dx) / d, uy = (ty - dy) / d; return '<line x1="' + (dx + ux * 8) + '" y1="' + (dy + uy * 8) + '" x2="' + (tx - ux * 15) + '" y2="' + (ty - uy * 15) + '" class="arrow" marker-end="url(#hg-ah)"/>'; })() : '';
+    return '<svg class="matrix" viewBox="0 0 ' + (W + 2 * P) + ' ' + (W + 2 * P) + '" role="img" aria-label="Matrix: today ' + C.quadrants[sc.today.q].name + ' (' + sc.today.agency + ', ' + sc.today.conn + '), target ' + C.quadrants[tq].name + ' (' + sc.target.agency + ', ' + sc.target.conn + ')">' +
+      '<defs><marker id="hg-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahead"/></marker></defs>' + cells +
+      '<line x1="' + X(50) + '" y1="' + P + '" x2="' + X(50) + '" y2="' + (P + W) + '" class="mid"/><line x1="' + P + '" y1="' + Y(50) + '" x2="' + (P + W) + '" y2="' + Y(50) + '" class="mid"/>' +
+      '<text x="' + P + '" y="' + (P + W + 22) + '" class="ax">AI suggests</text><text x="' + (P + W) + '" y="' + (P + W + 22) + '" class="ax" text-anchor="end">AI decides →</text>' +
+      '<text transform="translate(' + (P - 12) + ' ' + (P + W) + ') rotate(-90)" class="ax">Standalone</text><text transform="translate(' + (P - 12) + ' ' + P + ') rotate(-90)" class="ax" text-anchor="end">Interconnected →</text>' +
+      arrow + '<circle cx="' + dx + '" cy="' + dy + '" r="6" class="today"/><circle cx="' + tx + '" cy="' + ty + '" r="11" class="target"/></svg>' +
+      '<p class="legend"><span class="lg today"></span> Today · <span class="lg target"></span> Your target</p>';
+  }
+  function results() {
+    var a = st.a, sc = S.score(C, a), recs = S.recommend(C, a, sc.target.q), Q = C.quadrants[sc.target.q];
+    writeProfile(sc, recs);
+    var others = S.QUADS.filter(function (q) { return q !== sc.target.q; });
+    var brand = a.structure === 'management-company' || a.structure === 'franchise' ? C.brandWarning : a.structure === 'soft-brand-consortium' ? C.softBrandNote : '';
+    return '<section class="panel results">' + progress(6) +
+      '<p class="kicker">Your AI target</p><h1 class="headline">' + esc(Q.name) + '</h1><p class="lead">' + esc(S.reason(C, a, sc)) + '</p>' +
+      '<div class="two"><div class="mx">' + matrixSvg(sc) + '</div><div class="qbox"><h2>' + esc(Q.name) + '</h2><p>' + esc(Q.text) + '</p><p class="ex"><b>Example.</b> ' + esc(Q.example) + '</p><p class="small">' + esc(C.exampleNote) + '</p>' +
+      '<p class="small">Today you are in <b>' + esc(C.quadrants[sc.today.q].name) + '</b>.</p></div></div>' +
+      '<details class="fold"><summary>The other three</summary>' + others.map(function (q) { return '<div class="oq"><h3>' + C.quadrants[q].name + '</h3><p>' + esc(C.quadrants[q].text) + '</p><p class="ex"><b>Example.</b> ' + esc(C.quadrants[q].example) + '</p></div>'; }).join('') + '</details>' +
+      '<details class="fold"><summary>How we placed you</summary><ul class="placed">' + S.placement(C, a, sc).map(function (l) { return '<li><b>' + esc(l.k) + ': ' + l.v + '</b> of 100. ' + esc(l.t) + '</li>'; }).join('') + '</ul><p class="small">Both lines are cut at 50. The rules are a draft and not yet tested with hotels.</p></details>' +
+      (brand ? '<p class="warn">' + esc(brand) + '</p>' : '') +
+      '<h2>AI ideas to check next</h2><p class="hint">From your target (' + esc(Q.name) + ') and your biggest headaches. Check each one for readiness.</p>' +
+      '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<a class="rc" href="' + esc(READINESS_URL) + '#use=' + r.id + '">Check readiness</a></li>'; }).join('') + '</ol>' +
+      '<div class="nav"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="btn" data-go="readiness">Continue to readiness</button></div>' +
+      '<p class="small"><button type="button" class="linkbtn" data-act="go1">Change my answers</button> · <button type="button" class="linkbtn" data-act="reset">Start again</button></p></section>';
+  }
+
+  // ---------- sections 2 and 3 ----------
+  function readiness() {
+    var p = readProfile(), recs = p && p.strategy && Array.isArray(p.strategy.recommended) ? p.strategy.recommended.filter(function (id) { return NAMES[id]; }) : [];
+    return '<section class="panel p2"><p class="kicker">Section 2</p><h1>AI readiness</h1>' +
+      '<p class="lead">The readiness check asks what your hotel has in place for one AI idea: people, money, systems and data. It ends with a verdict, an action plan and questions to ask vendors. About 10 minutes per idea.</p>' +
+      (recs.length ? '<h2>Your ideas from the strategy</h2><p class="hint">The check looks at one idea at a time. Start with the one that hurts most; your hotel name and country carry over.</p><ol class="recs">' +
+        recs.map(function (id) { return '<li><span class="rn">' + esc(ucName(id)) + '</span><a class="rc" href="' + esc(READINESS_URL) + '#use=' + id + '">Check this idea</a></li>'; }).join('') + '</ol>'
+        : '<p class="small">No strategy yet: you can still check any idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button>.</p>') +
+      '<div class="nav"><a class="btn' + (recs.length ? ' ghost' : '') + '" href="' + esc(READINESS_URL) + '">Open the readiness check</a></div>' +
+      '<p class="small">Coming next: several ideas in one check, answers carried over from your strategy, and a requirements card per idea to send to vendors.</p></section>';
+  }
+  function impl() {
+    return '<section class="panel p3"><p class="kicker">Section 3 · coming next</p><h1>Implementation</h1>' +
+      '<p class="lead">This section is being built. It will take your readiness results and help you choose a supplier and get started:</p>' +
+      '<ul class="facts col"><li>Vendors per AI idea, with a best match and two alternatives, and what each one does not cover</li><li>A side-by-side comparison</li><li>What you need first (for example a PMS interface)</li><li>A 90-day plan: prepare, pilot, run and review</li></ul>' +
+      '<div class="nav"><button type="button" class="btn ghost" data-go="readiness">Back to readiness</button></div></section>';
+  }
+
+  // ---------- render ----------
+  function render(focus) {
+    renderHdr();
+    var s = st.screen, html;
+    if (s === 'cover') html = cover();
+    else if (s === 's1') html = step1(); else if (s === 's2') html = step2(); else if (s === 's3') html = step3(); else if (s === 's4') html = step4(); else if (s === 's5') html = step5();
+    else if (s === 'results') html = results(); else if (s === 'readiness') html = readiness(); else if (s === 'impl') html = impl(); else { st.screen = 'cover'; html = cover(); }
+    view.innerHTML = html + (storageOk ? '' : '<p class="small warnline">This browser does not keep your answers: finish in one go, or download the PDF.</p>');
+    document.getElementById('app').setAttribute('data-screen', st.screen);
+    if (focus) { var h = view.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
+  }
+  function go(screen) { st.screen = screen; st.showMissing = 0; save(); render(true); }
+  function stepNo() { var m = /^s(\d)$/.exec(st.screen); return m ? +m[1] : 0; }
+  function firstOpen() { for (var i = 1; i <= 5; i++) if (S.missing(C, st.a, i).length) return 's' + i; return 's5'; }
+
+  function adoptOnce() {
+    if (st.adopted) return;
+    st.pre = S.adopt(C, st.a, readProfile()); st.adopted = true; save();
+  }
+
+  // ---------- events ----------
+  view.addEventListener('click', function (e) {
+    var t = e.target.closest('button, a'); if (!t) return;
+    var act = t.getAttribute('data-act'), g = t.getAttribute('data-go');
+    if (g) { e.preventDefault(); return go(g === 'strategy' ? (st.done ? 'results' : 'cover') : g); }
+    if (t.hasAttribute('data-up') || t.hasAttribute('data-down')) {
+      var r = S.rankOf(C, st.a).slice(), i = +(t.getAttribute('data-up') || t.getAttribute('data-down')), j = t.hasAttribute('data-up') ? i - 1 : i + 1;
+      var x = r[i]; r[i] = r[j]; r[j] = x; st.a.rank = r; st.a.rankSet = true; save(); render();
+      var b = view.querySelector('[data-' + (t.hasAttribute('data-up') ? 'up' : 'down') + '="' + j + '"]') || view.querySelector('[data-up="' + j + '"], [data-down="' + j + '"]'); if (b) b.focus();
+      return;
+    }
+    if (act === 'go1') { adoptOnce(); return go('s1'); }
+    if (act === 'resume') { adoptOnce(); return go(firstOpen()); }
+    if (act === 'results') return go('results');
+    if (act === 'rankok') { st.a.rank = S.rankOf(C, st.a); st.a.rankSet = true; save(); return render(); }
+    if (act === 'back') { var n = stepNo(); return go(n > 1 ? 's' + (n - 1) : 'cover'); }
+    if (act === 'next') {
+      var k = stepNo(), m = S.missing(C, st.a, k);
+      if (m.length) { st.showMissing = k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, select, button'); if (inp) inp.focus({ preventScroll: true }); } return; }
+      if (k === 5) { st.done = true; return go('results'); }
+      return go('s' + (k + 1));
+    }
+    if (act === 'reset') {
+      if (!window.confirm('Start again? Your strategy answers in this browser will be cleared.')) return;
+      st = fresh(); st.adopted = true; save(); return go('cover');
+    }
+    if (act === 'pdf') { var sc = S.score(C, st.a); window.HGPdf.strategy(C, S, st.a, sc, S.recommend(C, st.a, sc.target.q), NAMES); }
+  });
+  hdr.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-go]'); if (!t) return;
+    var g = t.getAttribute('data-go'); go(g === 'strategy' ? (st.done ? 'results' : stepNo() ? st.screen : 'cover') : g);
+  });
+  view.addEventListener('change', function (e) {
+    var t = e.target, a = st.a;
+    if (t.hasAttribute('data-k')) {
+      var k = t.getAttribute('data-k');
+      a[k] = t.value;
+      if (k === 'structure' && a.role && !S.roleOptions(C, a.structure).some(function (r) { return r[0] === a.role; })) a.role = '';
+      if (k === 'role' && a.role !== 'other') a.roleOther = '';
+    } else if (t.hasAttribute('data-dept')) toggle(a.depts, t.getAttribute('data-dept'), t.checked);
+    else if (t.hasAttribute('data-sys')) toggle(a.systems, t.getAttribute('data-sys'), t.checked);
+    else if (t.hasAttribute('data-tool')) { if (t.checked) a.tools[t.getAttribute('data-tool')] = ''; else delete a.tools[t.getAttribute('data-tool')]; }
+    else if (t.hasAttribute('data-rate')) a.tools[t.getAttribute('data-rate')] = t.value;
+    else if (t.hasAttribute('data-amb')) { var w = t.getAttribute('data-amb'); if (w === 'conn') a.conn = +t.value; else a.ambition[w] = +t.value; }
+    else return;
+    if (st.done) st.done = !S.missing(C, a, 1).length && !S.missing(C, a, 2).length && !S.missing(C, a, 3).length && !S.missing(C, a, 4).length && !S.missing(C, a, 5).length;
+    save();
+    var id = t.id, keepText = t.tagName === 'INPUT' && t.type === 'text';
+    if (keepText) return; // typing: no re-render
+    render();
+    var back = id && document.getElementById(id); if (back) back.focus({ preventScroll: true });
+  });
+  view.addEventListener('input', function (e) {
+    var t = e.target; if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
+    st.a[t.getAttribute('data-k')] = t.value.slice(0, +t.getAttribute('maxlength') || 80); save();
+  });
+  function toggle(list, v, on) { var i = list.indexOf(v); if (on && i < 0) list.push(v); if (!on && i >= 0) list.splice(i, 1); }
+
+  if (!st.adopted && st.screen === 'cover') { /* the profile is read when the GM starts, so a cleared profile is not brought back */ }
+  render();
+})();
