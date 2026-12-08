@@ -95,7 +95,7 @@
     para([C.countries[a.country], S.label(C.structures, a.structure), S.label(C.pms, a.pms), tq ? 'AI target: ' + C.quadrants[tq].name : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3);
     y += 4; f('bold', 8, COL.ink3); doc.text('YOUR HOTEL', M, y + 3); y += 5;
-    para(RC.LEVELS[h.level].name, 17, 'bold', LV[h.level]); para(h.reason, 9.5); if (HR.stopped(r)) { y += 1; para(RC.STOP.head + ' You chose to go on, so no idea can reach "' + RC.LEVELS.ready.name + '".', 9, 'normal', LV.almost); }
+    para(RC.LEVELS[h.level].name, 17, 'bold', LV[h.level]); para(h.reason, 9.5);
     head('Your ideas');
     rows.forEach(function (x) {
       room(10); var y0 = y, off = HR.offStrategy(C, x.id, tq);
@@ -112,9 +112,13 @@
       f('bold', 8, BLUE); doc.text('IDEA', M, y); y += 4;
       para(names[x.id] || x.id, 15, 'bold');
       para(RC.LEVELS[ev.level].name + (ev.pct == null ? '' : ' · Score: ' + ev.pct + '%'), 12, 'bold', LV[ev.level]);
-      if (ev.kind === 'mustNo' || ev.kind === 'fewMust') para('Held back by the must-haves for the whole hotel (page 1).', 9.5, 'bold');
+      if (ev.kind === 'mustNo' || ev.kind === 'fewMust') { para('Held back by the must-haves for the whole hotel (page 1).', 9.5, 'bold'); if (HR.ownLine(ev)) para(HR.ownLine(ev), 9.5); }
       else { if (ev.box) para(ev.box, 9.5, 'bold'); para(ev.reasonShown || ev.reason, 9.5); }
       if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.amber); }
+      if (ev.own) {
+        head('Is it an AI problem? Your answers', 11); var OQ = HR.ownOf(r).Q;
+        RC.QUESTIONS.forEach(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (z) { return z[0] === OQ[q.id]; })[0]; para(q.q, 9, 'normal', COL.ink2); para(w ? w[1] : 'Not answered', 9.5, 'bold'); y += 1; });
+      }
       head('What to do for this idea', 11);
       if (acts.length) list(acts.map(function (q) { return { tag: who(q.who) + ' · ' + q.word, text: q.text }; })); else para('Nothing open for this idea\'s own questions.', 9.5);
       if (ha.length) para('Plus the hotel-wide must-have actions on page 1.', 8.5, 'normal', COL.ink3);

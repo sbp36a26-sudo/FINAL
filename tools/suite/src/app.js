@@ -16,7 +16,7 @@
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function L(list, id) { return S.label(list, id); }
-  function ucName(id) { return NAMES[id] || id; }
+  function ucName(id) { return id === 'own' ? (st && st.r && HR.ownOf(st.r).name.trim() || 'Your own idea') : NAMES[id] || id; }
 
   // ---------- storage ----------
   function fresh() { return { v: 1, a: S.blank(), screen: 'cover', pre: [], done: false, showMissing: 0, r: HR.blank() }; }
@@ -28,7 +28,9 @@
     s.showMissing = 0;
     if (!s.r || typeof s.r !== 'object') s.r = HR.blank();
     var rb = HR.blank(); Object.keys(rb).forEach(function (k) { if (!(k in s.r)) s.r[k] = rb[k]; });
-    s.r.uses = (s.r.uses || []).filter(function (id) { return TQ.uses[id]; });
+    s.r.own = HR.ownOf(s.r); delete s.r.Q; delete s.r.goOn; // v0.3.0: the five questions belong to an own idea only
+    s.r.uses = (s.r.uses || []).filter(function (id) { return TQ.uses[id] || (id === HR.OWN && HR.ownReady(s.r)); });
+    if (s.r.screen === 'r2') s.r.screen = 'r1'; if (s.screen === 'r2') s.screen = 'r1';
     return s;
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { storageOk = false; } }
@@ -190,13 +192,15 @@
 
   // ---------- sections 2 and 3 ----------
   // ---------- section 2: readiness for several ideas (rules and texts of the live readiness check, R2Logic / R2Content) ----------
-  var RS = ['Your ideas', 'Is it an AI problem?', 'Must-haves', 'Questions per idea', 'Your readiness'];
+  var RS = ['Your ideas', 'Must-haves', 'Questions per idea', 'Your readiness'];
+  var RSEQ = ['r1', 'r3', 'r4', 'rres']; // v0.3.0: the shared "Is it an AI problem?" step (r2) is gone
   function rProg(i) {
-    return '<div class="prog p2prog" aria-label="Step ' + i + ' of 5"><div class="bar"><span style="width:' + Math.round(i / 5 * 100) + '%"></span></div>' +
+    return '<div class="prog p2prog" aria-label="Step ' + i + ' of 4"><div class="bar"><span style="width:' + Math.round(i / 4 * 100) + '%"></span></div>' +
       '<ol class="steps">' + RS.map(function (t, j) { return '<li class="' + (j + 1 === i ? 'on' : j + 1 < i ? 'past' : '') + '">' + esc(t) + '</li>'; }).join('') + '</ol></div>';
   }
   function rNav(i, nextLabel) {
     var m = st.showMissing === 10 + i ? HR.missing(st.r, i) : [];
+    if (i === 1 && m.length) m = ['choose at least one idea, or add your own below'];
     return (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') +
       '<div class="nav"><button type="button" class="btn ghost" data-ract="back">Back</button><button type="button" class="btn" data-ract="next">' + esc(nextLabel || 'Next') + '</button></div>';
   }
@@ -221,7 +225,7 @@
     var started = st.r.uses.length || Object.keys(st.r.A).length;
     return '<section class="panel p2"><p class="kicker">Section 2</p><h1>AI readiness</h1>' +
       '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for the hotel and for each idea, an action plan and questions to ask vendors.</p>' +
-      '<ul class="facts f2"><li>5 minutes for the hotel, then about 3 minutes per idea</li><li>Questions for the whole hotel are asked once</li><li>Your answers stay in this browser</li></ul>' +
+      '<ul class="facts f2"><li>3 minutes for the hotel, then about 3 minutes per idea</li><li>Questions for the whole hotel are asked once</li><li>Your answers stay in this browser</li></ul>' +
       (hotel ? '<p class="small">Your hotel: ' + esc(hotel) + ' (from your strategy).</p>' : '') +
       (recs.length ? '<p class="small">Your strategy suggests ' + recs.length + ' ideas. They are ticked for you in the first step.</p>' : '<p class="small">No strategy yet: you can still check any idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button>.</p>') +
       '<div class="nav start"><button type="button" class="btn" data-ract="start">' + (started ? 'Continue my check' : 'Start the check') + '</button>' +
@@ -246,24 +250,29 @@
         if (!ids.length) return '';
         return '<details class="fold dept"' + (n ? ' open' : '') + '><summary>' + esc(d.name) + ' <span class="small">(' + ids.length + (n ? ', ' + n + ' chosen' : '') + ')</span></summary><ul class="ideas">' + ids.map(function (id) { return row(id, false); }).join('') + '</ul></details>';
       }).join('') +
-      rNav(1) + '</section>';
+      ownBlock() + rNav(1) + '</section>';
   }
-  function r2() {
-    var r = st.r;
-    return '<section class="panel p2">' + rProg(2) + '<h2>Is it an AI problem?</h2>' +
-      '<p class="hint">Think of all the AI ideas you have right now, not just one. Answer for what they have in common; if one idea is very different, check it on its own later.</p>' +
+  /* v0.3.0 (owner): the five "Is it an AI problem?" questions, at the end of the catalogue, for an idea the catalogue does not hold. */
+  function ownBlock() {
+    var r = st.r, o = HR.ownOf(r), added = r.uses.indexOf(HR.OWN) >= 0, open = added || !!o.name || Object.keys(o.Q).length || st.ownOpen || st.showMissing === 19;
+    var miss = st.showMissing === 19 ? HR.ownMissing(r) : [];
+    return '<details class="fold own" id="own"' + (open ? ' open' : '') + '><summary>Didn’t find what you were looking for? <span class="small">Check an idea of your own</span></summary>' +
+      '<p class="hint">Five questions show whether your idea is a job for AI at all. If it is, it joins your check with the must-haves. It has no tailored questions, because it is not in the catalogue.</p>' +
+      '<div class="q"><label class="lbl" for="own-name">Your idea in a few words</label><input type="text" id="own-name" data-own="name" maxlength="80" placeholder="For example: sort incoming supplier invoices" value="' + esc(o.name) + '"></div>' +
       RC.QUESTIONS.map(function (q, i) {
-        var miss = st.showMissing === 12 && !RL.Q_OK[r.Q[q.id]];
-        return '<fieldset class="q' + (miss ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">' + esc(q.hint || '') + '</p>' +
-          ans(q.id, q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS, r.Q[q.id], 'data-rq') +
+        var m = st.showMissing === 19 && !HR.stopped(r) && !RL.Q_OK[o.Q[q.id]];
+        return '<fieldset class="q' + (m ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">' + esc(q.hint || '') + '</p>' +
+          ans('own-' + q.id, q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS, o.Q[q.id], 'data-rq') +
           (q.whyShort ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.whyShort) + '</p></details>' : '') + '</fieldset>';
       }).join('') +
-      (HR.stopped(r) ? '<div class="warn"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">You can still go on: then no idea can reach “' + esc(RC.LEVELS.ready.name) + '”.</p></div>' : '') +
-      rNav(2) + '</section>';
+      (HR.stopped(r) ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">So this idea is not added to your check.</p></div>'
+        : (miss.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(miss.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') +
+          '<div class="nav start">' + (added ? '<p class="small okline">Added to your check.</p><button type="button" class="btn ghost small" data-ract="ownDrop">Remove it from my check</button>' : '<button type="button" class="btn ghost" data-ract="ownAdd">Add it to my check</button>') + '</div>') +
+      '</details>';
   }
   function r3() {
     var r = st.r, a = st.a, sys = [S.label(C.pms, a.pms)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
-    return '<section class="panel p2">' + rProg(3) + '<h2>Must-haves for your hotel</h2>' +
+    return '<section class="panel p2">' + rProg(2) + '<h2>Must-haves for your hotel</h2>' +
       '<p class="hint">These apply to every AI idea, so they are asked once. Where a question says “the tool”, think of the ideas you chose.</p>' +
       RC.MUSTS.map(function (m, i) {
         var miss = st.showMissing === 13 && !RL.A_OK[r.A[m.id]];
@@ -280,12 +289,13 @@
     var id = r.cur, qs = RL.useQs(TQ, id), ix = r.uses.indexOf(id);
     var tabs = '<div class="tabs" role="tablist">' + r.uses.map(function (u) {
       var p = HR.progress(r, u, TQ);
-      return '<button type="button" role="tab" class="tab' + (u === id ? ' on' : '') + '" aria-selected="' + (u === id) + '" data-cur="' + u + '"><span class="tn">' + esc(ucName(u)) + '</span><span class="tp">' + p.done + ' of ' + p.n + '</span></button>';
+      return '<button type="button" role="tab" class="tab' + (u === id ? ' on' : '') + '" aria-selected="' + (u === id) + '" data-cur="' + u + '"><span class="tn">' + esc(ucName(u)) + '</span><span class="tp">' + (u === HR.OWN ? 'your idea' : p.done + ' of ' + p.n) + '</span></button>';
     }).join('') + '</div>';
     var last = ix === r.uses.length - 1;
-    return '<section class="panel p2">' + rProg(4) + '<h2>Questions per idea</h2>' + tabs +
+    return '<section class="panel p2">' + rProg(3) + '<h2>Questions per idea</h2>' + tabs +
       '<h3 class="ideah">' + esc(ucName(id)) + '</h3>' + offLine(id) +
       (TQ.uses[id] && TQ.uses[id].sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
+      (id === HR.OWN ? '<p>Your own idea is not in the catalogue, so it has no tailored questions. It is checked on your five answers and the must-haves; its best verdict is “' + esc(RC.LEVELS.almost.name) + '”.</p>' + ownAnswers() : '') +
       qs.map(function (q, i) {
         return '<fieldset class="q"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">Who answers: ' + esc(q.whoLabel) + ' · ' + esc(TQ.areas[q.a] || '') + '</p>' +
           ans(q.id, RC.ANSWERS, r.T[q.id], 'data-rt') + (q.why ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.why) + '</p></details>' : '') + '</fieldset>';
@@ -299,9 +309,9 @@
     var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h), rows = HR.overview(r, TQ), tq = target();
     try { var p = readProfile() || {}; p.readiness = HR.toProfile(r, TQ, new Date().toISOString()); p.updatedAt = p.readiness.at; localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* stays here */ }
     var who = function (k) { return RC.WHO[k] || k; };
-    return '<section class="panel p2 results">' + rProg(5) +
+    return '<section class="panel p2 results">' + rProg(4) +
       '<p class="kicker">Your hotel</p><h1 class="headline h2c">' + esc(RC.LEVELS[h.level].name) + '</h1>' +
-      '<p class="lead">' + esc(h.reason) + '</p>' + (HR.stopped(r) ? '<p class="warn">' + esc(RC.STOP.head) + ' You chose to go on, so no idea can reach “' + esc(RC.LEVELS.ready.name) + '”.</p>' : '') +
+      '<p class="lead">' + esc(h.reason) + '</p>' +
       '<h2>Your ideas</h2><div class="tablewrap"><table class="ovw"><thead><tr><th>Idea</th><th>Verdict</th><th>Score</th></tr></thead><tbody>' + rows.map(function (x) {
         var off = HR.offStrategy(C, x.id, tq);
         return '<tr><td><a href="#idea-' + x.id + '">' + esc(ucName(x.id)) + '</a>' + (off ? '<span class="small offm"> · outside your target (' + esc(C.quadrants[off].name) + ')</span>' : '') + '</td><td>' + lvlTag(x.ev.level) + '</td><td>' + (x.ev.pct == null ? '–' : x.ev.pct + '%') + '</td></tr>';
@@ -310,18 +320,23 @@
       '<h2>Each idea</h2>' + rows.map(function (x, i) {
         var ev = x.ev, acts = HR.ideaActions(ev), top = acts.slice(0, 3), vq = RL.vendorQs(HR.rec(r, x.id), ev);
         return '<details class="fold card" id="idea-' + x.id + '"' + (i === 0 ? ' open' : '') + '><summary><span class="cn">' + esc(ucName(x.id)) + '</span> ' + lvlTag(ev.level) + (ev.pct == null ? '' : ' <span class="small">Score: ' + ev.pct + '%</span>') + '</summary>' +
-          (ev.kind === 'mustNo' || ev.kind === 'fewMust' ? '<p class="boxl">Held back by the must-haves for the whole hotel (above).</p>' + (ev.box && ev.box.indexOf('Step 2') >= 0 ? '<p>' + esc(ev.box.slice(ev.box.indexOf('Step 2'))) + '</p>' : '')
+          (ev.kind === 'mustNo' || ev.kind === 'fewMust' ? '<p class="boxl">Held back by the must-haves for the whole hotel (above).</p>' + (HR.ownLine(ev) ? '<p>' + esc(HR.ownLine(ev)) + '</p>' : '')
             : (ev.box ? '<p class="boxl">' + esc(ev.box) + '</p>' : '') + '<p>' + esc(ev.reasonShown || ev.reason) + '</p>') +
           (ev.sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
           (top.length ? '<h3>' + esc(RL.firstLabel(top.length)) + '</h3><ol class="acts">' + top.map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol>' : '<p class="small">Nothing open for this idea’s own questions.</p>') +
           (ha.length ? '<p class="small">Plus the ' + ha.length + ' hotel-wide must-have ' + (ha.length === 1 ? 'action' : 'actions') + ' above.</p>' : '') +
           (acts.length > 3 ? '<details class="fold tiny"><summary>All ' + acts.length + ' open points</summary><ol class="acts">' + acts.slice(3).map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol></details>' : '') +
           '<details class="fold tiny"><summary>Questions for the vendor</summary><ul>' + vq.map(function (q) { return '<li>' + esc(typeof q === 'string' ? q : q.q || q.text || '') + '</li>'; }).join('') + '</ul></details>' +
-          '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details></details>';
+          (x.id === HR.OWN ? '<details class="fold tiny"><summary>Is it an AI problem? Your answers</summary>' + ownAnswers() + '</details>' : '') +
+          (x.id === HR.OWN ? '' : '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
       }).join('') +
       '<p class="small">' + esc(RC.DISCLAIMER) + ' The verdicts use the same rules as the earlier readiness check; the cut-offs are the team’s judgement and not yet tested with hotels.</p>' +
       '<div class="nav"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="btn" data-go="impl">Continue to implementation</button></div>' +
       '<p class="small"><button type="button" class="linkbtn" data-rgo="r1">Change my ideas</button> · <button type="button" class="linkbtn" data-rgo="r3">Change my answers</button></p></section>';
+  }
+  function ownAnswers() {
+    var Q = HR.ownOf(st.r).Q;
+    return '<ul class="answ">' + RC.QUESTIONS.map(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (x) { return x[0] === Q[q.id]; })[0]; return '<li><span>' + esc(q.q) + '</span><b>' + esc(w ? w[1] : 'Not answered') + '</b></li>'; }).join('') + '</ul>';
   }
   function impl() {
     return '<section class="panel p3"><p class="kicker">Section 3 · coming next</p><h1>Implementation</h1>' +
@@ -337,7 +352,7 @@
     if (s === 'cover') html = cover();
     else if (s === 's1') html = step1(); else if (s === 's2') html = step2(); else if (s === 's3') html = step3(); else if (s === 's4') html = step4(); else if (s === 's5') html = step5();
     else if (s === 'results') html = results(); else if (s === 'readiness') html = readiness();
-    else if (s === 'r1') html = r1(); else if (s === 'r2') html = r2(); else if (s === 'r3') html = r3(); else if (s === 'r4') html = r4(); else if (s === 'rres') html = st.r.done ? rres() : r1(); else if (s === 'impl') html = impl(); else { st.screen = 'cover'; html = cover(); }
+    else if (s === 'r1') html = r1(); else if (s === 'r2') { st.screen = 'r1'; html = r1(); } else if (s === 'r3') html = r3(); else if (s === 'r4') html = r4(); else if (s === 'rres') html = st.r.done ? rres() : r1(); else if (s === 'impl') html = impl(); else { st.screen = 'cover'; html = cover(); }
     view.innerHTML = html + (storageOk ? '' : '<p class="small warnline">This browser does not keep your answers: finish in one go, or download the PDF.</p>');
     document.getElementById('app').setAttribute('data-screen', st.screen);
     if (focus) { var h = view.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
@@ -397,26 +412,35 @@
     if (ra === 'start') {
       adoptOnce();
       if (!r.seeded) { r.uses = recIds().filter(function (id) { return TQ.uses[id]; }); r.seeded = true; return go('r1') || true; }
-      go(r.done ? 'rres' : r.uses.length && !HR.missing(r, 2).length ? (HR.missing(r, 3).length ? 'r3' : 'r4') : r.uses.length ? 'r2' : 'r1');
+      go(r.done ? 'rres' : !r.uses.length ? 'r1' : HR.missing(r, 3).length ? 'r3' : 'r4');
     }
     else if (ra === 'rreset') { if (window.confirm('Start the readiness check again? Your readiness answers in this browser will be cleared.')) { st.r = HR.blank(); go('readiness'); } }
-    else if (ra === 'back') go(k > 1 ? 'r' + (k - 1) : 'readiness');
+    else if (ra === 'back') { var bi = RSEQ.indexOf('r' + k); go(bi > 0 ? RSEQ[bi - 1] : 'readiness'); }
+    else if (ra === 'ownAdd') {
+      if (!HR.ownReady(r)) { st.showMissing = 19; render(); var fm = view.querySelector('#own .missing, #own .warnline'); if (fm) fm.scrollIntoView({ block: 'center' }); if (!HR.ownOf(r).name.trim()) document.getElementById('own-name').focus({ preventScroll: true }); return true; }
+      if (r.uses.indexOf(HR.OWN) < 0) r.uses.push(HR.OWN); st.showMissing = 0; save(); render(); var ob = view.querySelector('[data-ract=ownDrop]'); if (ob) ob.focus({ preventScroll: true });
+    }
+    else if (ra === 'ownDrop') { r.uses = r.uses.filter(function (x) { return x !== HR.OWN; }); if (!r.uses.length) r.done = false; save(); render(); var oa = view.querySelector('[data-ract=ownAdd]'); if (oa) oa.focus({ preventScroll: true }); }
     else if (ra === 'next') {
       var m = HR.missing(r, k);
       if (m.length) { st.showMissing = 10 + k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, button'); if (inp) inp.focus({ preventScroll: true }); } return true; }
       if (k === 4) { r.done = true; return go('rres') || true; }
       if (k === 3) r.cur = r.uses[0];
-      go('r' + (k + 1));
+      go(RSEQ[RSEQ.indexOf('r' + k) + 1]);
     }
     else if (ra === 'nextIdea' || ra === 'prevIdea') { var i = r.uses.indexOf(r.cur) + (ra === 'nextIdea' ? 1 : -1); r.cur = r.uses[Math.max(0, Math.min(r.uses.length - 1, i))]; save(); render(true); }
-    else if (ra === 'rpdf') window.HGPdf.readiness(C, S, HR, RL, RC, TQ, st, NAMES);
+    else if (ra === 'rpdf') window.HGPdf.readiness(C, S, HR, RL, RC, TQ, st, Object.assign({}, NAMES, { own: ucName('own') }));
     return true;
   }
   view.addEventListener('change', function (e) {
     var t = e.target, a = st.a;
     if (t.hasAttribute('data-idea')) { var id = t.getAttribute('data-idea'); toggle(st.r.uses, id, t.checked); if (!st.r.uses.length) st.r.done = false; save(); render(); var b = document.getElementById('i-' + id); if (b) b.focus({ preventScroll: true }); return; }
-    if (t.hasAttribute('data-rq') || t.hasAttribute('data-ra') || t.hasAttribute('data-rt')) {
-      var box = t.hasAttribute('data-rq') ? st.r.Q : t.hasAttribute('data-ra') ? st.r.A : st.r.T;
+    if (t.hasAttribute('data-rq')) {
+      st.r.own = HR.ownOf(st.r); st.r.own.Q[t.name.replace(/^own-/, '')] = t.value; dropOwnIfNotReady();
+      save(); var kq = t.id; render(); var kqb = document.getElementById(kq); if (kqb) kqb.focus({ preventScroll: true }); return;
+    }
+    if (t.hasAttribute('data-ra') || t.hasAttribute('data-rt')) {
+      var box = t.hasAttribute('data-ra') ? st.r.A : st.r.T;
       box[t.name] = t.value; save(); var keep = t.id; render(); var kb = document.getElementById(keep); if (kb) kb.focus({ preventScroll: true }); return;
     }
     if (t.hasAttribute('data-k')) {
@@ -437,8 +461,11 @@
     render();
     var back = id && document.getElementById(id); if (back) back.focus({ preventScroll: true });
   });
+  view.addEventListener('toggle', function (e) { if (e.target.id === 'own') st.ownOpen = e.target.open; }, true);
+  function dropOwnIfNotReady() { if (st.r.uses.indexOf(HR.OWN) >= 0 && !HR.ownReady(st.r)) { st.r.uses = st.r.uses.filter(function (x) { return x !== HR.OWN; }); if (!st.r.uses.length) st.r.done = false; } }
   view.addEventListener('input', function (e) {
-    var t = e.target; if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
+    var t = e.target;
+    if (t.getAttribute('data-own') === 'name') { st.r.own = HR.ownOf(st.r); st.r.own.name = t.value.slice(0, 80); dropOwnIfNotReady(); save(); return; } if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
     st.a[t.getAttribute('data-k')] = t.value.slice(0, +t.getAttribute('maxlength') || 80); save();
   });
   function toggle(list, v, on) { var i = list.indexOf(v); if (on && i < 0) list.push(v); if (!on && i >= 0) list.splice(i, 1); }

@@ -69,29 +69,40 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isVisible('.off'), 'off-strategy warning on an idea outside the target');
   await pg.click('[data-keep="gx-3"]'); ok(!(await pg.isVisible('.off')), 'Keep it hides the warning');
   ok((await pg.textContent('.count')).includes('5 ideas'), 'counter: 5 ideas');
+  ok(!(await pg.isVisible('text=Is it an AI problem?')), 'no shared "Is it an AI problem?" step');
+  // own idea at the end of the catalogue
+  await pg.click('#own > summary'); await pg.click('[data-ract=ownAdd]');
+  ok(await pg.isVisible('#own .warnline'), 'own idea: missing name and answers are named');
+  await pg.fill('#own-name', 'Sort supplier invoices');
+  await pg.check('#x-own-q1-y', { force: true });
+  ok(await pg.isVisible('#own .warn') && !(await pg.isVisible('[data-ract=ownAdd]')), 'own idea: question 1 Yes shows the stop and no Add button');
+  if (shots) await pg.screenshot({ path: shots + '/r1-own-stop.png', fullPage: true });
+  await pg.check('#x-own-q1-n', { force: true });
+  for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-own-' + q + '-y', { force: true });
+  await pg.click('[data-ract=ownAdd]');
+  ok((await pg.textContent('.count')).includes('6 ideas') && await pg.isVisible('[data-ract=ownDrop]'), 'own idea added: 6 ideas');
   if (shots) await pg.screenshot({ path: shots + '/r1-ideas.png', fullPage: true });
   await pg.click('[data-ract=next]');
-  await pg.click('[data-ract=next]'); ok(await pg.isVisible('.warnline'), 'step 2: unanswered questions are named');
-  for (const q of ['q1', 'q2', 'q3', 'q4', 'q5']) await pg.check('#x-' + q + '-' + (q === 'q1' ? 'n' : 'y'), { force: true });
-  if (shots) await pg.screenshot({ path: shots + '/r2-ai.png', fullPage: true });
-  await pg.click('[data-ract=next]');
+  ok(await pg.isVisible('text=Step 2 of 4') || (await pg.getAttribute('.p2prog', 'aria-label')) === 'Step 2 of 4', 'must-haves are step 2 of 4');
   ok(await pg.isVisible('text=Your systems (from your strategy): Mews, Channel manager'), 'must-have 4 shows the systems from the strategy');
   for (let i = 1; i <= 10; i++) await pg.check('#x-m' + i + '-' + (i === 2 ? 'n' : 'y'), { force: true });
   if (shots) await pg.screenshot({ path: shots + '/r3-musts.png', fullPage: true });
   await pg.click('[data-ract=next]');
-  ok(await pg.locator('.tab').count() === 5, 'step 4: one tab per idea');
+  ok(await pg.locator('.tab').count() === 6, 'step 3: one tab per idea, own idea included');
   // answer every question of the first two ideas Yes, leave the rest
   for (let k = 0; k < 2; k++) { const names = await pg.$$eval('.p2 fieldset input[value=y]', els => els.map(e => e.id)); for (const id of names) await pg.check('#' + id, { force: true }); await pg.click('[data-ract=nextIdea]'); }
   ok(/\d+ of \d+/.test(await pg.textContent('.tab >> nth=0 >> .tp')), 'tabs show progress');
   if (shots) await pg.screenshot({ path: shots + '/r4-questions.png', fullPage: true });
   while (await pg.isVisible('[data-ract=nextIdea]')) await pg.click('[data-ract=nextIdea]');
+  ok(await pg.isVisible('text=Your own idea is not in the catalogue'), 'own idea tab explains it has no tailored questions');
   await pg.click('text=See my readiness');
   ok((await pg.textContent('.headline')) === 'Not ready yet', 'hotel-wide: Not ready yet (budget is No)');
-  ok(await pg.locator('.ovw tbody tr').count() === 5, 'overview: 5 ideas');
+  ok(await pg.locator('.ovw tbody tr').count() === 6, 'overview: 6 ideas');
+  ok(await pg.isVisible('.ovw >> text=Sort supplier invoices'), 'overview names the own idea');
   ok(/Budget/i.test(await pg.textContent('.acts >> nth=0')), 'hotel-wide action: the budget');
   ok(await pg.locator('.ovw .offm').count() === 1, 'overview marks the idea outside the target');
   const prof2 = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
-  ok(prof2.readiness && prof2.readiness.uses.length === 5 && prof2.readiness.hotel === 'notready' && prof2.strategy, 'profile keeps strategy and readiness');
+  ok(prof2.readiness && prof2.readiness.uses.length === 6 && prof2.readiness.own === 'Sort supplier invoices' && prof2.readiness.hotel === 'notready' && prof2.strategy, 'profile keeps strategy and readiness');
   if (shots) await pg.screenshot({ path: shots + '/r5-result.png', fullPage: true });
   const [dl2] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download readiness (PDF)')]);
   const pdf2 = (shots || '/tmp') + '/readiness.pdf'; await dl2.saveAs(pdf2);
