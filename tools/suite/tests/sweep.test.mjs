@@ -18,6 +18,7 @@ function hotel() {
     fnb: pick(['yes', 'no']), spa: pick(['yes', 'no']), structure: st, role: pick(C.rolesByStructure[st]), service: pick(ids(C.service)), rank: shuffle(ids(C.areas)), rankSet: true,
     depts: shuffle(ids(C.departments)).slice(0, Math.floor(rnd() * 4)), pms: pick(ids(C.pms)), systems: shuffle(ids(C.systems)).slice(0, 3), connected: pick(ids(C.connected)), conn: Math.floor(rnd() * 4) });
   if (a.role === 'other') a.roleOther = 'IT';
+  a.otherArea = pick(ids(C.areas));
   shuffle(ids(C.aiTools)).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); });
   ids(C.areas).forEach(x => { a.ambition[x] = Math.floor(rnd() * 4); });
   return a;
@@ -49,6 +50,7 @@ test(`strategy: ${N} random hotels`, () => {
     if (!why.endsWith(C.quadrants[sc.target.q].name + '.')) note(i, 'reason sentence names another quadrant', why);
     // raising one ambition never lowers the target; a working AI tool never lowers today
     const area = pick(ids(C.areas)); if (a.ambition[area] < 3) { const b = structuredClone(a); b.ambition[area]++; if (S.score(C, b).target.agency < sc.target.agency) note(i, 'more ambition lowered the target', area); }
+    { const t = pick(ids(C.aiTools)); if (a.tools[t] !== 'works') { const b = structuredClone(a); b.tools[t] = 'works'; if (t === 'other') b.otherArea = pick(ids(C.areas)); if (S.score(C, b).today.agency < S.score(C, Object.assign(structuredClone(a), { otherArea: b.otherArea })).today.agency) note(i, 'a working tool lowered today', t); } }
     if (a.conn < 3) { const b = structuredClone(a); b.conn++; if (S.score(C, b).target.conn < sc.target.conn) note(i, 'more connectivity lowered the target', ''); }
     // the profile round-trip: a blank answer set adopts back what the profile keeps
     const p = S.toProfile(C, { type: 'independent' }, a, sc, recs, 'now'), b = S.blank(); S.adopt(C, b, p);

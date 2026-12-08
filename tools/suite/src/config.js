@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.3.1',
+    version: '0.4.0',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     rooms: [['0-50', '0–50'], ['50-100', '50–100'], ['100-200', '100–200'], ['200-300', '200–300'], ['300-plus', '300 or more']],
@@ -53,7 +53,9 @@
 
     /* ---------- Step 4. AI you already use ---------- */
     /* OPEN item 2: agency defaults per category (0 / 33 / 67). DRAFT values. */
-    aiTools: [['chatbot', 'Guest chatbot', 67], ['pricing', 'Revenue or pricing tool', 67], ['reviews', 'Review replies', 33], ['translation', 'Translation', 33], ['chatgpt', 'Staff using ChatGPT or similar', 0], ['upselling', 'Upselling', 67], ['other', 'Other', 33]],
+    /* v0.4.0 (owner, 8 Dec 2026): each tool belongs to one of the five areas (DRAFT links); "Other" gets the area the GM picks.
+       Today's "how much AI decides" = the plain average of the five areas, each area at its best working tool (0 with none). */
+    aiTools: [['chatbot', 'Guest chatbot', 67, 'guest'], ['pricing', 'Revenue or pricing tool', 67, 'revenue'], ['reviews', 'Review replies', 33, 'marketing'], ['translation', 'Translation', 33, 'guest'], ['chatgpt', 'Staff using ChatGPT or similar', 0, 'admin'], ['upselling', 'Upselling', 67, 'revenue'], ['other', 'Other', 33, '']],
 
     /* ---------- Step 5. Your ambition (scenario wording DRAFT, horizon DRAFT: OPEN item 12) ---------- */
     horizon: 'in two to three years',

@@ -49,7 +49,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate');
   ok(/already talk to each other/.test(await pg.textContent('.results .lead')), 'plain reason');
   await pg.click('summary:text("How we placed you")');
-  const placed = await pg.textContent('.placed'); ok(/65/.test(placed) && /67/.test(placed) && /60/.test(placed) && /17/.test(placed), 'scores 65 / 67 / 60 / 17');
+  const placed = await pg.textContent('.placed'); ok(/65/.test(placed) && /67/.test(placed) && /60/.test(placed) && /\b7\b/.test(placed) && /marketing 33/.test(placed), 'scores 65 / 67 / 60 / 7, today explained by area');
   ok(await pg.locator('.recs li').count() === 5, '5 ideas');
   ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
   ok(await pg.locator('.warn').count() === 0, 'no brand warning for owner-operated');

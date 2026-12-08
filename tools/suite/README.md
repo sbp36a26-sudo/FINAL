@@ -1,4 +1,6 @@
-# Hotel AI guide (`tools/suite/`), v0.3.1
+# Hotel AI guide (`tools/suite/`), v0.4.0
+
+v0.4.0 (8 Dec 2026, owner): **today scored by area.** Each of the five areas takes the best AI tool that works well there (0 where none does); "today" is the plain average of the five areas, so AI in one area only keeps a hotel low overall, and a working tool can never lower the score. Tool areas (DRAFT, `config.js` aiTools): chatbot and translation → guest communication; pricing and upselling → revenue; review replies → marketing; staff ChatGPT → admin; "Other" → the area the GM picks (step 4 asks). The brief's worked example now reads today 7 (review replies 33 in marketing, the other four areas 0), not 17.
 
 v0.3.1 (8 Dec 2026): 500-scenario check (`reports/suite-scenarios/REPORT.md`): three fixes (the per-idea "Check readiness" opens this guide's step 1 with that idea ticked, the reason sentence split, "up to five" ideas on the cover); three scoring questions left for the owner. Sweeps: `tests/sweep.test.mjs`, `tests/browser/scenarios.cjs`, `tests/browser/journeys.cjs`.
 
@@ -30,7 +32,7 @@ Nothing is sent anywhere: answers stay in `localStorage` (`hftp-hotel-guide-v1` 
 | `build.mjs` | `node tools/suite/build.mjs` → `public/index.html`. Reads use-case names from the live tool's data and fails if the mapping names one it lacks. |
 | `src/readiness.js` | Several ideas in one check, on top of the live tool's `R2Logic` (shared answers once, per-idea scoring, hotel-wide verdict, overview, off-strategy) |
 | `tests/readiness.test.mjs` | `node --test tools/suite/tests/readiness.test.mjs` (8 tests, incl. "each idea scores exactly as the live tool") |
-| `tests/strategy.test.mjs` | `node --test tools/suite/tests/strategy.test.mjs` (14 tests, incl. the brief's worked example: target 65/67 Orchestrate, today 17/60 Integrate) |
+| `tests/strategy.test.mjs` | `node --test tools/suite/tests/strategy.test.mjs` (14 tests, incl. the brief's worked example: target 65/67 Orchestrate, today 7/60 Integrate since v0.4.0, plus today-by-area tests) |
 | `tests/browser/suite.cjs` | `node tools/suite/tests/browser/suite.cjs` (42 checks, served as Pages serves it; `SHOTS=<dir>` for screenshots) |
 
 Rebuild and run both tests before a commit. The Pages workflow publishes `tools/readiness-2-questions/public` at `/` and `tools/suite/public` at `/suite/`.

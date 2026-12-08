@@ -132,8 +132,9 @@
         return '<li class="' + (on ? 'on' : '') + (on && st.showMissing === 4 && !r ? ' missing' : '') + '"><label class="tick" for="t-' + t[0] + '"><input type="checkbox" id="t-' + t[0] + '" data-tool="' + t[0] + '"' + (on ? ' checked' : '') + '> ' + esc(t[1]) + '</label>' +
           (on ? '<span class="rate" role="radiogroup" aria-label="' + esc(t[1]) + ': does it work well?">' + [['works', 'Works well'], ['not', 'Not really']].map(function (o) {
             return '<label class="chip sm' + (r === o[0] ? ' on' : '') + '"><input type="radio" name="rate-' + t[0] + '" data-rate="' + t[0] + '" value="' + o[0] + '"' + (r === o[0] ? ' checked' : '') + '><span class="cl">' + o[1] + '</span></label>';
-          }).join('') + '</span>' : '') + '</li>';
-      }).join('') + '</ul>', 'Tick the ones you use. None yet? Just go on.' + preTagText('tools')) +
+          }).join('') + '</span>' : '') +
+          (on && t[0] === 'other' ? '<span class="rate oarea"><label for="f-otherarea" class="small">Which area is it for?</label> <select id="f-otherarea" data-k="otherArea"' + (st.showMissing === 4 && !a.otherArea ? ' class="missing"' : '') + '><option value="">Choose an area</option>' + C.areas.map(function (x) { return '<option value="' + x[0] + '"' + (a.otherArea === x[0] ? ' selected' : '') + '>' + esc(x[1]) + '</option>'; }).join('') + '</select></span>' : '') + '</li>';
+      }).join('') + '</ul>', 'Tick the ones you use. None yet? Just go on. Each tool counts for its own area: AI that works in one area only keeps your hotel low overall.' + preTagText('tools')) +
       navBtns(4) + '</section>';
   }
   function preTagText(k) { return st.pre.indexOf(k) >= 0 ? ' (Filled in from your earlier answers.)' : ''; }
@@ -457,7 +458,7 @@
       if (k === 'role' && a.role !== 'other') a.roleOther = '';
     } else if (t.hasAttribute('data-dept')) toggle(a.depts, t.getAttribute('data-dept'), t.checked);
     else if (t.hasAttribute('data-sys')) toggle(a.systems, t.getAttribute('data-sys'), t.checked);
-    else if (t.hasAttribute('data-tool')) { if (t.checked) a.tools[t.getAttribute('data-tool')] = ''; else delete a.tools[t.getAttribute('data-tool')]; }
+    else if (t.hasAttribute('data-tool')) { if (t.checked) a.tools[t.getAttribute('data-tool')] = ''; else { delete a.tools[t.getAttribute('data-tool')]; if (t.getAttribute('data-tool') === 'other') a.otherArea = ''; } }
     else if (t.hasAttribute('data-rate')) a.tools[t.getAttribute('data-rate')] = t.value;
     else if (t.hasAttribute('data-amb')) { var w = t.getAttribute('data-amb'); if (w === 'conn') a.conn = +t.value; else a.ambition[w] = +t.value; }
     else return;

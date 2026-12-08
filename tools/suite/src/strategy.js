@@ -11,7 +11,7 @@
   /* The empty answer set. */
   function blank() {
     return { name: '', rooms: '', cls: '', location: '', country: '', fnb: '', spa: '', structure: '', role: '', roleOther: '',
-      service: '', rank: [], rankSet: false, depts: [], pms: '', systems: [], connected: '', tools: {}, ambition: {}, conn: null };
+      service: '', rank: [], rankSet: false, depts: [], pms: '', systems: [], connected: '', tools: {}, otherArea: '', ambition: {}, conn: null };
   }
 
   function quadrant(C, agency, conn) {
@@ -21,6 +21,8 @@
 
   function pmsOpen(C, id) { for (var i = 0; i < C.pms.length; i++) if (C.pms[i][0] === id) return !!C.pms[i][2]; return false; }
   function toolAgency(C, id) { for (var i = 0; i < C.aiTools.length; i++) if (C.aiTools[i][0] === id) return C.aiTools[i][2]; return 0; }
+  /* The area a tool belongs to: from config, or for "Other" the area the GM picked ('' while not picked). */
+  function toolArea(C, a, id) { for (var i = 0; i < C.aiTools.length; i++) if (C.aiTools[i][0] === id) return C.aiTools[i][3] || (a && label(C.areas, a.otherArea) ? a.otherArea : ''); return ''; }
   function rankOf(C, a) { var r = arr(a.rank).filter(function (x) { return !!label(C.areas, x); }); return r.length === C.areas.length ? r : C.areas.map(function (x) { return x[0]; }); }
 
   /* Both axes 0-100. Returns { today:{agency,conn,q}, target:{agency,conn,q}, parts } (parts explain each number). */
@@ -31,17 +33,22 @@
     var tCo = stop(C, a.conn); if (tCo == null) tCo = 0;
     var base = own(C.connToday, a.connected) ? C.connToday[a.connected] : 0, bonus = pmsOpen(C, a.pms) ? C.openApiBonus : 0;
     var dCo = Math.min(100, base + bonus);
-    var tw = 0, tv = 0, used = [];
+    /* v0.4.0: each area at its best working tool (0 with none), then the plain average of the five areas. A tool that works can
+       raise its area, never lower anything; AI in one area only keeps the hotel low overall. */
+    var best = {}, used = [];
+    C.areas.forEach(function (x) { best[x[0]] = 0; });
     Object.keys(a.tools || {}).forEach(function (id) {
-      var r = a.tools[id], w = r === 'works' ? 1 : r === 'not' ? C.notReallyWeight : 0;
-      if (!label(C.aiTools, id)) return;
-      if (w > 0) { tw += w; tv += w * toolAgency(C, id); used.push({ id: id, v: toolAgency(C, id), w: w }); }
+      var r = a.tools[id], w = r === 'works' ? 1 : r === 'not' ? C.notReallyWeight : 0, ar = toolArea(C, a, id);
+      if (!label(C.aiTools, id) || !ar || !(w > 0)) return;
+      var v = w * toolAgency(C, id); used.push({ id: id, v: v, area: ar });
+      if (v > best[ar]) best[ar] = v;
     });
-    var dAg = tw ? Math.round(tv / tw) : 0;
+    var sum = 0; C.areas.forEach(function (x) { sum += best[x[0]]; });
+    var dAg = Math.round(sum / C.areas.length);
     return {
       today: { agency: dAg, conn: dCo, q: quadrant(C, dAg, dCo) },
       target: { agency: tAg, conn: tCo, q: quadrant(C, tAg, tCo) },
-      parts: { per: per, base: base, bonus: bonus, used: used }
+      parts: { per: per, base: base, bonus: bonus, used: used, areas: best }
     };
   }
 
@@ -70,7 +77,7 @@
     L.push({ k: 'Target: how connected', v: S.target.conn, t: 'Your answer to the spa booking scenario: "' + (C.connStops[a.conn] || 'not answered') + '".' });
     var pmsName = label(C.pms, a.pms);
     L.push({ k: 'Today: how connected', v: S.today.conn, t: (a.connected ? '"' + label(C.connected, a.connected) + '" of your systems connected (' + P.base + ')' : 'Connection not answered (0)') + (P.bonus ? ', plus ' + P.bonus + ' because ' + pmsName + ' has an open interface' : '') + '.' });
-    L.push({ k: 'Today: how much AI decides', v: S.today.agency, t: P.used.length ? 'The average of the AI tools that work well for you: ' + P.used.map(function (u) { return lower(label(C.aiTools, u.id)) + ' ' + u.v; }).join(', ') + '.' : 'No AI tool works well for you yet, so this starts at 0.' });
+    L.push({ k: 'Today: how much AI decides', v: S.today.agency, t: P.used.length ? 'The average of your five areas, each at the best AI tool that works well there (0 where none does): ' + C.areas.map(function (x) { return shortArea(C, x[0]) + ' ' + Math.round(P.areas[x[0]]); }).join(', ') + '.' : 'No AI tool works well for you yet, so this starts at 0.' });
     return L;
   }
 
@@ -115,7 +122,7 @@
     }
     if (step === 2) { if (!a.service) m.push('service'); if (!a.rankSet) m.push('ranking'); }
     if (step === 3) { if (!a.pms) m.push('PMS'); if (!a.connected) m.push('how connected'); }
-    if (step === 4) { Object.keys(a.tools || {}).forEach(function (id) { if (a.tools[id] !== 'works' && a.tools[id] !== 'not') m.push(label(C.aiTools, id)); }); }
+    if (step === 4) { Object.keys(a.tools || {}).forEach(function (id) { if (a.tools[id] !== 'works' && a.tools[id] !== 'not') m.push(label(C.aiTools, id)); }); if (own(a.tools, 'other') && !label(C.areas, a.otherArea)) m.push('the area of your other tool'); }
     if (step === 5) { C.areas.forEach(function (x) { if (stop(C, a.ambition && a.ambition[x[0]]) == null) m.push(x[1]); }); if (stop(C, a.conn) == null) m.push('connectivity'); }
     return m;
   }
@@ -153,10 +160,12 @@
     put('pms', p.pms, !!label(C.pms, p.pms));
     put('systems', arr(p.systems).filter(function (s) { return !!label(C.systems, s); }), arr(p.systems).length > 0);
     put('connected', p.connected, !!label(C.connected, p.connected));
+    var t = null;
     if (p.aiTools && typeof p.aiTools === 'object' && !Object.keys(a.tools || {}).length) {
-      var t = {}; Object.keys(p.aiTools).forEach(function (k) { if (label(C.aiTools, k) && (p.aiTools[k] === 'works' || p.aiTools[k] === 'not')) t[k] = p.aiTools[k]; });
+      t = {}; Object.keys(p.aiTools).forEach(function (k) { if (label(C.aiTools, k) && (p.aiTools[k] === 'works' || p.aiTools[k] === 'not')) t[k] = p.aiTools[k]; });
       if (Object.keys(t).length) { a.tools = t; filled.push('tools'); }
     }
+    if (t && t.other && p.strategy && label(C.areas, p.strategy.otherToolArea)) put('otherArea', p.strategy.otherToolArea, true);
     return filled;
   }
 
@@ -172,7 +181,7 @@
     p.aiTools = {}; Object.keys(a.tools || {}).forEach(function (k) { p.aiTools[k] = a.tools[k]; });
     if (!p.type && TO_TYPE[a.structure]) p.type = TO_TYPE[a.structure];
     if (!p.model && TO_MODEL[a.structure]) p.model = TO_MODEL[a.structure];
-    p.strategy = { service: a.service, pain: rankOf(C, a), departments: arr(a.depts).slice(), ambition: Object.assign({}, a.ambition), connectivity: a.conn,
+    p.strategy = { service: a.service, otherToolArea: own(a.tools, 'other') ? a.otherArea : '', pain: rankOf(C, a), departments: arr(a.depts).slice(), ambition: Object.assign({}, a.ambition), connectivity: a.conn,
       today: { agency: S.today.agency, conn: S.today.conn, quadrant: S.today.q }, target: { agency: S.target.agency, conn: S.target.conn, quadrant: S.target.q },
       recommended: recs.map(function (r) { return r.id; }), at: now };
     p.updatedAt = now; p.from = 'strategy';
@@ -180,7 +189,7 @@
   }
 
   var API = { QUADS: QUADS, blank: blank, quadrant: quadrant, score: score, reason: reason, placement: placement, recommend: recommend,
-    roleOptions: roleOptions, missing: missing, structureOf: structureOf, adopt: adopt, toProfile: toProfile, label: label, rankOf: rankOf };
+    roleOptions: roleOptions, missing: missing, toolArea: toolArea, structureOf: structureOf, adopt: adopt, toProfile: toProfile, label: label, rankOf: rankOf };
   root.HGStrategy = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);
