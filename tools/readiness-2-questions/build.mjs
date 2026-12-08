@@ -9,6 +9,7 @@
 //        hosting.config.json ({ collectUrl, contact }), src/collect.js, no window.storage, no window.claude (see README "Hosting")
 // Run after editing anything in src/ or data/, or after the catalogue changes. Build both before a commit.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { withPlex } from '../shared/fonts/fonts.mjs'; // IBM Plex bundled in the page (one source for all tools)
 import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -230,7 +231,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { html, cat, TQ, detail } = buildPage({ pub: isPub, config });
   const out = isPub ? 'public/index.html' : 'index.html';
   if (isPub) mkdirSync(join(here, 'public'), { recursive: true });
-  writeFileSync(join(here, out), html);
+  writeFileSync(join(here, out), withPlex(html));
   console.log('wrote tools/readiness-2-questions/' + out, Math.round(html.length / 1024) + ' KB', '·', cat.nUses, 'use cases in', cat.nDepts, 'departments ·', Object.values(TQ.uses).reduce((a, u) => a + u.qs.length, 0), 'questions for the use cases');
   const all = Object.values(detail).flatMap(d => d.srcs), hitW = []; Object.entries(detail).forEach(([id, d]) => d.srcs.forEach(e => { const h = [e.n, e.o, e.x, e.u].join(' ').match(BANNED_SRC); if (h) hitW.push(id + ' [' + h[0] + '] ' + (e.n || e.x).slice(0, 70)); }));
   console.log('sources:', all.length, 'entries (' + all.filter(e => e.k === 'v2').length + ' from sources_v2),', Object.values(detail).filter(d => d.thin).length, 'use cases marked thin,', Object.values(detail).filter(d => !d.srcs.length).length, 'with no source');

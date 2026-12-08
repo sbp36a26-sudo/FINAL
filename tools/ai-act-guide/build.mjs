@@ -3,6 +3,7 @@
 // and the bundled jsPDF and PDF font, so the page needs nothing from the internet and works from file://.
 // Run after editing anything here or in the register:   node tools/ai-act-guide/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { withPlex } from '../shared/fonts/fonts.mjs'; // IBM Plex bundled in the page (one source for all tools)
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -47,5 +48,5 @@ for (const [mark, text] of [['/*__REGCSS__*/', regCss], ['<!--__DATA__-->', data
   if (!page.includes(mark)) throw new Error('missing placeholder ' + mark);
   page = page.replace(mark, () => text);
 }
-writeFileSync(join(here, 'index.html'), page);
+writeFileSync(join(here, 'index.html'), withPlex(page));
 console.log('wrote tools/ai-act-guide/index.html', Math.round(page.length / 1024) + ' KB');

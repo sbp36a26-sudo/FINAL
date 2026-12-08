@@ -4,6 +4,7 @@
 // The catalogue's <script id="data"> is read here at build time, never copied by hand: rebuild after the catalogue changes.
 // Run after editing anything in src/ or the catalogue:   node tools/readiness-2/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { withPlex } from '../shared/fonts/fonts.mjs'; // IBM Plex bundled in the page (one source for all tools)
 import { tqSig } from './data/build-questions.mjs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -116,6 +117,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
     if (!html.includes(mark)) throw new Error('src/page.html: missing ' + mark);
     html = html.replace(mark, () => text);
   }
+  html = withPlex(html);
   writeFileSync(join(here, 'index.html'), html);
   /* 25 Nov 2026: the shareable single file. Same page, with the flag that hides the links to the other hub tools. */
   mkdirSync(join(here, 'standalone'), { recursive: true });

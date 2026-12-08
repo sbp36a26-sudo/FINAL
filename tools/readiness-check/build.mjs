@@ -2,6 +2,7 @@
 // Data comes from the readiness tool (D6 data) and the register's label file (which uses affect staff).
 // Run after editing anything in src/:   node tools/readiness-check/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
+import { withPlex } from '../shared/fonts/fonts.mjs'; // IBM Plex bundled in the page (one source for all tools)
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -56,6 +57,6 @@ for (const [page, script, out] of [['src/check.html', 'src/check.js', 'index.htm
     if (!html.includes(mark)) throw new Error(page + ': missing ' + mark);
     html = html.replace(mark, () => text);
   }
-  writeFileSync(join(here, out), html);
+  writeFileSync(join(here, out), withPlex(html));
   console.log('wrote tools/readiness-check/' + out, Math.round(html.length / 1024) + ' KB');
 }

@@ -4,6 +4,7 @@
 // read at build time, never copied by hand). No CDN, no external font or script.
 //   node tools/suite/build.mjs
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
+import { withPlex } from '../shared/fonts/fonts.mjs'; // IBM Plex bundled in the page (one source for all tools)
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -42,6 +43,6 @@ export function buildPage() {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const { html, names } = buildPage();
   mkdirSync(join(here, 'public'), { recursive: true });
-  writeFileSync(join(here, 'public/index.html'), html);
+  writeFileSync(join(here, 'public/index.html'), withPlex(html));
   console.log('wrote tools/suite/public/index.html', Math.round(html.length / 1024) + ' KB ·', Object.keys(names).length, 'use-case names');
 }
