@@ -1,4 +1,6 @@
-# Hotel AI guide (`tools/suite/`), v0.3.0
+# Hotel AI guide (`tools/suite/`), v0.3.1
+
+v0.3.1 (8 Dec 2026): 500-scenario check (`reports/suite-scenarios/REPORT.md`): three fixes (the per-idea "Check readiness" opens this guide's step 1 with that idea ticked, the reason sentence split, "up to five" ideas on the cover); three scoring questions left for the owner. Sweeps: `tests/sweep.test.mjs`, `tests/browser/scenarios.cjs`, `tests/browser/journeys.cjs`.
 
 The new main flow for HFTP: **1 AI strategy → 2 AI readiness → 3 Implementation**, sharing one hotel profile. Built from the
 handoff brief of the "Hotel tools" planning project (`spec/HANDOFF_BRIEF_2026-12-08.md`; read it first).

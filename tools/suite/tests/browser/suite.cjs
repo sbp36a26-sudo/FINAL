@@ -51,7 +51,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.click('summary:text("How we placed you")');
   const placed = await pg.textContent('.placed'); ok(/65/.test(placed) && /67/.test(placed) && /60/.test(placed) && /17/.test(placed), 'scores 65 / 67 / 60 / 17');
   ok(await pg.locator('.recs li').count() === 5, '5 ideas');
-  ok(await pg.getAttribute('.recs li >> nth=0 >> a', 'href') === '../#use=fo-4', 'idea links to the readiness check with #use=');
+  ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
   ok(await pg.locator('.warn').count() === 0, 'no brand warning for owner-operated');
   if (shots) await pg.screenshot({ path: shots + '/6-results.png', fullPage: true });
   const prof = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
@@ -109,6 +109,10 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(dl2.suggestedFilename() === 'hotel-test_ai-readiness.pdf' && fs.statSync(pdf2).size > 20000, 'readiness PDF downloads');
   await pg.click('text=Continue to implementation'); ok(await pg.isVisible('h1:text("Implementation")'), 'continues to implementation');
   await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ovw'), 'header returns to the readiness result');
+  // "Check readiness" beside a recommended idea opens this guide's step 1 with that idea ticked (not the older tool)
+  await pg.click('#hdr [data-go=strategy]'); if (!(await pg.isVisible('.recs'))) await pg.click('text=See my AI strategy');
+  const one = await pg.getAttribute('.recs li >> nth=4 >> .rc', 'data-use'); await pg.click('.recs li >> nth=4 >> .rc');
+  ok(await pg.isVisible('h2:text("Choose your ideas")') && await pg.isChecked('#i-' + one), '"Check readiness" opens step 1 with ' + one + ' ticked');
   // franchise: brand warning and head office role
   await pg.goto(base + '/suite/'); await pg.click('#hdr [data-go=strategy]'); await pg.click('text=Change my answers'); await pg.check('#r-structure-franchise', { force: true });
   ok(await pg.locator('[name=role]').count() === 5, 'franchise: 5 role options');

@@ -77,7 +77,7 @@
   function cover() {
     var started = st.a.rooms || st.a.service || st.a.pms;
     return '<section class="panel cover"><h1>Set your AI strategy</h1>' +
-      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and three to five AI ideas to check next.</p>' +
+      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
       '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
         : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
@@ -185,7 +185,7 @@
       '<details class="fold"><summary>How we placed you</summary><ul class="placed">' + S.placement(C, a, sc).map(function (l) { return '<li><b>' + esc(l.k) + ': ' + l.v + '</b> of 100. ' + esc(l.t) + '</li>'; }).join('') + '</ul><p class="small">Both lines are cut at 50. The rules are a draft and not yet tested with hotels.</p></details>' +
       (brand ? '<p class="warn">' + esc(brand) + '</p>' : '') +
       '<h2>AI ideas to check next</h2><p class="hint">From your target (' + esc(Q.name) + ') and your biggest headaches. Check each one for readiness.</p>' +
-      '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<a class="rc" href="' + esc(READINESS_URL) + '#use=' + r.id + '">Check readiness</a></li>'; }).join('') + '</ol>' +
+      '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<button type="button" class="linkbtn rc" data-ract="checkOne" data-use="' + r.id + '">Check readiness</button></li>'; }).join('') + '</ol>' +
       '<div class="nav"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="btn" data-go="readiness">Continue to readiness</button></div>' +
       '<p class="small"><button type="button" class="linkbtn" data-act="go1">Change my answers</button> · <button type="button" class="linkbtn" data-act="reset">Start again</button></p></section>';
   }
@@ -409,6 +409,13 @@
     if (t.hasAttribute('data-cur')) { r.cur = t.getAttribute('data-cur'); save(); render(true); return true; }
     if (!ra) return false;
     var k = rStep();
+    if (ra === 'checkOne') { // a "Check readiness" link on one recommended idea: that idea is ticked (alone on a first visit)
+      var one = t.getAttribute('data-use'); adoptOnce();
+      if (!r.seeded) { r.uses = []; r.seeded = true; }
+      if (TQ.uses[one] && r.uses.indexOf(one) < 0) r.uses.push(one);
+      r.done = false; go('r1'); var cb = document.getElementById('i-' + one); if (cb) { cb.scrollIntoView({ block: 'center' }); cb.focus({ preventScroll: true }); }
+      return true;
+    }
     if (ra === 'start') {
       adoptOnce();
       if (!r.seeded) { r.uses = recIds().filter(function (id) { return TQ.uses[id]; }); r.seeded = true; return go('r1') || true; }

@@ -77,7 +77,8 @@ test('missing(): complete example has nothing missing; a head-office role is ref
 
 test('reason names the target', () => {
   const a = example(), r = S.score(C, a);
-  assert.match(S.reason(C, a, r), /Your systems already talk to each other\. You want AI to act on its own in guest communication and revenue, so your target is Orchestrate\./);
+  assert.match(S.reason(C, a, r), /Your systems already talk to each other\. You want AI to act on its own in guest communication and revenue\. So your target is Orchestrate\./);
+  assert.doesNotMatch(S.reason(C, a, r), / and [a-z ]+ and your tools/); // no run-on lists (scenario sweep, 8 Dec 2026)
 });
 
 test('profile: structure from older model/type; group asked again', () => {

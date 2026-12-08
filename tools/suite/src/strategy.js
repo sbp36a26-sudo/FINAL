@@ -57,8 +57,8 @@
     var ag = S.target.agency >= C.cut
       ? 'You want AI to act on its own' + (acting.length ? ' in ' + list(acting) : '')
       : 'You want AI to suggest while your team decides' + (top.length ? ', starting with ' + list(top) : '');
-    var co = S.target.conn >= C.cut ? (S.today.conn >= C.cut ? '' : ' and your tools to share data') : ' and your tools to keep working one task at a time';
-    out.push(ag + co + ', so your target is ' + C.quadrants[S.target.q].name + '.');
+    var co = S.target.conn >= C.cut ? (S.today.conn >= C.cut ? '' : ' You also want your tools to share data.') : ' You want your tools to keep working one task at a time.';
+    out.push(ag + '.' + co + ' So your target is ' + C.quadrants[S.target.q].name + '.');
     return out.join(' ');
   }
   function shortArea(C, id) { return lower(label(C.areas, id).replace(' & distribution', '').replace(' & staffing', '').replace(' & finance', '')); }
