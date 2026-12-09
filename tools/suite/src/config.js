@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.5.0',
+    version: '0.5.1',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,

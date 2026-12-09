@@ -24,7 +24,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.locator('.tag.pre').count() >= 3, 'prefilled answers are tagged');
   await pg.click('text=Next'); ok(await pg.isVisible('.warnline'), 'missing answers are listed');
   await pg.fill('#f-rooms', '0'); ok(/whole number from 1/.test(await pg.textContent('#rooms-b')), 'rooms: 0 is refused with a plain line');
-  await pg.fill('#f-rooms', '80'); ok(/50–100 rooms/.test(await pg.textContent('#rooms-b')), 'rooms: 80 goes into the 50–100 group');
+  await pg.fill('#f-rooms', '80'); ok((await pg.textContent('#rooms-b')).trim() === '' && !/50–100/.test(await pg.textContent('#view')), 'rooms: 80 accepted, no size group shown');
   for (const id of ['#r-cls-upscale', '#r-location-city', '#r-fnb-yes', '#r-spa-no']) await pg.check(id, { force: true });
   ok(await pg.locator('[name=role]').count() === 4, 'owner-operated: 4 role options');
   await pg.check('#r-role-other', { force: true }); ok(await pg.isVisible('#f-roleother'), 'role Other opens a text box');

@@ -91,7 +91,7 @@
     return '<section class="panel">' + progress(1) + '<h2>Your hotel</h2>' +
       '<div class="q' + '"><label class="lbl" for="f-name">Hotel name <span class="opt">(optional, for your PDF)</span>' + preTag('name') + '</label><input id="f-name" data-k="name" maxlength="80" value="' + esc(a.name) + '" autocomplete="organization"></div>' +
       field('number of rooms', 1, 'How many rooms?', '<input id="f-rooms" class="num" data-k="roomCount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="rooms-b" value="' + esc(a.roomCount) + '">' +
-        '<p class="small" id="rooms-b" aria-live="polite">' + esc(roomsLine(a)) + '</p>', 'The exact number. We group it for you.', 'rooms') +
+        '<p class="small" id="rooms-b" aria-live="polite">' + esc(roomsLine(a)) + '</p>', '', 'rooms') +
       field('class', 2, 'Class', radios('cls', C.classes, a.cls, 'cls'), 'Class of service, not star rating.', 'cls') +
       field('location', 3, 'Location', radios('location', C.locations, a.location, 'location'), '', 'location') +
       field('country', 4, 'Country', '<select id="f-country" data-k="country"><option value="">Choose a country</option>' + countries.map(function (c) { return '<option value="' + c + '"' + (c === a.country ? ' selected' : '') + '>' + esc(C.countries[c]) + '</option>'; }).join('') + '</select>') +
@@ -104,9 +104,9 @@
   }
   function roomsLine(a) {
     var n = S.roomCount(C, a.roomCount);
-    if (n != null) return 'Size group: ' + L(C.rooms, S.roomBucket(C, n)) + ' rooms.';
+    if (n != null) return ''; // the size group is used only in the scoring, never shown (team, 9 Dec 2026)
     if (String(a.roomCount || '').trim()) return 'Type a whole number from 1 to ' + C.roomsMax + '.';
-    return a.rooms ? 'Saved earlier as ' + L(C.rooms, a.rooms) + ' rooms. Type the exact number.' : '';
+    return a.rooms ? 'Please type the exact number of rooms.' : '';
   }
   /* Chips grouped under the catalogue's areas (departments, systems): list rows are [id, label, area]. */
   function byArea(list, attr, pfx, cur) {

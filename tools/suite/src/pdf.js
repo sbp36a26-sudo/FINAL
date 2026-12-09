@@ -19,7 +19,7 @@
     f('bold', 8, 'green'); doc.text('HFTP · HOTEL AI GUIDE · 1 OF 3: AI STRATEGY', M, y); y += 5;
     para('Your AI strategy' + (a.name ? ': ' + a.name : ''), M, TW, 20, 'bold');
     y += 1;
-    var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) : L(C.rooms, a.rooms)) + ' rooms', L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
+    var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) + ' rooms' : ''), L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
     para(hotel, M, TW, 9, 'normal', 'ink3');
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, TW, 9, 'normal', 'ink3');
     y += 4;
