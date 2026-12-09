@@ -140,3 +140,24 @@ test('v0.5.0 areas and departments are the catalogue\'s; old answers are turned 
   assert.deepEqual(a.depts, ['sm', 'fa', 'hk']); assert.deepEqual(a.systems, ['pos']); assert.equal(a.otherArea, 'commercial');
   const before = JSON.stringify(a); S.migrate(C, a); assert.equal(JSON.stringify(a), before); // idempotent
 });
+
+test('v0.6.0 question 14: which systems are connected sets None / Some / Most', () => {
+  const a = example(); a.systems = ['channel-manager', 'pos', 'crm', 'gds']; a.connected = '';
+  assert.ok(S.missing(C, a, 3).includes('which systems are connected'));
+  a.connSet = true; assert.ok(S.missing(C, a, 3).includes('which systems are connected')); // touched but nothing ticked
+  a.connNone = true; assert.equal(S.connectedOf(C, a), 'none'); assert.deepEqual(S.missing(C, a, 3), []);
+  a.connNone = false; a.connSys = ['pos']; assert.equal(S.connectedOf(C, a), 'some');
+  a.connSys = ['pos', 'crm']; assert.equal(S.connectedOf(C, a), 'some');                 // half is not most
+  a.connSys = ['pos', 'crm', 'gds']; assert.equal(S.connectedOf(C, a), 'most');
+  assert.equal(S.score(C, a).today.conn, 100);                                             // most 80 + open PMS 20
+  assert.match(S.placement(C, a, S.score(C, a))[2].t, /3 of your 4 other systems pass data on by themselves: "Most"/);
+  a.systems = ['pos']; assert.deepEqual(S.connSysOf(a), ['pos']); assert.equal(S.connectedOf(C, a), 'most'); // an unticked system no longer counts
+  const b = example(); b.systems = []; b.connected = ''; assert.equal(S.connectedOf(C, b), 'none'); assert.deepEqual(S.missing(C, b, 3), []);
+  const p = S.toProfile(C, {}, a, S.score(C, a), [], 'x'); assert.deepEqual(p.connectedSystems, ['pos']); assert.equal(p.connected, 'most');
+  const c = S.blank(); c.systems = ['pos']; S.adopt(C, c, p); assert.deepEqual(c.connSys, ['pos']); assert.equal(c.connSet, true);
+});
+
+test('v0.6.0 the ambition answers are explained with one example', () => {
+  assert.equal(C.agencyExplain.length, C.agencyStops.length);
+  assert.match(C.agencyExplain[0][1], /person/); assert.match(C.agencyExplain[1][1], /Approve/);
+});

@@ -194,3 +194,7 @@ input.num{width:160px}
 .grph{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
 .rank .rn{display:flex;flex-direction:column} .rank .cs{font-size:.8rem;color:var(--ink3)}
 .rate.oarea{flex-wrap:wrap;align-items:center;min-width:0;max-width:100%} .rate.oarea select{width:auto;max-width:100%;min-width:0}
+.qbox.explain dl{margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.qbox.explain dt{font-weight:600;display:flex;gap:8px;align-items:center} .qbox.explain dd{margin:2px 0 0;color:var(--ink2);font-size:.9rem}
+.qbox.explain .sn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;background:var(--panel);color:var(--s1);font-size:.75rem;font-weight:700}
+@media (max-width:620px){ .qbox.explain dl{grid-template-columns:1fr} }

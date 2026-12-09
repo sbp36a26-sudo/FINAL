@@ -128,6 +128,14 @@
       field('departments', 11, 'Which departments feel it most?', byArea(C.departments, 'data-dept', 'd-', a.depts), 'Tick any. Optional. The same departments as the use-case catalogue.') +
       navBtns(2) + '</section>';
   }
+  function connQ(a) {
+    if (!a.systems.length) return '<p class="hint">You ticked no other systems in question 13, so nothing is connected yet. Tick them there if you have some.</p>';
+    var cs = S.connSysOf(a);
+    return '<div class="chips">' + C.systems.filter(function (x) { return a.systems.indexOf(x[0]) >= 0; }).map(function (x) {
+      var on = cs.indexOf(x[0]) >= 0;
+      return '<label class="chip' + (on ? ' on' : '') + '" for="c-' + x[0] + '"><input type="checkbox" id="c-' + x[0] + '" data-csys="' + x[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(x[1]) + '</span></label>';
+    }).join('') + '<label class="chip' + (a.connSet && a.connNone ? ' on' : '') + '" for="c-none"><input type="checkbox" id="c-none" data-csys="none"' + (a.connSet && a.connNone ? ' checked' : '') + '><span class="cl">None of them</span></label></div>';
+  }
   function areaLine(id) { for (var i = 0; i < C.areas.length; i++) if (C.areas[i][0] === id) return C.areas[i][2] || ''; return ''; }
   function step3() {
     var a = st.a;
@@ -136,7 +144,7 @@
         (a.pms === 'other' ? '<label class="lbl sub' + (miss('the name of your PMS') ? ' warnline' : '') + '" for="f-pmsother">Which PMS is it?</label><input id="f-pmsother" data-k="pmsOther" maxlength="' + C.pmsOtherMax + '" value="' + esc(a.pmsOther) + '" placeholder="Name of your PMS">' : ''),
         'Pick the version you use: on-premise (installed at the hotel) or cloud.', 'pms') +
       field('systems', 13, 'Which other systems do you use?', byArea(C.systems, 'data-sys', 's-', a.systems), 'Tick all you have, grouped like the use-case catalogue.', 'systems') +
-      field('how connected', 14, 'How connected are they?', radios('connected', C.connected, a.connected, 'connected', { cards: true }), '', 'connected') +
+      field('which systems are connected', 14, 'Which systems are connected?', connQ(a), a.systems.length ? 'Tick the systems that pass data to your PMS or to each other by themselves, so nobody types it in twice.' : '', 'connected') +
       navBtns(3) + '</section>';
   }
   function step4() {
@@ -163,6 +171,7 @@
       }).join('') + '</div>';
     }
     return '<section class="panel">' + progress(5) + '<h2>Your ambition</h2>' +
+      '<div class="qbox explain"><p><b>What the answers mean.</b> ' + esc(C.agencyIntro) + '</p><dl>' + C.agencyExplain.map(function (x, i) { return '<div><dt><span class="sn">' + (i + 1) + '</span> ' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
       '<p class="hint">For each situation, pick how you would like it handled ' + esc(C.horizon) + '. Areas are in your headache order.</p>' +
       rank.map(function (r, i) { return field(L(C.areas, r), 16 + i, L(C.areas, r), '<p class="scen">' + esc(C.scenarios[r]) + '</p>' + scale(r, a.ambition[r], stops)); }).join('') +
       field('connectivity', 21, 'How connected should your tools be?', '<p class="scen">' + esc(C.connScenario) + '</p>' + scale('conn', a.conn, C.connStops.map(function (t, i) { return [i, t]; }))) +
@@ -294,7 +303,7 @@
         var miss = st.showMissing === 13 && !RL.A_OK[r.A[m.id]];
         return '<fieldset class="q' + (miss ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(m.name) + '</legend><p>' + esc(m.q) + '</p>' +
           (m.gloss ? '<p class="hint">' + esc(m.gloss) + '</p>' : '') +
-          (m.id === 'm4' && sys.length ? '<p class="hint pre2">Your systems (from your strategy): ' + esc(sys.join(', ')) + (a.connected ? '; connected: ' + esc(S.label(C.connected, a.connected).toLowerCase()) : '') + '.</p>' : '') +
+          (m.id === 'm4' && sys.length ? '<p class="hint pre2">Your systems (from your strategy): ' + esc(sys.join(', ')) + (S.connectedOf(C, a) ? '; connected: ' + esc(S.label(C.connected, S.connectedOf(C, a)).toLowerCase()) : '') + '.</p>' : '') +
           ans(m.id, RC.ANSWERS, r.A[m.id], 'data-ra') +
           '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(m.why) + '</p><p class="small">Good looks like: ' + esc(m.good) + '</p></details></fieldset>';
       }).join('') +
@@ -473,7 +482,12 @@
       if (k === 'structure' && a.role && !S.roleOptions(C, a.structure).some(function (r) { return r[0] === a.role; })) a.role = '';
       if (k === 'role' && a.role !== 'other') a.roleOther = '';
     } else if (t.hasAttribute('data-dept')) toggle(a.depts, t.getAttribute('data-dept'), t.checked);
-    else if (t.hasAttribute('data-sys')) toggle(a.systems, t.getAttribute('data-sys'), t.checked);
+    else if (t.hasAttribute('data-sys')) { toggle(a.systems, t.getAttribute('data-sys'), t.checked); a.connSys = S.connSysOf(a); a.connected = S.connectedOf(C, a); }
+    else if (t.hasAttribute('data-csys')) {
+      var cv = t.getAttribute('data-csys'); a.connSet = true;
+      if (cv === 'none') { a.connNone = t.checked; if (t.checked) a.connSys = []; } else { toggle(a.connSys, cv, t.checked); if (t.checked) a.connNone = false; }
+      a.connected = S.connectedOf(C, a);
+    }
     else if (t.hasAttribute('data-tool')) { if (t.checked) a.tools[t.getAttribute('data-tool')] = ''; else { delete a.tools[t.getAttribute('data-tool')]; if (t.getAttribute('data-tool') === 'other') a.otherArea = ''; } }
     else if (t.hasAttribute('data-rate')) a.tools[t.getAttribute('data-rate')] = t.value;
     else if (t.hasAttribute('data-amb')) { var w = t.getAttribute('data-amb'); if (w === 'conn') a.conn = +t.value; else a.ambition[w] = +t.value; }

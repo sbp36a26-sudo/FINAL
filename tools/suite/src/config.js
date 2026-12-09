@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.5.1',
+    version: '0.6.0',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -73,6 +73,9 @@
       ['accounting', 'Accounting', 'admin'], ['erp', 'ERP', 'admin'], ['hr-payroll', 'HR, payroll and staff scheduling', 'admin'], ['bi', 'Reporting / business intelligence', 'admin']
     ],
     connected: [['none', 'None', 'We type data in twice'], ['some', 'Some', 'A few systems pass data on'], ['most', 'Most', 'Most systems pass data on by themselves']],
+    /* v0.6.0 (team, 9 Dec 2026): question 14 asks WHICH systems are connected; the tool works out None / Some / Most:
+       none ticked = None; more than connMost of the ticked systems = Most; otherwise Some. DRAFT cut-off. */
+    connMost: 0.5,
 
     /* ---------- Step 4. AI you already use ---------- */
     /* OPEN item 2: agency defaults per category (0 / 33 / 67). DRAFT values. */
@@ -83,6 +86,14 @@
 
     /* ---------- Step 5. Your ambition (scenario wording DRAFT, horizon DRAFT: OPEN item 12) ---------- */
     horizon: 'in two to three years',
+    /* v0.6.0 (team): the four answers explained at the top of "Your ambition", with one running example. DRAFT wording. */
+    agencyIntro: 'Each answer says how much the AI does before a person steps in. Example: a guest asks for a late checkout.',
+    agencyExplain: [
+      ['AI drafts', 'The AI writes something for a person to finish. It suggests a reply to the guest; a receptionist reads it, edits it if needed and decides what to do. Nothing happens until a person acts.'],
+      ['AI proposes', 'The AI prepares a complete decision. "Late checkout until 13:00 for €30, room not needed until 16:00": a receptionist only clicks Approve or Decline, and the reply and the PMS update follow.'],
+      ['AI acts, we check afterwards', 'The AI answers the guest and updates the PMS itself. A person reviews what it did later, for example in a daily list.'],
+      ['AI acts alone within limits', 'The AI decides alone inside rules you set (for example: free until 12:00 if the room is not needed). People set the rules and look at the results, not each case.']
+    ],
     agencyStops: ['AI drafts, we decide', 'AI proposes, we approve with one click', 'AI acts, we check afterwards', 'AI acts alone within limits we set'],
     scenarios: {
       commercial: 'Demand for next Saturday suddenly jumps.',

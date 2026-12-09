@@ -11,7 +11,7 @@
   /* The empty answer set. */
   function blank() {
     return { name: '', roomCount: '', rooms: '', cls: '', location: '', country: '', fnb: '', spa: '', structure: '', role: '', roleOther: '',
-      service: '', rank: [], rankSet: false, depts: [], pms: '', pmsOther: '', systems: [], connected: '', tools: {}, otherArea: '', ambition: {}, conn: null };
+      service: '', rank: [], rankSet: false, depts: [], pms: '', pmsOther: '', systems: [], connSys: [], connNone: false, connSet: false, connected: '', tools: {}, otherArea: '', ambition: {}, conn: null };
   }
 
   /* v0.5.0: the exact number of rooms (1 to roomsMax) and its bucket ('' when not a whole number in range). */
@@ -42,7 +42,18 @@
     if (Array.isArray(a.systems)) a.systems = a.systems.filter(function (x) { return !!label(C.systems, x); });
     if (a.roomCount == null) a.roomCount = '';
     if (a.pmsOther == null) a.pmsOther = '';
+    if (!Array.isArray(a.connSys)) a.connSys = []; if (typeof a.connNone !== 'boolean') a.connNone = false; if (typeof a.connSet !== 'boolean') a.connSet = false;
     return a;
+  }
+
+  /* v0.6.0: how connected the hotel is today, from question 14 (which of the systems ticked in question 13 pass data on by
+     themselves). Before the GM answers it, an older None / Some / Most answer counts; with no systems ticked it is None. */
+  function connSysOf(a) { var sys = arr(a.systems); return arr(a.connSys).filter(function (x) { return sys.indexOf(x) >= 0; }); }
+  function connectedOf(C, a) {
+    var sys = arr(a.systems), cs = connSysOf(a);
+    if (a.connSet) { if (cs.length) return cs.length / sys.length > C.connMost ? 'most' : 'some'; return a.connNone || !sys.length ? 'none' : ''; }
+    if (label(C.connected, a.connected)) return a.connected;
+    return sys.length ? '' : 'none';
   }
 
   function quadrant(C, agency, conn) {
@@ -62,7 +73,7 @@
     rank.forEach(function (area, i) { var w = C.rankWeights[i] || 0, v = stop(C, a.ambition && a.ambition[area]); per.push({ area: area, w: w, v: v }); if (v != null) { num += w * v; den += w; } });
     var tAg = den ? Math.round(num / den) : 0;
     var tCo = stop(C, a.conn); if (tCo == null) tCo = 0;
-    var base = own(C.connToday, a.connected) ? C.connToday[a.connected] : 0, bonus = pmsOpen(C, a.pms) ? C.openApiBonus : 0;
+    var cn = connectedOf(C, a), base = own(C.connToday, cn) ? C.connToday[cn] : 0, bonus = pmsOpen(C, a.pms) ? C.openApiBonus : 0;
     var dCo = Math.min(100, base + bonus);
     /* v0.4.0: each area at its best working tool (0 with none), then the plain average of the areas. A tool that works can
        raise its area, never lower anything; AI in one area only keeps the hotel low overall. */
@@ -108,9 +119,17 @@
     L.push({ k: 'Target: how much AI decides', v: S.target.agency, t: 'Your ' + WORDS[C.areas.length] + ' ambition answers, weighted by how much each area hurts: your biggest headache (' + lower(label(C.areas, rank[0])) + ') counts ' + C.rankWeights[0] + ' times, the smallest once.' });
     L.push({ k: 'Target: how connected', v: S.target.conn, t: 'Your answer to the spa booking scenario: "' + (C.connStops[a.conn] || 'not answered') + '".' });
     var pms = pmsName(C, a);
-    L.push({ k: 'Today: how connected', v: S.today.conn, t: (a.connected ? '"' + label(C.connected, a.connected) + '" of your systems connected (' + P.base + ')' : 'Connection not answered (0)') + (P.bonus ? ', plus ' + P.bonus + ' because ' + pms + ' has an open interface' : '') + '.' });
+    L.push({ k: 'Today: how connected', v: S.today.conn, t: connLine(C, a, P.base) + (P.bonus ? ', plus ' + P.bonus + ' because ' + pms + ' has an open interface' : '') + '.' });
     L.push({ k: 'Today: how much AI decides', v: S.today.agency, t: P.used.length ? 'The average of your ' + WORDS[C.areas.length] + ' areas, each at the best AI tool that works well there (0 where none does): ' + C.areas.map(function (x) { return shortArea(C, x[0]) + ' ' + Math.round(P.areas[x[0]]); }).join(', ') + '.' : 'No AI tool works well for you yet, so this starts at 0.' });
     return L;
+  }
+
+  function connLine(C, a, base) {
+    var cn = connectedOf(C, a), sys = arr(a.systems), cs = connSysOf(a);
+    if (!cn) return 'Connection not answered (0)';
+    if (a.connSet && sys.length) return cs.length + ' of your ' + sys.length + ' other systems pass data on by themselves: "' + label(C.connected, cn) + '" (' + base + ')';
+    if (!sys.length && !label(C.connected, a.connected)) return 'No other systems ticked, so nothing is connected yet (' + base + ')';
+    return '"' + label(C.connected, cn) + '" of your systems connected (' + base + ')';
   }
 
   function matches(ids, uid) { return ids.some(function (p) { return p === uid || uid.indexOf(p + '-') === 0; }); }
@@ -153,7 +172,7 @@
       if (!a.role || !roleOptions(C, a.structure).some(function (r) { return r[0] === a.role; })) m.push('your role');
     }
     if (step === 2) { if (!a.service) m.push('service'); if (!a.rankSet) m.push('ranking'); }
-    if (step === 3) { if (!a.pms) m.push('PMS'); else if (a.pms === 'other' && !String(a.pmsOther || '').trim()) m.push('the name of your PMS'); if (!a.connected) m.push('how connected'); }
+    if (step === 3) { if (!a.pms) m.push('PMS'); else if (a.pms === 'other' && !String(a.pmsOther || '').trim()) m.push('the name of your PMS'); if (!connectedOf(C, a)) m.push('which systems are connected'); }
     if (step === 4) { Object.keys(a.tools || {}).forEach(function (id) { if (a.tools[id] !== 'works' && a.tools[id] !== 'not') m.push(label(C.aiTools, id)); }); if (own(a.tools, 'other') && !label(C.areas, a.otherArea)) m.push('the area of your other tool'); }
     if (step === 5) { C.areas.forEach(function (x) { if (stop(C, a.ambition && a.ambition[x[0]]) == null) m.push(x[1]); }); if (stop(C, a.conn) == null) m.push('connectivity'); }
     return m;
@@ -194,6 +213,7 @@
     if (a.pms === 'other') put('pmsOther', String(p.pmsOther || '').slice(0, C.pmsOtherMax), typeof p.pmsOther === 'string' && p.pmsOther);
     put('systems', arr(p.systems).filter(function (s) { return !!label(C.systems, s); }), arr(p.systems).length > 0);
     put('connected', p.connected, !!label(C.connected, p.connected));
+    if (Array.isArray(p.connectedSystems) && !a.connSet) { var pc = p.connectedSystems.filter(function (x) { return arr(a.systems).indexOf(x) >= 0; }); if (pc.length || p.connectedNone) { a.connSys = pc; a.connNone = !pc.length; a.connSet = true; filled.push('connSys'); } }
     var t = null;
     if (p.aiTools && typeof p.aiTools === 'object' && !Object.keys(a.tools || {}).length) {
       t = {}; Object.keys(p.aiTools).forEach(function (k) { if (label(C.aiTools, k) && (p.aiTools[k] === 'works' || p.aiTools[k] === 'not')) t[k] = p.aiTools[k]; });
@@ -212,7 +232,7 @@
     p.country = a.country; p.structure = a.structure; p.role = a.role;
     if (a.role === 'other' && a.roleOther) p.roleOther = a.roleOther; else delete p.roleOther;
     p.rooms = a.rooms; if (roomCount(C, a.roomCount) != null) p.roomCount = roomCount(C, a.roomCount); p['class'] = a.cls; p.location = a.location; p.fnb = a.fnb; p.spa = a.spa;
-    p.pms = a.pms; if (a.pms === 'other' && a.pmsOther) p.pmsOther = a.pmsOther; else delete p.pmsOther; p.systems = arr(a.systems).slice(); p.connected = a.connected;
+    p.pms = a.pms; if (a.pms === 'other' && a.pmsOther) p.pmsOther = a.pmsOther; else delete p.pmsOther; p.systems = arr(a.systems).slice(); p.connected = connectedOf(C, a); if (a.connSet) { p.connectedSystems = connSysOf(a); p.connectedNone = !connSysOf(a).length; }
     p.aiTools = {}; Object.keys(a.tools || {}).forEach(function (k) { p.aiTools[k] = a.tools[k]; });
     if (!p.type && TO_TYPE[a.structure]) p.type = TO_TYPE[a.structure];
     if (!p.model && TO_MODEL[a.structure]) p.model = TO_MODEL[a.structure];
@@ -224,7 +244,7 @@
   }
 
   var API = { QUADS: QUADS, blank: blank, quadrant: quadrant, score: score, reason: reason, placement: placement, recommend: recommend,
-    roleOptions: roleOptions, missing: missing, toolArea: toolArea, structureOf: structureOf, adopt: adopt, migrate: migrate, roomCount: roomCount, roomBucket: roomBucket, pmsName: pmsName, toProfile: toProfile, label: label, rankOf: rankOf };
+    roleOptions: roleOptions, missing: missing, toolArea: toolArea, structureOf: structureOf, adopt: adopt, migrate: migrate, connectedOf: connectedOf, connSysOf: connSysOf, roomCount: roomCount, roomBucket: roomBucket, pmsName: pmsName, toProfile: toProfile, label: label, rankOf: rankOf };
   root.HGStrategy = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

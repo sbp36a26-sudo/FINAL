@@ -32,6 +32,8 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
       const groups = await pg.$$eval('#view input[type=radio]', els => [...new Set(els.filter(e => e.offsetParent !== null || e.closest('label')).map(e => e.name))]);
       for (const name of groups) { if (chance(0.06)) continue; const opts = await pg.$$(`#view input[type=radio][name="${name}"]`); if (!opts.length) continue; const o = pick(opts); try { await o.check({ force: true, timeout: 2000 }); } catch (e) { /* re-rendered */ } }
       const boxes = await pg.$$('#view input[type=checkbox]:not([data-idea])'); for (const b of boxes) if (chance(0.25)) { try { await b.click({ force: true, timeout: 2000 }); } catch (e) {} }
+      // question 14: ticking a system above re-draws the page, so look up its boxes again
+      if (chance(0.9)) { const cs = await pg.$$('#view [data-csys]'); if (cs.length) await tap(pick(cs)); }
       const sel = await pg.$('#view select'); if (sel) { const vals = await sel.$$eval('option', os => os.map(o => o.value).filter(Boolean)); if (vals.length) try { await sel.selectOption(pick(vals), { timeout: 2000 }); } catch (e) {} }
       const rm = await pg.$('#f-rooms'); if (rm && chance(0.9)) try { await rm.fill(pick(['80', '1', '50', '51', '301', '5000', '120', '0', 'abc', '5001', ''])); await rm.dispatchEvent('change'); } catch (e) {}
       const po = await pg.$('#f-pmsother'); if (po && chance(0.8)) try { await po.fill(pick(['Hotelkit', 'Ein sehr langer PMS-Name GmbH & Co. KG', '<b>x</b>', ''])); await po.dispatchEvent('change'); } catch (e) {}
