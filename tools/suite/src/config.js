@@ -3,10 +3,14 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.4.1',
+    version: '0.5.0',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
+    /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
+       inclusive: 50 rooms = 0–50, 51 = 50–100). The buckets stay the profile's and the PDF's wording. */
     rooms: [['0-50', '0–50'], ['50-100', '50–100'], ['100-200', '100–200'], ['200-300', '200–300'], ['300-plus', '300 or more']],
+    roomLimits: [50, 100, 200, 300],
+    roomsMax: 5000,
     classes: [['economy', 'Economy'], ['midscale', 'Midscale'], ['upscale', 'Upscale'], ['luxury', 'Luxury']],
     locations: [['city', 'City'], ['resort', 'Resort'], ['rural', 'Rural'], ['airport', 'Airport']],
     /* OPEN item 9 (EU-27 only, or also EEA, Switzerland, UK). Fallback: the same 29 countries as the live readiness check
@@ -25,10 +29,17 @@
 
     /* ---------- Step 2. What matters to you ---------- */
     service: [['self', 'Self-service', 'Guests like to do things themselves: online check-in, chat, no queue.'], ['standard', 'Standard', 'A friendly, efficient service.'], ['high-touch', 'High-touch', 'Guests expect a person who knows them.']],
-    areas: [['guest', 'Guest communication'], ['revenue', 'Revenue & distribution'], ['ops', 'Operations & staffing'], ['admin', 'Admin & finance'], ['marketing', 'Marketing']],
-    departments: [['fo', 'Front office'], ['res', 'Reservations'], ['rm', 'Revenue'], ['hk', 'Housekeeping'], ['fb', 'F&B'], ['sales', 'Sales & events'], ['mkt', 'Marketing'], ['hr', 'HR'], ['fin', 'Finance']],
-    /* DRAFT: which readiness use cases belong to each ticked department (by use-case id prefix, or a full id). */
-    deptUses: { fo: ['fo', 'gx'], res: ['res'], rm: ['rm'], hk: ['hk'], fb: ['fb', 'kc'], sales: ['sm-2', 'sm-7'], mkt: ['sm'], hr: ['hr'], fin: ['fa', 'pr'] },
+    /* v0.5.0 (team, 9 Dec 2026): areas and departments are the use-case catalogue's, in its order (tools/use-case-catalogue).
+       build.mjs stops if they differ from the catalogue. A department's id is its use-case prefix (rm-1 belongs to rm). */
+    areas: [['commercial', 'Commercial', 'Selling rooms and setting prices'], ['guest', 'Guest-facing', 'Serving the guest before and during the stay'], ['ops', 'Operational', 'Running the building, rooms and kitchen'], ['admin', 'Administrative', 'Finance, people, management and control']],
+    areaOfCatalogue: { Commercial: 'commercial', 'Guest-facing': 'guest', Operational: 'ops', Administrative: 'admin' },
+    departments: [['rm', 'Revenue Management', 'commercial'], ['res', 'Reservations & Distribution', 'commercial'], ['sm', 'Sales & Marketing', 'commercial'],
+      ['fo', 'Front Office', 'guest'], ['gx', 'Guest Experience & Customer Service', 'guest'], ['fb', 'Food & Beverage service', 'guest'],
+      ['hk', 'Housekeeping', 'ops'], ['me', 'Maintenance & Engineering', 'ops'], ['kc', 'Kitchen & Culinary Operations', 'ops'], ['pr', 'Procurement & Purchasing', 'ops'],
+      ['fa', 'Finance & Accounting', 'admin'], ['hr', 'Human Resources', 'admin'], ['gm', 'General Management & Administration', 'admin'], ['it', 'IT & Security', 'admin'], ['lg', 'Sustainability & Governance', 'admin']],
+    /* Answers saved before v0.5.0 are read once with these maps. */
+    oldAreas: { revenue: 'commercial', marketing: 'commercial', guest: 'guest', ops: 'ops', admin: 'admin' },
+    oldDepts: { fo: 'fo', res: 'res', rm: 'rm', hk: 'hk', fb: 'fb', sales: 'sm', mkt: 'sm', hr: 'hr', fin: 'fa' },
 
     /* ---------- Step 3. Your systems today ---------- */
     /* OPEN item 1: the PMS list for Europe and which have an open API or marketplace (sets the +20 bonus). DRAFT list and flags,
@@ -45,34 +56,46 @@
       ['sabeeapp', 'SabeeApp', true],
       ['guestline', 'Guestline', true],
       ['clock', 'Clock PMS+', true],
-      ['other', 'Other PMS', false],
+      ['other', 'Other PMS (please name it)', false],
       ['none', 'No PMS', false]
     ],
-    systems: [['channel-manager', 'Channel manager'], ['booking-engine', 'Booking engine'], ['pos', 'Point of sale (POS)'], ['crm', 'Guest database (CRM)'], ['rms', 'Revenue management system (RMS)'], ['messaging', 'Guest messaging'], ['housekeeping-app', 'Housekeeping app'], ['accounting', 'Accounting']],
+    pmsOtherMax: 40,
+    /* v0.5.0 (team, 9 Dec 2026): more systems, grouped by the catalogue's areas. The added ones are those the catalogue and the
+       readiness questions name (GDS, CRS, payments, door locks, building and energy, maintenance, HR and payroll, ERP and others).
+       DRAFT list; ids already in use are kept. */
+    systems: [
+      ['channel-manager', 'Channel manager', 'commercial'], ['booking-engine', 'Booking engine', 'commercial'], ['crs', 'Central reservation system (CRS)', 'commercial'],
+      ['gds', 'Global distribution system (GDS, e.g. Amadeus, Sabre)', 'commercial'], ['rms', 'Revenue management system (RMS)', 'commercial'], ['rate-shopper', 'Rate shopper / market data', 'commercial'],
+      ['crm', 'Guest database (CRM)', 'commercial'], ['reputation', 'Review and reputation management', 'commercial'], ['sales-catering', 'Sales, catering and events', 'commercial'],
+      ['messaging', 'Guest messaging', 'guest'], ['guest-app', 'Guest app or online check-in', 'guest'], ['kiosk', 'Self-service kiosk', 'guest'], ['door-locks', 'Door locks / mobile key', 'guest'],
+      ['payments', 'Payment terminals and gateway', 'guest'], ['pos', 'Point of sale (POS)', 'guest'], ['table-booking', 'Restaurant table booking', 'guest'], ['spa-booking', 'Spa or activity booking', 'guest'], ['wifi', 'Guest Wi-Fi', 'guest'], ['phone', 'Phone system (PBX)', 'guest'],
+      ['housekeeping-app', 'Housekeeping app', 'ops'], ['maintenance', 'Maintenance system (CMMS)', 'ops'], ['bms', 'Building or energy management (BMS)', 'ops'], ['sensors', 'Room sensors (IoT)', 'ops'], ['procurement', 'Purchasing and stock', 'ops'],
+      ['accounting', 'Accounting', 'admin'], ['erp', 'ERP', 'admin'], ['hr-payroll', 'HR, payroll and staff scheduling', 'admin'], ['bi', 'Reporting / business intelligence', 'admin']
+    ],
     connected: [['none', 'None', 'We type data in twice'], ['some', 'Some', 'A few systems pass data on'], ['most', 'Most', 'Most systems pass data on by themselves']],
 
     /* ---------- Step 4. AI you already use ---------- */
     /* OPEN item 2: agency defaults per category (0 / 33 / 67). DRAFT values. */
-    /* v0.4.0 (owner, 8 Dec 2026): each tool belongs to one of the five areas (DRAFT links); "Other" gets the area the GM picks.
-       Today's "how much AI decides" = the plain average of the five areas, each area at its best working tool (0 with none). */
-    aiTools: [['chatbot', 'Guest chatbot', 67, 'guest'], ['pricing', 'Revenue or pricing tool', 67, 'revenue'], ['reviews', 'Review replies', 33, 'marketing'], ['translation', 'Translation', 33, 'guest'], ['chatgpt', 'Staff using ChatGPT or similar', 0, 'admin'], ['upselling', 'Upselling', 67, 'revenue'], ['other', 'Other', 33, '']],
+    /* v0.4.0 (owner, 8 Dec 2026): each tool belongs to one area (DRAFT links); "Other" gets the area the GM picks.
+       Today's "how much AI decides" = the plain average of the areas, each area at its best working tool (0 with none).
+       v0.5.0: the catalogue's four areas; review replies are Guest-facing there (gx-3). */
+    aiTools: [['chatbot', 'Guest chatbot', 67, 'guest'], ['pricing', 'Revenue or pricing tool', 67, 'commercial'], ['reviews', 'Review replies', 33, 'guest'], ['translation', 'Translation', 33, 'guest'], ['chatgpt', 'Staff using ChatGPT or similar', 0, 'admin'], ['upselling', 'Upselling', 67, 'commercial'], ['other', 'Other', 33, '']],
 
     /* ---------- Step 5. Your ambition (scenario wording DRAFT, horizon DRAFT: OPEN item 12) ---------- */
     horizon: 'in two to three years',
     agencyStops: ['AI drafts, we decide', 'AI proposes, we approve with one click', 'AI acts, we check afterwards', 'AI acts alone within limits we set'],
     scenarios: {
+      commercial: 'Demand for next Saturday suddenly jumps.',
       guest: 'A guest asks on WhatsApp at 23:00 for a late checkout.',
-      revenue: 'Demand for next Saturday suddenly jumps.',
       ops: 'Two room attendants call in sick at 07:00.',
-      admin: '40 supplier invoices arrive at month end.',
-      marketing: 'A new weekend package needs promoting.'
+      admin: '40 supplier invoices arrive at month end.'
     },
     connScenario: 'A guest books a spa treatment through the chatbot.',
     connStops: ['Tools work alone: staff re-type it', 'Some tools pass it on', 'Most tools pass it on', 'Tools share data and act together (PMS, POS, housekeeping all updated)'],
 
     /* ---------- Scoring (whole block DRAFT; OPEN items 4 and 10) ---------- */
     stopValues: [0, 33, 67, 100],
-    rankWeights: [5, 4, 3, 2, 1],
+    rankWeights: [4, 3, 2, 1], // v0.5.0: four areas
     cut: 50,
     connToday: { none: 0, some: 40, most: 80 },
     openApiBonus: 20,
@@ -88,13 +111,14 @@
     exampleNote: 'Example made up for illustration; real European hotel examples will replace it.',
 
     /* ---------- Recommended use cases (DRAFT mapping; OPEN items 7 and 15: only these 40 of 99 have a quadrant) ---------- */
-    pick: [2, 2, 1, 0, 0], // per pain area in rank order; a dropped pick passes to the next area
+    pick: [2, 2, 1, 0], // per pain area in rank order; a dropped pick passes to the next area
+    /* v0.5.0: regrouped by the catalogue's areas (each use case sits in its department's area); ops explore, guest automate and
+       orchestrate, ops integrate and admin automate topped up from the catalogue (kc-5, hk-1, fo-1, fo-2, pr-2, fa-6). DRAFT. */
     mapping: {
-      guest: { explore: ['gx-3', 'gx-1'], automate: ['gx-2', 'res-1'], integrate: ['gx-4', 'gx-5'], orchestrate: ['fo-4', 'res-2'] },
-      revenue: { explore: ['rm-4', 'rm-3'], automate: ['rm-2', 'rm-9'], integrate: ['rm-1', 'res-5'], orchestrate: ['rm-5', 'res-3'] },
-      ops: { explore: ['gm-6', 'hr-3'], automate: ['hk-6', 'me-2'], integrate: ['hr-1', 'kc-4'], orchestrate: ['hk-4', 'me-1'] },
-      admin: { explore: ['gm-2', 'gm-3'], automate: ['fa-1', 'pr-3'], integrate: ['gm-1', 'fa-4'], orchestrate: ['fa-3', 'fa-5'] },
-      marketing: { explore: ['sm-1', 'sm-4'], automate: ['sm-5', 'sm-2'], integrate: ['sm-3', 'sm-7'], orchestrate: ['res-4', 'res-7'] }
+      commercial: { explore: ['rm-4', 'sm-1', 'rm-3', 'sm-4'], automate: ['rm-2', 'sm-5', 'res-1', 'rm-9', 'sm-2'], integrate: ['rm-1', 'sm-3', 'res-5', 'sm-7'], orchestrate: ['rm-5', 'res-4', 'res-2', 'res-3', 'res-7'] },
+      guest: { explore: ['gx-3', 'gx-1'], automate: ['gx-2', 'fo-1'], integrate: ['gx-4', 'gx-5'], orchestrate: ['fo-4', 'fo-2'] },
+      ops: { explore: ['hk-1', 'kc-5'], automate: ['hk-6', 'me-2', 'pr-3'], integrate: ['kc-4', 'pr-2'], orchestrate: ['hk-4', 'me-1'] },
+      admin: { explore: ['gm-6', 'gm-2', 'hr-3', 'gm-3'], automate: ['fa-1', 'fa-6'], integrate: ['hr-1', 'gm-1', 'fa-4'], orchestrate: ['fa-3', 'fa-5'] }
     },
     needsRestaurant: ['fb', 'kc'], // prefixes dropped when the hotel has no restaurant or bar
     needsSpa: ['rm-8'],

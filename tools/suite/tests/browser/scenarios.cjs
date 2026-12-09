@@ -32,9 +32,11 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
   const flag = (sc, screen, what, detail) => { findings.push({ scenario: sc.i, screen, what, detail: String(detail || '').slice(0, 300), seed: SEED }); };
 
   function scenario(i) {
-    const st = pick(M.structures), a = { name: pick(NAMES), rooms: pick(M.rooms), cls: pick(M.classes), location: pick(M.locations), country: pick(M.countries), fnb: pick(['yes', 'no']), spa: pick(['yes', 'no']),
+    const st = pick(M.structures), a = { name: pick(NAMES), roomCount: String(pick([1, 12, 50, 51, 100, 101, 200, 201, 300, 301, 480, 5000])), rooms: '', cls: pick(M.classes), location: pick(M.locations), country: pick(M.countries), fnb: pick(['yes', 'no']), spa: pick(['yes', 'no']),
       structure: st, role: pick(M.rolesBy[st]), roleOther: '', service: pick(M.service), rank: shuffle(M.areas), rankSet: true, depts: shuffle(M.depts).slice(0, Math.floor(rnd() * 4)),
       pms: pick(M.pms), systems: shuffle(M.systems).slice(0, Math.floor(rnd() * 5)), connected: pick(M.connected), tools: {}, ambition: {}, conn: Math.floor(rnd() * 4) };
+    a.rooms = a.roomCount <= 50 ? '0-50' : a.roomCount <= 100 ? '50-100' : a.roomCount <= 200 ? '100-200' : a.roomCount <= 300 ? '200-300' : '300-plus';
+    a.pmsOther = a.pms === 'other' ? pick(['Hotelkit', 'Ein sehr langer PMS-Name GmbH & Co. KG 2026', '<b>x</b>']) : '';
     if (a.role === 'other') a.roleOther = pick(['Revenue analyst', 'IT', 'A very long role name xx'.slice(0, 32)]);
     shuffle(M.tools).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); });
     const style = pick(['low', 'mid', 'high', 'mixed']);

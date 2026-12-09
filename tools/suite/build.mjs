@@ -22,6 +22,13 @@ export function buildPage() {
   const TQ = tqModel(Q, RQ('must-meta.json'), RQ('v27-sigs.json').sigs, RQ('actions_questions_only.json').actions);
   const cat = catalogueModel(read('../use-case-catalogue/index.html'), Q);
   const depts = cat.depts.map(d => ({ id: d.id, name: d.name, uses: d.uses.map(u => u.id) }));
+  // v0.5.0 (team): the strategy's areas and departments must be the catalogue's, same ids, names and order.
+  const want = { areas: cat.cats.map(c => [C.areaOfCatalogue[c.name], c.name, c.line].join('|')), depts: cat.depts.map(d => [d.id, d.name, C.areaOfCatalogue[d.cat]].join('|')) };
+  const have = { areas: C.areas.map(x => x.join('|')), depts: C.departments.map(x => x.join('|')) };
+  for (const k of ['areas', 'depts']) if (JSON.stringify(want[k]) !== JSON.stringify(have[k]))
+    throw new Error('config.js ' + k + ' differ from the use-case catalogue:\n  catalogue: ' + want[k].join(' ; ') + '\n  config:    ' + have[k].join(' ; '));
+  const badArea = [...C.systems, ...C.aiTools.filter(t => t[3])].filter(x => !C.areas.some(a => a[0] === (x[3] ?? x[2])));
+  if (badArea.length) throw new Error('config.js: systems or tools with an unknown area: ' + badArea.map(x => x[0]).join(' '));
   const mapped = Object.values(C.mapping).flatMap(m => Object.values(m).flat());
   const bad = mapped.filter(id => !names[id]);
   if (bad.length) throw new Error('config.js mapping names use cases the readiness check does not have: ' + bad.join(' '));

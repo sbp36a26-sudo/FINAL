@@ -189,3 +189,8 @@ input[type=text],input:not([type]),select{font:inherit;font-size:1rem;padding:10
 /* one type scale for all three sections (the strategy's): body 1rem, hint .9rem, small .85rem, labels .75rem */
 .fold summary .small{font-weight:400}
 .card summary .small{font-weight:400}
+input.num{width:160px}
+.grp{display:flex;flex-direction:column;gap:6px} .grp+.grp{margin-top:6px}
+.grph{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:600}
+.rank .rn{display:flex;flex-direction:column} .rank .cs{font-size:.8rem;color:var(--ink3)}
+.rate.oarea{flex-wrap:wrap;align-items:center;min-width:0;max-width:100%} .rate.oarea select{width:auto;max-width:100%;min-width:0}

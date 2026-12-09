@@ -23,19 +23,27 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isChecked('#r-structure-owner-operated'), 'structure migrated from model "owned"');
   ok(await pg.locator('.tag.pre').count() >= 3, 'prefilled answers are tagged');
   await pg.click('text=Next'); ok(await pg.isVisible('.warnline'), 'missing answers are listed');
-  for (const id of ['#r-rooms-50-100', '#r-cls-upscale', '#r-location-city', '#r-fnb-yes', '#r-spa-no']) await pg.check(id, { force: true });
+  await pg.fill('#f-rooms', '0'); ok(/whole number from 1/.test(await pg.textContent('#rooms-b')), 'rooms: 0 is refused with a plain line');
+  await pg.fill('#f-rooms', '80'); ok(/50–100 rooms/.test(await pg.textContent('#rooms-b')), 'rooms: 80 goes into the 50–100 group');
+  for (const id of ['#r-cls-upscale', '#r-location-city', '#r-fnb-yes', '#r-spa-no']) await pg.check(id, { force: true });
   ok(await pg.locator('[name=role]').count() === 4, 'owner-operated: 4 role options');
   await pg.check('#r-role-other', { force: true }); ok(await pg.isVisible('#f-roleother'), 'role Other opens a text box');
   await pg.check('#r-role-gm', { force: true });
   if (shots) await pg.screenshot({ path: shots + '/1-hotel.png', fullPage: true });
   await pg.click('text=Next'); ok(await pg.isVisible('h2:text("What matters to you")'), 'step 2');
   await pg.check('#r-service-standard', { force: true });
-  // ranking guest, revenue, ops, admin, marketing is the default order; confirm it
+  // v0.5.0: the catalogue's four areas, in its order; the example ranks Guest-facing first
+  ok((await pg.locator('.rank .rn').allTextContents()).map(t => t.split(/(?=[A-Z][a-z]+ing |Selling|Serving|Running|Finance,)/)[0]).join('|') === 'Commercial|Guest-facing|Operational|Administrative', 'the catalogue\'s four areas');
   await pg.click('text=This order is right');
-  await pg.click('[aria-label="Move Admin & finance down"]'); await pg.click('[aria-label="Move Admin & finance up"]');
-  ok((await pg.locator('.rank .rn').allTextContents()).join('|') === 'Guest communication|Revenue & distribution|Operations & staffing|Admin & finance|Marketing', 'ranking moves up and down');
+  await pg.click('[aria-label="Move Guest-facing up"]');
+  ok(/^Guest-facing/.test(await pg.locator('.rank .rn').first().textContent()), 'ranking moves');
+  ok(await pg.locator('[data-dept]').count() === 15 && await pg.locator('.grph').count() === 4, 'the catalogue\'s 15 departments under its 4 areas');
   if (shots) await pg.screenshot({ path: shots + '/2-matters.png', fullPage: true });
   await pg.click('text=Next');
+  await pg.selectOption('#f-pms', 'other'); ok(await pg.isVisible('#f-pmsother'), 'Other PMS asks for its name');
+  await pg.check('#r-connected-some', { force: true }); await pg.click('text=Next'); const wl = await pg.locator('.warnline').allTextContents(); ok(wl.some(t => /the name of your PMS/.test(t)), 'an unnamed Other PMS is flagged: ' + wl.join(' / '));
+  await pg.fill('#f-pmsother', 'Hotelkit'); ok(await pg.inputValue('#f-pmsother') === 'Hotelkit', 'PMS name typed');
+  ok(await pg.locator('#s-gds').count() === 1 && await pg.locator('#s-crs').count() === 1 && await pg.locator('#s-door-locks').count() === 1, 'GDS, CRS and door locks among the systems');
   await pg.selectOption('#f-pms', 'mews'); await pg.check('#s-channel-manager', { force: true }); await pg.check('#r-connected-some', { force: true });
   await pg.click('text=Next');
   for (const t of ['chatgpt', 'reviews', 'chatbot']) await pg.check('#t-' + t);
@@ -43,13 +51,13 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.check('[name=rate-chatgpt][value=works]', { force: true }); await pg.check('[name=rate-reviews][value=works]', { force: true }); await pg.check('[name=rate-chatbot][value=not]', { force: true });
   if (shots) await pg.screenshot({ path: shots + '/4-tools.png', fullPage: true });
   await pg.click('text=Next');
-  for (const [k, v] of [['guest', 2], ['revenue', 3], ['ops', 1], ['admin', 2], ['marketing', 0], ['conn', 2]]) await pg.check('#a-' + k + '-' + v, { force: true });
+  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.check('#a-' + k + '-' + v, { force: true });
   if (shots) await pg.screenshot({ path: shots + '/5-ambition.png', fullPage: true });
   await pg.click('text=See my AI strategy');
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate');
   ok(/already talk to each other/.test(await pg.textContent('.results .lead')), 'plain reason');
   await pg.click('summary:text("How we placed you")');
-  const placed = await pg.textContent('.placed'); ok(/65/.test(placed) && /67/.test(placed) && /60/.test(placed) && /\b7\b/.test(placed) && /marketing 33/.test(placed), 'scores 65 / 67 / 60 / 7, today explained by area');
+  const placed = await pg.textContent('.placed'); ok(/70/.test(placed) && /67/.test(placed) && /60/.test(placed) && /\b8\b/.test(placed) && /guest-facing 33/.test(placed), 'scores 70 / 67 / 60 / 8, today explained by area');
   ok(await pg.locator('.recs li').count() === 5, '5 ideas');
   ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
   ok(await pg.locator('.warn').count() === 0, 'no brand warning for owner-operated');

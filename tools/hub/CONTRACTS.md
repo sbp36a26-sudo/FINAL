@@ -164,7 +164,8 @@ One JSON object per browser, shared by the AI Register, the AI Act guide and "Do
 { structure?: 'owner-operated' | 'management-company' | 'franchise' | 'soft-brand-consortium', role?: 'gm' | 'owner' | 'dept' | 'head-office' | 'other', roleOther?,
   rooms?: '0-50' | '50-100' | '100-200' | '200-300' | '300-plus', class?: 'economy' | 'midscale' | 'upscale' | 'luxury', location?: 'city' | 'resort' | 'rural' | 'airport',
   fnb?: 'yes' | 'no', spa?: 'yes' | 'no', pms?: <id in tools/suite/src/config.js>, systems?: [ids], connected?: 'none' | 'some' | 'most', aiTools?: { <id>: 'works' | 'not' },
-  strategy?: { service, pain: [5 area ids, biggest headache first], departments: [ids], ambition: { <area>: 0-3 }, connectivity: 0-3,
+  roomCount?: 1-5000 (v0.5.0, the exact number; rooms stays the group), pmsOther?: string (v0.5.0, the name of an "Other" PMS),
+  strategy?: { service, pain: [4 area ids of the use-case catalogue (v0.5.0; 5 before), biggest headache first], departments: [catalogue department ids], ambition: { <area>: 0-3 }, connectivity: 0-3,
                today: { agency, conn, quadrant }, target: { agency, conn, quadrant }, recommended: [use ids], at } }
 ```
 

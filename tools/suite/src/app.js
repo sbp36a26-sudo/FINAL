@@ -25,6 +25,7 @@
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { storageOk = false; }
     if (!s || s.v !== 1 || !s.a) s = fresh();
     var b = S.blank(); Object.keys(b).forEach(function (k) { if (!(k in s.a)) s.a[k] = b[k]; });
+    S.migrate(C, s.a); // v0.5.0: the catalogue's areas and departments
     s.showMissing = 0;
     if (!s.r || typeof s.r !== 'object') s.r = HR.blank();
     var rb = HR.blank(); Object.keys(rb).forEach(function (k) { if (!(k in s.r)) s.r[k] = rb[k]; });
@@ -89,7 +90,8 @@
     var countries = Object.keys(C.countries).sort(function (x, y) { return C.countries[x].localeCompare(C.countries[y]); });
     return '<section class="panel">' + progress(1) + '<h2>Your hotel</h2>' +
       '<div class="q' + '"><label class="lbl" for="f-name">Hotel name <span class="opt">(optional, for your PDF)</span>' + preTag('name') + '</label><input id="f-name" data-k="name" maxlength="80" value="' + esc(a.name) + '" autocomplete="organization"></div>' +
-      field('rooms', 1, 'How many rooms?', radios('rooms', C.rooms, a.rooms, 'rooms'), '', 'rooms') +
+      field('number of rooms', 1, 'How many rooms?', '<input id="f-rooms" class="num" data-k="roomCount" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-describedby="rooms-b" value="' + esc(a.roomCount) + '">' +
+        '<p class="small" id="rooms-b" aria-live="polite">' + esc(roomsLine(a)) + '</p>', 'The exact number. We group it for you.', 'rooms') +
       field('class', 2, 'Class', radios('cls', C.classes, a.cls, 'cls'), 'Class of service, not star rating.', 'cls') +
       field('location', 3, 'Location', radios('location', C.locations, a.location, 'location'), '', 'location') +
       field('country', 4, 'Country', '<select id="f-country" data-k="country"><option value="">Choose a country</option>' + countries.map(function (c) { return '<option value="' + c + '"' + (c === a.country ? ' selected' : '') + '>' + esc(C.countries[c]) + '</option>'; }).join('') + '</select>') +
@@ -100,27 +102,40 @@
         (a.role === 'other' ? '<label class="lbl sub" for="f-roleother">What do you do? <span class="opt">(optional)</span></label><input id="f-roleother" data-k="roleOther" maxlength="' + C.roleOtherMax + '" value="' + esc(a.roleOther) + '">' : ''), '', 'role') +
       navBtns(1) + '</section>';
   }
+  function roomsLine(a) {
+    var n = S.roomCount(C, a.roomCount);
+    if (n != null) return 'Size group: ' + L(C.rooms, S.roomBucket(C, n)) + ' rooms.';
+    if (String(a.roomCount || '').trim()) return 'Type a whole number from 1 to ' + C.roomsMax + '.';
+    return a.rooms ? 'Saved earlier as ' + L(C.rooms, a.rooms) + ' rooms. Type the exact number.' : '';
+  }
+  /* Chips grouped under the catalogue's areas (departments, systems): list rows are [id, label, area]. */
+  function byArea(list, attr, pfx, cur) {
+    return C.areas.map(function (ar) {
+      var xs = list.filter(function (x) { return x[2] === ar[0]; }); if (!xs.length) return '';
+      return '<div class="grp"><p class="grph">' + esc(ar[1]) + '</p><div class="chips">' + xs.map(function (x) {
+        var on = cur.indexOf(x[0]) >= 0;
+        return '<label class="chip' + (on ? ' on' : '') + '" for="' + pfx + x[0] + '"><input type="checkbox" id="' + pfx + x[0] + '" ' + attr + '="' + x[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(x[1]) + '</span></label>';
+      }).join('') + '</div></div>';
+    }).join('');
+  }
   function step2() {
     var a = st.a, rank = S.rankOf(C, a);
     return '<section class="panel">' + progress(2) + '<h2>What matters to you</h2>' +
       field('service', 9, 'What service do your guests expect?', radios('service', C.service, a.service, 'service', { cards: true })) +
       field('ranking', 10, 'Rank these areas from biggest headache to smallest', '<ol class="rank">' + rank.map(function (r, i) {
-        return '<li><span class="rk">' + (i + 1) + '</span><span class="rn">' + esc(L(C.areas, r)) + '</span><span class="rb"><button type="button" class="mini" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' up">↑</button><button type="button" class="mini" data-down="' + i + '"' + (i < rank.length - 1 ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' down">↓</button></span></li>';
+        return '<li><span class="rk">' + (i + 1) + '</span><span class="rn">' + esc(L(C.areas, r)) + '<span class="cs">' + esc(areaLine(r)) + '</span></span><span class="rb"><button type="button" class="mini" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' up">↑</button><button type="button" class="mini" data-down="' + i + '"' + (i < rank.length - 1 ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' down">↓</button></span></li>';
       }).join('') + '</ol>' + (a.rankSet ? '<p class="okline">Order saved. Move an area to change it.</p>' : '<button type="button" class="btn ghost small" data-act="rankok">This order is right</button>'), 'Use the arrows. Your biggest headache counts most in your target.') +
-      field('departments', 11, 'Which departments feel it most?', '<div class="chips">' + C.departments.map(function (d) {
-        var on = a.depts.indexOf(d[0]) >= 0;
-        return '<label class="chip' + (on ? ' on' : '') + '" for="d-' + d[0] + '"><input type="checkbox" id="d-' + d[0] + '" data-dept="' + d[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(d[1]) + '</span></label>';
-      }).join('') + '</div>', 'Tick any. Optional.') +
+      field('departments', 11, 'Which departments feel it most?', byArea(C.departments, 'data-dept', 'd-', a.depts), 'Tick any. Optional. The same departments as the use-case catalogue.') +
       navBtns(2) + '</section>';
   }
+  function areaLine(id) { for (var i = 0; i < C.areas.length; i++) if (C.areas[i][0] === id) return C.areas[i][2] || ''; return ''; }
   function step3() {
     var a = st.a;
     return '<section class="panel">' + progress(3) + '<h2>Your systems today</h2>' +
-      field('PMS', 12, 'Which property management system (PMS)?', '<select id="f-pms" data-k="pms"><option value="">Choose your PMS</option>' + C.pms.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === a.pms ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>', 'Pick the version you use: on-premise (installed at the hotel) or cloud.', 'pms') +
-      field('systems', 13, 'Which other systems do you use?', '<div class="chips">' + C.systems.map(function (s) {
-        var on = a.systems.indexOf(s[0]) >= 0;
-        return '<label class="chip' + (on ? ' on' : '') + '" for="s-' + s[0] + '"><input type="checkbox" id="s-' + s[0] + '" data-sys="' + s[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(s[1]) + '</span></label>';
-      }).join('') + '</div>', 'Tick all you have.', 'systems') +
+      field('PMS', 12, 'Which property management system (PMS)?', '<select id="f-pms" data-k="pms"><option value="">Choose your PMS</option>' + C.pms.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === a.pms ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>' +
+        (a.pms === 'other' ? '<label class="lbl sub' + (miss('the name of your PMS') ? ' warnline' : '') + '" for="f-pmsother">Which PMS is it?</label><input id="f-pmsother" data-k="pmsOther" maxlength="' + C.pmsOtherMax + '" value="' + esc(a.pmsOther) + '" placeholder="Name of your PMS">' : ''),
+        'Pick the version you use: on-premise (installed at the hotel) or cloud.', 'pms') +
+      field('systems', 13, 'Which other systems do you use?', byArea(C.systems, 'data-sys', 's-', a.systems), 'Tick all you have, grouped like the use-case catalogue.', 'systems') +
       field('how connected', 14, 'How connected are they?', radios('connected', C.connected, a.connected, 'connected', { cards: true }), '', 'connected') +
       navBtns(3) + '</section>';
   }
@@ -222,7 +237,7 @@
       '<div class="offb"><button type="button" class="btn ghost small" data-keep="' + id + '">Keep it</button><button type="button" class="btn ghost small" data-drop="' + id + '">Remove it</button><button type="button" class="btn ghost small" data-go="s5">Change my strategy</button></div></div>';
   }
   function readiness() {
-    var recs = recIds(), a = st.a, hotel = [a.name, C.countries[a.country], S.label(C.structures, a.structure), S.label(C.pms, a.pms)].filter(Boolean).join(' · ');
+    var recs = recIds(), a = st.a, hotel = [a.name, C.countries[a.country], S.label(C.structures, a.structure), S.pmsName(C, a)].filter(Boolean).join(' · ');
     var started = st.r.uses.length || Object.keys(st.r.A).length;
     return '<section class="panel p2"><p class="kicker">Section 2</p><h1>AI readiness</h1>' +
       '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for the hotel and for each idea, an action plan and questions to ask vendors.</p>' +
@@ -272,7 +287,7 @@
       '</details>';
   }
   function r3() {
-    var r = st.r, a = st.a, sys = [S.label(C.pms, a.pms)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
+    var r = st.r, a = st.a, sys = [S.pmsName(C, a)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
     return '<section class="panel p2">' + rProg(2) + '<h2>Must-haves for your hotel</h2>' +
       '<p class="hint">These apply to every AI idea, so they are asked once. Where a question says “the tool”, think of the ideas you chose.</p>' +
       RC.MUSTS.map(function (m, i) {
@@ -454,6 +469,7 @@
     if (t.hasAttribute('data-k')) {
       var k = t.getAttribute('data-k');
       a[k] = t.value;
+      if (k === 'roomCount') a.rooms = S.roomBucket(C, a.roomCount);
       if (k === 'structure' && a.role && !S.roleOptions(C, a.structure).some(function (r) { return r[0] === a.role; })) a.role = '';
       if (k === 'role' && a.role !== 'other') a.roleOther = '';
     } else if (t.hasAttribute('data-dept')) toggle(a.depts, t.getAttribute('data-dept'), t.checked);
@@ -474,7 +490,9 @@
   view.addEventListener('input', function (e) {
     var t = e.target;
     if (t.getAttribute('data-own') === 'name') { st.r.own = HR.ownOf(st.r); st.r.own.name = t.value.slice(0, 80); dropOwnIfNotReady(); save(); return; } if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
-    st.a[t.getAttribute('data-k')] = t.value.slice(0, +t.getAttribute('maxlength') || 80); save();
+    st.a[t.getAttribute('data-k')] = t.value.slice(0, +t.getAttribute('maxlength') || 80);
+    if (t.getAttribute('data-k') === 'roomCount') { st.a.rooms = S.roomBucket(C, st.a.roomCount); var rb = document.getElementById('rooms-b'); if (rb) rb.textContent = roomsLine(st.a); }
+    save();
   });
   function toggle(list, v, on) { var i = list.indexOf(v); if (on && i < 0) list.push(v); if (!on && i >= 0) list.splice(i, 1); }
 

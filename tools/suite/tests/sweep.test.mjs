@@ -14,10 +14,11 @@ const better = { n: 'pl', pl: 'y', k: 'pl' };
 
 function hotel() {
   const st = pick(ids(C.structures));
-  const a = Object.assign(S.blank(), { name: 'H', rooms: pick(ids(C.rooms)), cls: pick(ids(C.classes)), location: pick(ids(C.locations)), country: pick(Object.keys(C.countries)),
+  const a = Object.assign(S.blank(), { name: 'H', roomCount: String(1 + Math.floor(rnd() * 600)), rooms: '', cls: pick(ids(C.classes)), location: pick(ids(C.locations)), country: pick(Object.keys(C.countries)),
     fnb: pick(['yes', 'no']), spa: pick(['yes', 'no']), structure: st, role: pick(C.rolesByStructure[st]), service: pick(ids(C.service)), rank: shuffle(ids(C.areas)), rankSet: true,
     depts: shuffle(ids(C.departments)).slice(0, Math.floor(rnd() * 4)), pms: pick(ids(C.pms)), systems: shuffle(ids(C.systems)).slice(0, 3), connected: pick(ids(C.connected)), conn: Math.floor(rnd() * 4) });
   if (a.role === 'other') a.roleOther = 'IT';
+  a.rooms = S.roomBucket(C, a.roomCount); if (a.pms === 'other') a.pmsOther = 'Some PMS';
   a.otherArea = pick(ids(C.areas));
   shuffle(ids(C.aiTools)).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); });
   ids(C.areas).forEach(x => { a.ambition[x] = Math.floor(rnd() * 4); });

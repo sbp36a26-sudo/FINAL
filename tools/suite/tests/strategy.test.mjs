@@ -5,19 +5,20 @@ import './load.mjs';
 const C = globalThis.HG_CFG, S = globalThis.HGStrategy;
 
 /* The brief's worked example (section 5.3): 80-room upscale city hotel, owner-operated, Mews, "Some" connected; ChatGPT and review
-   replies work well, guest chatbot "Not really". Pain ranking guest (stop 3), revenue (4), ops (2), admin (3), marketing (1). */
+   replies work well, guest chatbot "Not really". v0.5.0: the catalogue's four areas (revenue and marketing are one area, Commercial);
+   pain ranking Guest-facing, Commercial, Operational, Administrative. */
 function example() {
   const a = S.blank();
-  Object.assign(a, { name: 'Test', rooms: '50-100', cls: 'upscale', location: 'city', country: 'DE', fnb: 'yes', spa: 'no', structure: 'owner-operated', role: 'gm',
-    service: 'standard', rank: ['guest', 'revenue', 'ops', 'admin', 'marketing'], rankSet: true, pms: 'mews', connected: 'some',
-    tools: { chatgpt: 'works', reviews: 'works', chatbot: 'not' }, ambition: { guest: 2, revenue: 3, ops: 1, admin: 2, marketing: 0 }, conn: 2 });
+  Object.assign(a, { name: 'Test', roomCount: '80', rooms: '50-100', cls: 'upscale', location: 'city', country: 'DE', fnb: 'yes', spa: 'no', structure: 'owner-operated', role: 'gm',
+    service: 'standard', rank: ['guest', 'commercial', 'ops', 'admin'], rankSet: true, pms: 'mews', connected: 'some',
+    tools: { chatgpt: 'works', reviews: 'works', chatbot: 'not' }, ambition: { guest: 2, commercial: 3, ops: 1, admin: 2 }, conn: 2 });
   return a;
 }
 
-test('worked example: target 65 / 67 Orchestrate, today 7 / 60 Integrate (v0.4.0: today by area)', () => {
+test('worked example: target 70 / 67 Orchestrate, today 8 / 60 Integrate (v0.5.0: four catalogue areas)', () => {
   const r = S.score(C, example());
-  assert.deepEqual(r.target, { agency: 65, conn: 67, q: 'orchestrate' });
-  assert.deepEqual(r.today, { agency: 7, conn: 60, q: 'integrate' }); // review replies 33 in marketing, the other four areas 0
+  assert.deepEqual(r.target, { agency: 70, conn: 67, q: 'orchestrate' }); // (4x67 + 3x100 + 2x33 + 1x67) / 10
+  assert.deepEqual(r.today, { agency: 8, conn: 60, q: 'integrate' }); // review replies 33 in Guest-facing, the other three areas 0: 33 / 4
 
 });
 
@@ -32,13 +33,13 @@ test('today connectivity capped at 100; no PMS bonus for on-premise', () => {
 });
 
 test('today by area (v0.4.0): AI in one area keeps the hotel low; a working tool never lowers the score', () => {
-  const a = example(); a.tools = { pricing: 'works' }; assert.equal(S.score(C, a).today.agency, 13);
-  a.tools.chatgpt = 'works'; assert.equal(S.score(C, a).today.agency, 13);           // ChatGPT (0) no longer halves it
-  a.tools.upselling = 'works'; assert.equal(S.score(C, a).today.agency, 13);         // same area: the best tool counts
-  a.tools.chatbot = 'works'; assert.equal(S.score(C, a).today.agency, 27);           // a second area raises it
+  const a = example(); a.tools = { pricing: 'works' }; assert.equal(S.score(C, a).today.agency, 17);
+  a.tools.chatgpt = 'works'; assert.equal(S.score(C, a).today.agency, 17);           // ChatGPT (0) no longer halves it
+  a.tools.upselling = 'works'; assert.equal(S.score(C, a).today.agency, 17);         // same area: the best tool counts
+  a.tools.chatbot = 'works'; assert.equal(S.score(C, a).today.agency, 34);           // a second area raises it
   a.tools.other = 'works'; assert.ok(S.missing(C, a, 4).length === 1);               // "Other" needs its area
-  a.otherArea = 'ops'; assert.equal(S.missing(C, a, 4).length, 0); assert.equal(S.score(C, a).today.agency, 33);
-  assert.match(S.placement(C, a, S.score(C, a))[3].t, /guest communication 67, revenue 67, operations 33, admin 0, marketing 0/);
+  a.otherArea = 'ops'; assert.equal(S.missing(C, a, 4).length, 0); assert.equal(S.score(C, a).today.agency, 42);
+  assert.match(S.placement(C, a, S.score(C, a))[3].t, /average of your four areas.*commercial 67, guest-facing 67, operational 33, administrative 0/);
 });
 
 test('no working AI tool = today agency 0; "Not really" ignored', () => {
@@ -47,20 +48,20 @@ test('no working AI tool = today agency 0; "Not really" ignored', () => {
 
 test('recommendations: 2 + 2 + 1 from the target quadrant in pain order', () => {
   const a = example(), r = S.recommend(C, a, 'orchestrate');
-  assert.deepEqual(r.map(x => x.id), ['fo-4', 'res-2', 'rm-5', 'res-3', 'hk-4']);
+  assert.deepEqual(r.map(x => x.id), ['fo-4', 'fo-2', 'rm-5', 'res-4', 'hk-4']);
 });
 
 test('no restaurant drops kitchen use cases and passes the pick on', () => {
-  const a = example(); a.fnb = 'no'; a.rank = ['ops', 'guest', 'revenue', 'admin', 'marketing'];
+  const a = example(); a.fnb = 'no'; a.rank = ['ops', 'guest', 'commercial', 'admin'];
   const r = S.recommend(C, a, 'integrate').map(x => x.id);
-  assert.ok(!r.includes('kc-4')); assert.equal(r.length, 5); assert.deepEqual(r, ['hr-1', 'gx-4', 'gx-5', 'rm-1', 'res-5']);
+  assert.ok(!r.includes('kc-4')); assert.equal(r.length, 5); assert.deepEqual(r, ['pr-2', 'gx-4', 'gx-5', 'rm-1', 'sm-3']);
 });
 
 test('a ticked department moves its use case first within an area (3rd area picks 1)', () => {
-  const a = example(); a.depts = ['hk'];
-  assert.equal(S.recommend(C, a, 'orchestrate')[4].id, 'hk-4');
-  a.depts = ['res']; a.rank = ['guest', 'ops', 'revenue', 'admin', 'marketing'];
-  assert.equal(S.recommend(C, a, 'orchestrate')[4].id, 'res-3');
+  const a = example(); a.depts = ['me'];
+  assert.equal(S.recommend(C, a, 'orchestrate')[4].id, 'me-1');
+  a.depts = ['res']; a.rank = ['guest', 'ops', 'commercial', 'admin'];
+  assert.equal(S.recommend(C, a, 'orchestrate')[4].id, 'res-4');
 });
 
 test('high-touch marks guest bots with the loop note', () => {
@@ -88,7 +89,7 @@ test('missing(): complete example has nothing missing; a head-office role is ref
 
 test('reason names the target', () => {
   const a = example(), r = S.score(C, a);
-  assert.match(S.reason(C, a, r), /Your systems already talk to each other\. You want AI to act on its own in guest communication and revenue\. So your target is Orchestrate\./);
+  assert.match(S.reason(C, a, r), /Your systems already talk to each other\. You want AI to act on its own in guest-facing and commercial\. So your target is Orchestrate\./);
   assert.doesNotMatch(S.reason(C, a, r), / and [a-z ]+ and your tools/); // no run-on lists (scenario sweep, 8 Dec 2026)
 });
 
@@ -107,4 +108,35 @@ test('profile: adopt fills only empty answers; toProfile keeps other tools\' fie
   const e = example(), sc = S.score(C, e), p = S.toProfile(C, { size: 'x', type: 'group', reps: 3 }, e, sc, S.recommend(C, e, sc.target.q), '2026-12-08T00:00:00Z');
   assert.equal(p.size, 'x'); assert.equal(p.reps, 3); assert.equal(p.type, 'group'); assert.equal(p.model, 'owned');
   assert.equal(p.strategy.target.quadrant, 'orchestrate'); assert.equal(p.from, 'strategy'); assert.equal(p.strategy.recommended.length, 5);
+});
+
+test('v0.5.0 rooms: the exact number goes into its group (upper limits inclusive)', () => {
+  const b = n => S.roomBucket(C, n);
+  assert.equal(b('1'), '0-50'); assert.equal(b('50'), '0-50'); assert.equal(b('51'), '50-100'); assert.equal(b(100), '50-100');
+  assert.equal(b('101'), '100-200'); assert.equal(b('300'), '200-300'); assert.equal(b('301'), '300-plus'); assert.equal(b('5000'), '300-plus');
+  ['', '0', '-3', '12.5', 'abc', '5001', ' '].forEach(v => assert.equal(b(v), '', JSON.stringify(v)));
+  const a = example(); a.rooms = ''; a.roomCount = ''; assert.ok(S.missing(C, a, 1).includes('number of rooms'));
+});
+
+test('v0.5.0 PMS: "Other" needs its name; the name is shown and kept in the profile', () => {
+  const a = example(); a.pms = 'other'; assert.deepEqual(S.missing(C, a, 3), ['the name of your PMS']);
+  a.pmsOther = '  '; assert.deepEqual(S.missing(C, a, 3), ['the name of your PMS']);
+  a.pmsOther = 'Hotelkit PMS'; assert.deepEqual(S.missing(C, a, 3), []); assert.equal(S.pmsName(C, a), 'Hotelkit PMS');
+  const sc = S.score(C, a), p = S.toProfile(C, {}, a, sc, [], 'x'); assert.equal(p.pmsOther, 'Hotelkit PMS'); assert.equal(p.roomCount, 80);
+  const b = S.blank(); S.adopt(C, b, p); assert.equal(b.pmsOther, 'Hotelkit PMS'); assert.equal(b.roomCount, 80); assert.equal(b.rooms, '50-100');
+  a.pms = 'mews'; assert.equal(S.toProfile(C, p, a, sc, [], 'y').pmsOther, undefined);
+});
+
+test('v0.5.0 areas and departments are the catalogue\'s; old answers are turned round once', () => {
+  assert.deepEqual(C.areas.map(x => x[1]), ['Commercial', 'Guest-facing', 'Operational', 'Administrative']);
+  assert.equal(C.departments.length, 15);
+  C.departments.forEach(d => assert.ok(C.areas.some(a => a[0] === d[2]), d[0]));
+  Object.entries(C.mapping).forEach(([area, m]) => Object.values(m).flat().forEach(id => assert.equal(C.departments.find(d => d[0] === id.split('-')[0])[2], area, id)));
+  const a = S.blank(); Object.assign(a, { rank: ['revenue', 'guest', 'marketing', 'ops', 'admin'], rankSet: true, ambition: { guest: 1, revenue: 3, ops: 2, admin: 0, marketing: 1 },
+    depts: ['sales', 'mkt', 'fin', 'hk'], systems: ['pos', 'gone'], otherArea: 'marketing' });
+  S.migrate(C, a);
+  assert.deepEqual(a.rank, ['commercial', 'guest', 'ops', 'admin']); assert.equal(a.rankSet, true);
+  assert.deepEqual(a.ambition, { commercial: 3, guest: 1, ops: 2, admin: 0 });
+  assert.deepEqual(a.depts, ['sm', 'fa', 'hk']); assert.deepEqual(a.systems, ['pos']); assert.equal(a.otherArea, 'commercial');
+  const before = JSON.stringify(a); S.migrate(C, a); assert.equal(JSON.stringify(a), before); // idempotent
 });

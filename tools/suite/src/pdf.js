@@ -19,7 +19,7 @@
     f('bold', 8, 'green'); doc.text('HFTP · HOTEL AI GUIDE · 1 OF 3: AI STRATEGY', M, y); y += 5;
     para('Your AI strategy' + (a.name ? ': ' + a.name : ''), M, TW, 20, 'bold');
     y += 1;
-    var hotel = [L(C.rooms, a.rooms) + ' rooms', L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), L(C.pms, a.pms)].filter(Boolean).join(' · ');
+    var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) : L(C.rooms, a.rooms)) + ' rooms', L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
     para(hotel, M, TW, 9, 'normal', 'ink3');
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, TW, 9, 'normal', 'ink3');
     y += 4;
@@ -92,7 +92,7 @@
     var tq = st.done ? S.score(C, a).target.q : '';
     f('bold', 8, BLUE); doc.text('HFTP · HOTEL AI GUIDE · 2 OF 3: AI READINESS', M, y); y += 5;
     para('Your AI readiness' + (a.name ? ': ' + a.name : ''), 20, 'bold');
-    para([C.countries[a.country], S.label(C.structures, a.structure), S.label(C.pms, a.pms), tq ? 'AI target: ' + C.quadrants[tq].name : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
+    para([C.countries[a.country], S.label(C.structures, a.structure), S.pmsName(C, a), tq ? 'AI target: ' + C.quadrants[tq].name : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3);
     y += 4; f('bold', 8, COL.ink3); doc.text('YOUR HOTEL', M, y + 3); y += 5;
     para(RC.LEVELS[h.level].name, 17, 'bold', LV[h.level]); para(h.reason, 9.5);
