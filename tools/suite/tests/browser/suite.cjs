@@ -15,11 +15,9 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   // a profile written earlier by another tool: name, country and an old model value
   await pg.goto(base + '/suite/'); await pg.evaluate(() => localStorage.setItem('hftp-hotel-profile-v1', JSON.stringify({ name: 'Hotel Test', country: 'DE', model: 'owned', reps: 2 })));
   await pg.reload();
-  ok(await pg.isVisible('text=Set your AI strategy'), 'cover shows');
-  if (shots) await pg.screenshot({ path: shots + '/0-cover.png', fullPage: true });
-  await pg.click('text=Start');
-  // v0.7.0: "Is AI the answer?" opens the guide
-  ok(await pg.isVisible('h2:text-is("Is AI the answer?")'), 'Start opens "Is AI the answer?"');
+  // v0.7.1: "Is AI the answer?" is its own section, the introduction, and the guide opens on it
+  ok(await pg.isVisible('h1:text-is("Is AI the answer?")') && await pg.isVisible('#hdr .sec0.on'), 'the guide opens on the introduction section');
+  ok(await pg.locator('#hdr .sec').count() === 4 && !(await pg.isVisible('#hdr .sec1.on')), 'four sections; the strategy is not marked');
   await pg.click('[data-act=pnext]');
   ok((await pg.textContent('.warnline')).includes('your problem in a few words') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing name and questions are named');
   await pg.fill('#p-name', 'Guest emails take all day');
@@ -30,7 +28,12 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-p-' + q + '-y', { force: true });
   ok(await pg.isVisible('.verdict >> text=Worth exploring with AI.'), 'all good answers: worth exploring');
   if (shots) await pg.screenshot({ path: shots + '/ai-go.png', fullPage: true });
-  await pg.click('text=Continue to your AI strategy');
+  if (shots) await pg.screenshot({ path: shots + '/ai-go-375.png', fullPage: false });
+  await pg.click('text=Continue to 1: AI strategy');
+  ok(await pg.isVisible('text=Set your AI strategy') && await pg.isVisible('#hdr .sec1.on') && await pg.isVisible('#hdr .sec0.done'), 'continue leads to the strategy cover; the introduction is marked done');
+  ok(!(await pg.isVisible('text=five questions check')), 'the strategy cover does not hold the introduction');
+  if (shots) await pg.screenshot({ path: shots + '/0-cover.png', fullPage: true });
+  await pg.click('text=Start');
   ok(await pg.inputValue('#f-name') === 'Hotel Test', 'name prefilled from the profile');
   ok(await pg.inputValue('#f-country') === 'DE', 'country prefilled');
   ok(await pg.isChecked('#r-structure-owner-operated'), 'structure migrated from model "owned"');

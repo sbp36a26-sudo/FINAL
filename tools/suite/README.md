@@ -1,4 +1,6 @@
-# Hotel AI guide (`tools/suite/`), v0.7.0
+# Hotel AI guide (`tools/suite/`), v0.7.1
+
+v0.7.1 (10 Dec 2026, owner): **"Is AI the answer?" is its own section, the Introduction**, not part of the strategy. The header has four sections (Introduction, 1 AI strategy, 2 AI readiness, 3 Implementation; phones: two rows); the guide opens on the Introduction; "Continue to 1: AI strategy" leads to the strategy's own cover, which no longer mentions the five questions. Everything else as v0.7.0.
 
 v0.7.0 (10 Dec 2026, owner): **"Is AI the answer?" opens the guide**, before the strategy, so the GM asks whether AI is needed at all rather than using AI for its own sake. Start leads to it: the GM types one problem in a few words and answers the live tool's five questions (Yes / No / Don't know yet; "Planned" is not offered here), and sees the live tool's verdict. A verdict against AI (question 1 Yes = fixed rules can do it, or a No on questions 2 to 5) advises and offers "Check another problem"; "Continue to the strategy anyway" stays open, because the strategy covers the whole hotel. The strategy result and its PDF name the problem and its verdict. The five questions are no longer asked in the readiness check: an own idea joins by its name alone (scored on the must-haves, best verdict "Almost ready"); the problem checked at the start is offered there once, with its five answers, unless question 1 ruled AI out. Older checks keep their own-idea answers. State: `p = { name, Q }` in `hftp-hotel-guide-v1`.
 

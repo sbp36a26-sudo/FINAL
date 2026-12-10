@@ -47,7 +47,10 @@ p{margin:0} ul,ol{margin:0}
 .opt{font-weight:400;color:var(--ink3)}
 /* header: the three sections */
 .hdr{display:flex;flex-direction:column;gap:8px}
-.sections ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sections ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.sec0.on button{border-color:var(--ink2);background:var(--line2);color:var(--ink)} .sec0.on .n,.sec0.done .n{background:var(--ink2);color:#fff}
+.nav.end{justify-content:flex-end}
+@media (max-width:620px){ .sections ol{grid-template-columns:repeat(2,1fr)} }
 .sec button{width:100%;text-align:left;font:inherit;font-size:.875rem;font-weight:600;padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink2);cursor:pointer;display:flex;gap:8px;align-items:center;min-height:44px}
 .sec .n{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;font-size:.75rem;background:var(--line2);color:var(--ink2);flex:none}
 .sec1.on button{border-color:var(--s1);background:var(--s1-s);color:var(--ink)} .sec1.on .n,.sec1.done .n{background:var(--s1);color:#fff}

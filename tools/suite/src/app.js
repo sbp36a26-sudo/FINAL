@@ -19,8 +19,9 @@
   function ucName(id) { return id === 'own' ? (st && st.r && HR.ownOf(st.r).name.trim() || 'Your own idea') : NAMES[id] || id; }
 
   // ---------- storage ----------
-  function fresh() { return { v: 1, a: S.blank(), screen: 'cover', pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP() }; }
-  /* v0.7.0 (owner, 10 Dec 2026): "Is AI the answer?" opens the guide: one problem of the GM's own, the live tool's five questions
+  function fresh() { return { v: 1, a: S.blank(), screen: 'ai', pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP() }; }
+  /* v0.7.1 (owner, 10 Dec 2026): "Is AI the answer?" is its own section, the guide's introduction, before the three parts.
+     v0.7.0 (owner, 10 Dec 2026): "Is AI the answer?" opens the guide: one problem of the GM's own, the live tool's five questions
      and its verdict, before the strategy. A verdict against AI advises; the GM may still go on to the strategy. */
   function blankP() { return { name: '', Q: {} }; }
   function pOf(s) { var p = s && s.p && typeof s.p === 'object' ? s.p : {}; return { name: typeof p.name === 'string' ? p.name : '', Q: p.Q && typeof p.Q === 'object' ? p.Q : {} }; }
@@ -54,11 +55,11 @@
 
   // ---------- header: the three sections ----------
   function renderHdr() {
-    var sec = st.screen === 'readiness' || /^r(\d|res)$/.test(st.screen) ? 2 : st.screen === 'impl' ? 3 : 1;
-    var items = [[1, 'AI strategy', 'strategy'], [2, 'AI readiness', 'readiness'], [3, 'Implementation', 'impl']];
+    var sec = st.screen === 'ai' ? 0 : st.screen === 'readiness' || /^r(\d|res)$/.test(st.screen) ? 2 : st.screen === 'impl' ? 3 : 1;
+    var items = [[0, 'Introduction', 'intro'], [1, 'AI strategy', 'strategy'], [2, 'AI readiness', 'readiness'], [3, 'Implementation', 'impl']];
     hdr.innerHTML = '<p class="kicker">HFTP · Hotel AI guide</p>' +
       '<nav class="sections" aria-label="Sections"><ol>' + items.map(function (it) {
-        return '<li class="sec sec' + it[0] + (it[0] === sec ? ' on' : '') + (it[0] === 1 && st.done ? ' done' : '') + '"><button type="button" data-go="' + it[2] + '"' + (it[0] === sec ? ' aria-current="step"' : '') + '><span class="n">' + it[0] + '</span> ' + it[1] + '</button></li>';
+        return '<li class="sec sec' + it[0] + (it[0] === sec ? ' on' : '') + (it[0] === 1 && st.done || it[0] === 0 && pDone() ? ' done' : '') + '"><button type="button" data-go="' + it[2] + '"' + (it[0] === sec ? ' aria-current="step"' : '') + '><span class="n"' + (it[0] ? '' : ' aria-hidden="true"') + '>' + (it[0] || 'i') + '</span> ' + it[1] + '</button></li>';
       }).join('') + '</ol></nav>';
   }
 
@@ -88,12 +89,12 @@
 
   // ---------- screens ----------
   function cover() {
-    var started = st.a.rooms || st.a.service || st.a.pms || st.p.name || Object.keys(st.p.Q).length;
+    var started = st.a.rooms || st.a.service || st.a.pms;
     return '<section class="panel cover"><h1>Set your AI strategy</h1>' +
-      '<p class="lead">First, five questions check whether AI is the answer to a problem you have at all: AI is not always the best tool. Then five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
-      '<ul class="facts"><li>About 9 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
+      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
+      '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
-        : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go0">Start</button>') +
+        : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
       '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p></section>';
   }
@@ -105,11 +106,12 @@
         (vt.carried.length ? '<ul>' + vt.carried.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
         (vt.find.length ? '<p class="small">To find out:</p><ul>' + vt.find.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
         (vt.q1Unsure ? '<p class="small">' + esc(vt.q1Unsure) + '</p>' : '') + '</div>';
-    var nav = !done ? '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="pnext">See the answer</button></div>'
-      : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pnew">Check another problem</button><button type="button" class="btn" data-act="pgo">Continue to your AI strategy</button></div>'
-      : '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="pnew">Check another problem</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
-    return '<section class="panel aiq"><p class="kicker">Before you start</p><h2>Is AI the answer?</h2>' +
-      '<p class="lead">Many hotel problems are solved better by a simple rule, a report or a change in the process than by AI. Think of one problem you would like AI to solve, then answer five questions about it.</p>' +
+    var nav = !done ? '<div class="nav end"><button type="button" class="btn" data-act="pnext">See the answer</button></div>'
+      : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pnew">Check another problem</button><button type="button" class="btn" data-act="pgo">Continue to 1: AI strategy</button></div>'
+      : '<div class="nav end"><button type="button" class="btn" data-act="pnew">Check another problem</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
+    return '<section class="panel aiq"><p class="kicker">Introduction</p><h1>Is AI the answer?</h1>' +
+      '<p class="lead">Many hotel problems are solved better by a simple rule, a report or a change in the process than by AI. Before you plan any AI, think of one problem you would like it to solve and answer five questions about it.</p>' +
+      '<p class="small">Then the guide has three parts: 1 your AI strategy, 2 your readiness, 3 implementation. About 2 minutes for this page.</p>' +
       '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '"><label class="lbl" for="p-name">Your problem in a few words</label><input type="text" id="p-name" data-p="name" maxlength="80" placeholder="For example: we answer the same guest emails all day" value="' + esc(p.name) + '"></div>' +
       RC.QUESTIONS.map(function (q, i) {
         var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
@@ -434,7 +436,7 @@
   view.addEventListener('click', function (e) {
     var t = e.target.closest('button, a'); if (!t) return;
     var act = t.getAttribute('data-act'), g = t.getAttribute('data-go');
-    if (g) { e.preventDefault(); return go(g === 'strategy' ? (st.done ? 'results' : 'cover') : g); }
+    if (g) { e.preventDefault(); return go(g === 'intro' ? 'ai' : g === 'strategy' ? (st.done ? 'results' : 'cover') : g); }
     if (t.hasAttribute('data-up') || t.hasAttribute('data-down')) {
       var r = S.rankOf(C, st.a).slice(), i = +(t.getAttribute('data-up') || t.getAttribute('data-down')), j = t.hasAttribute('data-up') ? i - 1 : i + 1;
       var x = r[i]; r[i] = r[j]; r[j] = x; st.a.rank = r; st.a.rankSet = true; save(); render();
@@ -444,13 +446,13 @@
     if (rClick(t)) return;
     if (act === 'go0') return go('ai');
     if (act === 'go1') { adoptOnce(); return go('s1'); }
-    if (act === 'resume') { adoptOnce(); return go(pDone() ? firstOpen() : 'ai'); }
+    if (act === 'resume') { adoptOnce(); return go(firstOpen()); }
     if (act === 'pnext') { if (!pDone()) { st.showMissing = 20; render(); var pm = view.querySelector('.missing, .warnline'); if (pm) { pm.scrollIntoView({ block: 'center' }); var pi = pm.querySelector('input'); if (pi) pi.focus({ preventScroll: true }); } } return; }
     if (act === 'pnew') { st.p = blankP(); st.showMissing = 0; save(); render(true); var pn = document.getElementById('p-name'); if (pn) pn.focus(); return; }
-    if (act === 'pgo') { adoptOnce(); return go(st.done ? 'results' : 's1'); }
+    if (act === 'pgo') return go(st.done ? 'results' : 'cover');
     if (act === 'results') return go('results');
     if (act === 'rankok') { st.a.rank = S.rankOf(C, st.a); st.a.rankSet = true; save(); return render(); }
-    if (act === 'back') { var n = stepNo(); return go(n > 1 ? 's' + (n - 1) : n === 1 ? 'ai' : 'cover'); }
+    if (act === 'back') { var n = stepNo(); return go(n > 1 ? 's' + (n - 1) : 'cover'); }
     if (act === 'next') {
       var k = stepNo(), m = S.missing(C, st.a, k);
       if (m.length) { st.showMissing = k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, select, button'); if (inp) inp.focus({ preventScroll: true }); } return; }
@@ -465,7 +467,7 @@
   });
   hdr.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (!t) return;
-    var g = t.getAttribute('data-go'); go(g === 'strategy' ? (st.done ? 'results' : stepNo() || st.screen === 'ai' ? st.screen : 'cover') : g === 'readiness' ? (st.r.screen || 'readiness') : g);
+    var g = t.getAttribute('data-go'); go(g === 'intro' ? 'ai' : g === 'strategy' ? (st.done ? 'results' : stepNo() ? st.screen : 'cover') : g === 'readiness' ? (st.r.screen || 'readiness') : g);
   });
   function rStep() { var m = /^r(\d)$/.exec(st.screen); return m ? +m[1] : 0; }
   function rClick(t) {
