@@ -52,22 +52,27 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     if (ownMode !== 'none') {
       own = { name: pick(OWN), Q: {} };
       M.qids.forEach(q => { own.Q[q] = q === 'q1' ? (ownMode === 'stopped' ? 'y' : pick(['n', 'n', 'u'])) : pick(['y', 'pl', 'n', 'u']); });
-      if (ownMode === 'draft') delete own.Q.q5;
+      if (ownMode === 'draft') own.name = ''; // v0.7.0: an own idea needs only a name, so a draft is one without a name
+      if (ownMode === 'added' && chance(0.5)) { own.Q = {}; } // v0.7.0: added by name only
+      else if (ownMode === 'added' && chance(0.5)) own.from = 'start';
       if (ownMode === 'added' || ownMode === 'stopped') uses.push('own'); // a stopped one must be filtered out on load
     }
     const width = pick([360, 375, 414, 768, 1024, 1280, 1440]);
-    return { i, a, r: { uses, seeded: true, own, A, T, cur: uses[0], kept: chance(0.3) ? Object.fromEntries(uses.map(u => [u, true])) : {}, done: true }, ownMode, mood, width, prior: chance(0.3) };
+    // v0.7.0: the problem checked at the start ("Is AI the answer?"): none, partly, or all five answered
+    const p = { name: chance(0.8) ? pick(OWN) : '', Q: {} }; const pm = pick(['none', 'part', 'full', 'full']);
+    if (pm !== 'none') M.qids.forEach(q => { if (pm === 'full' || chance(0.5)) p.Q[q] = pick(['y', 'n', 'u']); });
+    return { i, a, r: { uses, seeded: true, own, A, T, cur: uses[0], kept: chance(0.3) ? Object.fromEntries(uses.map(u => [u, true])) : {}, done: true }, ownMode, mood, width, prior: chance(0.3), p };
   }
 
   const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\{list\}|\{\w+\}/, /\b1 ideas\b/, /\b1 questions\b/, /\b1 actions\b/, /\b0 of 0\b/, /Score: %/, /\s\.(\s|$)/, /,,|\.\./];
-  const SCREENS = ['results', 'readiness', 'r1', 'r3', 'r4', 'rres', 'impl'];
+  const SCREENS = ['ai', 'results', 'readiness', 'r1', 'r3', 'r4', 'rres', 'impl'];
 
   for (let i = 1; i <= N; i++) {
     const sc = scenario(i);
     await pg.setViewportSize({ width: sc.width, height: 900 });
     for (const screen of SCREENS) {
       errs.length = 0;
-      const state = { v: 1, a: sc.a, screen, pre: [], done: true, showMissing: 0, r: Object.assign({ screen }, sc.r) };
+      const state = { v: 1, a: sc.a, screen, pre: [], done: true, showMissing: 0, r: Object.assign({ screen }, sc.r), p: sc.p };
       const prof = sc.prior ? { name: 'Old', type: pick(['independent', 'managed', 'group']), model: pick(['owned', 'managed', 'franchised', '']), reps: 2 } : null;
       await pg.evaluate(([s, p]) => { localStorage.clear(); localStorage.setItem('hftp-hotel-guide-v1', JSON.stringify(s)); if (p) localStorage.setItem('hftp-hotel-profile-v1', JSON.stringify(p)); }, [state, prof]);
       await pg.reload();
@@ -109,7 +114,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
       }
       if (screen === 'r1' && got.ideaRows < got.uses.length) flag(sc, where, 'fewer idea rows than chosen ideas', got.ideaRows + ' < ' + got.uses.length);
       if (screen === 'r4' && got.tabs !== got.uses.length) flag(sc, where, 'tabs differ from ideas', got.tabs + ' vs ' + got.uses.length);
-      if (screen === 'rres' && (sc.ownMode === 'stopped' || sc.ownMode === 'draft') && got.ovw.some(r => (r[0] || '').indexOf(sc.r.own.name.slice(0, 20)) === 0)) flag(sc, where, 'stopped or unfinished own idea shown in the result', sc.r.own.name);
+      if (screen === 'rres' && (sc.ownMode === 'stopped' || sc.ownMode === 'draft') && sc.r.own.name && got.ovw.some(r => (r[0] || '').indexOf(sc.r.own.name.slice(0, 20)) === 0)) flag(sc, where, 'stopped or unfinished own idea shown in the result', sc.r.own.name);
       if (screen === 'rres' && got.rd) {
         if (got.headline.trim() !== got.rd.hotel) flag(sc, where, 'hotel verdict shown differs', got.headline + ' vs ' + got.rd.hotel);
         if (got.ovw.length !== got.rd.rows.length) flag(sc, where, 'overview rows differ', got.ovw.length + ' vs ' + got.rd.rows.length);

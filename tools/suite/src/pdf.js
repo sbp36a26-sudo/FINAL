@@ -3,7 +3,7 @@
   var COL = { ink: [23, 38, 43], ink2: [71, 76, 85], ink3: [99, 103, 111], line: [222, 220, 212], green: [46, 125, 91], greenS: [226, 240, 232], amber: [154, 91, 16], amberS: [250, 239, 213], cell: [245, 244, 239] };
   function safe(t) { return String(t == null ? '' : t).replace(/[→←↑↓]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...'); }
 
-  function build(C, S, a, sc, recs, names, jspdf, font) {
+  function build(C, S, a, sc, recs, names, jspdf, font, pc) {
     var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 18, TW = W - 2 * M, y = 18, FACE = 'helvetica';
     if (font && font.regular && font.bold) {
       doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
@@ -22,6 +22,7 @@
     var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) + ' rooms' : ''), L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
     para(hotel, M, TW, 9, 'normal', 'ink3');
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, TW, 9, 'normal', 'ink3');
+    if (pc) { y += 1.5; para('Is AI the answer? Your problem "' + pc.name + '": ' + pc.verdict, M, TW, 9, 'bold', 'ink2'); }
     y += 4;
 
     // matrix (left) and target box (right)
@@ -66,9 +67,9 @@
     return doc;
   }
 
-  function strategy(C, S, a, sc, recs, names) {
+  function strategy(C, S, a, sc, recs, names, pc) {
     var fe = document.getElementById('hg-font'), font = null; try { font = fe ? JSON.parse(fe.textContent) : null; } catch (e) { font = null; }
-    var doc = build(C, S, a, sc, recs, names, window.jspdf, font);
+    var doc = build(C, S, a, sc, recs, names, window.jspdf, font, pc);
     var slug = (a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
     doc.save(slug + '_ai-strategy.pdf');
   }
@@ -115,8 +116,8 @@
       if (ev.kind === 'mustNo' || ev.kind === 'fewMust') { para('Held back by the must-haves for the whole hotel (page 1).', 9.5, 'bold'); if (HR.ownLine(ev)) para(HR.ownLine(ev), 9.5); }
       else { if (ev.box) para(ev.box, 9.5, 'bold'); para(ev.reasonShown || ev.reason, 9.5); }
       if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.amber); }
-      if (ev.own) {
-        head('Is it an AI problem? Your answers', 11); var OQ = HR.ownOf(r).Q;
+      if (ev.own && Object.keys(HR.ownOf(r).Q).length) {
+        head('Is AI the answer? Your answers', 11); var OQ = HR.ownOf(r).Q;
         RC.QUESTIONS.forEach(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (z) { return z[0] === OQ[q.id]; })[0]; para(q.q, 9, 'normal', COL.ink2); para(w ? w[1] : 'Not answered', 9.5, 'bold'); y += 1; });
       }
       head('What to do for this idea', 11);

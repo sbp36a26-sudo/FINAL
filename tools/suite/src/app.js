@@ -19,14 +19,26 @@
   function ucName(id) { return id === 'own' ? (st && st.r && HR.ownOf(st.r).name.trim() || 'Your own idea') : NAMES[id] || id; }
 
   // ---------- storage ----------
-  function fresh() { return { v: 1, a: S.blank(), screen: 'cover', pre: [], done: false, showMissing: 0, r: HR.blank() }; }
+  function fresh() { return { v: 1, a: S.blank(), screen: 'cover', pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP() }; }
+  /* v0.7.0 (owner, 10 Dec 2026): "Is AI the answer?" opens the guide: one problem of the GM's own, the live tool's five questions
+     and its verdict, before the strategy. A verdict against AI advises; the GM may still go on to the strategy. */
+  function blankP() { return { name: '', Q: {} }; }
+  function pOf(s) { var p = s && s.p && typeof s.p === 'object' ? s.p : {}; return { name: typeof p.name === 'string' ? p.name : '', Q: p.Q && typeof p.Q === 'object' ? p.Q : {} }; }
+  function pVerdict() { return RL.verdict(st.p.Q); }
+  function pMissing() {
+    var p = st.p, v = pVerdict(), m = [];
+    if (!p.name.trim()) m.push('your problem in a few words');
+    if (!v.stop) RC.QUESTIONS.forEach(function (q, i) { if (!RL.Q_OK[p.Q[q.id]]) m.push('question ' + (i + 1)); });
+    return m;
+  }
+  function pDone() { return !pMissing().length; }
   function load() {
     var s = null;
     try { s = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { storageOk = false; }
     if (!s || s.v !== 1 || !s.a) s = fresh();
     var b = S.blank(); Object.keys(b).forEach(function (k) { if (!(k in s.a)) s.a[k] = b[k]; });
     S.migrate(C, s.a); // v0.5.0: the catalogue's areas and departments
-    s.showMissing = 0;
+    s.showMissing = 0; s.p = pOf(s);
     if (!s.r || typeof s.r !== 'object') s.r = HR.blank();
     var rb = HR.blank(); Object.keys(rb).forEach(function (k) { if (!(k in s.r)) s.r[k] = rb[k]; });
     s.r.own = HR.ownOf(s.r); delete s.r.Q; delete s.r.goOn; // v0.3.0: the five questions belong to an own idea only
@@ -76,15 +88,39 @@
 
   // ---------- screens ----------
   function cover() {
-    var started = st.a.rooms || st.a.service || st.a.pms;
+    var started = st.a.rooms || st.a.service || st.a.pms || st.p.name || Object.keys(st.p.Q).length;
     return '<section class="panel cover"><h1>Set your AI strategy</h1>' +
-      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
-      '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
+      '<p class="lead">First, five questions check whether AI is the answer to a problem you have at all: AI is not always the best tool. Then five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
+      '<ul class="facts"><li>About 9 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
-        : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
+        : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go0">Start</button>') +
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
       '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p></section>';
   }
+  function aiCheck() { // the five questions offer Yes / No / Don’t know yet only ("Planned" does not fit them)
+    var p = st.p, v = pVerdict(), sm = st.showMissing === 20, m = sm ? pMissing() : [], done = pDone(), vt = RL.verdictText(v, false), good = v.key === 'go' || v.key === 'find';
+    var box = !done ? '' : v.stop
+      ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">' + esc(RC.STOP.unsure) + '</p></div>'
+      : '<div class="' + (good ? 'qbox' : 'warn') + ' verdict" role="note"><p><b>' + esc(v.key === 'go' ? 'Worth exploring with AI.' : vt.head) + '</b>' + (vt.second ? ' ' + esc(vt.second) : '') + '</p>' +
+        (vt.carried.length ? '<ul>' + vt.carried.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        (vt.find.length ? '<p class="small">To find out:</p><ul>' + vt.find.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
+        (vt.q1Unsure ? '<p class="small">' + esc(vt.q1Unsure) + '</p>' : '') + '</div>';
+    var nav = !done ? '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="pnext">See the answer</button></div>'
+      : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pnew">Check another problem</button><button type="button" class="btn" data-act="pgo">Continue to your AI strategy</button></div>'
+      : '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="pnew">Check another problem</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
+    return '<section class="panel aiq"><p class="kicker">Before you start</p><h2>Is AI the answer?</h2>' +
+      '<p class="lead">Many hotel problems are solved better by a simple rule, a report or a change in the process than by AI. Think of one problem you would like AI to solve, then answer five questions about it.</p>' +
+      '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '"><label class="lbl" for="p-name">Your problem in a few words</label><input type="text" id="p-name" data-p="name" maxlength="80" placeholder="For example: we answer the same guest emails all day" value="' + esc(p.name) + '"></div>' +
+      RC.QUESTIONS.map(function (q, i) {
+        var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
+        return '<fieldset class="q' + (mi ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend>' + (q.hint ? '<p class="hint">' + esc(q.hint) + '</p>' : '') +
+          ans('p-' + q.id, RC.Q1_ANSWERS, p.Q[q.id], 'data-pq') +
+          (q.whyShort ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.whyShort) + '</p></details>' : '') + '</fieldset>';
+      }).join('') +
+      (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') + box + nav + '</section>';
+  }
+  /* The problem check as one line for the results and the PDF ('' when it was not done). */
+  function pLine() { if (!pDone()) return ''; var v = pVerdict(); return v.stop ? RC.STOP.head : v.key === 'go' ? 'Worth exploring with AI.' : RL.verdictText(v, false).head; }
   function step1() {
     var a = st.a, roles = S.roleOptions(C, a.structure);
     var countries = Object.keys(C.countries).sort(function (x, y) { return C.countries[x].localeCompare(C.countries[y]); });
@@ -209,6 +245,7 @@
       '<details class="fold"><summary>The other three</summary>' + others.map(function (q) { return '<div class="oq"><h3>' + C.quadrants[q].name + '</h3><p>' + esc(C.quadrants[q].text) + '</p><p class="ex"><b>Example.</b> ' + esc(C.quadrants[q].example) + '</p></div>'; }).join('') + '</details>' +
       '<details class="fold"><summary>How we placed you</summary><ul class="placed">' + S.placement(C, a, sc).map(function (l) { return '<li><b>' + esc(l.k) + ': ' + l.v + '</b> of 100. ' + esc(l.t) + '</li>'; }).join('') + '</ul><p class="small">Both lines are cut at 50. The rules are a draft and not yet tested with hotels.</p></details>' +
       (brand ? '<p class="warn">' + esc(brand) + '</p>' : '') +
+      (pLine() ? '<p class="small pline">Is AI the answer? Your problem “' + esc(st.p.name.trim()) + '”: <b>' + esc(pLine()) + '</b> <button type="button" class="linkbtn" data-act="go0">See or change</button></p>' : '') +
       '<h2>AI ideas to check next</h2><p class="hint">From your target (' + esc(Q.name) + ') and your biggest headaches. Check each one for readiness.</p>' +
       '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<button type="button" class="linkbtn rc" data-ract="checkOne" data-use="' + r.id + '">Check readiness</button></li>'; }).join('') + '</ol>' +
       '<div class="nav"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="btn" data-go="readiness">Continue to readiness</button></div>' +
@@ -277,22 +314,24 @@
       }).join('') +
       ownBlock() + rNav(1) + '</section>';
   }
-  /* v0.3.0 (owner): the five "Is it an AI problem?" questions, at the end of the catalogue, for an idea the catalogue does not hold. */
+  /* v0.7.0 (owner): an idea of the GM's own joins by name only; the five questions now open the guide ("Is AI the answer?").
+     The problem checked there, if AI was not ruled out, is offered here once, with its five answers. */
+  function seedOwn() {
+    var r = st.r, o = HR.ownOf(r);
+    if (r.ownSeeded || o.name.trim() || !pDone() || pVerdict().stop) return;
+    r.own = { name: st.p.name.trim(), Q: JSON.parse(JSON.stringify(st.p.Q)), from: 'start' }; r.ownSeeded = true; save();
+  }
   function ownBlock() {
-    var r = st.r, o = HR.ownOf(r), added = r.uses.indexOf(HR.OWN) >= 0, open = added || !!o.name || Object.keys(o.Q).length || st.ownOpen || st.showMissing === 19;
+    seedOwn();
+    var r = st.r, o = HR.ownOf(r), added = r.uses.indexOf(HR.OWN) >= 0, fromStart = r.own && r.own.from === 'start', open = added || !!o.name || st.ownOpen || st.showMissing === 19;
     var miss = st.showMissing === 19 ? HR.ownMissing(r) : [];
-    return '<details class="fold own" id="own"' + (open ? ' open' : '') + '><summary>Didn’t find what you were looking for? <span class="small">Check an idea of your own</span></summary>' +
-      '<p class="hint">Five questions show whether your idea is a job for AI at all. If it is, it joins your check with the must-haves. It has no tailored questions, because it is not in the catalogue.</p>' +
-      '<div class="q"><label class="lbl" for="own-name">Your idea in a few words</label><input type="text" id="own-name" data-own="name" maxlength="80" placeholder="For example: sort incoming supplier invoices" value="' + esc(o.name) + '"></div>' +
-      RC.QUESTIONS.map(function (q, i) {
-        var m = st.showMissing === 19 && !HR.stopped(r) && !RL.Q_OK[o.Q[q.id]];
-        return '<fieldset class="q' + (m ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">' + esc(q.hint || '') + '</p>' +
-          ans('own-' + q.id, q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS, o.Q[q.id], 'data-rq') +
-          (q.whyShort ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.whyShort) + '</p></details>' : '') + '</fieldset>';
-      }).join('') +
-      (HR.stopped(r) ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">So this idea is not added to your check.</p></div>'
-        : (miss.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(miss.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') +
-          '<div class="nav start">' + (added ? '<p class="small okline">Added to your check.</p><button type="button" class="btn ghost small" data-ract="ownDrop">Remove it from my check</button>' : '<button type="button" class="btn ghost" data-ract="ownAdd">Add it to my check</button>') + '</div>') +
+    return '<details class="fold own" id="own"' + (open ? ' open' : '') + '><summary>Didn’t find what you were looking for? <span class="small">Add an idea of your own</span></summary>' +
+      '<p class="hint">It joins your check with the must-haves. It has no tailored questions, because it is not in the catalogue.</p>' +
+      '<div class="q' + (miss.length ? ' missing' : '') + '"><label class="lbl" for="own-name">Your idea in a few words</label><input type="text" id="own-name" data-own="name" maxlength="80" placeholder="For example: sort incoming supplier invoices" value="' + esc(o.name) + '"></div>' +
+      (fromStart ? '<p class="small">From “Is AI the answer?” at the start: ' + esc(pLine()) + ' Your five answers there count for this idea.</p>'
+        : '<p class="small">Not sure it needs AI? <button type="button" class="linkbtn" data-rgo="ai">Check it with the five questions first</button>.</p>') +
+      (miss.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(miss.join(', ')) + '.</p>' : '') +
+      '<div class="nav start">' + (added ? '<p class="small okline">Added to your check.</p><button type="button" class="btn ghost small" data-ract="ownDrop">Remove it from my check</button>' : '<button type="button" class="btn ghost" data-ract="ownAdd">Add it to my check</button>') + '</div>' +
       '</details>';
   }
   function r3() {
@@ -320,7 +359,7 @@
     return '<section class="panel p2">' + rProg(3) + '<h2>Questions per idea</h2>' + tabs +
       '<h3 class="ideah">' + esc(ucName(id)) + '</h3>' + offLine(id) +
       (TQ.uses[id] && TQ.uses[id].sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
-      (id === HR.OWN ? '<p>Your own idea is not in the catalogue, so it has no tailored questions. It is checked on your five answers and the must-haves; its best verdict is “' + esc(RC.LEVELS.almost.name) + '”.</p>' + ownAnswers() : '') +
+      (id === HR.OWN ? '<p>Your own idea is not in the catalogue, so it has no tailored questions. It is checked on the must-haves' + (Object.keys(HR.ownOf(st.r).Q).length ? ' and your five answers about it' : '') + '; its best verdict is “' + esc(RC.LEVELS.almost.name) + '”.</p>' + (Object.keys(HR.ownOf(st.r).Q).length ? ownAnswers() : '') : '') +
       qs.map(function (q, i) {
         return '<fieldset class="q"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">Who answers: ' + esc(q.whoLabel) + ' · ' + esc(TQ.areas[q.a] || '') + '</p>' +
           ans(q.id, RC.ANSWERS, r.T[q.id], 'data-rt') + (q.why ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.why) + '</p></details>' : '') + '</fieldset>';
@@ -352,7 +391,7 @@
           (ha.length ? '<p class="small">Plus the ' + ha.length + ' hotel-wide must-have ' + (ha.length === 1 ? 'action' : 'actions') + ' above.</p>' : '') +
           (acts.length > 3 ? '<details class="fold"><summary>All ' + acts.length + ' open points</summary><ol class="acts">' + acts.slice(3).map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol></details>' : '') +
           '<details class="fold"><summary>Questions for the vendor</summary><ul>' + vq.map(function (q) { return '<li>' + esc(typeof q === 'string' ? q : q.q || q.text || '') + '</li>'; }).join('') + '</ul></details>' +
-          (x.id === HR.OWN ? '<details class="fold"><summary>Is it an AI problem? Your answers</summary>' + ownAnswers() + '</details>' : '') +
+          (x.id === HR.OWN && Object.keys(HR.ownOf(st.r).Q).length ? '<details class="fold"><summary>Is AI the answer? Your answers</summary>' + ownAnswers() + '</details>' : '') +
           (x.id === HR.OWN ? '' : '<details class="fold"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
       }).join('') +
       '<p class="small">' + esc(RC.DISCLAIMER) + ' The verdicts use the same rules as the earlier readiness check; the cut-offs are the team’s judgement and not yet tested with hotels.</p>' +
@@ -374,7 +413,7 @@
   function render(focus) {
     renderHdr();
     var s = st.screen, html;
-    if (s === 'cover') html = cover();
+    if (s === 'cover') html = cover(); else if (s === 'ai') html = aiCheck();
     else if (s === 's1') html = step1(); else if (s === 's2') html = step2(); else if (s === 's3') html = step3(); else if (s === 's4') html = step4(); else if (s === 's5') html = step5();
     else if (s === 'results') html = results(); else if (s === 'readiness') html = readiness();
     else if (s === 'r1') html = r1(); else if (s === 'r2') { st.screen = 'r1'; html = r1(); } else if (s === 'r3') html = r3(); else if (s === 'r4') html = r4(); else if (s === 'rres') html = st.r.done ? rres() : r1(); else if (s === 'impl') html = impl(); else { st.screen = 'cover'; html = cover(); }
@@ -403,11 +442,15 @@
       return;
     }
     if (rClick(t)) return;
+    if (act === 'go0') return go('ai');
     if (act === 'go1') { adoptOnce(); return go('s1'); }
-    if (act === 'resume') { adoptOnce(); return go(firstOpen()); }
+    if (act === 'resume') { adoptOnce(); return go(pDone() ? firstOpen() : 'ai'); }
+    if (act === 'pnext') { if (!pDone()) { st.showMissing = 20; render(); var pm = view.querySelector('.missing, .warnline'); if (pm) { pm.scrollIntoView({ block: 'center' }); var pi = pm.querySelector('input'); if (pi) pi.focus({ preventScroll: true }); } } return; }
+    if (act === 'pnew') { st.p = blankP(); st.showMissing = 0; save(); render(true); var pn = document.getElementById('p-name'); if (pn) pn.focus(); return; }
+    if (act === 'pgo') { adoptOnce(); return go(st.done ? 'results' : 's1'); }
     if (act === 'results') return go('results');
     if (act === 'rankok') { st.a.rank = S.rankOf(C, st.a); st.a.rankSet = true; save(); return render(); }
-    if (act === 'back') { var n = stepNo(); return go(n > 1 ? 's' + (n - 1) : 'cover'); }
+    if (act === 'back') { var n = stepNo(); return go(n > 1 ? 's' + (n - 1) : n === 1 ? 'ai' : 'cover'); }
     if (act === 'next') {
       var k = stepNo(), m = S.missing(C, st.a, k);
       if (m.length) { st.showMissing = k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, select, button'); if (inp) inp.focus({ preventScroll: true }); } return; }
@@ -418,11 +461,11 @@
       if (!window.confirm('Start again? Your strategy answers in this browser will be cleared.')) return;
       st = fresh(); st.adopted = true; save(); return go('cover');
     }
-    if (act === 'pdf') { var sc = S.score(C, st.a); window.HGPdf.strategy(C, S, st.a, sc, S.recommend(C, st.a, sc.target.q), NAMES); }
+    if (act === 'pdf') { var sc = S.score(C, st.a); window.HGPdf.strategy(C, S, st.a, sc, S.recommend(C, st.a, sc.target.q), NAMES, pLine() ? { name: st.p.name.trim(), verdict: pLine() } : null); }
   });
   hdr.addEventListener('click', function (e) {
     var t = e.target.closest('[data-go]'); if (!t) return;
-    var g = t.getAttribute('data-go'); go(g === 'strategy' ? (st.done ? 'results' : stepNo() ? st.screen : 'cover') : g === 'readiness' ? (st.r.screen || 'readiness') : g);
+    var g = t.getAttribute('data-go'); go(g === 'strategy' ? (st.done ? 'results' : stepNo() || st.screen === 'ai' ? st.screen : 'cover') : g === 'readiness' ? (st.r.screen || 'readiness') : g);
   });
   function rStep() { var m = /^r(\d)$/.exec(st.screen); return m ? +m[1] : 0; }
   function rClick(t) {
@@ -467,8 +510,8 @@
   view.addEventListener('change', function (e) {
     var t = e.target, a = st.a;
     if (t.hasAttribute('data-idea')) { var id = t.getAttribute('data-idea'); toggle(st.r.uses, id, t.checked); if (!st.r.uses.length) st.r.done = false; save(); render(); var b = document.getElementById('i-' + id); if (b) b.focus({ preventScroll: true }); return; }
-    if (t.hasAttribute('data-rq')) {
-      st.r.own = HR.ownOf(st.r); st.r.own.Q[t.name.replace(/^own-/, '')] = t.value; dropOwnIfNotReady();
+    if (t.hasAttribute('data-pq')) {
+      st.p.Q[t.name.replace(/^p-/, '')] = t.value; if (st.showMissing === 20 && pDone()) st.showMissing = 0;
       save(); var kq = t.id; render(); var kqb = document.getElementById(kq); if (kqb) kqb.focus({ preventScroll: true }); return;
     }
     if (t.hasAttribute('data-ra') || t.hasAttribute('data-rt')) {
@@ -503,7 +546,8 @@
   function dropOwnIfNotReady() { if (st.r.uses.indexOf(HR.OWN) >= 0 && !HR.ownReady(st.r)) { st.r.uses = st.r.uses.filter(function (x) { return x !== HR.OWN; }); if (!st.r.uses.length) st.r.done = false; } }
   view.addEventListener('input', function (e) {
     var t = e.target;
-    if (t.getAttribute('data-own') === 'name') { st.r.own = HR.ownOf(st.r); st.r.own.name = t.value.slice(0, 80); dropOwnIfNotReady(); save(); return; } if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
+    if (t.getAttribute('data-p') === 'name') { st.p.name = t.value.slice(0, 80); save(); return; }
+    if (t.getAttribute('data-own') === 'name') { st.r.own = HR.ownOf(st.r); st.r.own.name = t.value.slice(0, 80); if (st.r.own.from === 'start' && st.r.own.name.trim() !== st.p.name.trim()) { st.r.own.Q = {}; st.r.own.from = ''; } dropOwnIfNotReady(); save(); return; } if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
     st.a[t.getAttribute('data-k')] = t.value.slice(0, +t.getAttribute('maxlength') || 80);
     if (t.getAttribute('data-k') === 'roomCount') { st.a.rooms = S.roomBucket(C, st.a.roomCount); var rb = document.getElementById('rooms-b'); if (rb) rb.textContent = roomsLine(st.a); }
     save();

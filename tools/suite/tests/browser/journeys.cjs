@@ -37,7 +37,8 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
       const sel = await pg.$('#view select'); if (sel) { const vals = await sel.$$eval('option', os => os.map(o => o.value).filter(Boolean)); if (vals.length) try { await sel.selectOption(pick(vals), { timeout: 2000 }); } catch (e) {} }
       const rm = await pg.$('#f-rooms'); if (rm && chance(0.9)) try { await rm.fill(pick(['80', '1', '50', '51', '301', '5000', '120', '0', 'abc', '5001', ''])); await rm.dispatchEvent('change'); } catch (e) {}
       const po = await pg.$('#f-pmsother'); if (po && chance(0.8)) try { await po.fill(pick(['Hotelkit', 'Ein sehr langer PMS-Name GmbH & Co. KG', '<b>x</b>', ''])); await po.dispatchEvent('change'); } catch (e) {}
-      const txt = await pg.$('#view input[type=text]:not(#own-name):not(#f-rooms):not(#f-pmsother), #view input:not([type])'); if (txt && chance(0.5)) try { await txt.fill(pick(['Hôtel Łódź', '', 'Grand <i>Hotel</i>']), { timeout: 2000 }); } catch (e) {}
+      const txt = await pg.$('#view input[type=text]:not(#own-name):not(#f-rooms):not(#f-pmsother):not(#p-name), #view input:not([type])'); if (txt && chance(0.5)) try { await txt.fill(pick(['Hôtel Łódź', '', 'Grand <i>Hotel</i>']), { timeout: 2000 }); } catch (e) {}
+      const pn = await pg.$('#p-name'); if (pn && chance(0.9)) try { await pn.fill(pick(['Guest emails take all day', 'Ö', '<b>x</b>', ''])); } catch (e) {}
       const order = await pg.$('text=This order is right'); if (order) await tap(order);
       for (let k = 0; k < 3; k++) { const mv = await pg.$$('[data-up]:not([disabled]), [data-down]:not([disabled])'); if (mv.length && chance(0.5)) await tap(pick(mv)); }
     }
@@ -45,13 +46,16 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
     try {
       // strategy
       await click('text=Start', 'start');
-      for (let step = 0; step < 30; step++) {
+      for (let step = 0; step < 45; step++) { // v0.7.0: one more screen ("Is AI the answer?")
         if (await pg.$('.headline')) break;
         await answerAll(); await inspect('answers');
         const r = rnd();
         if (r < 0.08) await click('#view button:text-is("Back")', 'back');
         else if (r < 0.12) { await pg.reload(); await inspect('reload'); }
         else if (r < 0.15) { await click('#hdr [data-go=readiness]', 'header readiness'); await click('#hdr [data-go=strategy]', 'header strategy'); }
+        else if (await pg.$('[data-act=pgo]') && chance(0.8)) await click('[data-act=pgo]', 'continue to strategy');
+        else if (await pg.$('[data-act=pnew]') && chance(0.3)) await click('[data-act=pnew]', 'check another problem');
+        else if (await pg.$('[data-act=pnext]')) await click('[data-act=pnext]', 'see the answer');
         else if (!(await click('text=See my AI strategy', 'see strategy')) && !(await click('#view button:text-is("Next")', 'next'))) { if (!(await click('[data-act=resume]', 'resume'))) await click('[data-act=go1]', 'start again'); }
       }
       if (!(await pg.$('.headline'))) { flag('strategy never finished', await pg.evaluate(() => document.getElementById('view').innerText.slice(0, 200))); }

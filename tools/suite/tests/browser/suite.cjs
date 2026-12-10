@@ -18,6 +18,19 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isVisible('text=Set your AI strategy'), 'cover shows');
   if (shots) await pg.screenshot({ path: shots + '/0-cover.png', fullPage: true });
   await pg.click('text=Start');
+  // v0.7.0: "Is AI the answer?" opens the guide
+  ok(await pg.isVisible('h2:text-is("Is AI the answer?")'), 'Start opens "Is AI the answer?"');
+  await pg.click('[data-act=pnext]');
+  ok((await pg.textContent('.warnline')).includes('your problem in a few words') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing name and questions are named');
+  await pg.fill('#p-name', 'Guest emails take all day');
+  await pg.check('#x-p-q1-y', { force: true });
+  ok(await pg.isVisible('text=This is not suitable for AI.') && await pg.isVisible('text=Continue to the strategy anyway') && !(await pg.isVisible('text=Continue to your AI strategy')), 'question 1 Yes: stop advice, the strategy still open');
+  if (shots) await pg.screenshot({ path: shots + '/ai-stop.png', fullPage: true });
+  await pg.check('#x-p-q1-n', { force: true });
+  for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-p-' + q + '-y', { force: true });
+  ok(await pg.isVisible('.verdict >> text=Worth exploring with AI.'), 'all good answers: worth exploring');
+  if (shots) await pg.screenshot({ path: shots + '/ai-go.png', fullPage: true });
+  await pg.click('text=Continue to your AI strategy');
   ok(await pg.inputValue('#f-name') === 'Hotel Test', 'name prefilled from the profile');
   ok(await pg.inputValue('#f-country') === 'DE', 'country prefilled');
   ok(await pg.isChecked('#r-structure-owner-operated'), 'structure migrated from model "owned"');
@@ -60,6 +73,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   if (shots) await pg.screenshot({ path: shots + '/5-ambition.png', fullPage: true });
   await pg.click('text=See my AI strategy');
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate');
+  ok((await pg.textContent('.pline')).includes('Guest emails take all day') && (await pg.textContent('.pline')).includes('Worth exploring with AI.'), 'results name the problem checked at the start');
   ok(/already talk to each other/.test(await pg.textContent('.results .lead')), 'plain reason');
   await pg.click('summary:text("How we placed you")');
   const placed = await pg.textContent('.placed'); ok(/1 of your 2 other systems/.test(placed) && /70/.test(placed) && /67/.test(placed) && /60/.test(placed) && /\b8\b/.test(placed) && /guest-facing 33/.test(placed), 'scores 70 / 67 / 60 / 8, today explained by area');
@@ -84,15 +98,14 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok((await pg.textContent('.count')).includes('5 ideas'), 'counter: 5 ideas');
   ok(!(await pg.isVisible('text=Is it an AI problem?')), 'no shared "Is it an AI problem?" step');
   // own idea at the end of the catalogue
-  await pg.click('#own > summary'); await pg.click('[data-ract=ownAdd]');
-  ok(await pg.isVisible('#own .warnline'), 'own idea: missing name and answers are named');
+  if (!(await pg.isVisible('#own-name'))) await pg.click('#own > summary');
+  ok(await pg.inputValue('#own-name') === 'Guest emails take all day' && await pg.isVisible('text=From “Is AI the answer?” at the start'), 'own idea offered from the problem checked at the start');
+  ok(!(await pg.isVisible('#x-own-q1-y')), 'no five questions in the readiness check');
+  await pg.fill('#own-name', ''); await pg.click('[data-ract=ownAdd]');
+  ok(await pg.isVisible('#own .warnline'), 'own idea: missing name is named');
   await pg.fill('#own-name', 'Sort supplier invoices');
-  await pg.check('#x-own-q1-y', { force: true });
-  ok(await pg.isVisible('#own .warn') && !(await pg.isVisible('[data-ract=ownAdd]')), 'own idea: question 1 Yes shows the stop and no Add button');
-  if (shots) await pg.screenshot({ path: shots + '/r1-own-stop.png', fullPage: true });
-  await pg.check('#x-own-q1-n', { force: true });
-  for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-own-' + q + '-y', { force: true });
   await pg.click('[data-ract=ownAdd]');
+  ok(await pg.isVisible('text=Check it with the five questions first'), 'another own idea: link back to the five questions');
   ok((await pg.textContent('.count')).includes('6 ideas') && await pg.isVisible('[data-ract=ownDrop]'), 'own idea added: 6 ideas');
   if (shots) await pg.screenshot({ path: shots + '/r1-ideas.png', fullPage: true });
   await pg.click('[data-ract=next]');

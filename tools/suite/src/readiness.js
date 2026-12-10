@@ -12,7 +12,7 @@
 
   var OWN = 'own';
   function blank() { return { uses: [], seeded: false, own: { name: '', Q: {} }, A: {}, T: {}, cur: '', kept: {} }; }
-  function ownOf(r) { var o = r.own && typeof r.own === 'object' ? r.own : {}; return { name: typeof o.name === 'string' ? o.name : '', Q: o.Q && typeof o.Q === 'object' ? o.Q : {} }; }
+  function ownOf(r) { var o = r.own && typeof r.own === 'object' ? r.own : {}; return { name: typeof o.name === 'string' ? o.name : '', Q: o.Q && typeof o.Q === 'object' ? o.Q : {}, from: o.from === 'start' ? 'start' : '' }; }
 
   /* One idea as the live tool's record. */
   function rec(r, id) {
@@ -22,9 +22,11 @@
 
   /* The own idea: question 1 answered Yes ("fixed rules can do it") stops it, as in the live tool. */
   function stopped(r) { return ownOf(r).Q.q1 === L.badAns('q1'); }
-  /* The own idea can join the check once it has a name and all five answers, and question 1 did not stop it. */
-  function ownReady(r) { var o = ownOf(r); return !!o.name.trim() && L.QIDS.every(function (id) { return L.Q_OK[o.Q[id]]; }) && !stopped(r); }
-  function ownMissing(r) { var o = ownOf(r), m = []; if (!o.name.trim()) m.push('a name for your idea'); return m.concat(L.QIDS.filter(function (id) { return !L.Q_OK[o.Q[id]]; }).map(function (id) { return L.QBY[id].title; })); }
+  /* v0.7.0 (owner, 10 Dec 2026): the five questions open the guide ("Is AI the answer?"), so an own idea joins by its name alone.
+     Its Q holds the answers from the start when it came from there (from: 'start'), else it is empty and the idea is scored on
+     the must-haves only. */
+  function ownReady(r) { return !!ownOf(r).name.trim() && !stopped(r); }
+  function ownMissing(r) { return ownOf(r).name.trim() ? [] : ['a name for your idea']; }
 
   /* The live tool's words for "None of these fits" and "step 2", said for an idea of the GM's own. */
   function ownWords(t) {

@@ -33,10 +33,12 @@ test('idea actions leave the must-haves out', () => {
   const acts = R.ideaActions(R.evalIdea(r, 'rm-2', TQ)); assert.ok(acts.length > 0 && acts.every(a => !a.must));
 });
 
-test('own idea: needs a name and five answers; question 1 Yes stops it', () => {
-  const r = R.blank(); assert.ok(!R.ownReady(r)); assert.equal(R.ownMissing(r).length, 6);
-  r.own.name = 'Sort supplier invoices'; r.own.Q = allQ('y'); assert.ok(R.ownReady(r)); assert.equal(R.ownMissing(r).length, 0);
-  r.own.Q.q1 = 'y'; assert.ok(R.stopped(r)); assert.ok(!R.ownReady(r));
+test('own idea (v0.7.0): needs a name only; scored on the must-haves alone, or with the answers from the start', () => {
+  const r = R.blank(); assert.ok(!R.ownReady(r)); assert.deepEqual(R.ownMissing(r), ['a name for your idea']);
+  r.own.name = 'Sort supplier invoices'; assert.ok(R.ownReady(r)); assert.equal(R.ownMissing(r).length, 0);
+  r.uses = ['own']; r.A = allA('y'); const ev = R.evalIdea(r, 'own', TQ); assert.equal(ev.level, 'almost'); assert.equal(ev.carried.length, 0);
+  r.own.Q = { q1: 'y' }; assert.ok(R.stopped(r)); assert.ok(!R.ownReady(r));
+  r.own = { name: 'x', Q: { q1: 'n' }, from: 'start' }; assert.equal(R.ownOf(r).from, 'start');
 });
 
 test('own idea scores as the live tool scores "None of these fits": best verdict Almost ready, own words', () => {
