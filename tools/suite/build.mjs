@@ -9,9 +9,58 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { catalogueModel, tqModel } from '../readiness-2-questions/build.mjs';
+import { check as checkData } from '../../data/hotel-ai/check.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const read = p => readFileSync(join(here, p), 'utf8');
+
+/* v0.8.0: the implementation section's vendor pool, from the central list data/hotel-ai/vendors.json and systems.json (never copied
+   by hand). The build stops when the central check finds an error. Only what a vendor card shows is shipped:
+   v[id] = [name, kind (h hotel software, s AI start-up, g general business tool, '' unknown), head office, ownership note,
+            {w website, i integrations, f who it is for, p data protection}]
+   u[use] = [[vendor id, what it does, European hotel named, page says AI (1, 0 or null), proof link], ...]
+   pms[vendor id] = { pms id: partner page }  (checked facts only)  ·  lists[pms id] = { name, url, checked } */
+const NOT_A_HOTEL = /^(no |none|customer quotes|not on page|–|-)/i;
+/* Research notes that do not name a European hotel (logos only, unnamed, outside Europe, a vendor's count): not shown as one. */
+const NOT_NAMED = /not named|unnamed|names none|does not|no european|logo|indirect|vendor (claim|says)|more than|\d\+|not the |treat|mentioned, not|apac|dubai|bali|not about|only a restaurant|page says|organisations claimed|^switzerland/i;
+function cleanWhat(t) {
+  return String(t || '').replace(/\.\.\./g, '…').split(/(?<=[.;])\s+/).filter(x => !/already (listed|in)|catalogue|\(note:|your .* list|input line/i.test(x)).join(' ').trim();
+}
+function cleanHotel(t) {
+  t = String(t || '').trim().replace(/^yes:\s*/i, ''); if (!t || NOT_A_HOTEL.test(t) || NOT_NAMED.test(t)) return '';
+  t = t.split(/;|\. /)[0].replace(/^case study\s*/i, '').replace(/[:,]?\s*\(?"[^"]*"?\)?/g, '')   // quoted page text and vendor figures are left to the proof page
+    .replace(/\s*\([^()]*(%|figure|testimonial|case study|release|teaser|story|same url|named|see )[^()]*\)?/gi, '').replace(/ (is|are) named.*$| named as .*$|, incl$/i, '')
+    .replace(/,? (case study|testimonials?|customer story)\b.*$| named on the home page.*$| is a named .*$|, quote from .*$|, rollout across .*$/i, '');
+  return t.replace(/\s*\([^()]*https?:[^()]*\)/g, '').replace(/\s*[-–]?\s*https?:\/\/[^\s)]+/g, '').replace(/\(([^()]*)\)/g, (m, x) => /same url|source|page|http/i.test(x) ? '' : m).replace(/\s+/g, ' ').replace(/[\s,;:.-]+$/, '').trim();
+}
+export function vendorModel(live) {
+  const r = checkData();
+  if (r.errors.length) throw new Error('data/hotel-ai check failed (run node data/hotel-ai/check.mjs):\n  ' + r.errors.join('\n  '));
+  const V = JSON.parse(read('../../data/hotel-ai/vendors.json')), SY = JSON.parse(read('../../data/hotel-ai/systems.json'));
+  const KIND = { 'hospitality-software': 'h', 'ai-startup': 's', 'general-tech': 'g' }, RANK = { grok: 0, catalogue: 1, own: 2, team: 0 };
+  const first = l => (l && l[0] && l[0].url) || '';
+  const out = { v: {}, u: {}, pms: {}, lists: {} };
+  for (const v of V.vendors) {
+    if (v.status === 'lead') continue;
+    const uses = v.uses.filter(u => live[u.id]);
+    if (!uses.length) continue;
+    out.v[v.id] = [v.name, v.hotelSpecific === false ? 'g' : KIND[v.type] || (v.status === 'researched' ? 'h' : ''), v.hq ? v.hq.country : '', v.owner ? v.owner.note : '',
+      { w: first(v.links.home), i: first(v.links.integrations), f: first(v.links.whoFor), p: first(v.links.privacy) }];
+    for (const u of uses) {
+      const ev = u.evidence.slice().sort((a, b) => RANK[a.from] - RANK[b.from]);
+      const what = ev.map(e => cleanWhat(e.what)).find(Boolean) || '';
+      const hotel = ev.map(e => cleanHotel(e.euHotel)).find(Boolean) || '';
+      const ai = ev.some(e => e.aiStated === true) ? 1 : ev.some(e => e.aiStated === false) ? 0 : null;
+      const proof = (ev.find(e => e.proof) || {}).proof || '';
+      (out.u[u.id] = out.u[u.id] || []).push([v.id, what, hotel, ai, proof]);
+    }
+    const pf = Object.entries(v.match && v.match.pms || {}).filter(([, f]) => f.listed);
+    if (pf.length) out.pms[v.id] = Object.fromEntries(pf.map(([k, f]) => [k, f.url]));
+  }
+  for (const p of SY.pms) if (p.kind === 'pms' && p.partnerList) out.lists[p.id] = { name: p.name, url: p.partnerList.url, checked: p.checkedOn };
+  out.snap = V.meta.updated;
+  return out;
+}
 
 export function buildPage() {
   const ctx = {}; vm.runInNewContext(read('src/config.js'), { window: ctx, globalThis: ctx });
@@ -33,18 +82,19 @@ export function buildPage() {
   const bad = mapped.filter(id => !names[id]);
   if (bad.length) throw new Error('config.js mapping names use cases the readiness check does not have: ' + bad.join(' '));
   const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
-  const data = `<script type="application/json" id="hg-data">${json({ names, depts })}</script>\n<script type="application/json" id="hg-tq">${json(TQ)}</script>`;
+  const VEND = vendorModel(names);
+  const data = `<script type="application/json" id="hg-data">${json({ names, depts })}</script>\n<script type="application/json" id="hg-tq">${json(TQ)}</script>\n<script type="application/json" id="hg-vend">${json(VEND)}</script>`;
   const font = { regular: readFileSync(join(here, '../register/fonts/rs-regular.ttf')).toString('base64'), bold: readFileSync(join(here, '../register/fonts/rs-bold.ttf')).toString('base64') };
   const fontBlock = `<script type="application/json" id="hg-font">${JSON.stringify(font)}</script>`;
   const safe = x => x.replace(/<\/script/gi, '<\\/script');
   const pub = 'window.HG_PUBLIC = ' + json({ readinessUrl: '../' }) + '; // the readiness check lives one folder up on GitHub Pages';
   let html = read('src/page.html');
   for (const [mark, text] of [['/*__STYLE__*/', read('src/style.css')], ['<!--__DATA__-->', data + '\n' + fontBlock], ['/*__JSPDF__*/', safe(read('../assessment/lib/jspdf.umd.min.js'))],
-    ['/*__PUBLIC__*/', pub], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__RCONTENT__*/', safe(read('../readiness-2-questions/src/content.js'))], ['/*__RLOGIC__*/', safe(read('../readiness-2-questions/src/logic.js'))], ['/*__READY__*/', safe(read('src/readiness.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
+    ['/*__PUBLIC__*/', pub], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__RCONTENT__*/', safe(read('../readiness-2-questions/src/content.js'))], ['/*__RLOGIC__*/', safe(read('../readiness-2-questions/src/logic.js'))], ['/*__READY__*/', safe(read('src/readiness.js'))], ['/*__IMPL__*/', safe(read('src/impl.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
     if (!html.includes(mark)) throw new Error('src/page.html: missing ' + mark);
     html = html.replace(mark, () => text);
   }
-  return { html, C, names };
+  return { html, C, names, VEND };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

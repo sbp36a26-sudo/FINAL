@@ -136,5 +136,60 @@
     var slug = (st.a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
     doc.save(slug + '_ai-readiness.pdf');
   }
-  root.HGPdf = { build: build, strategy: strategy, readinessDoc: readinessDoc, readiness: readiness };
+  /* v0.8.0: the implementation PDF. m: implModel() of app.js (hotel, plan, per idea: best matches, shortlist with the hotel's notes). */
+  function implementationDoc(C, a, m, jspdf, font) {
+    var doc = new jspdf.jsPDF({ unit: 'mm', format: 'a4' }), W = 210, M = 18, TW = W - 2 * M, TOP = 18, BOT = 276, y = TOP, FACE = 'helvetica';
+    if (font && font.regular && font.bold) {
+      doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
+      doc.addFileToVFS('rs-bold.ttf', font.bold); doc.addFont('rs-bold.ttf', 'RS', 'bold'); FACE = 'RS';
+    }
+    var AMB = COL.amber;
+    function f(stl, sz, col) { doc.setFont(FACE, stl); doc.setFontSize(sz); var c = col || COL.ink; doc.setTextColor(c[0], c[1], c[2]); }
+    function lh(sz) { return sz * 0.3528 * 1.32; }
+    function room(h) { if (y + h > BOT) { doc.addPage(); y = TOP; } }
+    function para(t, sz, stl, col, x, w) { x = x || M; w = w || TW; f(stl || 'normal', sz, col); doc.splitTextToSize(safe(t), w).forEach(function (l) { room(lh(sz)); doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
+    function head(t, sz) { room(14); y += 3; para(t, sz || 13, 'bold'); y += 1; }
+    function link(t, url, sz) { if (!url) return; f('normal', sz || 8, COL.ink3); room(lh(sz || 8)); doc.textWithLink(safe(t), M + 6, y + lh(sz || 8) * 0.75, { url: url }); y += lh(sz || 8); }
+    function list(items) { items.forEach(function (it, i) { room(lh(9.5) * 2); f('bold', 9.5, AMB); doc.text(String(i + 1), M, y + lh(9.5) * 0.75); if (it.tag) para(it.tag, 7.5, 'normal', COL.ink3, M + 6, TW - 6); para(it.text, 9.5, 'normal', COL.ink, M + 6, TW - 6); y += 1.2; }); }
+    f('bold', 8, AMB); doc.text('HFTP · HOTEL AI GUIDE · 3 OF 3: IMPLEMENTATION', M, y); y += 5;
+    para('Your implementation plan' + (a.name ? ': ' + a.name : ''), 20, 'bold');
+    para([m.hotel, m.target ? 'AI target: ' + m.target : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
+    para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. ' + m.snap, 9, 'normal', COL.ink3);
+    if (m.brand) { y += 2; para(m.brand, 9, 'normal', AMB); }
+    head('Your ideas');
+    m.uses.forEach(function (u) {
+      room(12); para(u.name, 10, 'bold'); para([u.level ? 'Readiness: ' + u.level : '', u.n ? u.n + ' vendors listed' : ''].filter(Boolean).join(' · '), 8.5, 'normal', COL.ink3);
+      var pk = u.short.filter(function (s) { return s.pick; })[0]; para(pk ? 'Pilot with: ' + pk.name : u.short.length ? 'Shortlist: ' + u.short.map(function (s) { return s.name; }).join(', ') : 'No shortlist yet', 9, 'normal', COL.ink2); y += 1.5;
+    });
+    var P = m.plan;
+    head('Your 90-day plan');
+    [['Prepare (days 1 to 30)', P.prepare], ['Pilot (days 31 to 60)', P.pilot], ['Run and review (days 61 to 90)', P.review]].forEach(function (ph) {
+      head(ph[0], 11); if (!ph[1].length) para('Nothing here yet.', 9, 'normal', COL.ink3);
+      window.HGImpl.group(ph[1]).forEach(function (g) { room(12); para(g.u || 'For the whole hotel', 8.5, 'bold', COL.ink2); list(g.t.map(function (t) { return { text: t }; })); y += 1; });
+    });
+    if (P.next.length) { head('Next round', 11); P.next.forEach(function (n) { para(n.u + ': ' + n.why + '.', 9.5); }); }
+    m.uses.forEach(function (u) {
+      doc.addPage(); y = TOP; f('bold', 8, AMB); doc.text('IDEA', M, y); y += 4; para(u.name, 15, 'bold');
+      head('Best matches', 11);
+      if (u.best.length) u.best.forEach(function (b) { para(b.name, 10, 'bold'); para(b.why, 8.5, 'normal', COL.ink2); link(b.url, b.url); y += 1; }); else para(u.noBest, 9, 'normal', COL.ink2);
+      head('Your shortlist and what the vendors said', 11);
+      if (!u.short.length) { para('No vendor on your shortlist yet. Ask the vendors you contact:', 9, 'normal', COL.ink2); list(u.qs.map(function (q) { return { text: q }; })); }
+      u.short.forEach(function (s) {
+        room(16); para(s.name + (s.pick ? ' (pilot with this one)' : ''), 10.5, 'bold'); link(s.url, s.url);
+        s.answers.forEach(function (x) { para(x.q, 8.5, 'normal', COL.ink2, M + 6, TW - 6); para(x.a || '(no answer yet)', 9, x.a ? 'bold' : 'normal', x.a ? COL.ink : COL.ink3, M + 6, TW - 6); y += 0.8; });
+        if (s.note) { para('Notes', 8.5, 'normal', COL.ink2, M + 6, TW - 6); para(s.note, 9, 'normal', COL.ink, M + 6, TW - 6); }
+        y += 2;
+      });
+    });
+    var n = doc.getNumberOfPages();
+    for (var i = 1; i <= n; i++) { doc.setPage(i); doc.setDrawColor(222, 220, 212); doc.setLineWidth(0.2); doc.line(M, 282, W - M, 282); f('normal', 7, COL.ink3); doc.text(doc.splitTextToSize(safe(C.impl.disclaimer + ' ' + C.disclaimer), TW - 22), M, 286); doc.text('Page ' + i + ' of ' + n, W - M, 286, { align: 'right' }); }
+    return doc;
+  }
+  function implementation(C, S, st, m) {
+    var fe = document.getElementById('hg-font'), font = null; try { font = fe ? JSON.parse(fe.textContent) : null; } catch (e) { font = null; }
+    var doc = implementationDoc(C, st.a, m, window.jspdf, font);
+    var slug = (st.a.name || 'hotel').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'hotel';
+    doc.save(slug + '_ai-implementation.pdf');
+  }
+  root.HGPdf = { build: build, strategy: strategy, readinessDoc: readinessDoc, readiness: readiness, implementationDoc: implementationDoc, implementation: implementation };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -101,7 +101,27 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
         const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }).catch(() => null), click('text=Download readiness (PDF)', 'pdf')]);
         if (!dl) flag('readiness PDF did not download', '');
         await click('text=Change my ideas', 'change ideas'); await click('[data-ract=next]', 'next'); await click('#hdr [data-go=readiness]', 'header');
-        await click('#hdr [data-go=impl]', 'impl'); await click('#hdr [data-go=strategy]', 'strategy again');
+        // v0.8.0: implementation, clicked at random until the plan shows (or 40 steps)
+        await click('#hdr [data-go=impl]', 'impl');
+        for (let k = 0; k < 40 && !(await pg.$('.phase')); k++) {
+          const r = rnd();
+          if (r < 0.15 && await pg.$('[data-iuse]')) { const bs = await pg.$$('[data-iuse]'); await bs[Math.floor(rnd() * bs.length)].click(); await inspect('toggle idea'); }
+          else if (r < 0.35 && await pg.$('[data-istar]')) { const bs = await pg.$$('[data-istar]'); await bs[Math.floor(rnd() * bs.length)].click(); await inspect('star'); }
+          else if (r < 0.42 && await pg.$('[data-if]')) { const bs = await pg.$$('[data-if]'); await bs[Math.floor(rnd() * bs.length)].click(); await inspect('filter'); }
+          else if (r < 0.5 && await pg.$('textarea[data-ians]')) { const bs = await pg.$$('textarea[data-ians]'); await bs[Math.floor(rnd() * bs.length)].fill(rnd() < 0.5 ? 'Yes, two-way' : 'x <b>y</b> “z”'); await inspect('answer'); }
+          else if (r < 0.55 && await pg.$('input[data-ipick]')) { const bs = await pg.$$('input[data-ipick]'); await bs[Math.floor(rnd() * bs.length)].check({ force: true }); await inspect('pick'); }
+          else if (r < 0.6) { await pg.reload(); await inspect('reload impl'); }
+          else if (r < 0.65 && await pg.$('[data-icur]')) { const bs = await pg.$$('[data-icur]'); await bs[Math.floor(rnd() * bs.length)].click(); await inspect('tab'); }
+          else if (r < 0.68) await click('[data-iact=back]', 'impl back');
+          else if (await pg.$('[data-iact=nextUse]')) await click('[data-iact=nextUse]', 'next use');
+          else if (!(await click('[data-iact=next]', 'impl next'))) await click('[data-iact=start]', 'impl start');
+        }
+        if (!(await pg.$('.phase'))) flag('implementation never reached the plan', await pg.evaluate(() => document.getElementById('view').innerText.slice(0, 200)));
+        else {
+          const [dl3] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }).catch(() => null), click('[data-iact=ipdf]', 'impl pdf')]);
+          if (!dl3) flag('implementation PDF did not download', '');
+        }
+        await click('#hdr [data-go=strategy]', 'strategy again');
       }
     } catch (e) { flag('journey crashed', e.message.split('\n')[0]); }
     await ctx.close();

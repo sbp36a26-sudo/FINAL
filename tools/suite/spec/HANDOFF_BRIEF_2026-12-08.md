@@ -298,7 +298,19 @@ A4, today's footer (page n of N, disclaimer). 1) Summary page (hotel, date, targ
 
 ## 7. Section 3: Implementation
 
-### 7.1 Agreed decisions
+### 7.0 Owner decisions, 10–11 Dec 2026 (AGREED; they replace 7.1–7.9 where they differ)
+
+- **A pool, not a recommendation.** The section shows vendors the hotel could look into for each of its use cases. No "Choose this vendor", no score, no price band (no price data is collected).
+- **Per use case: up to 2 best matches first, then every vendor for that use case in alphabetical order.** A best match rests only on a **checked fact with its link and date**. The first fact is "on your PMS's public partner list" (7 PMSs publish one). With no such fact, no best match is shown, and the page says why. [DRAFT] Order among the facts-qualified vendors: named a European hotel for this use case, then the page says AI, then hotel software, then covers more of the hotel's use cases, then A–Z.
+- **Which use cases:** the readiness ideas, plus the strategy's suggestions, plus any of the 99 from the catalogue.
+- **Vendor cards are links, not stored facts:** website, integrations, who it is for, data protection, the proof page, and the hotel's PMS partner list. All come from `data/hotel-ai/vendors.json` (the central list, see `data/hotel-ai/README.md`).
+- **Filters the GM controls:** hotel software only, named a European hotel, on my PMS's partner list.
+- **Covers several of your use cases:** vendors listed under 2 or more of the chosen use cases, A–Z.
+- **The hotel records vendor answers in its own browser** (shortlist, the readiness check's vendor questions, notes). Nothing is sent anywhere.
+- **Published inclusion rule:** a vendor is listed when a public page (its own or the press) says its product does that job. Unconfirmed leads stay out. Nobody paid to be listed. The data is a dated snapshot that HFTP maintains.
+- **90-day plan** as in 7.8 (Prepare, Pilot, Run & review; max 2 pilots at once, Ready first; add the tool to the AI inventory; KPIs from the 7.8 list, otherwise "agree 1–2 measures with the vendor").
+
+### 7.1 Agreed decisions (8 Dec 2026; see 7.0 for what changed)
 
 - Vendor list covers **every use case**, as many vendors as possible, from own research (vendor sites, Hotel Tech Report, vendor info). **Dated snapshot**; maintenance left to HFTP.
 - Vendor attributes: **use cases, integrations, size/class fit, languages, EU hosting, GDPR/AI Act info, setup time, support, price band.**

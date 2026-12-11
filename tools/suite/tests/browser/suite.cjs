@@ -137,6 +137,33 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const pdf2 = (shots || '/tmp') + '/readiness.pdf'; await dl2.saveAs(pdf2);
   ok(dl2.suggestedFilename() === 'hotel-test_ai-readiness.pdf' && fs.statSync(pdf2).size > 20000, 'readiness PDF downloads');
   await pg.click('text=Continue to implementation'); ok(await pg.isVisible('h1:text("Implementation")'), 'continues to implementation');
+  // v0.8.0: implementation, a pool of vendors (owner 10–11 Dec 2026)
+  await pg.click('[data-iact=start]');
+  ok(await pg.locator('[data-iuse]:checked').count() === 6, 'implementation step 1: the 6 readiness ideas are ticked');
+  ok(await pg.isVisible('.idea >> text=your own idea'), 'the own idea is listed as such');
+  await pg.click('[data-iact=next]');
+  const cards = await pg.locator('.vcard').count(); ok(cards > 1, 'vendors per idea: ' + cards + ' cards');
+  const vn = await pg.$$eval('.vcard:not(.best) h4', x => x.map(e => e.textContent));
+  ok(JSON.stringify(vn) === JSON.stringify([...vn].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))), 'vendors are A–Z');
+  ok(await pg.isVisible('.note'), 'no best match is shown without a checked fact, and the page says why');
+  ok(!(await pg.isVisible('text=Recommended vendor')) && !(await pg.isVisible('text=Choose this vendor')), 'no recommendation wording');
+  await pg.click('.vcard [data-istar] >> nth=0'); ok(await pg.isVisible('.vcard .star.on'), 'a vendor goes on the shortlist');
+  if (shots) await pg.screenshot({ path: shots + '/i2-vendors.png', fullPage: true });
+  while (await pg.isVisible('[data-iact=nextUse]')) await pg.click('[data-iact=nextUse]');
+  ok(await pg.isVisible('text=Your own idea is not in the catalogue, so there is no vendor list'), 'own idea: no vendor list, says why');
+  await pg.click('text=Continue to your shortlist');
+  await pg.fill('textarea[data-ians] >> nth=0', 'Two-way with our PMS');
+  await pg.check('input[data-ipick] >> nth=0', { force: true });
+  await pg.reload(); ok((await pg.inputValue('textarea[data-ians] >> nth=0')) === 'Two-way with our PMS', 'the vendor answer is kept after reload');
+  await pg.click('text=See your 90-day plan');
+  ok(await pg.isVisible('h3:text("Prepare")') && await pg.isVisible('h3:text("Pilot")') && await pg.isVisible('h3:text("Run and review")'), 'the plan has three phases');
+  ok(await pg.isVisible('text=Add the tool to your AI inventory') || (await pg.isVisible('h3:text("Next round")') && await pg.isVisible('text=No idea is ready for a pilot yet')), 'pilots carry the AI inventory step; with no idea ready, all wait in the next round');
+  ok(await pg.isVisible('text=Budget') || await pg.isVisible('.phase >> text=budget'), 'the plan carries the hotel-wide readiness action');
+  if (shots) await pg.screenshot({ path: shots + '/i4-plan.png', fullPage: true });
+  const [dl3] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download implementation plan (PDF)')]);
+  const pdf3 = (shots || '/tmp') + '/implementation.pdf'; await dl3.saveAs(pdf3);
+  ok(dl3.suggestedFilename() === 'hotel-test_ai-implementation.pdf' && fs.statSync(pdf3).size > 20000, 'implementation PDF downloads');
+  await pg.click('#hdr [data-go=readiness]'); await pg.click('#hdr [data-go=impl]'); ok(await pg.isVisible('h1:text("Your 90-day plan")'), 'header returns to the implementation step left');
   await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ovw'), 'header returns to the readiness result');
   // "Check readiness" beside a recommended idea opens this guide's step 1 with that idea ticked (not the older tool)
   await pg.click('#hdr [data-go=strategy]'); if (!(await pg.isVisible('.recs'))) await pg.click('text=See my AI strategy');

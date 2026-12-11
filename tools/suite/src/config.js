@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.7.1',
+    version: '0.8.0',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -142,6 +142,30 @@
     /* ---------- Results texts (DRAFT) ---------- */
     brandWarning: 'Your hotel follows brand or management standards. They may decide which systems you use and whether guest-facing AI needs approval. Check with your brand or management company before choosing a vendor.',
     softBrandNote: 'Your soft brand or consortium may have preferred suppliers or rules for guest-facing tools. Worth a quick check before choosing a vendor.',
+    /* ---------- Section 3. Implementation (owner 10–11 Dec 2026, brief 7.0; wording DRAFT) ---------- */
+    impl: {
+      steps: ['Your use cases', 'Vendors', 'Shortlist and questions', 'Your 90-day plan'],
+      maxPilots: 2, // brief 7.8: at most 2 pilots at once (OPEN)
+      maxUses: 6,
+      inclusion: 'A vendor is listed under a use case when a public page, its own or the press, says its product does that job. Names we could not confirm are left out. The list is not complete and not a ranking: no vendor is endorsed and none paid to be listed.',
+      snapshot: 'Vendor information from public pages read between 7 and {date}. Check every detail with the vendor.',
+      bestRule: 'A best match needs a fact we checked, with its link: today, that the vendor is on your PMS’s public partner list. Among those, vendors that name a European hotel come first, then those whose page says AI, then hotel software, then those listed under more of your use cases.',
+      noBest: {
+        nopms: 'Tell us your PMS in the strategy (question 12) to see best matches: they are based on your PMS’s partner list.',
+        nolist: 'Your PMS does not publish a partner list we could check, so no best match is shown. Ask each vendor whether it connects to your PMS.',
+        notread: 'We have not read your PMS’s partner list into the guide yet, so no best match is shown. Look the vendors up on it yourself:',
+        none: 'None of these vendors is on your PMS’s partner list as we read it. That does not mean they cannot connect: ask them.'
+      },
+      ownNote: 'Your own idea is not in the catalogue, so there is no vendor list for it. Use the questions in the next step when you talk to vendors.',
+      // brief 7.8 KPI list (DRAFT, 1–2 per use case); the other use cases: "agree 1 or 2 measures with the vendor"
+      kpi: { 'rm-2': ['RevPAR against the same period last year', 'hours a week spent setting prices'], 'res-1': ['share of calls answered', 'bookings made by phone'],
+        'res-2': ['average reply time', 'share of email enquiries that book'], 'gx-1': ['review score', 'days until a recurring complaint is spotted'],
+        'gx-2': ['share of questions answered without staff', 'average reply time'], 'gx-3': ['share of reviews answered within 48 hours', 'minutes per reply'],
+        'sm-1': ['hours a week spent writing', 'languages published'], 'hk-6': ['rooms cleaned per attendant hour', 'time until rooms are ready'],
+        'fa-1': ['minutes per invoice', 'share of invoices needing correction'], 'hr-1': ['overtime hours a month', 'labour cost per occupied room'],
+        'kc-1': ['kg of food waste per cover'], 'me-4': ['kWh per occupied room'] },
+      disclaimer: 'Vendors are listed from public pages. HFTP and SBP Group 36 do not endorse or rank vendors; best matches only show facts we checked against your answers. No vendor paid to be listed.'
+    },
     disclaimer: 'Student prototype by EHL SBP Group 36 for HFTP. Scoring and texts are drafts, not yet tested with hotels. Your answers stay in this browser.'
   };
   root.HG_CFG = CFG;

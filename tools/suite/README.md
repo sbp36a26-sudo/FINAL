@@ -1,4 +1,21 @@
-# Hotel AI guide (`tools/suite/`), v0.7.1
+# Hotel AI guide (`tools/suite/`), v0.8.0
+
+v0.8.0 (11 Dec 2026, owner): **Implementation, first version.** It shows a pool of vendors, not a recommendation (brief 7.0). There are four steps:
+1. **Your use cases.** The readiness ideas are ticked, then the strategy's suggestions, then any of the 98 by department.
+2. **Vendors per idea.** Each idea shows up to 2 best matches, then every vendor A–Z.
+   - A best match needs a checked fact with its link. Today that fact is "on your PMS's partner list" (no lists are read in yet, so the page says why none is shown and links the PMS's list).
+   - Filters: hotel software only, named a European hotel, on my PMS's partner list (shown once that list has been read in).
+   - A fold lists vendors that appear under several of the chosen ideas.
+   - The brand warning shows for franchises and management companies.
+3. **Shortlist and questions.** These are the readiness check's vendor questions per idea. The hotel types what each vendor said, picks one for the pilot, and adds notes. Everything stays in the browser.
+4. **Your 90-day plan.** It has three phases (Prepare, Pilot, Run and review), with tasks grouped by idea:
+   - Prepare holds the hotel-wide readiness actions and each idea's first 3 actions, a contract or questions step, a KPI baseline (the brief's list, otherwise "agree 1 or 2 measures") and a named owner.
+   - Ready ideas pilot first, at most 2 at once; the rest go to a "next round".
+   - The pilot phase includes the AI inventory step.
+   - The plan comes as a PDF with best matches, the shortlist and the vendors' answers.
+
+**Data.** The vendors come from the central list `data/hotel-ai/vendors.json` at build time (`vendorModel` in `build.mjs`). The build stops when `data/hotel-ai/check.mjs` finds an error. It ships 397 vendors under the 98 ideas, with links only (website, integrations, who it is for, data protection, proof). A European hotel shows only where one is actually named. Logic: `src/impl.js` (pure, tested in `tests/impl.test.mjs`). Texts and KPIs: `config.js` → `impl` (DRAFT).
+
 
 v0.7.1 (10 Dec 2026, owner): **"Is AI the answer?" is its own section, the Introduction**, not part of the strategy. The header has four sections (Introduction, 1 AI strategy, 2 AI readiness, 3 Implementation; phones: two rows); the guide opens on the Introduction; "Continue to 1: AI strategy" leads to the strategy's own cover, which no longer mentions the five questions. Everything else as v0.7.0.
 

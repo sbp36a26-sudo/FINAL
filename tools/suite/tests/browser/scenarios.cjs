@@ -26,7 +26,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     return { countries: Object.keys(C.countries), rooms: C.rooms.map(x => x[0]), classes: C.classes.map(x => x[0]), locations: C.locations.map(x => x[0]),
       structures: C.structures.map(x => x[0]), rolesBy: C.rolesByStructure, service: C.service.map(x => x[0]), areas: C.areas.map(x => x[0]), depts: C.departments.map(x => x[0]),
       pms: C.pms.map(x => x[0]), systems: C.systems.map(x => x[0]), connected: C.connected.map(x => x[0]), tools: C.aiTools.map(x => x[0]),
-      uses: Object.keys(TQ.uses), qs: Object.fromEntries(Object.keys(TQ.uses).map(u => [u, TQ.uses[u].qs.map(q => q.id)])), musts: window.R2Content.MUSTS.map(m => m.id), qids: window.R2Logic.QIDS, names: D.names };
+      vend: (V => Object.fromEntries(Object.keys(V.u).map(u => [u, V.u[u].map(r => r[0])])))(JSON.parse(document.getElementById('hg-vend').textContent)), uses: Object.keys(TQ.uses), qs: Object.fromEntries(Object.keys(TQ.uses).map(u => [u, TQ.uses[u].qs.map(q => q.id)])), musts: window.R2Content.MUSTS.map(m => m.id), qids: window.R2Logic.QIDS, names: D.names };
   });
   const findings = []; let checks = 0;
   const flag = (sc, screen, what, detail) => { findings.push({ scenario: sc.i, screen, what, detail: String(detail || '').slice(0, 300), seed: SEED }); };
@@ -61,18 +61,24 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     // v0.7.0: the problem checked at the start ("Is AI the answer?"): none, partly, or all five answered
     const p = { name: chance(0.8) ? pick(OWN) : '', Q: {} }; const pm = pick(['none', 'part', 'full', 'full']);
     if (pm !== 'none') M.qids.forEach(q => { if (pm === 'full' || chance(0.5)) p.Q[q] = pick(['y', 'n', 'u']); });
-    return { i, a, r: { uses, seeded: true, own, A, T, cur: uses[0], kept: chance(0.3) ? Object.fromEntries(uses.map(u => [u, true])) : {}, done: true }, ownMode, mood, width, prior: chance(0.3), p };
+    // v0.8.0: implementation: ideas, a random shortlist with notes and a pick, random filters
+    const iu = shuffle(uses.filter(u => u !== 'own').concat(shuffle(M.uses).slice(0, Math.floor(rnd() * 3)))).filter((u, k, x) => x.indexOf(u) === k).slice(0, 1 + Math.floor(rnd() * 5));
+    if (uses.includes('own') && chance(0.5)) iu.push('own');
+    const I = { uses: iu, seeded: true, cur: pick(iu), f: { hotel: chance(0.3), eu: chance(0.2), pms: chance(0.2) }, short: {}, ans: {}, pick: {}, screen: '' };
+    iu.forEach(u => { const vs = shuffle(M.vend[u] || []).slice(0, Math.floor(rnd() * 4)); if (vs.length) { I.short[u] = vs; if (chance(0.5)) I.pick[u] = pick(vs); vs.forEach(v => { if (chance(0.4)) I.ans[u + '|' + v + '|0'] = pick(OWN); if (chance(0.2)) I.ans[u + '|' + v + '|note'] = pick(NAMES) || 'x'; }); } });
+    if (chance(0.1)) I.short[iu[0]] = ['no-such-vendor'];
+    return { i, I, a, r: { uses, seeded: true, own, A, T, cur: uses[0], kept: chance(0.3) ? Object.fromEntries(uses.map(u => [u, true])) : {}, done: true }, ownMode, mood, width, prior: chance(0.3), p };
   }
 
   const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\{list\}|\{\w+\}/, /\b1 ideas\b/, /\b1 questions\b/, /\b1 actions\b/, /\b0 of 0\b/, /Score: %/, /\s\.(\s|$)/, /,,|\.\./];
-  const SCREENS = ['ai', 'results', 'readiness', 'r1', 'r3', 'r4', 'rres', 'impl'];
+  const SCREENS = ['ai', 'results', 'readiness', 'r1', 'r3', 'r4', 'rres', 'impl', 'i1', 'i2', 'i3', 'i4'];
 
   for (let i = 1; i <= N; i++) {
     const sc = scenario(i);
     await pg.setViewportSize({ width: sc.width, height: 900 });
     for (const screen of SCREENS) {
       errs.length = 0;
-      const state = { v: 1, a: sc.a, screen, pre: [], done: true, showMissing: 0, r: Object.assign({ screen }, sc.r), p: sc.p };
+      const state = { v: 1, a: sc.a, screen, pre: [], done: true, showMissing: 0, r: Object.assign({ screen }, sc.r), p: sc.p, i: sc.I };
       const prof = sc.prior ? { name: 'Old', type: pick(['independent', 'managed', 'group']), model: pick(['owned', 'managed', 'franchised', '']), reps: 2 } : null;
       await pg.evaluate(([s, p]) => { localStorage.clear(); localStorage.setItem('hftp-hotel-guide-v1', JSON.stringify(s)); if (p) localStorage.setItem('hftp-hotel-profile-v1', JSON.stringify(p)); }, [state, prof]);
       await pg.reload();
@@ -92,14 +98,20 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
         }
         const ovw = [...document.querySelectorAll('.ovw tbody tr')].map(tr => [...tr.cells].map(c => c.innerText.trim()));
         return { screen: st.screen, uses: st.r.uses, text, headline: (document.querySelector('.headline') || {}).innerText || '', scrollW: document.documentElement.scrollWidth, w: window.innerWidth,
+          wide: [...document.querySelectorAll('#view *')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1).slice(-2).map(e => e.tagName + '.' + e.className + ': ' + (e.innerText || e.value || '').slice(0, 50)).join(' | '),
           target: C.quadrants[sc.target.q].name, today: sc.today, tgt: sc.target, recs: recs.map(r => r.id), recShown: [...document.querySelectorAll('.recs .rn')].map(x => x.innerText), rd, ovw,
+          vcards: [...document.querySelectorAll('.vcard:not(.best) h4')].map(x => x.innerText), vcount: (document.querySelector('.p3 .count') || {}).innerText || '',
+          pool: (() => { if (st.screen !== 'i2') return null; const V = JSON.parse(document.getElementById('hg-vend').textContent), HI = window.HGImpl, u = st.i.uses.indexOf(st.i.cur) >= 0 ? st.i.cur : st.i.uses[0];
+            if (u === 'own') return { own: true }; const pk = st.a.pms, b = HI.best(V, u, pk, st.i.uses.filter(x => x !== 'own'));
+            return { all: HI.pool(V, u).length, shown: HI.filter(HI.pool(V, u), b.why === 'notread' ? Object.assign({}, st.i.f, { pms: false }) : st.i.f, pk).length, best: b.list.length }; })(),
+          iUses: st.i ? st.i.uses : [], qas: document.querySelectorAll('.vq').length, phases: document.querySelectorAll('.phase').length,
           tabs: document.querySelectorAll('.tab').length, cards: document.querySelectorAll('.fold.card').length, ideaRows: document.querySelectorAll('.idea').length, fnb: st.a.fnb, spa: st.a.spa };
       });
       checks++;
       const where = screen + '@' + sc.width;
       if (errs.length) flag(sc, where, 'page error', errs.join(' | '));
       for (const re of BAD) { const m = got.text.match(re); if (m) flag(sc, where, 'bad text ' + re, got.text.slice(Math.max(0, m.index - 80), m.index + 80).replace(/\s+/g, ' ')); }
-      if (got.scrollW > got.w + 1) flag(sc, where, 'horizontal overflow', got.scrollW + ' > ' + got.w);
+      if (got.scrollW > got.w + 1) flag(sc, where, 'horizontal overflow', got.scrollW + ' > ' + got.w + ' ' + got.wide);
       // loading rules
       if (got.uses.includes('own') && sc.ownMode !== 'added') flag(sc, where, 'own idea kept although ' + sc.ownMode, got.uses.join(','));
       if (sc.ownMode === 'added' && !got.uses.includes('own')) flag(sc, where, 'own idea dropped although complete', JSON.stringify(sc.r.own));
@@ -111,6 +123,18 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
         if (got.fnb === 'no' && got.recs.some(u => /^(fb|kc)-/.test(u))) flag(sc, where, 'F&B idea for a hotel without restaurant', got.recs.join(','));
         if (got.spa === 'no' && got.recs.includes('rm-8')) flag(sc, where, 'spa idea for a hotel without spa', got.recs.join(','));
         for (const v of [got.today.agency, got.today.conn, got.tgt.agency, got.tgt.conn]) if (!(v >= 0 && v <= 100)) flag(sc, where, 'score out of range', v);
+      }
+      if (screen === 'i2' && got.pool && !got.pool.own) {
+        if (got.vcards.length !== got.pool.shown) flag(sc, where, 'vendor cards differ from the filtered pool', got.vcards.length + ' vs ' + got.pool.shown);
+        const az = [...got.vcards].sort((x, y) => x.localeCompare(y, 'en', { sensitivity: 'base' })); if (JSON.stringify(az) !== JSON.stringify(got.vcards)) flag(sc, where, 'vendors not A–Z', got.vcards.slice(0, 5).join(', '));
+        if (got.pool.best > 2) flag(sc, where, 'more than 2 best matches', got.pool.best);
+        if (got.tabs !== got.iUses.length) flag(sc, where, 'implementation tabs differ from ideas', got.tabs + ' vs ' + got.iUses.length);
+      }
+      if (screen === 'i3') { const want = got.iUses.reduce((n, u) => n + ((sc.I.short[u] || []).filter(v => (M.vend[u] || []).includes(v)).length), 0); if (got.qas !== want) flag(sc, where, 'shortlist blocks differ', got.qas + ' vs ' + want); }
+      if (screen === 'i4') {
+        if (got.phases !== 3) flag(sc, where, 'plan phases', got.phases);
+        const pdf3 = await pg.evaluate(() => { try { const b = [...document.querySelectorAll('[data-iact=ipdf]')][0]; return { ok: !!b }; } catch (e) { return { ok: false, e: String(e) }; } });
+        if (!pdf3.ok) flag(sc, where, 'no PDF button', '');
       }
       if (screen === 'r1' && got.ideaRows < got.uses.length) flag(sc, where, 'fewer idea rows than chosen ideas', got.ideaRows + ' < ' + got.uses.length);
       if (screen === 'r4' && got.tabs !== got.uses.length) flag(sc, where, 'tabs differ from ideas', got.tabs + ' vs ' + got.uses.length);
