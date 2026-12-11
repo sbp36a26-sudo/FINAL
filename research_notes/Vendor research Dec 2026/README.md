@@ -1,5 +1,7 @@
 # Vendor research, 7 Dec 2026 (working notes, not yet in the catalogue)
 
+> **11 Dec 2026:** everything here was imported into the central vendor list `data/hotel-ai/vendors.json` (see `data/hotel-ai/README.md`). Edit vendors there; these files stay as the evidence trail.
+
 Five research agents searched the web for more vendors per use case in the Use-Case Catalogue (99 uses, 15 departments) and for use cases the catalogue lacks. One file per group of departments.
 
 Read before using:

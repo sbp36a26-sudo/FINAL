@@ -1,0 +1,392 @@
+{
+ "meta": {
+  "name": "Hotel systems: PMS partner lists and system types",
+  "version": "1.0",
+  "updated": "2026-12-11",
+  "status": "Ids and names copied from tools/suite/src/config.js (the check stops if they differ). Partner lists from the sources list, Part A.",
+  "caution": "A marketplace listing means the vendor claims an integration. It does not say how deep it is (read-only, two-way, certified)."
+ },
+ "pms": [
+  {
+   "id": "opera-onprem",
+   "name": "Oracle Opera (on-premise)",
+   "kind": "pms",
+   "openApiInGuide": false,
+   "maker": "Oracle",
+   "partnerList": null,
+   "nearest": {
+    "url": "https://marketplace.oracle.com/listings?productsGroup=APPLICATION&product=Hospitality%20Cloud",
+    "what": "Oracle Marketplace, filter \"OPERA 5 Hosted\" (101 listings)",
+    "opened": true,
+    "official": true
+   },
+   "count": null,
+   "gap": "No own public partner list. On-premise interfaces are certified case by case and not published.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "opera-cloud",
+   "name": "Oracle Opera Cloud",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Oracle",
+   "partnerList": {
+    "url": "https://marketplace.oracle.com/listings?productsGroup=APPLICATION&product=Hospitality%20Cloud",
+    "what": "Oracle Marketplace, Hospitality Cloud",
+    "opened": true,
+    "official": true
+   },
+   "count": "OPERA Cloud 427, OHIP 442 listings (page, 11 Dec 2026)",
+   "partnerPage": "Search by vendor name: listing URLs have no single pattern.",
+   "tiers": "Oracle Validated badge",
+   "gap": null,
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "mews",
+   "name": "Mews",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Mews",
+   "partnerList": {
+    "url": "https://www.mews.com/en/products/marketplace",
+    "what": "Mews Marketplace, A–Z with category tags",
+    "opened": true,
+    "official": true
+   },
+   "count": "1,000+ integrations (page, 11 Dec 2026)",
+   "partnerPage": "https://www.mews.com/en/products/marketplace/<partner-slug>",
+   "gap": null,
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "apaleo",
+   "name": "Apaleo",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Apaleo",
+   "partnerList": {
+    "url": "https://store.apaleo.com/",
+    "what": "Apaleo Store, with category pages and an AI-powered collection",
+    "opened": true,
+    "official": true
+   },
+   "count": "\"100 apps\" in the page description (looks out of date, unverified)",
+   "partnerPage": "https://store.apaleo.com/apps/<app-slug>",
+   "gap": null,
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "protel-onprem",
+   "name": "Protel (on-premise)",
+   "kind": "pms",
+   "openApiInGuide": false,
+   "maker": "Planet (formerly Protel)",
+   "partnerList": {
+    "url": "https://store.protel.io/",
+    "what": "planet Marketplace (one list for all Planet PMSs)",
+    "opened": true,
+    "official": true
+   },
+   "count": "more than 1,000 apps (page, 11 Dec 2026)",
+   "partnerPage": "https://store.protel.io/#/service-store/detailed/<app-id>",
+   "tiers": "Preferred / Certified / Registered",
+   "gap": "The list does not separate on-premise from Protel Air: check each partner page.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "protel-air",
+   "name": "Protel Air (cloud)",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Planet (formerly Protel)",
+   "partnerList": {
+    "url": "https://store.protel.io/",
+    "what": "planet Marketplace (one list for all Planet PMSs)",
+    "opened": true,
+    "official": true
+   },
+   "count": "more than 1,000 apps (page, 11 Dec 2026)",
+   "partnerPage": "https://store.protel.io/#/service-store/detailed/<app-id>",
+   "tiers": "Preferred / Certified / Registered",
+   "gap": "The list does not separate on-premise from Protel Air: check each partner page.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "cloudbeds",
+   "name": "Cloudbeds",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Cloudbeds",
+   "partnerList": {
+    "url": "https://www.cloudbeds.com/integrations/",
+    "what": "Cloudbeds Marketplace, filters by category, language, country",
+    "opened": true,
+    "official": true
+   },
+   "count": "450+ integration partners (API page, 11 Dec 2026)",
+   "partnerPage": "https://www.cloudbeds.com/integrations/<partner-slug>/",
+   "gap": null,
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "roomraccoon",
+   "name": "RoomRaccoon",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "RoomRaccoon",
+   "partnerList": {
+    "url": "https://roomraccoon.com/integrations/",
+    "what": "Integrations Hub with category filter",
+    "opened": true,
+    "official": true
+   },
+   "count": null,
+   "partnerPage": "https://roomraccoon.com/integrations/<category>/<partner> (not always)",
+   "gap": "No count on the page; the hub is hidden from search engines.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "sabeeapp",
+   "name": "SabeeApp",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "SabeeApp",
+   "partnerList": {
+    "url": "https://www.sabeeapp.com/marketplace",
+    "what": "SabeeApp Marketplace, filters by country and category",
+    "opened": true,
+    "official": true
+   },
+   "count": "91 integrations (page, 11 Dec 2026)",
+   "partnerPage": "https://www.sabeeapp.com/marketplace/<partner>",
+   "tiers": "Preferred Partners",
+   "gap": null,
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "guestline",
+   "name": "Guestline",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Access Hospitality (The Access Group), since July 2023",
+   "partnerList": {
+    "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+    "what": "Access Hospitality partner names, \"a selection\", shared by all Access hotel products",
+    "opened": true,
+    "official": true
+   },
+   "count": null,
+   "crossCheck": {
+    "url": "https://hoteltechreport.com/operations/property-management-systems/rezlynx",
+    "what": "Hotel Tech Report, Rezlynx profile",
+    "opened": true,
+    "official": false
+   },
+   "gap": "Only a name list, no partner pages, not only Guestline: treat as incomplete.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "clock",
+   "name": "Clock PMS+",
+   "kind": "pms",
+   "openApiInGuide": true,
+   "maker": "Clock Software",
+   "partnerList": {
+    "url": "https://www.clock-software.com/products/integrations",
+    "what": "All partners on one page, grouped by type",
+    "opened": true,
+    "official": true
+   },
+   "count": null,
+   "crossCheck": {
+    "url": "https://hoteltechreport.com/clock-software/integrations",
+    "what": "Hotel Tech Report, 111 recommended apps",
+    "opened": true,
+    "official": false
+   },
+   "gap": "No count and no partner pages.",
+   "checkedOn": "2026-12-11"
+  },
+  {
+   "id": "other",
+   "name": "Other PMS (please name it)",
+   "kind": "choice"
+  },
+  {
+   "id": "none",
+   "name": "No PMS",
+   "kind": "choice"
+  }
+ ],
+ "types": [
+  {
+   "id": "channel-manager",
+   "name": "Channel manager",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "booking-engine",
+   "name": "Booking engine",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "crs",
+   "name": "Central reservation system (CRS)",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "gds",
+   "name": "Global distribution system (GDS, e.g. Amadeus, Sabre)",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "rms",
+   "name": "Revenue management system (RMS)",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "rate-shopper",
+   "name": "Rate shopper / market data",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "crm",
+   "name": "Guest database (CRM)",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "reputation",
+   "name": "Review and reputation management",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "sales-catering",
+   "name": "Sales, catering and events",
+   "area": "commercial",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "messaging",
+   "name": "Guest messaging",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "guest-app",
+   "name": "Guest app or online check-in",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "kiosk",
+   "name": "Self-service kiosk",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "door-locks",
+   "name": "Door locks / mobile key",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "payments",
+   "name": "Payment terminals and gateway",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "pos",
+   "name": "Point of sale (POS)",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "table-booking",
+   "name": "Restaurant table booking",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "spa-booking",
+   "name": "Spa or activity booking",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "wifi",
+   "name": "Guest Wi-Fi",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "phone",
+   "name": "Phone system (PBX)",
+   "area": "guest",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "housekeeping-app",
+   "name": "Housekeeping app",
+   "area": "ops",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "maintenance",
+   "name": "Maintenance system (CMMS)",
+   "area": "ops",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "bms",
+   "name": "Building or energy management (BMS)",
+   "area": "ops",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "sensors",
+   "name": "Room sensors (IoT)",
+   "area": "ops",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "procurement",
+   "name": "Purchasing and stock",
+   "area": "ops",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "accounting",
+   "name": "Accounting",
+   "area": "admin",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "erp",
+   "name": "ERP",
+   "area": "admin",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "hr-payroll",
+   "name": "HR, payroll and staff scheduling",
+   "area": "admin",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  },
+  {
+   "id": "bi",
+   "name": "Reporting / business intelligence",
+   "area": "admin",
+   "note": "Asked as a type, not a product: matched from each vendor's integrations page."
+  }
+ ]
+}

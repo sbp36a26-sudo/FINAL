@@ -16,7 +16,8 @@
     "gallery": "npm run tokens && tsx scripts/gallery.ts",
     "test:visual": "npm run gallery && playwright test --trace off",
     "test:visual:update": "npm run gallery && playwright test --update-snapshots --trace off",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "check:data": "node data/hotel-ai/check.mjs && node --test data/hotel-ai/tests/check.test.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.19.43",
