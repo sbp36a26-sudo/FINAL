@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.1
+# Hotel AI guide (`tools/suite/`), v0.8.2
+
+v0.8.2 (12 Dec 2026, owner): **Oracle OPERA Cloud list read.** The tool now reads all 984 apps in Oracle's Hospitality Cloud marketplace, with each app's publisher, from the public data feed the marketplace page itself loads. That gives 87 of our vendors listed there, each linked to its own marketplace page. Two doubtful matches (NTT DATA, Lobby) are in `unsure`, and apps tagged only for Simphony are left out. OPERA on-premise still has no list of its own.
+
 
 v0.8.1 (12 Dec 2026): **best matches now show.** 9 PMS partner lists have been read into `data/hotel-ai/vendors.json`, giving 371 facts for 119 vendors (`import/pms_listings_2026-12-11.json`, merged by `import/merge_pms_listings.mjs`).
 - Read in full: Mews, apaleo, Guestline (Access list), Clock, RoomRaccoon, SabeeApp.

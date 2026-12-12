@@ -694,6 +694,12 @@
       "url": "https://www.mews.com/en/products/marketplace/profitsword",
       "checked": "2026-12-11",
       "nameOnList": "ProfitSword by Actabl"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/alice-by-actabl/153962850",
+      "checked": "2026-12-11",
+      "nameOnList": "Alice by Actabl (Actabl Holdings, LLC)"
      }
     },
     "size": null,
@@ -787,6 +793,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/CRM",
       "checked": "2026-12-11",
       "nameOnList": "Additive"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/additive/ocid1.mktpublisting.oc1.iad.amaaaaaaxcrmi4aaqpupprsyh6yulxw4se7mjco7onwnyl2qrglzpuhh77mq",
+      "checked": "2026-12-11",
+      "nameOnList": "ADDITIVE+ (Elevate Hospitality SRL)"
      }
     },
     "size": null,
@@ -828,7 +840,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/adyen-global-payments-platform-for-hospitality/114544999",
+      "checked": "2026-12-11",
+      "nameOnList": "Adyen Global Payments Platform for Hospitality (Adyen)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1034,6 +1053,12 @@
       "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
       "checked": "2026-12-11",
       "nameOnList": "Agilysys Visual One"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/agilysys-inc/175794971",
+      "checked": "2026-12-11",
+      "nameOnList": "Agilysys Inc. (Agilysys, Inc)"
      }
     },
     "size": null,
@@ -1092,7 +1117,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/aiellotms/167237998",
+      "checked": "2026-12-11",
+      "nameOnList": "AielloTMS (Aiello)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1386,6 +1418,12 @@
       "url": "https://www.mews.com/en/products/marketplace/alliants-experience-platform",
       "checked": "2026-12-11",
       "nameOnList": "Alliants Experience Platform"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/alliants-experience-platform-axp/ocid1.mktpublisting.oc1.iad.amaaaaaaw5ruxhyajjtr4srxgszkxjljl3kvqpksuzuexah74s2eygjbbn3a",
+      "checked": "2026-12-11",
+      "nameOnList": "Alliants Experience Platform (AXP) (Alliants Ltd)"
      }
     },
     "size": null,
@@ -1436,6 +1474,12 @@
       "url": "https://www.mews.com/en/products/marketplace/altek-ai",
       "checked": "2026-12-11",
       "nameOnList": "ALTEK AI"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/altek-ai/ocid1.mktpublisting.oc1.iad.amaaaaaaapghipyatprq6xl7dkiwm5zvdbqgoyfmc5ccyrt25q7o7xexz2ca",
+      "checked": "2026-12-11",
+      "nameOnList": "ALTEK AI (ALTEK AI)"
      }
     },
     "size": null,
@@ -2263,7 +2307,14 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/allegro-cloud-world-leading-self-service-solutions-for-hotels/80961198",
+      "checked": "2026-12-11",
+      "nameOnList": "Allegro Cloud - World Leading Self-Service solutions for Hotels (Ariane Systems)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2468,6 +2519,12 @@
       "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
       "checked": "2026-12-11",
       "nameOnList": "AskSuite"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/asksuite-askflow/171897952",
+      "checked": "2026-12-11",
+      "nameOnList": "Asksuite | AskFlow (Asksuite Tecnologia S.A.)"
      }
     },
     "size": null,
@@ -3012,6 +3069,12 @@
       "url": "https://www.mews.com/en/products/marketplace/basware",
       "checked": "2026-12-11",
       "nameOnList": "Basware"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/basware-e-invoice-sending/95742782",
+      "checked": "2026-12-11",
+      "nameOnList": "Basware e-Invoice Sending (Basware Corporation)"
      }
     },
     "size": null,
@@ -3254,6 +3317,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/RMS",
       "checked": "2026-12-11",
       "nameOnList": "BEONx"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/beonx/123649338",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONx (BEONPRICE S.L)"
      }
     },
     "size": null,
@@ -3764,6 +3833,12 @@
       "url": "https://www.mews.com/en/products/marketplace/bookboost",
       "checked": "2026-12-11",
       "nameOnList": "Bookboost"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/bookboost/136721972",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookboost (Bookboost AB)"
      }
     },
     "size": null,
@@ -3834,7 +3909,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/bookingwhizz-crm/159173800",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookingwhizz CRM (Bookingwhizz Ltd)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4170,7 +4252,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/bounte-lost-found-and-parcel-tracking/ocid1.mktpublisting.oc1.iad.amaaaaaa5oechjaak4z6nhujir3qj5jk3fwbwiei7kh2yvwyyjslrt7za62q",
+      "checked": "2026-12-11",
+      "nameOnList": "BOUNTE Lost & Found and Parcel Tracking (BOUNTE)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4370,6 +4459,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
       "checked": "2026-12-11",
       "nameOnList": "Canary Technologies"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/guest-management-system-by-canary-technologies/80411338",
+      "checked": "2026-12-11",
+      "nameOnList": "Guest Management System by Canary Technologies (Canary Technologies)"
      }
     },
     "size": null,
@@ -4506,6 +4601,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/BIS",
       "checked": "2026-12-11",
       "nameOnList": "Cendyn CRM"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/cendyn-crm/158123062",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn CRM (Cendyn)"
      }
     },
     "size": null,
@@ -4693,6 +4794,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/GMS",
       "checked": "2026-12-11",
       "nameOnList": "Chatlyn"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/chatlyn/ocid1.mktpublisting.oc1.iad.amaaaaaaghxz4kyadj7ba4vk4s6nojtbvhiuxw3z44crccqlgxh77jyc3inq",
+      "checked": "2026-12-11",
+      "nameOnList": "chatlyn (chatlyn GmbH)"
      }
     },
     "size": null,
@@ -4804,6 +4911,12 @@
       "url": "https://www.mews.com/en/products/marketplace/chekin",
       "checked": "2026-12-11",
       "nameOnList": "CheKin"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/chekin/166832600",
+      "checked": "2026-12-11",
+      "nameOnList": "Chekin (Chekin Soluciones Digitales, S.L)"
      }
     },
     "size": null,
@@ -4926,6 +5039,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/KSK",
       "checked": "2026-12-11",
       "nameOnList": "Civitfun Hospitality - Online Check-in software"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/grs-group-reservation-system/ocid1.mktpublisting.oc1.iad.amaaaaaaob4sxrya5rsea4nrcyemnrnxmwkgypvdptqomfwkhf3o3zhsefma",
+      "checked": "2026-12-11",
+      "nameOnList": "GRS - Group Reservation System (Civitfun Tourism S.L)"
      }
     },
     "size": null,
@@ -5403,6 +5522,12 @@
       "url": "https://www.mews.com/en/products/marketplace/conduit-ai",
       "checked": "2026-12-11",
       "nameOnList": "Conduit"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/conduit/ocid1.mktpublisting.oc1.iad.amaaaaaatcp2fzaao666i2cccuhth7kbqqeupomn6u2lig77iwdunbi3ht2a",
+      "checked": "2026-12-11",
+      "nameOnList": "Conduit (HostAI Labs, Inc)"
      }
     },
     "size": null,
@@ -6050,6 +6175,12 @@
       "url": "https://www.sabeeapp.com/marketplace",
       "checked": "2026-12-11",
       "nameOnList": "Customer Alliance"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/customer-alliance/153947740",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance (CA Customer Alliance GmbH)"
      }
     },
     "size": null,
@@ -6556,6 +6687,12 @@
       "url": "https://www.mews.com/en/products/marketplace/dailypoint",
       "checked": "2026-12-11",
       "nameOnList": "Dailypoint"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/dailypoint-campaign-manager-crm/146948204",
+      "checked": "2026-12-11",
+      "nameOnList": "dailypoint Campaign Manager (CRM) (Toedt, Dr. Selk & Coll. GmbH)"
      }
     },
     "size": null,
@@ -6885,6 +7022,12 @@
       "url": "https://www.mews.com/en/products/marketplace/demand-calendar",
       "checked": "2026-12-11",
       "nameOnList": "Demand Calendar"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/demand-calendar/159420453",
+      "checked": "2026-12-11",
+      "nameOnList": "Demand Calendar (Demand Calendar AB)"
      }
     },
     "size": null,
@@ -7012,6 +7155,12 @@
       "url": "https://www.mews.com/en/products/marketplace/derbysoft",
       "checked": "2026-12-11",
       "nameOnList": "Derbysoft"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/property-connector-by-derbysoft/145850485",
+      "checked": "2026-12-11",
+      "nameOnList": "Property Connector by DerbySoft (DerbySoft)"
      }
     },
     "size": null,
@@ -7145,6 +7294,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
       "checked": "2026-12-11",
       "nameOnList": "DialogShift Hospitality AI Platform"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/dialogshift-for-opera-cloud/ocid1.mktpublisting.oc1.iad.amaaaaaaim2pg2iav3hhxirpq42r4ji6htoawatjybkajmxwqxyndzq76r3q",
+      "checked": "2026-12-11",
+      "nameOnList": "DialogShift for OPERA Cloud (DialogShift GmbH)"
      }
     },
     "size": null,
@@ -7595,6 +7750,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
       "checked": "2026-12-11",
       "nameOnList": "Duetto GameChanger"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/scoreboard/80407884",
+      "checked": "2026-12-11",
+      "nameOnList": "Scoreboard (Duetto)"
      }
     },
     "size": null,
@@ -7685,6 +7846,12 @@
       "url": "https://www.mews.com/en/products/marketplace/duve",
       "checked": "2026-12-11",
       "nameOnList": "Duve"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/duve/ocid1.mktpublisting.oc1.iad.amaaaaaarg5uqjqam27mwqwqopx2j6wql6egmevyr3nsracrirsjk4yx47ca",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve (Duve)"
      }
     },
     "size": null,
@@ -7767,7 +7934,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/ecostars-sustainability-management-system/191758584",
+      "checked": "2026-12-11",
+      "nameOnList": "Ecostars Sustainability Management System (Ecostars Esg Ai Sl.)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7957,6 +8131,12 @@
       "url": "https://www.mews.com/en/products/marketplace/event-temple",
       "checked": "2026-12-11",
       "nameOnList": "Event Temple"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/event-temple/153019979",
+      "checked": "2026-12-11",
+      "nameOnList": "Event Temple (Event Temple)"
      }
     },
     "size": null,
@@ -8347,6 +8527,12 @@
       "url": "https://www.mews.com/en/products/marketplace/fideltour",
       "checked": "2026-12-11",
       "nameOnList": "Fideltour"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/fideltour/182210288",
+      "checked": "2026-12-11",
+      "nameOnList": "Fideltour (Customa Builder S.L.)"
      }
     },
     "size": null,
@@ -8433,6 +8619,12 @@
       "url": "https://www.mews.com/en/products/marketplace/flexkeeping",
       "checked": "2026-12-11",
       "nameOnList": "Flexkeeping"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/flexkeeping/148591902",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping (Creatriks d.o.o.)"
      }
     },
     "size": null,
@@ -8580,6 +8772,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
       "checked": "2026-12-11",
       "nameOnList": "FLYR Hospitality"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/flyr-hospitality/86798101",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality (Prix Ltd)"
      }
     },
     "size": null,
@@ -8835,6 +9033,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/MSC",
       "checked": "2026-12-11",
       "nameOnList": "forAtable by Lunchgate"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/foratable-pms-integration/ocid1.mktpublisting.oc1.iad.amaaaaaa4wv5ruqayf7kpz5mxao74xa7riiz2n47atntyfilehzu3cd5yw2q",
+      "checked": "2026-12-11",
+      "nameOnList": "Foratable PMS Integration (Lunchgate AG)"
      }
     },
     "size": null,
@@ -9541,7 +9745,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/get-into-more/191447656",
+      "checked": "2026-12-11",
+      "nameOnList": "Get Into More (Get Into More)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9981,6 +10192,12 @@
       "url": "https://roomraccoon.com/integrations/guestnet",
       "checked": "2026-12-11",
       "nameOnList": "Guestnet"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/guestnet/ocid1.mktpublisting.oc1.iad.amaaaaaab36ybtiagjn4n4rzsgllkcw54fanvm4soy4exgh3h6qd7vbaxxfq",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet (Guestnet GmbH)"
      }
     },
     "size": null,
@@ -10313,6 +10530,12 @@
       "url": "https://www.mews.com/en/products/marketplace/happyhotel",
       "checked": "2026-12-11",
       "nameOnList": "happyhotel"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/happyhotel-revenue-management/ocid1.mktpublisting.oc1.iad.amaaaaaar6toqciaxoy5tizgwybffikpnuuaknmjp4rq5aeqbijhb6hwofaq",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel revenue management (revenue cloud solutions GmbH)"
      }
     },
     "size": null,
@@ -10842,6 +11065,12 @@
       "url": "https://www.sabeeapp.com/marketplace",
       "checked": "2026-12-11",
       "nameOnList": "HiJiffy"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hijiffy/161602416",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy (HiJiffy S.A.)"
      }
     },
     "size": null,
@@ -10955,7 +11184,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hivr-ai/124148146",
+      "checked": "2026-12-11",
+      "nameOnList": "hivr.ai (HIVR Solutions GmbH)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11560,7 +11796,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hoteligy/173966750",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteligy (Hoteligy)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11684,6 +11927,12 @@
       "url": "https://www.mews.com/en/products/marketplace/hotelkit",
       "checked": "2026-12-11",
       "nameOnList": "hotelkit"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hotelkit-housekeeping/48064554",
+      "checked": "2026-12-11",
+      "nameOnList": "hotelkit Housekeeping (hotelkit)"
      }
     },
     "size": null,
@@ -11852,6 +12101,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/RMS",
       "checked": "2026-12-11",
       "nameOnList": "Hotellistat"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hotellistat-gmbh/ocid1.mktpublisting.oc1.iad.amaaaaaaxpsjtiyadvhfp7ro4zjwnyb2fwcbuenvdor24jkgsaiysnprg5yq",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat GmbH (Hotellistat GmbH)"
      }
     },
     "size": null,
@@ -12023,6 +12278,12 @@
       "url": "https://www.sabeeapp.com/marketplace",
       "checked": "2026-12-11",
       "nameOnList": "Hoteza"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/hoteza-tv/ocid1.mktpublisting.oc1.iad.amaaaaaawg6djayad56ukq73agcswayjm3kaohvjgq5at2kk5jp7v2bcji2q",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza TV (Hoteza)"
      }
     },
     "size": null,
@@ -12342,6 +12603,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
       "checked": "2026-12-11",
       "nameOnList": "IDeaS Revenue Solutions"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/ideas-revenue-solutions/142693282",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS Revenue Solutions (IDeaS - A SAS Company)"
      }
     },
     "size": null,
@@ -12917,6 +13184,12 @@
       "url": "https://www.mews.com/en/products/marketplace/innspire",
       "checked": "2026-12-11",
       "nameOnList": "Innspire"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/innspire-digital-guest-journey/95798234",
+      "checked": "2026-12-11",
+      "nameOnList": "InnSpire Digital Guest Journey (InnSpire Intelligent Hotels AB)"
      }
     },
     "size": null,
@@ -12990,7 +13263,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/interel-ohip-connector/176712470",
+      "checked": "2026-12-11",
+      "nameOnList": "Interel OHIP Connector (Interel US Inc)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -13635,6 +13915,12 @@
       "url": "https://www.mews.com/en/products/marketplace/juyo-analytics",
       "checked": "2026-12-11",
       "nameOnList": "Juyo Analytics"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/juyo-analytics/137040457",
+      "checked": "2026-12-11",
+      "nameOnList": "Juyo Analytics (Juyo Analytics)"
      }
     },
     "size": null,
@@ -15258,6 +15544,12 @@
       "url": "https://www.sabeeapp.com/marketplace/lighthouse",
       "checked": "2026-12-11",
       "nameOnList": "Lighthouse Pricing Manager"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/pricing-manager/198376762",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricing Manager (Lighthouse Intelligence Ltd)"
      }
     },
     "size": null,
@@ -16278,6 +16570,12 @@
       "url": "https://www.mews.com/en/products/marketplace/mara-solutions",
       "checked": "2026-12-11",
       "nameOnList": "MARA Solutions"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/mara-solutions/ocid1.mktpublisting.oc1.iad.amaaaaaasf7ewwiabr3l3j2xn3nqndseenowafb7i4ao4qvoor5yb3cklprq",
+      "checked": "2026-12-11",
+      "nameOnList": "MARA Solutions (MARA Solutions GmbH)"
      }
     },
     "size": null,
@@ -16615,6 +16913,12 @@
       "url": "https://www.mews.com/en/products/marketplace/meetingpackage",
       "checked": "2026-12-11",
       "nameOnList": "MeetingPackage"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/meetingpackage/30654622",
+      "checked": "2026-12-11",
+      "nameOnList": "MeetingPackage (Cocouz Oy)"
      }
     },
     "size": null,
@@ -17056,7 +17360,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/mice-desk-rocket/196520308",
+      "checked": "2026-12-11",
+      "nameOnList": "Mice Desk Rocket (eOrbit GmbH)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17839,6 +18150,12 @@
       "url": "https://www.mews.com/en/products/marketplace/myma-ai",
       "checked": "2026-12-11",
       "nameOnList": "Myma.ai"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/myma-ai/143157797",
+      "checked": "2026-12-11",
+      "nameOnList": "Myma.ai (Myma Digital Limited)"
      }
     },
     "size": null,
@@ -18470,6 +18787,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
       "checked": "2026-12-11",
       "nameOnList": "Oaky by Plusgrade"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/oaky-by-plusgrade/85177321",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade (Oaky BV)"
      }
     },
     "size": null,
@@ -18713,6 +19036,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
       "checked": "2026-12-11",
       "nameOnList": "Onsai - Digital Employee"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/onsai-the-voice-of-hospitality/ocid1.mktpublisting.oc1.iad.amaaaaaaet4cqhaa6hocaulwpeirpaqpc7gnoehtmfto6ipf325lw7kvqyeq",
+      "checked": "2026-12-11",
+      "nameOnList": "Onsai: The Voice of Hospitality (Onsai GmbH)"
      }
     },
     "size": null,
@@ -18865,6 +19194,12 @@
       "url": "https://www.mews.com/en/products/marketplace/optii",
       "checked": "2026-12-11",
       "nameOnList": "Optii"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/optii-keeper/62040763",
+      "checked": "2026-12-11",
+      "nameOnList": "Optii Keeper (Optii Solutions, Inc)"
      }
     },
     "size": null,
@@ -19028,7 +19363,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/orbisk-integration/ocid1.mktpublisting.oc1.iad.amaaaaaa2doq7yia7qfmc3rtwtgezo7k55wcqbhstqxhnmgvptomrjlbl42q",
+      "checked": "2026-12-11",
+      "nameOnList": "Orbisk Integration (Orbisk)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -19279,6 +19621,12 @@
       "url": "https://www.mews.com/en/products/marketplace/intouch-data",
       "checked": "2026-12-11",
       "nameOnList": "Otelier"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/trueplan/167925218",
+      "checked": "2026-12-11",
+      "nameOnList": "TruePlan (Otelier)"
      }
     },
     "size": null,
@@ -19866,6 +20214,12 @@
       "url": "https://www.mews.com/en/products/marketplace/passportscan",
       "checked": "2026-12-11",
       "nameOnList": "PassportScan"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/passportscan-cloud/72592722",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan Cloud (Passportscan LTD)"
      }
     },
     "size": null,
@@ -20417,6 +20771,12 @@
       "url": "https://roomraccoon.com/integrations/",
       "checked": "2026-12-11",
       "nameOnList": "Pricepoint"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/pricepoint/184421816",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint (Pricepoint AI Software Inc.)"
      }
     },
     "size": null,
@@ -20664,6 +21024,12 @@
       "url": "https://www.mews.com/en/products/marketplace/profitroom",
       "checked": "2026-12-11",
       "nameOnList": "Profitroom"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/profitroom-suite/84740768",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitroom Suite (Profitroom)"
      }
     },
     "size": null,
@@ -21114,7 +21480,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/purchaseplus/ocid1.mktpublisting.oc1.iad.amaaaaaaohgbhziaznp6bt4uyubq2kcytxy6nmrewgsd36cywgg6j3lnmhsq",
+      "checked": "2026-12-11",
+      "nameOnList": "PurchasePlus (Marketboomer Pty Ltd)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21257,6 +21630,12 @@
       "url": "https://www.mews.com/en/products/marketplace/quicktext",
       "checked": "2026-12-11",
       "nameOnList": "Quinta"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/quinta-pms-integration/ocid1.mktpublisting.oc1.iad.amaaaaaaod6aolaaxcezfooyieqwa3rjtn5ihe4rxwjl373an7shhnxmjvhq",
+      "checked": "2026-12-11",
+      "nameOnList": "Quinta PMS integration (Quicktext SAS)"
      }
     },
     "size": null,
@@ -21731,6 +22110,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
       "checked": "2026-12-11",
       "nameOnList": "RateBoard"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/rateboard/ocid1.mktpublisting.oc1.iad.amaaaaaaglhybiqasl6wip7inrcsplb3hc5twpnxkozjmor5aflfcgpzz7na",
+      "checked": "2026-12-11",
+      "nameOnList": "RateBoard (RateBoard GmbH)"
      }
     },
     "size": null,
@@ -21886,6 +22271,12 @@
       "url": "https://www.mews.com/en/products/marketplace/rezgain",
       "checked": "2026-12-11",
       "nameOnList": "RateGain"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/rategain-uno-channel-manager/193063113",
+      "checked": "2026-12-11",
+      "nameOnList": "RateGain UNO Channel Manager (RateGain Travel technologies)"
      }
     },
     "size": null,
@@ -22635,6 +23026,12 @@
       "url": "https://www.sabeeapp.com/marketplace",
       "checked": "2026-12-11",
       "nameOnList": "RevControl"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/revcontrol/ocid1.mktpublisting.oc1.iad.amaaaaaa4laiunqavn2utmpq5465apc4pjeththxoj5dn6zccbm2rtmfqncq",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl (RevControl)"
      }
     },
     "size": null,
@@ -22674,6 +23071,12 @@
       "url": "https://www.mews.com/en/products/marketplace/n2pricing",
       "checked": "2026-12-11",
       "nameOnList": "N2Pricing by Revenue Analytics"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/n2pricing/125134473",
+      "checked": "2026-12-11",
+      "nameOnList": "N2Pricing (Revenue Analytics)"
      }
     },
     "size": null,
@@ -22972,6 +23375,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/CRM",
       "checked": "2026-12-11",
       "nameOnList": "Revinate"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/revinate-ivy/175928981",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate Ivy (Revinate)"
      }
     },
     "size": null,
@@ -23241,6 +23650,12 @@
       "url": "https://store.apaleo.com/apps/roompal",
       "checked": "2026-12-11",
       "nameOnList": "RoomPal"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/alexa-smart-properties-by-roompal/180396245",
+      "checked": "2026-12-11",
+      "nameOnList": "Alexa Smart Properties by RoomPal (RoomPal by 169 Labs GmbH)"
      }
     },
     "size": null,
@@ -23926,6 +24341,12 @@
       "url": "https://www.mews.com/en/products/marketplace/sadie-ai",
       "checked": "2026-12-11",
       "nameOnList": "Sadie AI"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/sadie-ai/ocid1.mktpublisting.oc1.iad.amaaaaaaj4x6luia4o25lq7b27nupzuzbm4wr6azt2tvwuguzhbgcwyqeeaq",
+      "checked": "2026-12-11",
+      "nameOnList": "Sadie AI (Sadie Technology Limited)"
      }
     },
     "size": null,
@@ -24338,7 +24759,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/scorp-io/190214310",
+      "checked": "2026-12-11",
+      "nameOnList": "SCorp-io (SCORP.IO SOFT)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24467,7 +24895,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/selfbook/139406472",
+      "checked": "2026-12-11",
+      "nameOnList": "Selfbook (Selfbook)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24781,7 +25216,14 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/sertifi/39859340",
+      "checked": "2026-12-11",
+      "nameOnList": "Sertifi (Sertifi Inc)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24981,6 +25423,12 @@
       "url": "https://www.mews.com/en/products/marketplace/sevenrooms-vms",
       "checked": "2026-12-11",
       "nameOnList": "SevenRooms VMS"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/sevenrooms/148466601",
+      "checked": "2026-12-11",
+      "nameOnList": "SevenRooms (SevenRooms Inc.)"
      }
     },
     "size": null,
@@ -25689,6 +26137,12 @@
       "url": "https://www.mews.com/en/products/marketplace/siteminder",
       "checked": "2026-12-11",
       "nameOnList": "SiteMinder"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/siteminder-hotel-commerce-platform/ocid1.mktpublisting.oc1.iad.amaaaaaakzcvo5qa2y4fofexqum4dozflwho6crgos4xmrhsojetws3crmqq",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder Hotel Commerce Platform (SiteMinder Limited)"
      }
     },
     "size": null,
@@ -26403,6 +26857,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
       "checked": "2026-12-11",
       "nameOnList": "Sojern"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/sojern-guest-experience-solutions/167939503",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern Guest Experience Solutions (Sojern, Inc)"
      }
     },
     "size": null,
@@ -26693,6 +27153,12 @@
       "url": "https://www.mews.com/en/products/marketplace/staah",
       "checked": "2026-12-11",
       "nameOnList": "STAAH"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/staah/167321463",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH (STAAH Limited)"
      }
     },
     "size": null,
@@ -26879,7 +27345,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/stay-app/127657985",
+      "checked": "2026-12-11",
+      "nameOnList": "STAY App (Mobail Apps SL)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -27258,6 +27731,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/KSK",
       "checked": "2026-12-11",
       "nameOnList": "Straiv"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/straiv-gmbh/ocid1.mktpublisting.oc1.iad.amaaaaaaqnua63qa4rmzuofrqz4yhsdrohj7jqj54qxm2ex7bwf2gbkv3idq",
+      "checked": "2026-12-11",
+      "nameOnList": "Straiv GmbH (Straiv GmbH)"
      }
     },
     "size": null,
@@ -27324,6 +27803,12 @@
       "url": "https://www.sabeeapp.com/marketplace/stripe",
       "checked": "2026-12-11",
       "nameOnList": "Stripe"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/stripe-payments-for-oracle-opera/ocid1.mktpublisting.oc1.iad.amaaaaaaqnkwftiar766oqnxlsiot6xnblnebmogjmcdlks2omddvqgzptdq",
+      "checked": "2026-12-11",
+      "nameOnList": "Stripe Payments for Oracle Opera (Stripe, Inc.)"
      }
     },
     "size": null,
@@ -27728,6 +28213,12 @@
       "url": "https://www.mews.com/en/products/marketplace/sweeply",
       "checked": "2026-12-11",
       "nameOnList": "Sweeply"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/sweeply/168357369",
+      "checked": "2026-12-11",
+      "nameOnList": "Sweeply (Sweeply)"
      }
     },
     "size": null,
@@ -28023,6 +28514,12 @@
       "url": "https://www.mews.com/en/products/marketplace/the-hotels-network",
       "checked": "2026-12-11",
       "nameOnList": "The Hotels Network"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/the-hotels-network/188406335",
+      "checked": "2026-12-11",
+      "nameOnList": "The Hotels Network (The Hotels Network)"
      }
     },
     "size": null,
@@ -28880,6 +29377,12 @@
       "url": "https://www.mews.com/en/products/marketplace/trust-you",
       "checked": "2026-12-11",
       "nameOnList": "TrustYou"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/trustyou-cdp-connector/163523477",
+      "checked": "2026-12-11",
+      "nameOnList": "TrustYou CDP Connector (TrustYou GmbH)"
      }
     },
     "size": null,
@@ -28933,6 +29436,12 @@
       "url": "https://www.mews.com/en/products/marketplace/trybe",
       "checked": "2026-12-11",
       "nameOnList": "Trybe"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/trybe/190053603",
+      "checked": "2026-12-11",
+      "nameOnList": "TRYBE (Five Nines Digital Ltd)"
      }
     },
     "size": null,
@@ -29237,6 +29746,12 @@
       "url": "https://store.protel.io/#/service-store/sort/category/MSC",
       "checked": "2026-12-11",
       "nameOnList": "Unifocus - Knowcross"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/unifocus/150423757",
+      "checked": "2026-12-11",
+      "nameOnList": "Unifocus (Knowcross Limited)"
      }
     },
     "size": null,
@@ -29530,6 +30045,12 @@
       "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
       "checked": "2026-12-11",
       "nameOnList": "UpSellGuru"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/upsellguru/89471678",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru (UpsellGuru GmbH)"
      }
     },
     "size": null,
@@ -30061,6 +30582,12 @@
       "url": "https://www.sabeeapp.com/marketplace",
       "checked": "2026-12-11",
       "nameOnList": "Viqal"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/ai-guest-messaging-by-viqal/ocid1.mktpublisting.oc1.iad.amaaaaaauebaaoqalpdxaisbn7clg33lgddgkfkqnkx7z6gaharxyphwmpoa",
+      "checked": "2026-12-11",
+      "nameOnList": "AI Guest Messaging by Viqal (Viqal)"
      }
     },
     "size": null,
@@ -30148,6 +30675,12 @@
       "url": "https://www.mews.com/en/products/marketplace/virdee",
       "checked": "2026-12-11",
       "nameOnList": "Virdee"
+     },
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/virdee-virtual-reception/159321857",
+      "checked": "2026-12-11",
+      "nameOnList": "Virdee Virtual Reception (Virdee)"
      }
     },
     "size": null,
@@ -31148,7 +31681,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "opera-cloud": {
+      "listed": true,
+      "url": "https://marketplace.oracle.com/listings/zenoti/159451647",
+      "checked": "2026-12-11",
+      "nameOnList": "Zenoti (Soham Inc)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null

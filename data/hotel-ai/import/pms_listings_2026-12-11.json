@@ -9,9 +9,9 @@
     },
     "opera-cloud": {
       "source": "https://marketplace.oracle.com/listings?productsGroup=APPLICATION&product=Hospitality%20Cloud",
-      "complete": false,
-      "partnersSeen": 24,
-      "note": "Skipped: the marketplace shows 24 listings per page out of 985, with no page URLs and no site map; checking each vendor by search would have cost more than the budget. Only the first page was seen; none of its 24 listings matched vendors.json. Not checked."
+      "complete": true,
+      "partnersSeen": 984,
+      "note": "All 984 Hospitality Cloud apps read on 12 Dec 2026 from the public data feed the marketplace page itself loads (public.marketplace.us-ashburn-1.oci.oraclecloud.com/20180828/listings), with each app's publisher. Matched on app name and publisher name. Apps tagged only for Simphony (restaurant POS) were left out. Each url opens the app's own marketplace page."
     },
     "protel-air": {
       "source": "https://store.protel.io/",
@@ -2318,6 +2318,528 @@
       "pms": "sabeeapp",
       "url": "https://www.sabeeapp.com/marketplace",
       "name_on_list": "Viqal"
+    },
+    {
+      "vendor": "actabl",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/alice-by-actabl/153962850",
+      "name_on_list": "Alice by Actabl (Actabl Holdings, LLC)"
+    },
+    {
+      "vendor": "additive",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/additive/ocid1.mktpublisting.oc1.iad.amaaaaaaxcrmi4aaqpupprsyh6yulxw4se7mjco7onwnyl2qrglzpuhh77mq",
+      "name_on_list": "ADDITIVE+ (Elevate Hospitality SRL)"
+    },
+    {
+      "vendor": "adyen",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/adyen-global-payments-platform-for-hospitality/114544999",
+      "name_on_list": "Adyen Global Payments Platform for Hospitality (Adyen)"
+    },
+    {
+      "vendor": "agilysys",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/agilysys-inc/175794971",
+      "name_on_list": "Agilysys Inc. (Agilysys, Inc)"
+    },
+    {
+      "vendor": "aiello",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/aiellotms/167237998",
+      "name_on_list": "AielloTMS (Aiello)"
+    },
+    {
+      "vendor": "alliants",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/alliants-experience-platform-axp/ocid1.mktpublisting.oc1.iad.amaaaaaaw5ruxhyajjtr4srxgszkxjljl3kvqpksuzuexah74s2eygjbbn3a",
+      "name_on_list": "Alliants Experience Platform (AXP) (Alliants Ltd)"
+    },
+    {
+      "vendor": "altek-ai",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/altek-ai/ocid1.mktpublisting.oc1.iad.amaaaaaaapghipyatprq6xl7dkiwm5zvdbqgoyfmc5ccyrt25q7o7xexz2ca",
+      "name_on_list": "ALTEK AI (ALTEK AI)"
+    },
+    {
+      "vendor": "ariane-systems",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/allegro-cloud-world-leading-self-service-solutions-for-hotels/80961198",
+      "name_on_list": "Allegro Cloud - World Leading Self-Service solutions for Hotels (Ariane Systems)"
+    },
+    {
+      "vendor": "asksuite",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/asksuite-askflow/171897952",
+      "name_on_list": "Asksuite | AskFlow (Asksuite Tecnologia S.A.)"
+    },
+    {
+      "vendor": "basware",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/basware-e-invoice-sending/95742782",
+      "name_on_list": "Basware e-Invoice Sending (Basware Corporation)"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/beonx/123649338",
+      "name_on_list": "BEONx (BEONPRICE S.L)"
+    },
+    {
+      "vendor": "bookboost",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/bookboost/136721972",
+      "name_on_list": "Bookboost (Bookboost AB)"
+    },
+    {
+      "vendor": "bookingwhizz",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/bookingwhizz-crm/159173800",
+      "name_on_list": "Bookingwhizz CRM (Bookingwhizz Ltd)"
+    },
+    {
+      "vendor": "bounte",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/bounte-lost-found-and-parcel-tracking/ocid1.mktpublisting.oc1.iad.amaaaaaa5oechjaak4z6nhujir3qj5jk3fwbwiei7kh2yvwyyjslrt7za62q",
+      "name_on_list": "BOUNTE Lost & Found and Parcel Tracking (BOUNTE)"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/guest-management-system-by-canary-technologies/80411338",
+      "name_on_list": "Guest Management System by Canary Technologies (Canary Technologies)"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/cendyn-crm/158123062",
+      "name_on_list": "Cendyn CRM (Cendyn)"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/chatlyn/ocid1.mktpublisting.oc1.iad.amaaaaaaghxz4kyadj7ba4vk4s6nojtbvhiuxw3z44crccqlgxh77jyc3inq",
+      "name_on_list": "chatlyn (chatlyn GmbH)"
+    },
+    {
+      "vendor": "chekin",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/chekin/166832600",
+      "name_on_list": "Chekin (Chekin Soluciones Digitales, S.L)"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/grs-group-reservation-system/ocid1.mktpublisting.oc1.iad.amaaaaaaob4sxrya5rsea4nrcyemnrnxmwkgypvdptqomfwkhf3o3zhsefma",
+      "name_on_list": "GRS - Group Reservation System (Civitfun Tourism S.L)"
+    },
+    {
+      "vendor": "conduit",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/conduit/ocid1.mktpublisting.oc1.iad.amaaaaaatcp2fzaao666i2cccuhth7kbqqeupomn6u2lig77iwdunbi3ht2a",
+      "name_on_list": "Conduit (HostAI Labs, Inc)"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/customer-alliance/153947740",
+      "name_on_list": "Customer Alliance (CA Customer Alliance GmbH)"
+    },
+    {
+      "vendor": "dailypoint",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/dailypoint-campaign-manager-crm/146948204",
+      "name_on_list": "dailypoint Campaign Manager (CRM) (Toedt, Dr. Selk & Coll. GmbH)"
+    },
+    {
+      "vendor": "demand-calendar",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/demand-calendar/159420453",
+      "name_on_list": "Demand Calendar (Demand Calendar AB)"
+    },
+    {
+      "vendor": "derbysoft",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/property-connector-by-derbysoft/145850485",
+      "name_on_list": "Property Connector by DerbySoft (DerbySoft)"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/dialogshift-for-opera-cloud/ocid1.mktpublisting.oc1.iad.amaaaaaaim2pg2iav3hhxirpq42r4ji6htoawatjybkajmxwqxyndzq76r3q",
+      "name_on_list": "DialogShift for OPERA Cloud (DialogShift GmbH)"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/scoreboard/80407884",
+      "name_on_list": "Scoreboard (Duetto)"
+    },
+    {
+      "vendor": "duve",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/duve/ocid1.mktpublisting.oc1.iad.amaaaaaarg5uqjqam27mwqwqopx2j6wql6egmevyr3nsracrirsjk4yx47ca",
+      "name_on_list": "Duve (Duve)"
+    },
+    {
+      "vendor": "ecostars",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/ecostars-sustainability-management-system/191758584",
+      "name_on_list": "Ecostars Sustainability Management System (Ecostars Esg Ai Sl.)"
+    },
+    {
+      "vendor": "event-temple",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/event-temple/153019979",
+      "name_on_list": "Event Temple (Event Temple)"
+    },
+    {
+      "vendor": "fideltour",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/fideltour/182210288",
+      "name_on_list": "Fideltour (Customa Builder S.L.)"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/flexkeeping/148591902",
+      "name_on_list": "Flexkeeping (Creatriks d.o.o.)"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/flyr-hospitality/86798101",
+      "name_on_list": "FLYR Hospitality (Prix Ltd)"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/foratable-pms-integration/ocid1.mktpublisting.oc1.iad.amaaaaaa4wv5ruqayf7kpz5mxao74xa7riiz2n47atntyfilehzu3cd5yw2q",
+      "name_on_list": "Foratable PMS Integration (Lunchgate AG)"
+    },
+    {
+      "vendor": "get-into-more",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/get-into-more/191447656",
+      "name_on_list": "Get Into More (Get Into More)"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/guestnet/ocid1.mktpublisting.oc1.iad.amaaaaaab36ybtiagjn4n4rzsgllkcw54fanvm4soy4exgh3h6qd7vbaxxfq",
+      "name_on_list": "Guestnet (Guestnet GmbH)"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/happyhotel-revenue-management/ocid1.mktpublisting.oc1.iad.amaaaaaar6toqciaxoy5tizgwybffikpnuuaknmjp4rq5aeqbijhb6hwofaq",
+      "name_on_list": "happyhotel revenue management (revenue cloud solutions GmbH)"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hijiffy/161602416",
+      "name_on_list": "HiJiffy (HiJiffy S.A.)"
+    },
+    {
+      "vendor": "hivr-ai",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hivr-ai/124148146",
+      "name_on_list": "hivr.ai (HIVR Solutions GmbH)"
+    },
+    {
+      "vendor": "hoteligy",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hoteligy/173966750",
+      "name_on_list": "Hoteligy (Hoteligy)"
+    },
+    {
+      "vendor": "hotelkit",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hotelkit-housekeeping/48064554",
+      "name_on_list": "hotelkit Housekeeping (hotelkit)"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hotellistat-gmbh/ocid1.mktpublisting.oc1.iad.amaaaaaaxpsjtiyadvhfp7ro4zjwnyb2fwcbuenvdor24jkgsaiysnprg5yq",
+      "name_on_list": "Hotellistat GmbH (Hotellistat GmbH)"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/hoteza-tv/ocid1.mktpublisting.oc1.iad.amaaaaaawg6djayad56ukq73agcswayjm3kaohvjgq5at2kk5jp7v2bcji2q",
+      "name_on_list": "Hoteza TV (Hoteza)"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/ideas-revenue-solutions/142693282",
+      "name_on_list": "IDeaS Revenue Solutions (IDeaS - A SAS Company)"
+    },
+    {
+      "vendor": "innspire",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/innspire-digital-guest-journey/95798234",
+      "name_on_list": "InnSpire Digital Guest Journey (InnSpire Intelligent Hotels AB)"
+    },
+    {
+      "vendor": "interel",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/interel-ohip-connector/176712470",
+      "name_on_list": "Interel OHIP Connector (Interel US Inc)"
+    },
+    {
+      "vendor": "juyo-analytics",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/juyo-analytics/137040457",
+      "name_on_list": "Juyo Analytics (Juyo Analytics)"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/pricing-manager/198376762",
+      "name_on_list": "Pricing Manager (Lighthouse Intelligence Ltd)"
+    },
+    {
+      "vendor": "mara-solutions",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/mara-solutions/ocid1.mktpublisting.oc1.iad.amaaaaaasf7ewwiabr3l3j2xn3nqndseenowafb7i4ao4qvoor5yb3cklprq",
+      "name_on_list": "MARA Solutions (MARA Solutions GmbH)"
+    },
+    {
+      "vendor": "meetingpackage",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/meetingpackage/30654622",
+      "name_on_list": "MeetingPackage (Cocouz Oy)"
+    },
+    {
+      "vendor": "mice-desk",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/mice-desk-rocket/196520308",
+      "name_on_list": "Mice Desk Rocket (eOrbit GmbH)"
+    },
+    {
+      "vendor": "myma-ai",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/myma-ai/143157797",
+      "name_on_list": "Myma.ai (Myma Digital Limited)"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/oaky-by-plusgrade/85177321",
+      "name_on_list": "Oaky by Plusgrade (Oaky BV)"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/onsai-the-voice-of-hospitality/ocid1.mktpublisting.oc1.iad.amaaaaaaet4cqhaa6hocaulwpeirpaqpc7gnoehtmfto6ipf325lw7kvqyeq",
+      "name_on_list": "Onsai: The Voice of Hospitality (Onsai GmbH)"
+    },
+    {
+      "vendor": "optii-solutions",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/optii-keeper/62040763",
+      "name_on_list": "Optii Keeper (Optii Solutions, Inc)"
+    },
+    {
+      "vendor": "orbisk",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/orbisk-integration/ocid1.mktpublisting.oc1.iad.amaaaaaa2doq7yia7qfmc3rtwtgezo7k55wcqbhstqxhnmgvptomrjlbl42q",
+      "name_on_list": "Orbisk Integration (Orbisk)"
+    },
+    {
+      "vendor": "otelier",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/trueplan/167925218",
+      "name_on_list": "TruePlan (Otelier)"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/passportscan-cloud/72592722",
+      "name_on_list": "PassportScan Cloud (Passportscan LTD)"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/pricepoint/184421816",
+      "name_on_list": "Pricepoint (Pricepoint AI Software Inc.)"
+    },
+    {
+      "vendor": "profitroom",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/profitroom-suite/84740768",
+      "name_on_list": "Profitroom Suite (Profitroom)"
+    },
+    {
+      "vendor": "purchaseplus",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/purchaseplus/ocid1.mktpublisting.oc1.iad.amaaaaaaohgbhziaznp6bt4uyubq2kcytxy6nmrewgsd36cywgg6j3lnmhsq",
+      "name_on_list": "PurchasePlus (Marketboomer Pty Ltd)"
+    },
+    {
+      "vendor": "quinta",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/quinta-pms-integration/ocid1.mktpublisting.oc1.iad.amaaaaaaod6aolaaxcezfooyieqwa3rjtn5ihe4rxwjl373an7shhnxmjvhq",
+      "name_on_list": "Quinta PMS integration (Quicktext SAS)"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/rateboard/ocid1.mktpublisting.oc1.iad.amaaaaaaglhybiqasl6wip7inrcsplb3hc5twpnxkozjmor5aflfcgpzz7na",
+      "name_on_list": "RateBoard (RateBoard GmbH)"
+    },
+    {
+      "vendor": "rategain",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/rategain-uno-channel-manager/193063113",
+      "name_on_list": "RateGain UNO Channel Manager (RateGain Travel technologies)"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/revcontrol/ocid1.mktpublisting.oc1.iad.amaaaaaa4laiunqavn2utmpq5465apc4pjeththxoj5dn6zccbm2rtmfqncq",
+      "name_on_list": "RevControl (RevControl)"
+    },
+    {
+      "vendor": "revenue-analytics",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/n2pricing/125134473",
+      "name_on_list": "N2Pricing (Revenue Analytics)"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/revinate-ivy/175928981",
+      "name_on_list": "Revinate Ivy (Revinate)"
+    },
+    {
+      "vendor": "roompal",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/alexa-smart-properties-by-roompal/180396245",
+      "name_on_list": "Alexa Smart Properties by RoomPal (RoomPal by 169 Labs GmbH)"
+    },
+    {
+      "vendor": "sadie",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/sadie-ai/ocid1.mktpublisting.oc1.iad.amaaaaaaj4x6luia4o25lq7b27nupzuzbm4wr6azt2tvwuguzhbgcwyqeeaq",
+      "name_on_list": "Sadie AI (Sadie Technology Limited)"
+    },
+    {
+      "vendor": "scorp-io",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/scorp-io/190214310",
+      "name_on_list": "SCorp-io (SCORP.IO SOFT)"
+    },
+    {
+      "vendor": "selfbook",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/selfbook/139406472",
+      "name_on_list": "Selfbook (Selfbook)"
+    },
+    {
+      "vendor": "sertifi",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/sertifi/39859340",
+      "name_on_list": "Sertifi (Sertifi Inc)"
+    },
+    {
+      "vendor": "sevenrooms",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/sevenrooms/148466601",
+      "name_on_list": "SevenRooms (SevenRooms Inc.)"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/siteminder-hotel-commerce-platform/ocid1.mktpublisting.oc1.iad.amaaaaaakzcvo5qa2y4fofexqum4dozflwho6crgos4xmrhsojetws3crmqq",
+      "name_on_list": "SiteMinder Hotel Commerce Platform (SiteMinder Limited)"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/sojern-guest-experience-solutions/167939503",
+      "name_on_list": "Sojern Guest Experience Solutions (Sojern, Inc)"
+    },
+    {
+      "vendor": "staah",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/staah/167321463",
+      "name_on_list": "STAAH (STAAH Limited)"
+    },
+    {
+      "vendor": "stay",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/stay-app/127657985",
+      "name_on_list": "STAY App (Mobail Apps SL)"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/straiv-gmbh/ocid1.mktpublisting.oc1.iad.amaaaaaaqnua63qa4rmzuofrqz4yhsdrohj7jqj54qxm2ex7bwf2gbkv3idq",
+      "name_on_list": "Straiv GmbH (Straiv GmbH)"
+    },
+    {
+      "vendor": "stripe",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/stripe-payments-for-oracle-opera/ocid1.mktpublisting.oc1.iad.amaaaaaaqnkwftiar766oqnxlsiot6xnblnebmogjmcdlks2omddvqgzptdq",
+      "name_on_list": "Stripe Payments for Oracle Opera (Stripe, Inc.)"
+    },
+    {
+      "vendor": "sweeply",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/sweeply/168357369",
+      "name_on_list": "Sweeply (Sweeply)"
+    },
+    {
+      "vendor": "the-hotels-network",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/the-hotels-network/188406335",
+      "name_on_list": "The Hotels Network (The Hotels Network)"
+    },
+    {
+      "vendor": "trustyou",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/trustyou-cdp-connector/163523477",
+      "name_on_list": "TrustYou CDP Connector (TrustYou GmbH)"
+    },
+    {
+      "vendor": "trybe",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/trybe/190053603",
+      "name_on_list": "TRYBE (Five Nines Digital Ltd)"
+    },
+    {
+      "vendor": "unifocus",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/unifocus/150423757",
+      "name_on_list": "Unifocus (Knowcross Limited)"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/upsellguru/89471678",
+      "name_on_list": "UpsellGuru (UpsellGuru GmbH)"
+    },
+    {
+      "vendor": "viqal",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/ai-guest-messaging-by-viqal/ocid1.mktpublisting.oc1.iad.amaaaaaauebaaoqalpdxaisbn7clg33lgddgkfkqnkx7z6gaharxyphwmpoa",
+      "name_on_list": "AI Guest Messaging by Viqal (Viqal)"
+    },
+    {
+      "vendor": "virdee",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/virdee-virtual-reception/159321857",
+      "name_on_list": "Virdee Virtual Reception (Virdee)"
+    },
+    {
+      "vendor": "zenoti",
+      "pms": "opera-cloud",
+      "url": "https://marketplace.oracle.com/listings/zenoti/159451647",
+      "name_on_list": "Zenoti (Soham Inc)"
     }
   ],
   "unsure": [
@@ -2422,6 +2944,18 @@
       "pms": "guestline",
       "maybe": "apaleo, mews, cloudbeds",
       "why": "Recorded as listed: these PMS companies appear on the Access Hospitality partner list (likely as PMS connections, not AI apps)."
+    },
+    {
+      "name_on_list": "Lobby",
+      "pms": "opera-cloud",
+      "maybe": "lobby",
+      "why": "\"Lobby\" on Oracle; our row has no website, so it is not certain this is the same company."
+    },
+    {
+      "name_on_list": "NTT DATA",
+      "pms": "opera-cloud",
+      "maybe": "ntt-data",
+      "why": "Listed as \"NTT DATA\" (NTT DATA Spain) in general, while the vendor row is NTT DATA's Parsonii product."
     }
   ]
 }
