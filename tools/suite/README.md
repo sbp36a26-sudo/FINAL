@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.7
+# The Hotel AI Guide (`tools/suite/`), v0.9.0
+
+v0.9.0 (12 Dec 2026, owner): **new design, Playbook look.** Look, layout and wording only; questions, scoring and verdicts unchanged. Rules in the skill `.claude/skills/hotel-ai-guide-design/` (load it first for any work here), decisions in `spec/DESIGN_BRIEF_2026-12-11.md` (sections 3, 4, 11). Name "The Hotel AI Guide" with the five-circle logo (`assets/logo.svg`, Playbook colours clockwise from the top, 20% fill); one exact Playbook colour per page (Welcome amber, Introduction oxblood, strategy green, readiness blue, implementation plum), no tints, light only; Montserrat bundled for the page and the PDFs; new Welcome page with the two Eurostat numbers and their source; openers as framed cards; results open with a colour band and three number tiles; ideas as cards; footer credits the team, no HFTP (also removed from the PDF footer and the vendor note). Screenshots: `reports/suite-design/v0.9/`.
+
 
 v0.8.7 (12 Dec 2026, owner): Gro (thegro.ai) and Miravela (miravela.ai) are removed from the vendor list because both companies changed business. The import script keeps them out (`REMOVED`).
 
