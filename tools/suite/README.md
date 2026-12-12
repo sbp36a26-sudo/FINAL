@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.6
+# Hotel AI guide (`tools/suite/`), v0.8.7
+
+v0.8.7 (12 Dec 2026, owner): Gro (thegro.ai) and Miravela (miravela.ai) are removed from the vendor list because both companies changed business. The import script keeps them out (`REMOVED`).
+
 
 v0.8.6 (12 Dec 2026, owner): **privacy and integration links.** 198 vendors gain a "Data protection" link and 131 an "Integrations" link. Each was opened before it was kept, and the sources are in `data/hotel-ai/import/policy_integration_links_2026-12-12.json`. 407 of 424 vendors now have a privacy link and 317 an integrations page. The rest show none, because many companies publish no integrations page.
 

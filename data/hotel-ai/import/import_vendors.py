@@ -236,6 +236,10 @@ for o in OWNER:
         V[k]['owner'] = {'note': o['change'], 'source': o['source'], 'checked': False}
 
 # ---------- assemble ----------
+# Removed by the owner on 12 Dec 2026: the companies changed business (thegro.ai now sells AI sales
+# software, miravela.ai is now an AI image and video tool), so they no longer fit their use cases.
+REMOVED = {'gro', 'miravela'}
+ORDER = [k for k in ORDER if k not in REMOVED]
 ids = set()
 vendors = []
 for k in sorted(ORDER, key=lambda k: V[k]['name'].lower()):

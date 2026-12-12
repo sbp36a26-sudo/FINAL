@@ -9,7 +9,17 @@
    "Never cite AIHA; no Wikipedia.",
    "A match fact counts only with a URL and the date it was checked."
   ],
-  "ownershipNotes": "Protel → Planet; Guestline → Access Hospitality; Sabre Hospitality → Aven; Atomize → Mews; FLYR Hospitality → Duetto; Quicktext → Quinta; Beekeeper → LumApps; Unifocus owns Knowcross; possible TK Elevator–KONE combination (to check)."
+  "ownershipNotes": "Protel → Planet; Guestline → Access Hospitality; Sabre Hospitality → Aven; Atomize → Mews; FLYR Hospitality → Duetto; Quicktext → Quinta; Beekeeper → LumApps; Unifocus owns Knowcross; possible TK Elevator–KONE combination (to check).",
+  "removed": [
+   {
+    "ids": [
+     "gro",
+     "miravela"
+    ],
+    "date": "2026-12-12",
+    "why": "Changed business: thegro.ai now sells AI sales software, miravela.ai is now an AI image and video tool. Removed by the owner."
+   }
+  ]
  },
  "vendors": [
   {
@@ -11156,63 +11166,6 @@
    "notes": []
   },
   {
-   "id": "gro",
-   "name": "Gro",
-   "also": [],
-   "status": "researched",
-   "type": null,
-   "hotelSpecific": null,
-   "hq": null,
-   "owner": null,
-   "uses": [
-    {
-     "id": "sm-7",
-     "evidence": [
-      {
-       "product": "AI sales outreach for hospitality",
-       "what": "Finds intent signals and automates outreach for hotel and event bookings",
-       "aiStated": true,
-       "proof": "https://thegro.ai/explore/en/use-case/ai-sales-outreach-hospitality",
-       "proofType": "vendor page",
-       "from": "grok"
-      }
-     ]
-    }
-   ],
-   "catalogueDepts": [],
-   "links": {
-    "home": [
-     {
-      "url": "https://thegro.ai/",
-      "seen": "listed"
-     }
-    ],
-    "whoFor": [
-     {
-      "url": "https://thegro.ai/pricing",
-      "seen": "map"
-     }
-    ],
-    "privacy": [
-     {
-      "url": "https://thegro.ai/privacy",
-      "seen": "map"
-     }
-    ]
-   },
-   "match": {
-    "pms": {},
-    "size": null,
-    "languages": null,
-    "dataInEurope": null
-   },
-   "from": [
-    "grok",
-    "links"
-   ],
-   "notes": []
-  },
-  {
    "id": "guestcentric",
    "name": "GuestCentric",
    "also": [],
@@ -19625,87 +19578,6 @@
    },
    "from": [
     "catalogue"
-   ],
-   "notes": []
-  },
-  {
-   "id": "miravela",
-   "name": "Miravela",
-   "also": [],
-   "status": "researched",
-   "type": null,
-   "hotelSpecific": null,
-   "hq": {
-    "country": "France",
-    "source": "https://www.miravela.ai/legal/legal-notice",
-    "onPage": true,
-    "checked": false,
-    "note": "France (Paris, https://www.miravela.ai/legal/legal-notice)"
-   },
-   "owner": null,
-   "uses": [
-    {
-     "id": "sm-4",
-     "evidence": [
-      {
-       "product": "Miravela for hotels",
-       "what": "AI marketing photos and films that start from the real property",
-       "aiStated": true,
-       "proof": "https://www.miravela.ai/ai-for/hotels-and-hospitality",
-       "proofType": "vendor page",
-       "from": "grok"
-      }
-     ]
-    }
-   ],
-   "catalogueDepts": [],
-   "links": {
-    "home": [
-     {
-      "url": "https://www.miravela.ai",
-      "seen": "map"
-     }
-    ],
-    "about": [
-     {
-      "url": "https://www.miravela.ai/legal/legal-notice",
-      "seen": "map"
-     }
-    ],
-    "whoFor": [
-     {
-      "url": "https://www.miravela.ai/pricing",
-      "seen": "map"
-     }
-    ],
-    "privacy": [
-     {
-      "url": "https://www.miravela.ai/legal/privacy",
-      "seen": "map"
-     },
-     {
-      "url": "https://www.miravela.ai/legal/dpa",
-      "seen": "map"
-     },
-     {
-      "url": "https://www.miravela.ai/legal/security",
-      "seen": "map"
-     },
-     {
-      "url": "https://www.miravela.ai/legal/subprocessors",
-      "seen": "map"
-     }
-    ]
-   },
-   "match": {
-    "pms": {},
-    "size": null,
-    "languages": null,
-    "dataInEurope": null
-   },
-   "from": [
-    "grok",
-    "links"
    ],
    "notes": []
   },
