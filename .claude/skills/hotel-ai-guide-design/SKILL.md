@@ -19,7 +19,7 @@ Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections
 | Wording | Any change to on-screen or PDF wording needs Ludo's yes. List proposals; meaning-changing ones separately. |
 | Name | "The Hotel AI Guide". |
 | Logo | Five-circle logo from `assets/logo.svg`, always on white, never redrawn or recoloured by hand. Clockwise from the top in Playbook order: oxblood, green, blue, amber, plum; fill 20%; grey centre ring, ink dot. 34 px tall on laptop, 26 px on phone, name beside it in Montserrat 700. |
-| HFTP | No HFTP logo or credit in the guide. Footer: "Made by SBP Group 36 – [names]". |
+| HFTP | No HFTP logo or credit in the guide. Footer: "Made by SBP Group 36 – Annabel Hermann · Ludovic von Ledersteger-Falkenegg · Nicolas Allet · Alban Delespaul · Federico Tomasini · Alexis Salsali · Lucia Augustinoy". |
 | Pages and colours | Five pages, one exact Playbook colour each, white text on it: Welcome amber `#9A5B10`, Introduction oxblood `#5A0A14`, 1 AI strategy green `#2E7D5B`, 2 AI readiness blue `#1F6E8C`, 3 Implementation plum `#7B4A8F`. Each page sets `--p` (`.pg-welcome` … `.pg-impl`); every component uses `var(--p)`. **No lighter or darker versions, no tinted backgrounds, no opacity tricks on the page colour** (the logo's fill is the only exception). |
 | Neutrals | Ink `#1E2427`, body `#3E4A4E`, secondary `#55656A`, lines `#C9D1D3`, light lines `#E4E6E7`, paper white. For text and structure only. |
 | Theme | Light only. No dark mode, no `prefers-color-scheme` styles. |
@@ -75,7 +75,7 @@ Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections
 | Framed box | White, inset frame 1 px `--p` at `--frame-inset`. | — |
 | Fold ("More") | Label + chevron in `--p`; body indented, 1 px `--line2` left rule. | — |
 | Footnote / source | 12 px `--muted`, sits right under its number. | — |
-| Footer | 1 px `--line` above; "Made by SBP Group 36 – [names]" and the privacy line, 12 px `--muted`. | — |
+| Footer | 1 px `--line` above; the team credit (as in Hard rules) and the privacy line, 12 px `--muted`. | — |
 
 ## Motion (calm)
 
@@ -101,3 +101,4 @@ When Ludo gives design feedback, update this skill in the same turn and add a li
 
 ### Log
 - 12 Dec 2026: created from the design brief and Ludo's answers D11–D19 (mix layout leaning app-like; logo in Playbook order at 20%; no photos; light only; no HFTP, team credit; Continue in current page colour; old check untouched).
+- 12 Dec 2026: Ludo approved the v0.9 build wording (kickers, Welcome text, tile labels, "What <target> means"), removed HFTP from the PDF footer and vendor note, and gave the team names for the footer.

@@ -165,9 +165,9 @@
         'sm-1': ['hours a week spent writing', 'languages published'], 'hk-6': ['rooms cleaned per attendant hour', 'time until rooms are ready'],
         'fa-1': ['minutes per invoice', 'share of invoices needing correction'], 'hr-1': ['overtime hours a month', 'labour cost per occupied room'],
         'kc-1': ['kg of food waste per cover'], 'me-4': ['kWh per occupied room'] },
-      disclaimer: 'Vendors are listed from public pages. HFTP and SBP Group 36 do not endorse or rank vendors; best matches only show facts we checked against your answers. No vendor paid to be listed.'
+      disclaimer: 'Vendors are listed from public pages. SBP Group 36 does not endorse or rank vendors; best matches only show facts we checked against your answers. No vendor paid to be listed.'
     },
-    disclaimer: 'Student prototype by EHL SBP Group 36 for HFTP. Scoring and texts are drafts, not yet tested with hotels. Your answers stay in this browser.'
+    disclaimer: 'Made by SBP Group 36. Scoring and texts are drafts, not yet tested with hotels. Your answers stay in this browser.'
   };
   root.HG_CFG = CFG;
   if (typeof module !== 'undefined' && module.exports) module.exports = CFG;
