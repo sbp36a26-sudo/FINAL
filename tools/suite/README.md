@@ -1,6 +1,6 @@
-# The Hotel AI Guide (`tools/suite/`), v0.9.1
+# The Hotel AI Guide (`tools/suite/`), v0.10.0
 
-v0.10 (12 Dec 2026, owner, branch `design/answer-interactions`, not live): lighter answers, same data and scoring. Yes/No-style questions are one answer bar; "Planned" on a must-have opens an optional "Done by" month (saved as `r.PD`, not yet used in results or the PDF); ambition questions are sliders whose text changes while dragging; areas can be dragged to rank (arrows kept); systems and "which are connected" are one question with a Connected switch on each ticked system, so the strategy questions are now numbered 1–19. Screenshots: `reports/suite-design/v0.10/`.
+v0.10.0 (12 Dec 2026, owner, live): lighter answers, same data and scoring. Yes/No-style questions are one answer bar; "Planned" on a must-have opens an optional "Done by" month (saved as `r.PD`, not yet used in results or the PDF); ambition questions are sliders whose text changes while dragging; areas can be dragged to rank (arrows kept); systems and "which are connected" are one question with a Connected switch on each ticked system, so the strategy questions are now numbered 1–19. Screenshots: `reports/suite-design/v0.10/`.
 
 v0.9.1 (12 Dec 2026, owner): openers lose the "In this guide" list, the fact bullets and the status lines; the Welcome page is a short description and one button (no audience line, privacy line or Eurostat numbers); the Introduction says first to check whether AI is needed at all; opening the link plays a short logo animation and lands on Welcome (a reload in the same tab keeps the page).
 
