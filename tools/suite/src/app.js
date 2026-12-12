@@ -7,8 +7,8 @@
   var READINESS_URL = (window.HG_PUBLIC && window.HG_PUBLIC.readinessUrl) || '../';
   var DATA = JSON.parse(document.getElementById('hg-data').textContent), NAMES = DATA.names, DEPTS = DATA.depts;
   var TQ = JSON.parse(document.getElementById('hg-tq').textContent);
-  var HR = window.HGReady, RL = window.R2Logic, RC = window.R2Content, HI = window.HGImpl;
-  var VEND = JSON.parse(document.getElementById('hg-vend').textContent), CI = C.impl;
+  var HR = window.HGReady, RL = window.R2Logic, RC = window.R2Content, HI = window.HGImpl, TL = window.HGTimeline;
+  var VEND = JSON.parse(document.getElementById('hg-vend').textContent), CI = C.impl, CT = C.timeline;
   var view = document.getElementById('view'), hdr = document.getElementById('hdr');
   var STEPS = ['Your hotel', 'What matters to you', 'Your systems today', 'AI you already use', 'Your ambition'];
   var MIN = ['1.5', '1', '1.5', '1', '1.5'];
@@ -294,6 +294,11 @@
       arrow + '<circle cx="' + dx + '" cy="' + dy + '" r="6" class="today"/><circle cx="' + tx + '" cy="' + ty + '" r="11" class="target"/></svg>' +
       '<p class="legend"><span class="lg today"></span> Today · <span class="lg target"></span> Your target</p>';
   }
+  /* v0.11.0: one line under the strategy's numbers: how long until the target, from the timeline. */
+  function reachHtml() {
+    var m = timeline(); if (!m) return '';
+    return '<div class="reach"><p class="lbl">Reaching your target</p><p class="num">About ' + esc(TL.span(m.end[0], m.end[1])) + '</p><p class="tm">An estimate from your plan in Implementation: ranges, not dates.</p></div>';
+  }
   function results() {
     var a = st.a, sc = S.score(C, a), recs = S.recommend(C, a, sc.target.q), Q = C.quadrants[sc.target.q];
     writeProfile(sc, recs);
@@ -305,6 +310,7 @@
         '<div class="tile"><p class="lbl">Your target · ' + esc(Q.name) + '</p><p class="num giant pair"><span>' + sc.target.agency + '<small>AI decides</small></span><span>' + sc.target.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
         '<div class="tile"><p class="lbl">Today · ' + esc(C.quadrants[sc.today.q].name) + '</p><p class="num pair"><span>' + sc.today.agency + '<small>AI decides</small></span><span>' + sc.today.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
         '<div class="tile"><p class="lbl">AI ideas to check</p><p class="num">' + recs.length + '</p><p class="tm">From your target and your biggest headaches</p></div></div>' +
+      reachHtml() +
       '<div class="two"><div class="mx">' + matrixSvg(sc) + '</div><div class="qbox framed"><h2>What ' + esc(Q.name) + ' means</h2><p>' + esc(Q.text) + '</p><p class="ex"><b>Example.</b> ' + esc(Q.example) + '</p><p class="small">' + esc(C.exampleNote) + '</p>' +
       '<p class="small">Today you are in <b>' + esc(C.quadrants[sc.today.q].name) + '</b>.</p></div></div>' +
       '<details class="fold"><summary>The other three</summary>' + others.map(function (q) { return '<div class="oq"><h3>' + C.quadrants[q].name + '</h3><p>' + esc(C.quadrants[q].text) + '</p><p class="ex"><b>Example.</b> ' + esc(C.quadrants[q].example) + '</p></div>'; }).join('') + '</details>' +
@@ -599,7 +605,7 @@
                 '<label class="lbl sub" for="qn-' + esc(key).replace(/[^\w-]/g, '_') + '">Other notes <span class="opt">(price, demo date, contact)</span></label><textarea id="qn-' + esc(key).replace(/[^\w-]/g, '_') + '" rows="2" maxlength="600" data-ians="' + esc(key + '|note') + '">' + esc(I.ans[key + '|note'] || '') + '</textarea></div>';
             }).join('')) + '</details>';
       }).join('') +
-      '<div class="nav"><button type="button" class="btn ghost" data-iact="back">Back</button><button type="button" class="btn" data-iact="next">See your 90-day plan</button></div></section>';
+      '<div class="nav"><button type="button" class="btn ghost" data-iact="back">Back</button><button type="button" class="btn" data-iact="next">See your plan and timeline</button></div></section>';
   }
   function planInput() {
     var I = st.i, h = HR.hotel(st.r, TQ);
@@ -614,15 +620,59 @@
       pick: Object.keys(I.pick).reduce(function (o, u) { if (VEND.v[I.pick[u]] && shortOf(u).indexOf(I.pick[u]) >= 0) o[u] = VEND.v[I.pick[u]][0]; return o; }, {})
     };
   }
+  /* v0.11.0 (owner, 12 Dec 2026): the timeline. The ideas of the plan (or of the readiness check, or the strategy's), in the plan's
+     order; get ready from the readiness answers, set-up from the use case, at most maxPilots pilots at once. null with no idea. */
+  function areaOf(id) { var d = C.departments.filter(function (x) { return x[0] === String(id).split('-')[0]; })[0]; return d ? d[2] : ''; }
+  function timeline() {
+    var uses = st.i.uses.length ? st.i.uses : st.r.uses.length ? st.r.uses : st.done ? recIds() : [];
+    if (!uses.length) return null;
+    var branded = ['management-company', 'franchise', 'soft-brand-consortium'].indexOf(st.a.structure) >= 0, noConn = S.connectedOf(C, st.a) === 'none';
+    var ORDER = { ready: 0, almost: 1, notready: 2, noinfo: 3, '': 1 };
+    var ideas = uses.map(function (u, i) {
+      var ev = st.r.done && st.r.uses.indexOf(u) >= 0 ? HR.evalIdea(st.r, u, TQ) : null;
+      return { i: i, id: u, name: ucName(u), level: ev ? ev.level : '',
+        g: TL.getReady({ T: CT, done: !!ev, A: st.r.A, PD: st.r.PD, ideaOpen: ev ? HR.ideaActions(ev).length > 0 : false, vendor: !!st.i.pick[u], brand: branded && areaOf(u) === 'guest' }),
+        s: TL.setup(CT, u, noConn) };
+    }).sort(function (a, b) { return ORDER[a.level] - ORDER[b.level] || a.i - b.i; });
+    return TL.build(CT, ideas, CI.maxPilots);
+  }
+  function tjHtml(t) { return esc(t).replace(/\btj\b/g, '<span class="tj">TJ</span>'); }
+  function timelineHtml(m) {
+    var maxM = Math.max(12, Math.ceil(m.end[1] / 6) * 6), step = maxM > 24 ? 6 : 3, R = TL.range;
+    function pc(x) { return (x / maxM * 100).toFixed(3) + '%'; }
+    var grid = '<div class="tl-grid" aria-hidden="true">' + Array.from({ length: maxM / step + 1 }, function (_, k) { return '<i style="left:' + pc(k * step) + '"></i>'; }).join('') + '</div>';
+    function seg(c, a, b, label) { return b - a > 0.01 ? '<div class="tl-seg ' + c + '" style="left:' + pc(a) + ';width:' + pc(b - a) + '">' + (c === 'work' && b - a >= 2.5 ? esc(label) : '') + '</div>' : ''; }
+    var rows = m.rows.map(function (r) {
+      var a = r.lo, b = r.hi;
+      return '<li class="tl-row"><div class="tl-name"><b>' + esc(r.name) + '</b>' + (r.level ? ' ' + lvlTag(r.level) : '') + '</div><div class="tl-body">' +
+        '<div class="tl-track" aria-hidden="true">' + grid + seg('work', 0, a.ready, 'Get ready') + seg('wait', a.ready, a.start, '') + seg('work', a.start, a.setEnd, 'Set up') + seg('work', a.setEnd, a.pilEnd, 'Pilot') + seg('work', a.pilEnd, a.end, 'Roll out') + seg('maybe', a.end, b.end, '') + '</div>' +
+        '<p class="tl-steps"><b>Get ready</b> ' + R(r.g[0], r.g[1]) + (a.wait > 0.01 || b.wait > 0.01 ? ' · <b>Wait</b> ' + R(a.wait, b.wait) : '') + ' · <b>Set up</b> ' + R(r.s[0], r.s[1]) + ' · <b>Pilot</b> ' + CT.pilot + ' · <b>Roll out</b> ' + R(CT.rollout[0], CT.rollout[1]) +
+        ' → in full use in month ' + R(Math.ceil(a.end - 1e-9), Math.ceil(b.end - 1e-9)) + '</p></div></li>';
+    }).join('');
+    var ticks = Array.from({ length: maxM / step + 1 }, function (_, k) { return '<span style="left:' + pc(k * step) + '"' + (k * step === maxM ? ' class="last"' : '') + '>' + (k ? k * step : 'Today') + '</span>'; }).join('');
+    var f = m.first;
+    return '<div class="tiles" aria-label="Your timeline in numbers">' +
+        '<div class="tile"><p class="lbl">Reaching your target</p><p class="num giant tl-big">' + esc(TL.span(m.end[0], m.end[1])) + '</p><p class="tm">Until your last idea is in full use.</p><p class="src">An estimate from your answers and the times under “Where these times come from”.</p></div>' +
+        '<div class="tile"><p class="lbl">First idea in full use</p><p class="num tl-big">Month ' + R(Math.ceil(f.lo.end - 1e-9), Math.ceil(f.hi.end - 1e-9)) + '</p><p class="tm">' + esc(f.name) + '.</p></div>' +
+        '<div class="tile"><p class="lbl">Pilots at once</p><p class="num">' + CI.maxPilots + '</p><p class="tm">At most. The other ideas wait for a place.</p></div></div>' +
+      '<h2>Your timeline</h2><p class="hint">One row per idea, in months from today. Ideas that are ready go first.</p>' +
+      '<div class="tl-legend"><span><i class="tl-sw work"></i>Work, at the shortest</span><span><i class="tl-sw maybe"></i>Can take until here</span><span><i class="tl-sw wait"></i>Waiting for a pilot place</span></div>' +
+      '<ol class="tl">' + rows + '</ol><div class="tl-axis" aria-hidden="true"><div></div><div class="tl-ticks">' + ticks + '</div></div>' +
+      '<p class="small">High-risk ideas: if the data protection regulator must be consulted first, add ' + R(CT.dpia[0], CT.dpia[1]) + ' months (GDPR Art. 36(2); Swiss FADP Art. 23).</p>' +
+      '<div class="tl-value"><p>' + esc(CT.value) + '</p><p class="src">' + esc(CT.valueSrc) + '</p></div>' +
+      '<details class="fold"><summary>Where these times come from</summary><p>' + tjHtml(CT.intro) + '</p><div class="scroll"><table class="tl-src"><thead><tr><th>Phase</th><th>Months</th><th>Source and base</th></tr></thead><tbody>' +
+        CT.sources.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + tjHtml(x[2]) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+  }
   function i4() {
     var P = HI.plan(planInput());
     function ph(title, days, list) {
       var g = HI.group(list);
       return '<div class="phase"><h3>' + esc(title) + ' <span class="small">' + esc(days) + '</span></h3>' + (g.length ? g.map(function (x) { return '<h4 class="pu">' + esc(x.u || 'For the whole hotel') + '</h4><ul class="acts">' + x.t.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>'; }).join('') : '<p class="small">Nothing here yet.</p>') + '</div>';
     }
-    return '<section class="panel p3 results">' + iProg(4) + '<p class="kicker">Your plan</p><h1 class="headline h3c">Your 90-day plan</h1>' +
+    return '<section class="panel p3 results">' + iProg(4) + '<p class="kicker">Your plan</p><h1 class="headline h3c">Your plan and timeline</h1>' +
       '<p class="lead">' + (P.pilots.length ? (P.pilots.length === 1 ? 'Pilot this idea first: ' : 'Pilot these ' + P.pilots.length + ' ideas first: ') + P.pilots.map(ucName).join('; ') + '.' : 'No idea is ready for a pilot yet: the first 30 days close the gaps.') + (P.next.length ? ' The others follow in a next round.' : '') + '</p>' +
       (st.r.done ? '' : '<p class="warn">You have not done the readiness check, so the plan has no actions from it. <button type="button" class="linkbtn" data-go="readiness">Check your readiness</button>.</p>') +
+      timelineHtml(timeline()) + '<h2>Your first 90 days</h2>' +
       ph('Prepare', 'days 1 to 30', P.prepare) + ph('Pilot', 'days 31 to 60', P.pilot) + ph('Run and review', 'days 61 to 90', P.review) +
       (P.next.length ? '<h3>Next round</h3><ul>' + P.next.map(function (n) { return '<li><b>' + esc(n.u) + '</b>: ' + esc(n.why) + '.</li>'; }).join('') + '</ul>' : '') +
       '<p class="small">' + esc(CI.disclaimer) + ' ' + esc(snapLine()) + '</p>' +
@@ -769,7 +819,7 @@
     var I = st.i, pk = HI.pmsKey(pmsOf()), real = I.uses.filter(function (x) { return x !== HR.OWN; });
     return {
       hotel: [st.a.name, C.countries[st.a.country], S.label(C.structures, st.a.structure), S.pmsName(C, st.a)].filter(Boolean).join(' · '),
-      target: st.done ? C.quadrants[S.score(C, st.a).target.q].name : '', snap: snapLine(), brand: brandLine(), plan: HI.plan(planInput()),
+      target: st.done ? C.quadrants[S.score(C, st.a).target.q].name : '', snap: snapLine(), brand: brandLine(), plan: HI.plan(planInput()), timeline: timeline(),
       uses: I.uses.map(function (u) {
         var b = u === HR.OWN ? { list: [], why: 'own' } : HI.best(VEND, u, pk, real), lv = levelOf(u);
         return { name: ucName(u), level: lv ? RC.LEVELS[lv].name : '', n: (VEND.u[u] || []).length,

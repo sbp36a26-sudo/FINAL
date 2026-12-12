@@ -162,8 +162,36 @@
       room(12); para(u.name, 10, 'bold'); para([u.level ? 'Readiness: ' + u.level : '', u.n ? u.n + ' vendors listed' : ''].filter(Boolean).join(' · '), 8.5, 'normal', COL.ink3);
       var pk = u.short.filter(function (s) { return s.pick; })[0]; para(pk ? 'Pilot with: ' + pk.name : u.short.length ? 'Shortlist: ' + u.short.map(function (s) { return s.name; }).join(', ') : 'No shortlist yet', 9, 'normal', COL.ink2); y += 1.5;
     });
+    /* v0.11.0: the timeline, drawn as in the guide: filled = work at the shortest, striped = can take until here, dashed = waiting. */
+    var TLm = m.timeline, TLF = window.HGTimeline, CT = C.timeline;
+    if (TLm && TLF) {
+      head('Your timeline');
+      para('Reaching your target: about ' + TLF.span(TLm.end[0], TLm.end[1]) + '. An estimate in months from today: ranges, not dates.', 10, 'bold', AMB);
+      var maxM = Math.max(12, Math.ceil(TLm.end[1] / 6) * 6), LX = M + 52, LW = TW - 52, step = maxM > 24 ? 6 : 3;
+      var X = function (v) { return LX + v / maxM * LW; };
+      TLm.rows.forEach(function (r) {
+        room(22); var a = r.lo, b = r.hi, ty = y;
+        para(r.name, 9, 'bold', COL.ink, M, 48); if (r.level) para(window.R2Content.LEVELS[r.level] ? window.R2Content.LEVELS[r.level].name : '', 7.5, 'normal', COL.ink3, M, 48);
+        doc.setDrawColor(AMB[0], AMB[1], AMB[2]); doc.setFillColor(AMB[0], AMB[1], AMB[2]); doc.setLineWidth(0.3);
+        [[0, a.ready], [a.start, a.setEnd], [a.setEnd, a.pilEnd], [a.pilEnd, a.end]].forEach(function (s) { if (s[1] - s[0] > 0.01) doc.rect(X(s[0]), ty + 0.5, X(s[1]) - X(s[0]) - 0.4, 5, 'F'); });
+        if (a.start - a.ready > 0.01) { doc.setLineDashPattern([0.8, 0.6], 0); doc.rect(X(a.ready), ty + 0.5, X(a.start) - X(a.ready), 5, 'S'); doc.setLineDashPattern([], 0); }
+        if (b.end - a.end > 0.01) { doc.rect(X(a.end), ty + 0.5, X(b.end) - X(a.end), 5, 'S'); for (var hx = X(a.end) + 1.2; hx < X(b.end); hx += 1.6) doc.line(hx, ty + 5.5, Math.min(hx + 1.2, X(b.end)), ty + 0.5); }
+        var R = TLF.range;
+        y = Math.max(y, ty + 7);
+        para('Get ready ' + R(r.g[0], r.g[1]) + (a.wait > 0.01 || b.wait > 0.01 ? ' · Wait ' + R(a.wait, b.wait) : '') + ' · Set up ' + R(r.s[0], r.s[1]) + ' · Pilot ' + CT.pilot + ' · Roll out ' + R(CT.rollout[0], CT.rollout[1]) + ' → in full use in month ' + R(Math.ceil(a.end - 1e-9), Math.ceil(b.end - 1e-9)), 7.5, 'normal', COL.ink2, LX, LW);
+        y += 2;
+      });
+      room(6); f('normal', 7, COL.ink3);
+      for (var k = 0; k <= maxM; k += step) doc.text(k ? String(k) : 'Today', X(k), y + 3, { align: k === 0 ? 'left' : k === maxM ? 'right' : 'center' });
+      y += 6;
+      para('Filled: work, at the shortest. Striped: can take until here. Dashed: waiting for a pilot place (at most ' + C.impl.maxPilots + ' pilots at once).', 7.5, 'normal', COL.ink3);
+      para('High-risk ideas: if the data protection regulator must be consulted first, add ' + TLF.range(CT.dpia[0], CT.dpia[1]) + ' months (GDPR Art. 36(2); Swiss FADP Art. 23).', 7.5, 'normal', COL.ink3);
+      y += 2; para(CT.value, 9, 'normal', COL.ink); para(CT.valueSrc, 7.5, 'normal', COL.ink3);
+      head('Where these times come from', 11); para(CT.intro.replace(/\btj\b/g, 'TJ'), 8, 'normal', COL.ink2);
+      CT.sources.forEach(function (x) { room(10); para(x[0] + ': ' + x[1] + ' months', 8, 'bold', COL.ink, M, TW); para(x[2].replace(/\btj\b/g, 'TJ'), 7.5, 'normal', COL.ink2, M + 4, TW - 4); y += 0.6; });
+    }
     var P = m.plan;
-    head('Your 90-day plan');
+    head('Your first 90 days');
     [['Prepare (days 1 to 30)', P.prepare], ['Pilot (days 31 to 60)', P.pilot], ['Run and review (days 61 to 90)', P.review]].forEach(function (ph) {
       head(ph[0], 11); if (!ph[1].length) para('Nothing here yet.', 9, 'normal', COL.ink3);
       window.HGImpl.group(ph[1]).forEach(function (g) { room(12); para(g.u || 'For the whole hotel', 8.5, 'bold', COL.ink2); list(g.t.map(function (t) { return { text: t }; })); y += 1; });

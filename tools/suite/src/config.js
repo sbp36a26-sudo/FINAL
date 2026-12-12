@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.10.1',
+    version: '0.11.0',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -144,7 +144,7 @@
     softBrandNote: 'Your soft brand or consortium may have preferred suppliers or rules for guest-facing tools. Worth a quick check before choosing a vendor.',
     /* ---------- Section 3. Implementation (owner 10–11 Dec 2026, brief 7.0; wording DRAFT) ---------- */
     impl: {
-      steps: ['Your use cases', 'Vendors', 'Shortlist and questions', 'Your 90-day plan'],
+      steps: ['Your use cases', 'Vendors', 'Shortlist and questions', 'Your plan and timeline'],
       maxPilots: 2, // brief 7.8: at most 2 pilots at once (OPEN)
       maxUses: 6,
       inclusion: 'A vendor is listed under a use case when a public page, its own or the press, says its product does that job. Names we could not confirm are left out. The list is not complete and not a ranking: no vendor is endorsed and none paid to be listed.',
@@ -166,6 +166,47 @@
         'fa-1': ['minutes per invoice', 'share of invoices needing correction'], 'hr-1': ['overtime hours a month', 'labour cost per occupied room'],
         'kc-1': ['kg of food waste per cover'], 'me-4': ['kWh per occupied room'] },
       disclaimer: 'Vendors are listed from public pages. SBP Group 36 does not endorse or rank vendors; best matches only show facts we checked against your answers. No vendor paid to be listed.'
+    },
+    /* ---------- v0.11.0 (owner, 12 Dec 2026): the timeline. Months, [shortest, longest]. Sources in
+       research_notes/Timeline durations/ (proposed_timeline_model.md, approved). tj: team judgement, no source found. ---------- */
+    timeline: {
+      // Get ready: an open must-have (not Yes) takes this long; the phase is the longest open item, not the sum, at most capMonths.
+      // A must-have "Planned" with a "Done by" month takes until that month instead.
+      must: { m1: [0, 1], m2: [0, 3], m3: [1, 2], m4: [1, 2], m5: [1, 2], m6: [1, 2], m7: [1, 3], m8: [0, 1], m9: [1, 2], m10: [0, 1] },
+      vendor: [1, 3],      // no vendor chosen in the Shortlist step (Capterra buyer surveys)
+      ideaOpen: [1, 2],    // the idea's own questions not all Yes (tj)
+      unknown: [0, 3],     // readiness not checked yet
+      capMonths: 3,
+      brand: [1, 2],       // guest-facing idea, franchise, management company or soft brand (tj)
+      setup: { quick: [0, 1], medium: [1, 3], build: [2, 4], other: [1, 3] },
+      setupOf: { 'gx-2': 'quick', 'res-1': 'quick', 'gx-3': 'quick', 'fo-1': 'quick', 'me-1': 'quick',
+        'rm-1': 'medium', 'rm-2': 'medium', 'rm-7': 'medium', 'fo-5': 'medium', 'fa-1': 'medium', 'pr-3': 'medium', 'kc-1': 'medium', 'me-4': 'build' },
+      noConnection: 1,     // no connected systems: +1 month set-up (tj)
+      pilot: 3,
+      rollout: [1, 3],
+      dpia: [2, 3.5],      // shown as a note, not added: the guide cannot tell whether the regulator must be consulted
+      sources: [
+        ['Get ready: choose a vendor', '1–3', 'About 3 months for satisfied buyers, 5 on average. Capterra software buying surveys 2024–2026, about 3,400–3,500 buyers a year, all industries.'],
+        ['Get ready: agree the budget', '0–3', 'Up to about 3 months in the yearly budget cycle of managed hotels. One industry account; weak.'],
+        ['Get ready: train a manager', '1–2', 'About 6 weeks part-time. Course lengths of Elements of AI (University of Helsinki) and eCornell.'],
+        ['Get ready: measure today', '1–2', '4–8 weeks to set a baseline. Practitioner guidance; weak.'],
+        ['Get ready: connect systems', '1–2', 'Changing or connecting a PMS: 1–2 months. Vendors’ own statements.'],
+        ['Get ready: staff told and trained', '0–1', 'Hours to 2 days per person; confident use in 2–4 weeks. Vendor and training providers’ statements.'],
+        ['Get ready: other must-haves and the idea’s own questions', '0–3', 'Data clean-up, staff rules on AI, a way to work when the tool is down. tj'],
+        ['Get ready: overall', '0–3', 'The longest open item, not the sum: they run side by side. A “Done by” month replaces its item. tj'],
+        ['Data protection check', '+2–3½', 'Only for high-risk ideas where the regulator must be consulted first. GDPR Art. 36(2): answer within 8 weeks, plus up to 6 (ICO guidance). Swiss FADP Art. 23: 2 months, plus 1.'],
+        ['Brand approval', '+1–2', 'Guest-facing ideas in a franchise, managed hotel or soft brand. tj'],
+        ['Set up: quick tools', '0–1', 'Guest chat, voice, review replies, online check-in, energy software. Vendors’ own statements (chat under 1 day to 10 days; one independent hotelier: about a month to answer well).'],
+        ['Set up: medium tools', '1–3', 'Revenue management (a few days to 12 weeks), upselling (7–30 days), invoices (4–6 weeks), food waste (2–4 weeks to first data). Vendors’ own statements.'],
+        ['Set up: building work', '2–4', 'Guest-room energy controls: 8–16 weeks for 200 rooms. One vendor statement.'],
+        ['Set up: other tools', '1–3', 'Not enough found for the other use cases. tj'],
+        ['Set up: no connected systems', '+1', 'tj'],
+        ['Pilot', '3', 'The guide’s 90-day plan. Hotel cases: 4 weeks (Carlson Rezidor pricing test, 23 hotels, US, 2008, academic paper), 2 months (Ovolo, vendor case), 90 days (Langham, CoStar column).'],
+        ['Roll out in the hotel', '1–3', 'MIT NANDA 2025: top mid-market firms about 90 days from pilot to full use (52 interviews, 153 survey answers, not random). Gartner: 8 months on average, prototype to production (644 organisations, US, Germany, UK, Q4 2023), mostly large firms.']
+      ],
+      value: 'Most organisations see a satisfactory return on a typical AI use case within two to four years; only 6% saw it within a year.',
+      valueSrc: 'Deloitte, State of AI in the Enterprise 2025: 1,854 executives in 12 European countries plus Saudi Arabia and the UAE, surveyed Aug–Sep 2025. All industries, not hotels only.',
+      intro: 'No survey measures how long a hotel takes from choosing an AI tool to full use. The times are put together phase by phase. tj marks team judgement, where no source was found.'
     },
     disclaimer: 'Made by SBP Group 36. Scoring and texts are drafts, not yet tested with hotels. Your answers stay in this browser.'
   };

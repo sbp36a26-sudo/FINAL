@@ -86,7 +86,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(/AI acts, we check afterwards/.test(await pg.textContent('[data-sld="guest"] .slive')), 'the slider text says what the chosen stop means');
   if (shots) await pg.screenshot({ path: shots + '/5-ambition.png', fullPage: true });
   await pg.click('text=See my AI strategy');
-  ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate');
+  ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate'); ok(await pg.isVisible('.reach') && /^About \d/.test(await pg.textContent('.reach .num')), 'the strategy results say how long until the target');
   ok((await pg.textContent('.pline')).includes('Guest emails take all day') && (await pg.textContent('.pline')).includes('Worth exploring with AI.'), 'results name the problem checked at the start');
   ok(/already talk to each other/.test(await pg.textContent('.results .lead')), 'plain reason');
   await pg.click('summary:text("How we placed you")');
@@ -169,7 +169,11 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.fill('textarea[data-ians] >> nth=0', 'Two-way with our PMS');
   await pg.check('input[data-ipick] >> nth=0', { force: true });
   await pg.reload(); ok((await pg.inputValue('textarea[data-ians] >> nth=0')) === 'Two-way with our PMS', 'the vendor answer is kept after reload');
-  await pg.click('text=See your 90-day plan');
+  await pg.click('text=See your plan and timeline');
+  ok(await pg.isVisible('h1:text("Your plan and timeline")') && (await pg.$$('ol.tl > li.tl-row')).length >= 1, 'the plan opens with one timeline row per idea');
+  ok(/Reaching your target/.test(await pg.textContent('.tiles')) && /\d/.test(await pg.textContent('.tl-big')), 'the timeline shows how long until the target');
+  ok(await pg.isVisible('text=Most organisations see a satisfactory return') && await pg.isVisible('text=Deloitte, State of AI in the Enterprise 2025'), 'the return line carries its source');
+  ok((await pg.$$('.tl-src tbody tr')).length >= 10, 'the timeline lists where its times come from');
   ok(await pg.isVisible('h3:text("Prepare")') && await pg.isVisible('h3:text("Pilot")') && await pg.isVisible('h3:text("Run and review")'), 'the plan has three phases');
   ok(await pg.isVisible('text=Add the tool to your AI inventory') || (await pg.isVisible('h3:text("Next round")') && await pg.isVisible('text=No idea is ready for a pilot yet')), 'pilots carry the AI inventory step; with no idea ready, all wait in the next round');
   ok(await pg.isVisible('text=Budget') || await pg.isVisible('.phase >> text=budget'), 'the plan carries the hotel-wide readiness action');
@@ -177,7 +181,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const [dl3] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download implementation plan (PDF)')]);
   const pdf3 = (shots || '/tmp') + '/implementation.pdf'; await dl3.saveAs(pdf3);
   ok(dl3.suggestedFilename() === 'hotel-test_ai-implementation.pdf' && fs.statSync(pdf3).size > 20000, 'implementation PDF downloads');
-  await pg.click('#hdr [data-go=readiness]'); await pg.click('#hdr [data-go=impl]'); ok(await pg.isVisible('h1:text("Your 90-day plan")'), 'header returns to the implementation step left');
+  await pg.click('#hdr [data-go=readiness]'); await pg.click('#hdr [data-go=impl]'); ok(await pg.isVisible('h1:text("Your plan and timeline")'), 'header returns to the implementation step left');
   await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ovw'), 'header returns to the readiness result');
   // "Check readiness" beside a recommended idea opens this guide's step 1 with that idea ticked (not the older tool)
   await pg.click('#hdr [data-go=strategy]'); if (!(await pg.isVisible('.recs'))) await pg.click('text=See my AI strategy');

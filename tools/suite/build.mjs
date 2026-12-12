@@ -92,7 +92,7 @@ export function buildPage() {
   const pubLogo = pub + '\nwindow.HG_LOGO = ' + json(logo) + '; // design v0.9: the five-circle logo (assets/logo.svg)';
   let html = read('src/page.html');
   for (const [mark, text] of [['/*__STYLE__*/', read('src/style.css')], ['<!--__DATA__-->', data + '\n' + fontBlock], ['/*__JSPDF__*/', safe(read('../assessment/lib/jspdf.umd.min.js'))],
-    ['/*__PUBLIC__*/', pubLogo], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__RCONTENT__*/', safe(read('../readiness-2-questions/src/content.js'))], ['/*__RLOGIC__*/', safe(read('../readiness-2-questions/src/logic.js'))], ['/*__READY__*/', safe(read('src/readiness.js'))], ['/*__IMPL__*/', safe(read('src/impl.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
+    ['/*__PUBLIC__*/', pubLogo], ['/*__CONFIG__*/', safe(read('src/config.js'))], ['/*__STRATEGY__*/', safe(read('src/strategy.js'))], ['/*__RCONTENT__*/', safe(read('../readiness-2-questions/src/content.js'))], ['/*__RLOGIC__*/', safe(read('../readiness-2-questions/src/logic.js'))], ['/*__READY__*/', safe(read('src/readiness.js'))], ['/*__IMPL__*/', safe(read('src/impl.js'))], ['/*__TIMELINE__*/', safe(read('src/timeline.js'))], ['/*__PDF__*/', safe(read('src/pdf.js'))], ['/*__APP__*/', safe(read('src/app.js'))], ['/*__VERSION__*/', C.version]]) {
     if (!html.includes(mark)) throw new Error('src/page.html: missing ' + mark);
     html = html.replace(mark, () => text);
   }
