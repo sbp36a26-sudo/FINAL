@@ -13,6 +13,7 @@
   var STEPS = ['Your hotel', 'What matters to you', 'Your systems today', 'AI you already use', 'Your ambition'];
   var MIN = ['1.5', '1', '1.5', '1', '1.5'];
 
+  var DKS = ['k', 'u']; // the ids of "Don't know yet" in the readiness content (Q1_ANSWERS 'u', ANSWERS 'k')
   var st = load(), storageOk = true;
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -53,6 +54,8 @@
     if (!s.r || typeof s.r !== 'object') s.r = HR.blank();
     var rb = HR.blank(); Object.keys(rb).forEach(function (k) { if (!(k in s.r)) s.r[k] = rb[k]; });
     s.r.own = HR.ownOf(s.r); delete s.r.Q; delete s.r.goOn; // v0.3.0: the five questions belong to an own idea only
+    // v0.10.1 (owner): no "Don't know yet" answer any more; one saved earlier is cleared, so the question asks again
+    [s.p.Q, s.r.A, s.r.T, s.r.own.Q].forEach(function (o) { if (o) Object.keys(o).forEach(function (k) { if (DKS.indexOf(o[k]) >= 0) delete o[k]; }); });
     s.r.uses = (s.r.uses || []).filter(function (id) { return TQ.uses[id] || (id === HR.OWN && HR.ownReady(s.r)); });
     if (s.r.screen === 'r2') s.r.screen = 'r1'; if (s.screen === 'r2') s.screen = 'r1';
     return s;
@@ -126,7 +129,7 @@
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
       '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p>');
   }
-  function aiCheck() { // the five questions offer Yes / No / Don’t know yet only ("Planned" does not fit them)
+  function aiCheck() { // the five questions offer Yes / No only (v0.10.1, owner) ("Planned" does not fit them)
     var p = st.p, v = pVerdict(), sm = st.showMissing === 20, m = sm ? pMissing() : [], done = pDone(), vt = RL.verdictText(v, false), good = v.key === 'go' || v.key === 'find';
     var box = !done ? '' : v.stop
       ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">' + esc(RC.STOP.unsure) + '</p></div>'
@@ -147,7 +150,7 @@
           ans('p-' + q.id, RC.Q1_ANSWERS, p.Q[q.id], 'data-pq') +
           (q.whyShort ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.whyShort) + '</p></details>' : '') + '</fieldset>';
       }).join('') +
-      (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') + box + nav + '</section>';
+      (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') + box + nav + '</section>';
   }
   /* The problem check as one line for the results and the PDF ('' when it was not done). */
   function pLine() { if (!pDone()) return ''; var v = pVerdict(); return v.stop ? RC.STOP.head : v.key === 'go' ? 'Worth exploring with AI.' : RL.verdictText(v, false).head; }
@@ -265,7 +268,7 @@
   function step5() {
     var a = st.a, rank = S.rankOf(C, a);
     return '<section class="panel">' + progress(5) + '<h2>Your ambition</h2>' +
-      '<div class="qbox explain"><p><b>What the answers mean.</b> ' + esc(C.agencyIntro) + '</p><dl>' + C.agencyExplain.map(function (x, i) { return '<div><dt><span class="sn">' + (i + 1) + '</span> ' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
+      '<details class="fold qbox explain"><summary>What the answers mean</summary><p>' + esc(C.agencyIntro) + '</p><dl>' + C.agencyExplain.map(function (x, i) { return '<div><dt><span class="sn">' + (i + 1) + '</span> ' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></details>' +
       '<p class="hint">For each situation, drag to how you would like it handled ' + esc(C.horizon) + '. Areas are in your headache order.</p>' +
       rank.map(function (r, i) { return field(L(C.areas, r), 15 + i, L(C.areas, r), '<p class="scen">' + esc(C.scenarios[r]) + '</p>' + slider(r, a.ambition[r], L(C.areas, r) + ': ' + C.scenarios[r])); }).join('') +
       field('connectivity', 15 + rank.length, 'How connected should your tools be?', '<p class="scen">' + esc(C.connScenario) + '</p>' + slider('conn', a.conn, C.connScenario)) +
@@ -325,7 +328,7 @@
   function rNav(i, nextLabel) {
     var m = st.showMissing === 10 + i ? HR.missing(st.r, i) : [];
     if (i === 1 && m.length) m = ['choose at least one idea, or add your own below'];
-    return (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '. “' + esc(RC.DK) + '” is fine.</p>' : '') +
+    return (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') +
       '<div class="nav"><button type="button" class="btn ghost" data-ract="back">Back</button><button type="button" class="btn" data-ract="next">' + esc(nextLabel || 'Next') + '</button></div>';
   }
   function target() { return st.done ? S.score(C, st.a).target.q : ''; }
@@ -334,6 +337,7 @@
     var p = readProfile(); return p && p.strategy && Array.isArray(p.strategy.recommended) ? p.strategy.recommended.filter(function (id) { return NAMES[id]; }) : [];
   }
   function ans(name, list, cur, attr) { // v0.10.0 (owner): one joined answer bar (real radios inside)
+    list = list.filter(function (o) { return DKS.indexOf(o[0]) < 0; }); // v0.10.1 (owner): "Don't know yet" taken out
     return '<div class="chips seg n' + list.length + '" role="radiogroup">' + list.map(function (o) {
       var id = 'x-' + name.replace(/[^\w-]/g, '_') + '-' + o[0];
       return '<label class="chip' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + esc(name) + '" value="' + o[0] + '" ' + attr + '="' + esc(name) + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>';

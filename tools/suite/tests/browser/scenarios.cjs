@@ -43,7 +43,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     M.areas.forEach(x => { a.ambition[x] = style === 'low' ? Math.floor(rnd() * 2) : style === 'high' ? 2 + Math.floor(rnd() * 2) : Math.floor(rnd() * 4); });
     // readiness
     const mood = pick(['allYes', 'allYes', 'oneNo', 'planned', 'unknown', 'random', 'mostlyYes']);
-    const ans = () => mood === 'allYes' ? 'y' : mood === 'unknown' ? pick(['k', 'k', 'y']) : mood === 'planned' ? pick(['pl', 'y']) : mood === 'mostlyYes' ? pick(['y', 'y', 'y', 'pl', 'n', 'k']) : pick(['y', 'pl', 'n', 'k']);
+    const ans = () => mood === 'allYes' ? 'y' : mood === 'unknown' ? pick(['n', 'pl', 'y']) : mood === 'planned' ? pick(['pl', 'y']) : mood === 'mostlyYes' ? pick(['y', 'y', 'y', 'pl', 'n']) : pick(['y', 'pl', 'n']);
     const A = {}; M.musts.forEach(m => { A[m] = ans(); }); if (mood === 'oneNo') A[pick(M.musts)] = 'n';
     const uses = shuffle(M.uses).slice(0, 1 + Math.floor(rnd() * (chance(0.15) ? 10 : 4)));
     const T = {}; uses.forEach(u => M.qs[u].forEach(q => { if (!chance(mood === 'unknown' ? 0.6 : 0.15)) T[q] = ans(); }));
@@ -51,7 +51,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     const ownMode = pick(['none', 'none', 'added', 'stopped', 'draft']);
     if (ownMode !== 'none') {
       own = { name: pick(OWN), Q: {} };
-      M.qids.forEach(q => { own.Q[q] = q === 'q1' ? (ownMode === 'stopped' ? 'y' : pick(['n', 'n', 'u'])) : pick(['y', 'pl', 'n', 'u']); });
+      M.qids.forEach(q => { own.Q[q] = q === 'q1' ? (ownMode === 'stopped' ? 'y' : 'n') : pick(['y', 'pl', 'n']); });
       if (ownMode === 'draft') own.name = ''; // v0.7.0: an own idea needs only a name, so a draft is one without a name
       if (ownMode === 'added' && chance(0.5)) { own.Q = {}; } // v0.7.0: added by name only
       else if (ownMode === 'added' && chance(0.5)) own.from = 'start';
@@ -60,7 +60,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     const width = pick([360, 375, 414, 768, 1024, 1280, 1440]);
     // v0.7.0: the problem checked at the start ("Is AI the answer?"): none, partly, or all five answered
     const p = { name: chance(0.8) ? pick(OWN) : '', Q: {} }; const pm = pick(['none', 'part', 'full', 'full']);
-    if (pm !== 'none') M.qids.forEach(q => { if (pm === 'full' || chance(0.5)) p.Q[q] = pick(['y', 'n', 'u']); });
+    if (pm !== 'none') M.qids.forEach(q => { if (pm === 'full' || chance(0.5)) p.Q[q] = pick(['y', 'n']); });
     // v0.8.0: implementation: ideas, a random shortlist with notes and a pick, random filters
     const iu = shuffle(uses.filter(u => u !== 'own').concat(shuffle(M.uses).slice(0, Math.floor(rnd() * 3)))).filter((u, k, x) => x.indexOf(u) === k).slice(0, 1 + Math.floor(rnd() * 5));
     if (uses.includes('own') && chance(0.5)) iu.push('own');

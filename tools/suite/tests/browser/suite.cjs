@@ -126,6 +126,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isVisible('text=Step 2 of 4') || (await pg.getAttribute('.p2prog', 'aria-label')) === 'Step 2 of 4', 'must-haves are step 2 of 4');
   ok(await pg.isVisible('text=Your systems (from your strategy): Mews, Channel manager'), 'must-have 4 shows the systems from the strategy');
   for (let i = 1; i <= 10; i++) await pg.check('#x-m' + i + '-' + (i === 2 ? 'n' : 'y'), { force: true });
+  ok(await pg.locator('#view .chips.seg .chip:has-text("know yet")').count() === 0 && await pg.locator('#view .chips.seg').count() > 0, 'no "Don\'t know yet" answer (owner, v0.10.1)');
   if (shots) await pg.screenshot({ path: shots + '/r3-musts.png', fullPage: true });
   await pg.click('[data-ract=next]');
   ok(await pg.locator('.tab').count() === 6, 'step 3: one tab per idea, own idea included');

@@ -1,4 +1,6 @@
-# The Hotel AI Guide (`tools/suite/`), v0.10.0
+# The Hotel AI Guide (`tools/suite/`), v0.10.1
+
+v0.10.1 (12 Dec 2026, owner): "Don't know yet" taken out of the guide's answers (intro, must-haves, per-idea questions); a saved one is cleared on load so the question asks again. The readiness content file keeps it, so the older check at /FINAL/ is unchanged. The ambition explanation is folded. The "Done by" month stays saved only (owner).
 
 v0.10.0 (12 Dec 2026, owner, live): lighter answers, same data and scoring. Yes/No-style questions are one answer bar; "Planned" on a must-have opens an optional "Done by" month (saved as `r.PD`, not yet used in results or the PDF); ambition questions are sliders whose text changes while dragging; areas can be dragged to rank (arrows kept); systems and "which are connected" are one question with a Connected switch on each ticked system, so the strategy questions are now numbered 1–19. Screenshots: `reports/suite-design/v0.10/`.
 
