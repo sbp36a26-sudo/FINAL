@@ -27,9 +27,9 @@
     },
     "cloudbeds": {
       "source": "https://www.cloudbeds.com/integrations/",
-      "complete": false,
+      "complete": true,
       "partnersSeen": 403,
-      "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page."
+      "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page. 12 Dec 2026: checked against the 18 category directories in the Cloudbeds help centre (about 300 apps, read through its public help-centre service). They added only 2 matches (Virdee, Myma.ai), so the list is taken as complete; the \"450+\" Cloudbeds claims includes distribution channels."
     },
     "sabeeapp": {
       "source": "https://www.sabeeapp.com/marketplace",
@@ -2840,6 +2840,18 @@
       "pms": "opera-cloud",
       "url": "https://marketplace.oracle.com/listings/zenoti/159451647",
       "name_on_list": "Zenoti (Soham Inc)"
+    },
+    {
+      "vendor": "virdee",
+      "pms": "cloudbeds",
+      "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/7295607768603-Access-Management-and-Door-Locks-Apps",
+      "name_on_list": "Virdee (Cloudbeds help centre: Access Management and Door Locks Apps)"
+    },
+    {
+      "vendor": "myma-ai",
+      "pms": "cloudbeds",
+      "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/10753531773083-Payments-Apps",
+      "name_on_list": "Aiva by Myma.ai (Cloudbeds help centre: Payments Apps)"
     }
   ],
   "unsure": [
@@ -2956,6 +2968,12 @@
       "pms": "opera-cloud",
       "maybe": "ntt-data",
       "why": "Listed as \"NTT DATA\" (NTT DATA Spain) in general, while the vendor row is NTT DATA's Parsonii product."
+    },
+    {
+      "name_on_list": "SynXis by Aven Hospitality (former SynXis by Sabre)",
+      "pms": "cloudbeds",
+      "maybe": "sabre",
+      "why": "SynXis now belongs to Aven Hospitality, so it is not certain the Sabre vendor row is the listed company."
     }
   ]
 }

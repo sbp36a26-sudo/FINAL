@@ -165,10 +165,10 @@
    "checkedOn": "2026-12-11",
    "listRead": {
     "checked": "2026-12-11",
-    "complete": false,
+    "complete": true,
     "partnersSeen": 403,
     "source": "https://www.cloudbeds.com/integrations/",
-    "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page."
+    "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page. 12 Dec 2026: checked against the 18 category directories in the Cloudbeds help centre (about 300 apps, read through its public help-centre service). They added only 2 matches (Virdee, Myma.ai), so the list is taken as complete; the \"450+\" Cloudbeds claims includes distribution channels."
    }
   },
   {
