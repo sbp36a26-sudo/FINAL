@@ -20,15 +20,16 @@
   function coverage(VEND, id, uses) { return uses.filter(function (u) { return (VEND.u[u] || []).some(function (r) { return r[0] === id; }); }).length; }
 
   /* Up to 2 best matches for a use case. why: 'ok' | 'nopms' (no PMS named) | 'nolist' (the PMS publishes no partner list) |
-     'notread' (its list is not read into the data yet) | 'none' (none of this use case's vendors is on it). */
+     'notread' (its list is not read into the data yet) | 'none' (none of this use case's vendors is on it) |
+     'partial' (none found, but only part of the list could be read). */
   function best(VEND, use, pms, uses) {
     var k = pmsKey(pms), out = { list: [], why: '', pms: k, list_: VEND.lists[k] || null };
     if (!k || k === 'other' || k === 'none') { out.why = 'nopms'; return out; }
     if (!VEND.lists[k]) { out.why = 'nolist'; return out; }
-    var read = Object.keys(VEND.pms).some(function (id) { return VEND.pms[id][k]; });
+    var read = VEND.lists[k].read != null ? VEND.lists[k].read : Object.keys(VEND.pms).some(function (id) { return VEND.pms[id][k]; }) ? 1 : 0;
     if (!read) { out.why = 'notread'; return out; }
     var cand = pool(VEND, use).filter(function (c) { return c.pms[k]; });
-    if (!cand.length) { out.why = 'none'; return out; }
+    if (!cand.length) { out.why = read === 2 ? 'partial' : 'none'; return out; }
     cand.forEach(function (c) { c.cover = coverage(VEND, c.id, uses || [use]); });
     cand.sort(function (a, b) {
       return (b.hotel ? 1 : 0) - (a.hotel ? 1 : 0) || (b.ai === 1 ? 1 : 0) - (a.ai === 1 ? 1 : 0) || (b.kind !== 'g' ? 1 : 0) - (a.kind !== 'g' ? 1 : 0) || b.cover - a.cover || byName(a, b);

@@ -19,7 +19,7 @@ const read = p => readFileSync(join(here, p), 'utf8');
    v[id] = [name, kind (h hotel software, s AI start-up, g general business tool, '' unknown), head office, ownership note,
             {w website, i integrations, f who it is for, p data protection}]
    u[use] = [[vendor id, what it does, European hotel named, page says AI (1, 0 or null), proof link], ...]
-   pms[vendor id] = { pms id: partner page }  (checked facts only)  ·  lists[pms id] = { name, url, checked } */
+   pms[vendor id] = { pms id: partner page }  (checked facts only)  ·  lists[pms id] = { name, url, checked, read: 0 not read | 1 read in full | 2 read in part } */
 const NOT_A_HOTEL = /^(no |none|customer quotes|not on page|–|-)/i;
 /* Research notes that do not name a European hotel (logos only, unnamed, outside Europe, a vendor's count): not shown as one. */
 const NOT_NAMED = /not named|unnamed|names none|does not|no european|logo|indirect|vendor (claim|says)|more than|\d\+|not the |treat|mentioned, not|apac|dubai|bali|not about|only a restaurant|page says|organisations claimed|^switzerland/i;
@@ -57,7 +57,7 @@ export function vendorModel(live) {
     const pf = Object.entries(v.match && v.match.pms || {}).filter(([, f]) => f.listed);
     if (pf.length) out.pms[v.id] = Object.fromEntries(pf.map(([k, f]) => [k, f.url]));
   }
-  for (const p of SY.pms) if (p.kind === 'pms' && p.partnerList) out.lists[p.id] = { name: p.name, url: p.partnerList.url, checked: p.checkedOn };
+  for (const p of SY.pms) if (p.kind === 'pms' && p.partnerList) out.lists[p.id] = { name: p.name, url: p.partnerList.url, checked: p.listRead ? p.listRead.checked : p.checkedOn, read: p.listRead ? (p.listRead.complete ? 1 : 2) : 0 };
   out.snap = V.meta.updated;
   return out;
 }

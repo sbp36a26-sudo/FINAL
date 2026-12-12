@@ -1,4 +1,11 @@
-# Hotel AI guide (`tools/suite/`), v0.8.0
+# Hotel AI guide (`tools/suite/`), v0.8.1
+
+v0.8.1 (12 Dec 2026): **best matches now show.** 9 PMS partner lists have been read into `data/hotel-ai/vendors.json`, giving 371 facts for 119 vendors (`import/pms_listings_2026-12-11.json`, merged by `import/merge_pms_listings.mjs`).
+- Read in full: Mews, apaleo, Guestline (Access list), Clock, RoomRaccoon, SabeeApp.
+- Read in part: Cloudbeds and protel (Planet), where only 8 of 24 categories were read. When none of an idea's vendors is on the part that was read, the page says so and links the full list.
+- Not read: Oracle OPERA Cloud, whose marketplace has no page addresses to read it by. It keeps the "not read yet" note.
+- Five doubtful rows were left out (Siemens on protel; apaleo, Mews and Cloudbeds on the Access list).
+
 
 v0.8.0 (11 Dec 2026, owner): **Implementation, first version.** It shows a pool of vendors, not a recommendation (brief 7.0). There are four steps:
 1. **Your use cases.** The readiness ideas are ticked, then the strategy's suggestions, then any of the 98 by department.

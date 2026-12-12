@@ -498,7 +498,7 @@
       var all = HI.pool(VEND, u), b = HI.best(VEND, u, pk, I.uses.filter(function (x) { return x !== HR.OWN; })), list = HI.filter(all, b.why === 'notread' ? Object.assign({}, I.f, { pms: false }) : I.f, pk), lv = levelOf(u);
       body = (lv ? '<p class="small">Your readiness: ' + lvlTag(lv) + (lv === 'notready' || lv === 'noinfo' ? ' Fix its actions in the prepare phase before a pilot.' : '') + '</p>' : '') +
         '<h3>Best matches</h3>' + (b.list.length ? '<div class="vgrid">' + b.list.map(function (c) { return vCard(c, u, true); }).join('') + '</div>'
-          : '<p class="note">' + esc(CI.noBest[b.why] || '') + (b.why === 'notread' && lst ? ' <a href="' + esc(lst.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lst.name) + ' partner list</a>' : '') + '</p>') +
+          : '<p class="note">' + esc(CI.noBest[b.why] || '') + ((b.why === 'notread' || b.why === 'partial') && lst ? ' <a href="' + esc(lst.url) + '" target="_blank" rel="noopener noreferrer">' + esc(lst.name) + ' partner list</a>' : '') + '</p>') +
         '<details class="fold tiny"><summary>How best matches are chosen</summary><p>' + esc(CI.bestRule) + '</p></details>' +
         '<h3>All vendors for this idea, A–Z</h3>' +
         '<div class="chips filt" role="group" aria-label="Filters">' + [['hotel', 'Hotel software only'], ['eu', 'Named a European hotel']].concat(lst && b.why !== 'notread' ? [['pms', 'On the ' + lst.name + ' partner list']] : []).map(function (x) {
@@ -704,7 +704,7 @@
         var b = u === HR.OWN ? { list: [], why: 'own' } : HI.best(VEND, u, pk, real), lv = levelOf(u);
         return { name: ucName(u), level: lv ? RC.LEVELS[lv].name : '', n: (VEND.u[u] || []).length,
           best: b.list.map(function (c) { return { name: c.name, why: HI.bestWhy(c, VEND, pk).join(' · '), url: c.links.w || c.proof }; }),
-          noBest: u === HR.OWN ? CI.ownNote : b.list.length ? '' : (CI.noBest[b.why] || '') + (b.why === 'notread' && VEND.lists[pk] ? ' ' + VEND.lists[pk].url : ''),
+          noBest: u === HR.OWN ? CI.ownNote : b.list.length ? '' : (CI.noBest[b.why] || '') + ((b.why === 'notread' || b.why === 'partial') && VEND.lists[pk] ? ' ' + VEND.lists[pk].url : ''),
           qs: vqs(u),
           short: shortOf(u).map(function (id) {
             var v = VEND.v[id], key = u + '|' + id;

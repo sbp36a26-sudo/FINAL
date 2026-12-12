@@ -83,7 +83,7 @@ How to record a match fact (the check refuses one without a link and a date):
 - 175 have a head-office country. In 44 of them the source says it read the country on a page; none has been opened by the team yet.
 - 6 have an ownership note.
 
-**Match facts:** none yet. Next step: read the 7 public PMS partner lists (Mews, Oracle, Planet, Cloudbeds, SabeeApp, Apaleo, RoomRaccoon) and fill in `match.pms`.
+**Match facts:** 371 `match.pms` facts for 119 vendors, read 11–12 Dec 2026 from 9 public PMS partner lists (`import/pms_listings_2026-12-11.json`, merged by `import/merge_pms_listings.mjs`; each PMS in `systems.json` has a `listRead` block). Cloudbeds and protel (Planet) are read only in part; Oracle OPERA Cloud is not read (its marketplace has no page addresses). 17 doubtful listings are in the file's `unsure` list and were not merged. To refresh: read the lists again, write a new listings file, and rerun the merge.
 
 **What the check flags (warnings):**
 - 5 vendors are listed under `lg-2`, which the guide no longer shows.

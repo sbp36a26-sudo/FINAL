@@ -57,7 +57,14 @@
    "count": "1,000+ integrations (page, 11 Dec 2026)",
    "partnerPage": "https://www.mews.com/en/products/marketplace/<partner-slug>",
    "gap": null,
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 1048,
+    "source": "https://www.mews.com/en/products/marketplace",
+    "note": "All 66 pages of the A-Z marketplace read (/en/products/marketplace/page/2 ... /66); 1,048 partner pages, each with its own URL. Page claims 1,000+ integrations."
+   }
   },
   {
    "id": "apaleo",
@@ -74,7 +81,14 @@
    "count": "\"100 apps\" in the page description (looks out of date, unverified)",
    "partnerPage": "https://store.apaleo.com/apps/<app-slug>",
    "gap": null,
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 310,
+    "source": "https://store.apaleo.com/",
+    "note": "Union of all 9 category pages (operations, marketing, restaurant-and-spa, guest-experience, meetings-events, back-office-administration, ai-powered, revenue, distribution) plus collections and the MCP hub: 310 apps, each with a page at store.apaleo.com/apps/<slug>. No total count on the site to compare."
+   }
   },
   {
    "id": "protel-onprem",
@@ -92,7 +106,14 @@
    "partnerPage": "https://store.protel.io/#/service-store/detailed/<app-id>",
    "tiers": "Preferred / Certified / Registered",
    "gap": "The list does not separate on-premise from Protel Air: check each partner page.",
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": false,
+    "partnersSeen": 169,
+    "source": "https://store.protel.io/",
+    "note": "Same planet Marketplace list as protel-air (one list for all Planet PMSs); every listing is recorded under both ids. Read 8 of 24 categories only, see protel-air."
+   }
   },
   {
    "id": "protel-air",
@@ -110,7 +131,14 @@
    "partnerPage": "https://store.protel.io/#/service-store/detailed/<app-id>",
    "tiers": "Preferred / Certified / Registered",
    "gap": "The list does not separate on-premise from Protel Air: check each partner page.",
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": false,
+    "partnersSeen": 169,
+    "source": "https://store.protel.io/",
+    "note": "planet Marketplace (one list for all Planet PMSs). Read 8 of 24 category views (RMS, GMS, CRM, UPS, BIS, HSK, KSK, MSC) at https://store.protel.io/#/service-store/sort/category/<CODE>, rendered with Context.dev. Each view showed at most about 25 apps, so larger categories may be cut off; the store says more than 1,000 apps. Partner page URLs only where the card linked to one (Preferred/Certified); Registered partners have no page, so the category view URL is given. The list does not separate Protel Air from on-premise."
+   }
   },
   {
    "id": "cloudbeds",
@@ -127,7 +155,14 @@
    "count": "450+ integration partners (API page, 11 Dec 2026)",
    "partnerPage": "https://www.cloudbeds.com/integrations/<partner-slug>/",
    "gap": null,
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": false,
+    "partnersSeen": 403,
+    "source": "https://www.cloudbeds.com/integrations/",
+    "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page."
+   }
   },
   {
    "id": "roomraccoon",
@@ -144,7 +179,14 @@
    "count": null,
    "partnerPage": "https://roomraccoon.com/integrations/<category>/<partner> (not always)",
    "gap": "No count on the page; the hub is hidden from search engines.",
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 80,
+    "source": "https://roomraccoon.com/integrations/",
+    "note": "Hub read via Context.dev render (direct fetch blocked with 403): 80 distinct names across 15 categories, matching the per-category counts shown on the page. Only 37 have their own partner page; for the others the hub URL is given."
+   }
   },
   {
    "id": "sabeeapp",
@@ -162,7 +204,14 @@
    "partnerPage": "https://www.sabeeapp.com/marketplace/<partner>",
    "tiers": "Preferred Partners",
    "gap": null,
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 91,
+    "source": "https://www.sabeeapp.com/marketplace",
+    "note": "Whole list on one page: 91 names, matching the page's own count 'All countries 91'. 75 have their own partner page; for the other 16 the list URL is given."
+   }
   },
   {
    "id": "guestline",
@@ -184,7 +233,14 @@
     "official": false
    },
    "gap": "Only a name list, no partner pages, not only Guestline: treat as incomplete.",
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 253,
+    "source": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+    "note": "All 13 pages of the Access Hospitality list read (253 names). The page itself calls it 'a selection' and it covers all Access hotel products, not only Guestline Rezlynx; no per-partner pages, so the list URL is given."
+   }
   },
   {
    "id": "clock",
@@ -206,7 +262,14 @@
     "official": false
    },
    "gap": "No count and no partner pages.",
-   "checkedOn": "2026-12-11"
+   "checkedOn": "2026-12-11",
+   "listRead": {
+    "checked": "2026-12-11",
+    "complete": true,
+    "partnersSeen": 234,
+    "source": "https://www.clock-software.com/products/integrations",
+    "note": "One page; 234 names, matching the page's 'All integrations 234'. No per-partner pages, so the list URL is given."
+   }
   },
   {
    "id": "other",

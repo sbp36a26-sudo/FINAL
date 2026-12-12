@@ -145,7 +145,9 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const cards = await pg.locator('.vcard').count(); ok(cards > 1, 'vendors per idea: ' + cards + ' cards');
   const vn = await pg.$$eval('.vcard:not(.best) h4', x => x.map(e => e.textContent));
   ok(JSON.stringify(vn) === JSON.stringify([...vn].sort((a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' }))), 'vendors are A–Z');
-  ok(await pg.isVisible('.note'), 'no best match is shown without a checked fact, and the page says why');
+  // v0.8.1: Mews's partner list is read, so best matches rest on it (or the page says why there are none)
+  const bestN = await pg.locator('.vcard.best').count();
+  ok(bestN <= 2 && (bestN ? await pg.isVisible('.vcard.best >> text=On the Mews partner list') : await pg.isVisible('.note')), 'best matches (' + bestN + ') rest on the Mews partner list, or the page says why');
   ok(!(await pg.isVisible('text=Recommended vendor')) && !(await pg.isVisible('text=Choose this vendor')), 'no recommendation wording');
   await pg.click('.vcard [data-istar] >> nth=0'); ok(await pg.isVisible('.vcard .star.on'), 'a vendor goes on the shortlist');
   if (shots) await pg.screenshot({ path: shots + '/i2-vendors.png', fullPage: true });

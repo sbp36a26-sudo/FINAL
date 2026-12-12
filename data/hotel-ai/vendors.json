@@ -69,7 +69,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/123compare-me/",
+      "checked": "2026-12-11",
+      "nameOnList": "123Compare.me"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/123compare-me-direct-bookings",
+      "checked": "2026-12-11",
+      "nameOnList": "123COMPARE.ME"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -669,7 +682,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/profitsword-by-actabl/",
+      "checked": "2026-12-11",
+      "nameOnList": "ProfitSword by Actabl"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/profitsword",
+      "checked": "2026-12-11",
+      "nameOnList": "ProfitSword by Actabl"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -737,7 +763,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/additive",
+      "checked": "2026-12-11",
+      "nameOnList": "ADDITIVE+"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/additive-",
+      "checked": "2026-12-11",
+      "nameOnList": "ADDITIVE+"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Additive"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Additive"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -971,7 +1022,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/agilysys/",
+      "checked": "2026-12-11",
+      "nameOnList": "Agilysys"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Agilysys Visual One"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1115,7 +1179,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/akia",
+      "checked": "2026-12-11",
+      "nameOnList": "Akia"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Akia"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/akia/",
+      "checked": "2026-12-11",
+      "nameOnList": "Akia"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/akia",
+      "checked": "2026-12-11",
+      "nameOnList": "Akia"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/virtual-hotel-concierge/akia/",
+      "checked": "2026-12-11",
+      "nameOnList": "Akia"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1285,7 +1380,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/alliants-experience-platform",
+      "checked": "2026-12-11",
+      "nameOnList": "Alliants Experience Platform"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1322,7 +1424,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Altek AI Chatbot"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/altek-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "ALTEK AI"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -1565,7 +1680,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/amadeus-ihotelier-crs",
+      "checked": "2026-12-11",
+      "nameOnList": "Amadeus iHotelier CRS"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/amadeus-linkhotel/",
+      "checked": "2026-12-11",
+      "nameOnList": "Amadeus LinkHotel"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/amadeus-gms",
+      "checked": "2026-12-11",
+      "nameOnList": "Amadeus GMS"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Amadeus Guest Management Solutions (GMS)"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Amadeus Guest Management Solutions (GMS)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2310,7 +2456,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/askflow-by-asksuite/",
+      "checked": "2026-12-11",
+      "nameOnList": "AskFlow by AskSuite"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "AskSuite"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2559,7 +2718,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/auctores-smart-overbooking",
+      "checked": "2026-12-11",
+      "nameOnList": "Auctores Smart Overbooking"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/auctores",
+      "checked": "2026-12-11",
+      "nameOnList": "Auctores"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2645,7 +2817,26 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/autohost",
+      "checked": "2026-12-11",
+      "nameOnList": "Autohost"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/autohost/",
+      "checked": "2026-12-11",
+      "nameOnList": "Autohost"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/autohost",
+      "checked": "2026-12-11",
+      "nameOnList": "Autohost"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2724,7 +2915,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/aven-hospitality-synxis-central-reservation-system/",
+      "checked": "2026-12-11",
+      "nameOnList": "Aven Hospitality"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2764,7 +2962,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Avvio"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -2801,7 +3006,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/basware",
+      "checked": "2026-12-11",
+      "nameOnList": "Basware"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -3012,7 +3224,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/beonx",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONx"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/beonx/",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONx"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/beonprice",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONX"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONx"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "BEONx"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -3097,7 +3340,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/in-room-tablet-by-betterspace",
+      "checked": "2026-12-11",
+      "nameOnList": "In-Room Tablet (Betterspace)"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "BetterSpace"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/betterspace",
+      "checked": "2026-12-11",
+      "nameOnList": "Betterspace"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "better.guest by Betterspace"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "better.guest by Betterspace"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -3323,7 +3597,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ermeshotels-crs",
+      "checked": "2026-12-11",
+      "nameOnList": "ErmesHotels CRS by Blastness"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -3465,7 +3746,26 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/bookboost",
+      "checked": "2026-12-11",
+      "nameOnList": "Unified Inbox by Bookboost"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "BookBoost"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/bookboost",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookboost"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -3589,7 +3889,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/bookline",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookline"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4039,7 +4346,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/canary-technologies/",
+      "checked": "2026-12-11",
+      "nameOnList": "Canary Technologies"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/canary-technologies",
+      "checked": "2026-12-11",
+      "nameOnList": "Canary Technologies"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "checked": "2026-12-11",
+      "nameOnList": "Canary Technologies"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "checked": "2026-12-11",
+      "nameOnList": "Canary Technologies"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4132,7 +4464,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/cendyn-dmp",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn Digital Marketing Platform"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn CRM"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/cendyn/",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/cendyn-crm",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn CRM"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn CRM"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "checked": "2026-12-11",
+      "nameOnList": "Cendyn CRM"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4288,7 +4663,38 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/chatlyn",
+      "checked": "2026-12-11",
+      "nameOnList": "chatlyn"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Chatlyn"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/chatlyn",
+      "checked": "2026-12-11",
+      "nameOnList": "chatlyn"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Chatlyn"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Chatlyn"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4380,7 +4786,26 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/chekin",
+      "checked": "2026-12-11",
+      "nameOnList": "Chekin"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/chekin/",
+      "checked": "2026-12-11",
+      "nameOnList": "Chekin"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/chekin",
+      "checked": "2026-12-11",
+      "nameOnList": "CheKin"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4471,7 +4896,38 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/civitfun-hospitality",
+      "checked": "2026-12-11",
+      "nameOnList": "Civitfun"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/civitfun/",
+      "checked": "2026-12-11",
+      "nameOnList": "Civitfun"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/civitfun",
+      "checked": "2026-12-11",
+      "nameOnList": "Civitfun"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Civitfun Hospitality - Online Check-in software"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Civitfun Hospitality - Online Check-in software"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -4935,7 +5391,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/conduit/",
+      "checked": "2026-12-11",
+      "nameOnList": "Conduit"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/conduit-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Conduit"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -5557,7 +6026,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/customer-alliance",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/customer-alliance",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -5756,7 +6250,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/d-edge",
+      "checked": "2026-12-11",
+      "nameOnList": "D-EDGE"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "D-EDGE"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/d-edge/",
+      "checked": "2026-12-11",
+      "nameOnList": "D-EDGE"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "d-edge"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/d-edge",
+      "checked": "2026-12-11",
+      "nameOnList": "D-EDGE"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "LoungeUp by D-EDGE"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "LoungeUp by D-EDGE"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -5816,7 +6353,14 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/d2o",
+      "checked": "2026-12-11",
+      "nameOnList": "d2o"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -5913,7 +6457,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/d3x",
+      "checked": "2026-12-11",
+      "nameOnList": "D3x"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/d3x-ai/",
+      "checked": "2026-12-11",
+      "nameOnList": "D3x.AI"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -5993,7 +6550,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/dailypoint",
+      "checked": "2026-12-11",
+      "nameOnList": "Dailypoint"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -6309,7 +6873,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Demand Calendar"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/demand-calendar",
+      "checked": "2026-12-11",
+      "nameOnList": "Demand Calendar"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -6417,7 +6994,26 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/derbysoft-property-connector",
+      "checked": "2026-12-11",
+      "nameOnList": "DerbySoft Property Connector"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "DerbySoft"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/derbysoft",
+      "checked": "2026-12-11",
+      "nameOnList": "Derbysoft"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -6525,7 +7121,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/dialogshift",
+      "checked": "2026-12-11",
+      "nameOnList": "DialogShift"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/dialogshift-chatbots",
+      "checked": "2026-12-11",
+      "nameOnList": "DialogShift Hospitality AI"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "checked": "2026-12-11",
+      "nameOnList": "DialogShift Hospitality AI Platform"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "checked": "2026-12-11",
+      "nameOnList": "DialogShift Hospitality AI Platform"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -6944,7 +7565,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/duetto-gamechanger/",
+      "checked": "2026-12-11",
+      "nameOnList": "Duetto GameChanger"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Duetto"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/duetto-research",
+      "checked": "2026-12-11",
+      "nameOnList": "Duetto Research"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "Duetto GameChanger"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "Duetto GameChanger"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7009,7 +7661,32 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/duve",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/duve/",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/duve",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7262,7 +7939,26 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/event-temple",
+      "checked": "2026-12-11",
+      "nameOnList": "Event Temple"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/event-temple/",
+      "checked": "2026-12-11",
+      "nameOnList": "Event Temple"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/event-temple",
+      "checked": "2026-12-11",
+      "nameOnList": "Event Temple"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7470,7 +8166,38 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/fairmas",
+      "checked": "2026-12-11",
+      "nameOnList": "Fairmas"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/fairmas/",
+      "checked": "2026-12-11",
+      "nameOnList": "Fairmas"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/fairmas",
+      "checked": "2026-12-11",
+      "nameOnList": "Fairmas"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "checked": "2026-12-11",
+      "nameOnList": "Fairmas"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "checked": "2026-12-11",
+      "nameOnList": "Fairmas"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7608,7 +8335,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/fideltour/",
+      "checked": "2026-12-11",
+      "nameOnList": "Fideltour"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/fideltour",
+      "checked": "2026-12-11",
+      "nameOnList": "Fideltour"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7675,7 +8415,26 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/flexkeeping",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/flexkeeping/",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/flexkeeping",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -7785,7 +8544,44 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/flyr",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/flyr/",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/flyr",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR (Formerly Pace Revenue)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "FLYR Hospitality"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -8021,7 +8817,26 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/foratable-by-lunchgate",
+      "checked": "2026-12-11",
+      "nameOnList": "foratable by Lunchgate"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "forAtable by Lunchgate"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "forAtable by Lunchgate"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9079,7 +9894,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/guestcentric/",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestCentric"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/guestcentric",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestCentric"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9123,7 +9951,38 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/guestnet",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/guestnet",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet (protel Cloud)"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet (protel Cloud)"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/guestnet",
+      "checked": "2026-12-11",
+      "nameOnList": "Guestnet"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9234,7 +10093,44 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/guestrevu",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/guestrevu/",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/guestrevu",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/guestrevu",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9387,7 +10283,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/happyhotel",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "HappyHotel"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/happyhotel/",
+      "checked": "2026-12-11",
+      "nameOnList": "Happyhotel"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/happyhotel",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -9873,7 +10800,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/hijiffy",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/hijiffy/",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/hijiffy",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/hijiffy",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace",
+      "checked": "2026-12-11",
+      "nameOnList": "HiJiffy"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -10058,7 +11028,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/holio",
+      "checked": "2026-12-11",
+      "nameOnList": "Holio"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -10292,7 +11269,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Honeywell Enterprise Buildings Integrator (EBI)"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Honeywell Enterprise Buildings Integrator (EBI)"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -10682,7 +11672,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/hotelkit",
+      "checked": "2026-12-11",
+      "nameOnList": "hotelkit"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/hotelkit",
+      "checked": "2026-12-11",
+      "nameOnList": "hotelkit"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -10813,7 +11816,44 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/hotellistat",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/hotellistat-intelligent-offer",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat AI Revenue Management"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Hotellistat"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -10959,7 +11999,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/hoteza/",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/hoteza",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11235,7 +12300,50 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/ideas-revenue-solutions",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS Revenue Solutions"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/ideas/",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS Elevate"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeas - a SAS company"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ideas",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS Revenue Solutions"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "IDeaS Revenue Solutions"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11506,7 +12614,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Infor"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/infor-ezrms",
+      "checked": "2026-12-11",
+      "nameOnList": "Infor EzRMS"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Infor EzRMS"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Infor EzRMS"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11778,7 +12911,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/innspire",
+      "checked": "2026-12-11",
+      "nameOnList": "Innspire"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -11967,7 +13107,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "ireckonu"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ireckonu",
+      "checked": "2026-12-11",
+      "nameOnList": "IReckonU"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -12086,7 +13239,20 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ivvy-venues",
+      "checked": "2026-12-11",
+      "nameOnList": "iVvy Venues"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "IVvy"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -12457,7 +13623,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/juyo-analytics",
+      "checked": "2026-12-11",
+      "nameOnList": "JUYO Analytics"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/juyo-analytics",
+      "checked": "2026-12-11",
+      "nameOnList": "Juyo Analytics"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14043,7 +15222,44 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/pricing-assistant",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricing Manager (Lighthouse)"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/lighthouse/",
+      "checked": "2026-12-11",
+      "nameOnList": "Lighthouse (Formerly OTA Insight)"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ota-insight-on-the-books",
+      "checked": "2026-12-11",
+      "nameOnList": "Lighthouse - On the books"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "checked": "2026-12-11",
+      "nameOnList": "Lighthouse Pricing Optimization"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "checked": "2026-12-11",
+      "nameOnList": "Lighthouse Pricing Optimization"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace/lighthouse",
+      "checked": "2026-12-11",
+      "nameOnList": "Lighthouse Pricing Manager"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14307,7 +15523,32 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/lobby",
+      "checked": "2026-12-11",
+      "nameOnList": "Lobby"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/lobby",
+      "checked": "2026-12-11",
+      "nameOnList": "Lobby"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Lobby AI"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "checked": "2026-12-11",
+      "nameOnList": "Lobby AI"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14344,7 +15585,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/lodgiq/",
+      "checked": "2026-12-11",
+      "nameOnList": "LodgIQ"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/lodgiq",
+      "checked": "2026-12-11",
+      "nameOnList": "LodgIQ"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14623,7 +15877,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/lybra-tech",
+      "checked": "2026-12-11",
+      "nameOnList": "Lybra Tech"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14698,7 +15959,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/m3/",
+      "checked": "2026-12-11",
+      "nameOnList": "M3"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -14998,7 +16266,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/mara-ai-review-assistant",
+      "checked": "2026-12-11",
+      "nameOnList": "MARA AI Review Assistant"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/mara-solutions",
+      "checked": "2026-12-11",
+      "nameOnList": "MARA Solutions"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -15100,7 +16381,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "MarketMan"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -15321,7 +16609,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/meetingpackage",
+      "checked": "2026-12-11",
+      "nameOnList": "MeetingPackage"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -15931,7 +17226,26 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/minut",
+      "checked": "2026-12-11",
+      "nameOnList": "Minut"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/minut/",
+      "checked": "2026-12-11",
+      "nameOnList": "Minut"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/minut",
+      "checked": "2026-12-11",
+      "nameOnList": "Minut"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -15968,7 +17282,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/miqa",
+      "checked": "2026-12-11",
+      "nameOnList": "Miqa"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -16005,7 +17326,26 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/mirai/",
+      "checked": "2026-12-11",
+      "nameOnList": "Mirai"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/mirai",
+      "checked": "2026-12-11",
+      "nameOnList": "Mirai"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace/mirai",
+      "checked": "2026-12-11",
+      "nameOnList": "Mirai"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -16493,7 +17833,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/myma-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Myma.ai"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -16570,7 +17917,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/neobookings/",
+      "checked": "2026-12-11",
+      "nameOnList": "Neobookings"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17080,7 +18434,44 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/oaky",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/oakybyplusgrade/",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/oaky",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "checked": "2026-12-11",
+      "nameOnList": "Oaky by Plusgrade"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17298,7 +18689,32 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/onsai",
+      "checked": "2026-12-11",
+      "nameOnList": "Onsai"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/onsai",
+      "checked": "2026-12-11",
+      "nameOnList": "Onsai"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "checked": "2026-12-11",
+      "nameOnList": "Onsai - Digital Employee"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "checked": "2026-12-11",
+      "nameOnList": "Onsai - Digital Employee"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17443,7 +18859,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/optii",
+      "checked": "2026-12-11",
+      "nameOnList": "Optii"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17556,7 +18979,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Oracle Opera"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -17843,7 +19273,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/intouch-data",
+      "checked": "2026-12-11",
+      "nameOnList": "Otelier"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18308,7 +19745,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/paraty-tech/",
+      "checked": "2026-12-11",
+      "nameOnList": "Paraty Tech"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/paraty-tech-hotels",
+      "checked": "2026-12-11",
+      "nameOnList": "Paraty Tech Hotels"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18398,7 +19848,26 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/passportscan/",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan Cloud"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/passportscan",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18676,7 +20145,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/planday",
+      "checked": "2026-12-11",
+      "nameOnList": "Planday"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18789,7 +20265,38 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/pricelabs",
+      "checked": "2026-12-11",
+      "nameOnList": "PriceLabs"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/pricelabs/",
+      "checked": "2026-12-11",
+      "nameOnList": "PriceLabs"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/pricelabs",
+      "checked": "2026-12-11",
+      "nameOnList": "PriceLabs"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/pricelabs",
+      "checked": "2026-12-11",
+      "nameOnList": "PriceLabs"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace/pricelabs",
+      "checked": "2026-12-11",
+      "nameOnList": "PriceLabs"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18880,7 +20387,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/pricepoint",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/pricepoint/",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/pricepoint",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Pricepoint"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -18963,7 +20501,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/profitize",
+      "checked": "2026-12-11",
+      "nameOnList": "profitize"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/profitize",
+      "checked": "2026-12-11",
+      "nameOnList": "profitize"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitize"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitize"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -19077,7 +20640,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitroom"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/profitroom/",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitroom"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitroom"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/profitroom",
+      "checked": "2026-12-11",
+      "nameOnList": "Profitroom"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -19267,7 +20855,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/proposales",
+      "checked": "2026-12-11",
+      "nameOnList": "Proposales"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -19638,7 +21233,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/quicktext",
+      "checked": "2026-12-11",
+      "nameOnList": "Quicktext"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Quinta"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Quicktext"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/quicktext",
+      "checked": "2026-12-11",
+      "nameOnList": "Quinta"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -19901,7 +21521,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/ramsi/",
+      "checked": "2026-12-11",
+      "nameOnList": "Ramsi"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/ramsi",
+      "checked": "2026-12-11",
+      "nameOnList": "Ramsi"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -20068,7 +21701,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/rateboard",
+      "checked": "2026-12-11",
+      "nameOnList": "RateBoard"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "RateBoard"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/rateboard",
+      "checked": "2026-12-11",
+      "nameOnList": "Rateboard"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "RateBoard"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "RateBoard"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -20210,7 +21874,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "RateGain"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/rezgain",
+      "checked": "2026-12-11",
+      "nameOnList": "RateGain"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -20916,7 +22593,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/revcontrol",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/revcontrol/",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/revcontrol",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/revcontrol",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -20942,7 +22662,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Revenue Analytics"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/n2pricing",
+      "checked": "2026-12-11",
+      "nameOnList": "N2Pricing by Revenue Analytics"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21123,7 +22856,20 @@
    "catalogueDepts": [],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "ReviewPro"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/reviewpro",
+      "checked": "2026-12-11",
+      "nameOnList": "Reviewpro Reputation"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21184,7 +22930,50 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/revinate",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/revinate/",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/revinate",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Revinate"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21285,7 +23074,44 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/roomchecking",
+      "checked": "2026-12-11",
+      "nameOnList": "Roomchecking"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomChecking"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/roomchecking/",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomChecking"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/roomchecking",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomChecking"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomChecking"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomChecking"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21409,7 +23235,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/roompal",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPal"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21515,7 +23348,44 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/roompricegenie",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/roompricegenie/",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/roompricegenie",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "checked": "2026-12-11",
+      "nameOnList": "RoomPriceGenie"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -21820,7 +23690,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/runnr.ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Runnr.ai"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "RUNNR.ai"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/runner-ai/",
+      "checked": "2026-12-11",
+      "nameOnList": "Runnr.ai"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "runnr.ai"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/runnr-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Runnr.ai"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "checked": "2026-12-11",
+      "nameOnList": "Runnr.ai"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "checked": "2026-12-11",
+      "nameOnList": "Runnr.ai"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -22001,7 +23914,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/sadie/",
+      "checked": "2026-12-11",
+      "nameOnList": "Sadie"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/sadie-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Sadie AI"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -23049,7 +24975,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/sevenrooms-vms",
+      "checked": "2026-12-11",
+      "nameOnList": "SevenRooms VMS"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -23258,7 +25191,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Shiji"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/infrasys-cloud-pos",
+      "checked": "2026-12-11",
+      "nameOnList": "Shiji Infrasys POS"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -23448,7 +25394,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/simple-booking-crs/",
+      "checked": "2026-12-11",
+      "nameOnList": "Simple Booking CRS"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -23706,7 +25659,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/siteminder",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/siteminder/",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/siteminder",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -23818,7 +25802,26 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/smartpricing",
+      "checked": "2026-12-11",
+      "nameOnList": "Smartness"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/smartness/",
+      "checked": "2026-12-11",
+      "nameOnList": "Smartness"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/smartness",
+      "checked": "2026-12-11",
+      "nameOnList": "Smartness"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24370,7 +26373,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern Guest Experience Solutions"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/sojern-commission/",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern – Commission"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/sojern",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "checked": "2026-12-11",
+      "nameOnList": "Sojern"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24635,7 +26669,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/staah",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/staah/",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/staah",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -24980,7 +27039,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "StayNTouch"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -25162,7 +27228,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/straiv",
+      "checked": "2026-12-11",
+      "nameOnList": "Straiv"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "straiv by code2order"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/straiv",
+      "checked": "2026-12-11",
+      "nameOnList": "Straiv"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Straiv"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Straiv"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -25203,7 +27300,32 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/stripe/",
+      "checked": "2026-12-11",
+      "nameOnList": "Stripe"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Stripe"
+     },
+     "roomraccoon": {
+      "listed": true,
+      "url": "https://roomraccoon.com/integrations/stripe/",
+      "checked": "2026-12-11",
+      "nameOnList": "Stripe"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace/stripe",
+      "checked": "2026-12-11",
+      "nameOnList": "Stripe"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -25293,7 +27415,38 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/suitepad",
+      "checked": "2026-12-11",
+      "nameOnList": "SuitePad"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "SuitePad"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/suitepad",
+      "checked": "2026-12-11",
+      "nameOnList": "SuitePad"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "Suitepad"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "Suitepad"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -25551,7 +27704,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/sweeply",
+      "checked": "2026-12-11",
+      "nameOnList": "Sweeply"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "Sweeply"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/sweeply/",
+      "checked": "2026-12-11",
+      "nameOnList": "Sweeply"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/sweeply",
+      "checked": "2026-12-11",
+      "nameOnList": "Sweeply"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -25833,7 +28011,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/the-hotels-network/",
+      "checked": "2026-12-11",
+      "nameOnList": "The Hotels Network"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/the-hotels-network",
+      "checked": "2026-12-11",
+      "nameOnList": "The Hotels Network"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -26419,7 +28610,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/tripleseat",
+      "checked": "2026-12-11",
+      "nameOnList": "Tripleseat"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -26511,7 +28709,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/triptease/",
+      "checked": "2026-12-11",
+      "nameOnList": "Triptease"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/direct-bookings-platform-by-triptease",
+      "checked": "2026-12-11",
+      "nameOnList": "Direct Bookings Platform by Triptease"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -26645,7 +28856,32 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/trustyou",
+      "checked": "2026-12-11",
+      "nameOnList": "TrustYou CXP"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/trustyou/",
+      "checked": "2026-12-11",
+      "nameOnList": "TrustYou"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "TrustYou"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/trust-you",
+      "checked": "2026-12-11",
+      "nameOnList": "TrustYou"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -26685,7 +28921,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "Trybe"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/trybe",
+      "checked": "2026-12-11",
+      "nameOnList": "Trybe"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -26976,7 +29225,20 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "Unifocus - Knowcross"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "checked": "2026-12-11",
+      "nameOnList": "Unifocus - Knowcross"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -27226,7 +29488,50 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "apaleo": {
+      "listed": true,
+      "url": "https://store.apaleo.com/apps/upsellguru",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru"
+     },
+     "clock": {
+      "listed": true,
+      "url": "https://www.clock-software.com/products/integrations",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru"
+     },
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/upsellguru/",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru"
+     },
+     "guestline": {
+      "listed": true,
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/upsellguru",
+      "checked": "2026-12-11",
+      "nameOnList": "UpsellGuru"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "UpSellGuru"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "checked": "2026-12-11",
+      "nameOnList": "UpSellGuru"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -27744,7 +30049,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/viqal-virtual-concierge",
+      "checked": "2026-12-11",
+      "nameOnList": "Viqal Virtual Concierge"
+     },
+     "sabeeapp": {
+      "listed": true,
+      "url": "https://www.sabeeapp.com/marketplace",
+      "checked": "2026-12-11",
+      "nameOnList": "Viqal"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -27824,7 +30142,14 @@
     ]
    },
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/virdee",
+      "checked": "2026-12-11",
+      "nameOnList": "Virdee"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -27853,7 +30178,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "cloudbeds": {
+      "listed": true,
+      "url": "https://www.cloudbeds.com/integrations/visitoai/",
+      "checked": "2026-12-11",
+      "nameOnList": "Visito"
+     },
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/visito-ai",
+      "checked": "2026-12-11",
+      "nameOnList": "Visito AI"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -28711,7 +31049,14 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "mews": {
+      "listed": true,
+      "url": "https://www.mews.com/en/products/marketplace/zenchef",
+      "checked": "2026-12-11",
+      "nameOnList": "Zenchef"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null

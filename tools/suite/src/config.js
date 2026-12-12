@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.8.0',
+    version: '0.8.1',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -154,7 +154,8 @@
         nopms: 'Tell us your PMS in the strategy (question 12) to see best matches: they are based on your PMS’s partner list.',
         nolist: 'Your PMS does not publish a partner list we could check, so no best match is shown. Ask each vendor whether it connects to your PMS.',
         notread: 'We have not read your PMS’s partner list into the guide yet, so no best match is shown. Look the vendors up on it yourself:',
-        none: 'None of these vendors is on your PMS’s partner list as we read it. That does not mean they cannot connect: ask them.'
+        none: 'None of these vendors is on your PMS’s partner list as we read it. That does not mean they cannot connect: ask them.',
+        partial: 'We could read only part of your PMS’s partner list, and none of these vendors is on the part we read. Look them up on the full list, or ask them:'
       },
       ownNote: 'Your own idea is not in the catalogue, so there is no vendor list for it. Use the questions in the next step when you talk to vendors.',
       // brief 7.8 KPI list (DRAFT, 1–2 per use case); the other use cases: "agree 1 or 2 measures with the vendor"

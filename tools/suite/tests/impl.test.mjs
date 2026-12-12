@@ -67,6 +67,20 @@ test('best matches: the reasons for none', () => {
   assert.equal(HI.best(T, 'rm-2', 'apaleo', ['rm-2']).why, 'notread');
   const t = JSON.parse(JSON.stringify(T)); t.pms = { a: { mews: 'https://m/a' } };
   assert.equal(HI.best(t, 'rm-1', 'mews', ['rm-1']).why, 'none');
+  t.lists.mews.read = 2; // only part of the list could be read
+  assert.equal(HI.best(t, 'rm-1', 'mews', ['rm-1']).why, 'partial');
+  t.lists.apaleo.read = 0; // marked not read even if a fact exists
+  assert.equal(HI.best(t, 'rm-2', 'apaleo', ['rm-2']).why, 'notread');
+});
+
+test('real data: read PMS lists give best matches, Oracle stays not read', () => {
+  const live = Object.keys(VEND.u);
+  assert.equal(VEND.lists['opera-cloud'] ? HI.best(VEND, live[0], 'opera-cloud', [live[0]]).why : 'notread', 'notread');
+  for (const p of ['mews', 'apaleo', 'cloudbeds', 'guestline']) {
+    assert.ok(VEND.lists[p].read > 0, p + ' read');
+    assert.ok(live.some(u => HI.best(VEND, u, p, [u]).list.length), p + ' gives at least one best match');
+  }
+  for (const id in VEND.pms) for (const p in VEND.pms[id]) assert.match(VEND.pms[id][p], /^https:\/\//);
 });
 
 test('filters and "listed under several"', () => {

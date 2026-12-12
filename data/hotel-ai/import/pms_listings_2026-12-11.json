@@ -1,0 +1,2427 @@
+{
+  "checked": "2026-12-11",
+  "lists": {
+    "mews": {
+      "source": "https://www.mews.com/en/products/marketplace",
+      "complete": true,
+      "partnersSeen": 1048,
+      "note": "All 66 pages of the A-Z marketplace read (/en/products/marketplace/page/2 ... /66); 1,048 partner pages, each with its own URL. Page claims 1,000+ integrations."
+    },
+    "opera-cloud": {
+      "source": "https://marketplace.oracle.com/listings?productsGroup=APPLICATION&product=Hospitality%20Cloud",
+      "complete": false,
+      "partnersSeen": 24,
+      "note": "Skipped: the marketplace shows 24 listings per page out of 985, with no page URLs and no site map; checking each vendor by search would have cost more than the budget. Only the first page was seen; none of its 24 listings matched vendors.json. Not checked."
+    },
+    "protel-air": {
+      "source": "https://store.protel.io/",
+      "complete": false,
+      "partnersSeen": 169,
+      "note": "planet Marketplace (one list for all Planet PMSs). Read 8 of 24 category views (RMS, GMS, CRM, UPS, BIS, HSK, KSK, MSC) at https://store.protel.io/#/service-store/sort/category/<CODE>, rendered with Context.dev. Each view showed at most about 25 apps, so larger categories may be cut off; the store says more than 1,000 apps. Partner page URLs only where the card linked to one (Preferred/Certified); Registered partners have no page, so the category view URL is given. The list does not separate Protel Air from on-premise."
+    },
+    "protel-onprem": {
+      "source": "https://store.protel.io/",
+      "complete": false,
+      "partnersSeen": 169,
+      "note": "Same planet Marketplace list as protel-air (one list for all Planet PMSs); every listing is recorded under both ids. Read 8 of 24 categories only, see protel-air."
+    },
+    "cloudbeds": {
+      "source": "https://www.cloudbeds.com/integrations/",
+      "complete": false,
+      "partnersSeen": 403,
+      "note": "The list page loads partners by script, so the names come from the site's own integrations sitemaps (integrations-sitemap.xml, integrations-sitemap2.xml): 405 English partner pages, each opened for its title. Cloudbeds says 450+ partners, so some may have no page."
+    },
+    "sabeeapp": {
+      "source": "https://www.sabeeapp.com/marketplace",
+      "complete": true,
+      "partnersSeen": 91,
+      "note": "Whole list on one page: 91 names, matching the page's own count 'All countries 91'. 75 have their own partner page; for the other 16 the list URL is given."
+    },
+    "apaleo": {
+      "source": "https://store.apaleo.com/",
+      "complete": true,
+      "partnersSeen": 310,
+      "note": "Union of all 9 category pages (operations, marketing, restaurant-and-spa, guest-experience, meetings-events, back-office-administration, ai-powered, revenue, distribution) plus collections and the MCP hub: 310 apps, each with a page at store.apaleo.com/apps/<slug>. No total count on the site to compare."
+    },
+    "roomraccoon": {
+      "source": "https://roomraccoon.com/integrations/",
+      "complete": true,
+      "partnersSeen": 80,
+      "note": "Hub read via Context.dev render (direct fetch blocked with 403): 80 distinct names across 15 categories, matching the per-category counts shown on the page. Only 37 have their own partner page; for the others the hub URL is given."
+    },
+    "clock": {
+      "source": "https://www.clock-software.com/products/integrations",
+      "complete": true,
+      "partnersSeen": 234,
+      "note": "One page; 234 names, matching the page's 'All integrations 234'. No per-partner pages, so the list URL is given."
+    },
+    "guestline": {
+      "source": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "complete": true,
+      "partnersSeen": 253,
+      "note": "All 13 pages of the Access Hospitality list read (253 names). The page itself calls it 'a selection' and it covers all Access hotel products, not only Guestline Rezlynx; no per-partner pages, so the list URL is given."
+    }
+  },
+  "listed": [
+    {
+      "vendor": "additive",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/additive",
+      "name_on_list": "ADDITIVE+"
+    },
+    {
+      "vendor": "akia",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/akia",
+      "name_on_list": "Akia"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/amadeus-ihotelier-crs",
+      "name_on_list": "Amadeus iHotelier CRS"
+    },
+    {
+      "vendor": "auctores",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/auctores-smart-overbooking",
+      "name_on_list": "Auctores Smart Overbooking"
+    },
+    {
+      "vendor": "autohost",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/autohost",
+      "name_on_list": "Autohost"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/beonx",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/in-room-tablet-by-betterspace",
+      "name_on_list": "In-Room Tablet (Betterspace)"
+    },
+    {
+      "vendor": "bookboost",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/bookboost",
+      "name_on_list": "Unified Inbox by Bookboost"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/cendyn-dmp",
+      "name_on_list": "Cendyn Digital Marketing Platform"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/chatlyn",
+      "name_on_list": "chatlyn"
+    },
+    {
+      "vendor": "chekin",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/chekin",
+      "name_on_list": "Chekin"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/civitfun-hospitality",
+      "name_on_list": "Civitfun"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/customer-alliance",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/d-edge",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "d3x",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/d3x",
+      "name_on_list": "D3x"
+    },
+    {
+      "vendor": "derbysoft",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/derbysoft-property-connector",
+      "name_on_list": "DerbySoft Property Connector"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/dialogshift",
+      "name_on_list": "DialogShift"
+    },
+    {
+      "vendor": "duve",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/duve",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "event-temple",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/event-temple",
+      "name_on_list": "Event Temple"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/fairmas",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/flexkeeping",
+      "name_on_list": "Flexkeeping"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/flyr",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/guestnet",
+      "name_on_list": "Guestnet"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/guestrevu",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/happyhotel",
+      "name_on_list": "happyhotel"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/hijiffy",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "hotelkit",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/hotelkit",
+      "name_on_list": "hotelkit"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/hotellistat",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/ideas-revenue-solutions",
+      "name_on_list": "IDeaS Revenue Solutions"
+    },
+    {
+      "vendor": "juyo-analytics",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/juyo-analytics",
+      "name_on_list": "JUYO Analytics"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/pricing-assistant",
+      "name_on_list": "Pricing Manager (Lighthouse)"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/lobby",
+      "name_on_list": "Lobby"
+    },
+    {
+      "vendor": "mara-solutions",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/mara-ai-review-assistant",
+      "name_on_list": "MARA AI Review Assistant"
+    },
+    {
+      "vendor": "minut",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/minut",
+      "name_on_list": "Minut"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/oaky",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/onsai",
+      "name_on_list": "Onsai"
+    },
+    {
+      "vendor": "pricelabs",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/pricelabs",
+      "name_on_list": "PriceLabs"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/pricepoint",
+      "name_on_list": "Pricepoint"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/profitize",
+      "name_on_list": "profitize"
+    },
+    {
+      "vendor": "quinta",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/quicktext",
+      "name_on_list": "Quicktext"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/rateboard",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/revcontrol",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/revinate",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/roomchecking",
+      "name_on_list": "Roomchecking"
+    },
+    {
+      "vendor": "roompal",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/roompal",
+      "name_on_list": "RoomPal"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/roompricegenie",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/runnr.ai",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/siteminder",
+      "name_on_list": "SiteMinder"
+    },
+    {
+      "vendor": "smartness",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/smartpricing",
+      "name_on_list": "Smartness"
+    },
+    {
+      "vendor": "staah",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/staah",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/straiv",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/suitepad",
+      "name_on_list": "SuitePad"
+    },
+    {
+      "vendor": "sweeply",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/sweeply",
+      "name_on_list": "Sweeply"
+    },
+    {
+      "vendor": "trustyou",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/trustyou",
+      "name_on_list": "TrustYou CXP"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "apaleo",
+      "url": "https://store.apaleo.com/apps/upsellguru",
+      "name_on_list": "UpsellGuru"
+    },
+    {
+      "vendor": "akia",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Akia"
+    },
+    {
+      "vendor": "altek-ai",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Altek AI Chatbot"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "BetterSpace"
+    },
+    {
+      "vendor": "bookboost",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "BookBoost"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Chatlyn"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "demand-calendar",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Demand Calendar"
+    },
+    {
+      "vendor": "duve",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "HappyHotel"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Hoteza"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "IDeaS"
+    },
+    {
+      "vendor": "marketman",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "MarketMan"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Pricepoint"
+    },
+    {
+      "vendor": "profitroom",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Profitroom"
+    },
+    {
+      "vendor": "quinta",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Quinta"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "RUNNR.ai"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "SiteMinder"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Sojern Guest Experience Solutions"
+    },
+    {
+      "vendor": "staah",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "sweeply",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "Sweeply"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "clock",
+      "url": "https://www.clock-software.com/products/integrations",
+      "name_on_list": "UpsellGuru"
+    },
+    {
+      "vendor": "123compare-me",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/123compare-me/",
+      "name_on_list": "123Compare.me"
+    },
+    {
+      "vendor": "actabl",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/profitsword-by-actabl/",
+      "name_on_list": "ProfitSword by Actabl"
+    },
+    {
+      "vendor": "agilysys",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/agilysys/",
+      "name_on_list": "Agilysys"
+    },
+    {
+      "vendor": "akia",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/akia/",
+      "name_on_list": "Akia"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/amadeus-linkhotel/",
+      "name_on_list": "Amadeus LinkHotel"
+    },
+    {
+      "vendor": "asksuite",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/askflow-by-asksuite/",
+      "name_on_list": "AskFlow by AskSuite"
+    },
+    {
+      "vendor": "autohost",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/autohost/",
+      "name_on_list": "Autohost"
+    },
+    {
+      "vendor": "aven-hospitality",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/aven-hospitality-synxis-central-reservation-system/",
+      "name_on_list": "Aven Hospitality"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/beonx/",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/canary-technologies/",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/cendyn/",
+      "name_on_list": "Cendyn"
+    },
+    {
+      "vendor": "chekin",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/chekin/",
+      "name_on_list": "Chekin"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/civitfun/",
+      "name_on_list": "Civitfun"
+    },
+    {
+      "vendor": "conduit",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/conduit/",
+      "name_on_list": "Conduit"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/d-edge/",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "d3x",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/d3x-ai/",
+      "name_on_list": "D3x.AI"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/duetto-gamechanger/",
+      "name_on_list": "Duetto GameChanger"
+    },
+    {
+      "vendor": "duve",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/duve/",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "event-temple",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/event-temple/",
+      "name_on_list": "Event Temple"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/fairmas/",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "fideltour",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/fideltour/",
+      "name_on_list": "Fideltour"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/flexkeeping/",
+      "name_on_list": "Flexkeeping"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/flyr/",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "guestcentric",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/guestcentric/",
+      "name_on_list": "GuestCentric"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/guestrevu/",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/happyhotel/",
+      "name_on_list": "Happyhotel"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/hijiffy/",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/hoteza/",
+      "name_on_list": "Hoteza"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/ideas/",
+      "name_on_list": "IDeaS Elevate"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/lighthouse/",
+      "name_on_list": "Lighthouse (Formerly OTA Insight)"
+    },
+    {
+      "vendor": "lodgiq",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/lodgiq/",
+      "name_on_list": "LodgIQ"
+    },
+    {
+      "vendor": "m3",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/m3/",
+      "name_on_list": "M3"
+    },
+    {
+      "vendor": "minut",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/minut/",
+      "name_on_list": "Minut"
+    },
+    {
+      "vendor": "mirai",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/mirai/",
+      "name_on_list": "Mirai"
+    },
+    {
+      "vendor": "neobookings",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/neobookings/",
+      "name_on_list": "Neobookings"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/oakybyplusgrade/",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "paraty-tech",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/paraty-tech/",
+      "name_on_list": "Paraty Tech"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/passportscan/",
+      "name_on_list": "PassportScan Cloud"
+    },
+    {
+      "vendor": "pricelabs",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/pricelabs/",
+      "name_on_list": "PriceLabs"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/pricepoint/",
+      "name_on_list": "Pricepoint"
+    },
+    {
+      "vendor": "profitroom",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/profitroom/",
+      "name_on_list": "Profitroom"
+    },
+    {
+      "vendor": "ramsi",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/ramsi/",
+      "name_on_list": "Ramsi"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/revcontrol/",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/revinate/",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/roomchecking/",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/roompricegenie/",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/runner-ai/",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "sadie",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/sadie/",
+      "name_on_list": "Sadie"
+    },
+    {
+      "vendor": "simple-booking",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/simple-booking-crs/",
+      "name_on_list": "Simple Booking CRS"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/siteminder/",
+      "name_on_list": "SiteMinder"
+    },
+    {
+      "vendor": "smartness",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/smartness/",
+      "name_on_list": "Smartness"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/sojern-commission/",
+      "name_on_list": "Sojern – Commission"
+    },
+    {
+      "vendor": "staah",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/staah/",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "stripe",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/stripe/",
+      "name_on_list": "Stripe"
+    },
+    {
+      "vendor": "sweeply",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/sweeply/",
+      "name_on_list": "Sweeply"
+    },
+    {
+      "vendor": "the-hotels-network",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/the-hotels-network/",
+      "name_on_list": "The Hotels Network"
+    },
+    {
+      "vendor": "triptease",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/triptease/",
+      "name_on_list": "Triptease"
+    },
+    {
+      "vendor": "trustyou",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/trustyou/",
+      "name_on_list": "TrustYou"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/upsellguru/",
+      "name_on_list": "UpsellGuru"
+    },
+    {
+      "vendor": "visito",
+      "pms": "cloudbeds",
+      "url": "https://www.cloudbeds.com/integrations/visitoai/",
+      "name_on_list": "Visito"
+    },
+    {
+      "vendor": "agilysys",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Agilysys Visual One"
+    },
+    {
+      "vendor": "apaleo",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "apaleo"
+    },
+    {
+      "vendor": "asksuite",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "AskSuite"
+    },
+    {
+      "vendor": "avvio",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Avvio"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Cendyn"
+    },
+    {
+      "vendor": "cloudbeds",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Cloudbeds"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "d-edge"
+    },
+    {
+      "vendor": "derbysoft",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "DerbySoft"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Duetto"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "happyhotel"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "IDeas - a SAS company"
+    },
+    {
+      "vendor": "infor",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Infor"
+    },
+    {
+      "vendor": "ireckonu",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "ireckonu"
+    },
+    {
+      "vendor": "mews",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Mews"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Oaky"
+    },
+    {
+      "vendor": "oracle",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Oracle Opera"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "PassportScan"
+    },
+    {
+      "vendor": "profitroom",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Profitroom"
+    },
+    {
+      "vendor": "quinta",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Quicktext"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "rategain",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "RateGain"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revenue-analytics",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Revenue Analytics"
+    },
+    {
+      "vendor": "reviewpro",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "ReviewPro"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "runnr.ai"
+    },
+    {
+      "vendor": "shiji",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Shiji"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "SiteMinder"
+    },
+    {
+      "vendor": "stayntouch",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "StayNTouch"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "straiv by code2order"
+    },
+    {
+      "vendor": "stripe",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Stripe"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "SuitePad"
+    },
+    {
+      "vendor": "trustyou",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "TrustYou"
+    },
+    {
+      "vendor": "trybe",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "Trybe"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "guestline",
+      "url": "https://www.theaccessgroup.com/en-gb/hotels/resources/partnerships-and-integrations/",
+      "name_on_list": "UpsellGuru"
+    },
+    {
+      "vendor": "123compare-me",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/123compare-me-direct-bookings",
+      "name_on_list": "123COMPARE.ME"
+    },
+    {
+      "vendor": "actabl",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/profitsword",
+      "name_on_list": "ProfitSword by Actabl"
+    },
+    {
+      "vendor": "additive",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/additive-",
+      "name_on_list": "ADDITIVE+"
+    },
+    {
+      "vendor": "akia",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/akia",
+      "name_on_list": "Akia"
+    },
+    {
+      "vendor": "alliants",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/alliants-experience-platform",
+      "name_on_list": "Alliants Experience Platform"
+    },
+    {
+      "vendor": "altek-ai",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/altek-ai",
+      "name_on_list": "ALTEK AI"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/amadeus-gms",
+      "name_on_list": "Amadeus GMS"
+    },
+    {
+      "vendor": "auctores",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/auctores",
+      "name_on_list": "Auctores"
+    },
+    {
+      "vendor": "autohost",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/autohost",
+      "name_on_list": "Autohost"
+    },
+    {
+      "vendor": "basware",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/basware",
+      "name_on_list": "Basware"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/beonprice",
+      "name_on_list": "BEONX"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/betterspace",
+      "name_on_list": "Betterspace"
+    },
+    {
+      "vendor": "blastness",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ermeshotels-crs",
+      "name_on_list": "ErmesHotels CRS by Blastness"
+    },
+    {
+      "vendor": "bookboost",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/bookboost",
+      "name_on_list": "Bookboost"
+    },
+    {
+      "vendor": "bookline",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/bookline",
+      "name_on_list": "Bookline"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/canary-technologies",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/cendyn-crm",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/chatlyn",
+      "name_on_list": "chatlyn"
+    },
+    {
+      "vendor": "chekin",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/chekin",
+      "name_on_list": "CheKin"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/civitfun",
+      "name_on_list": "Civitfun"
+    },
+    {
+      "vendor": "conduit",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/conduit-ai",
+      "name_on_list": "Conduit"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/customer-alliance",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/d-edge",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "d2o",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/d2o",
+      "name_on_list": "d2o"
+    },
+    {
+      "vendor": "dailypoint",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/dailypoint",
+      "name_on_list": "Dailypoint"
+    },
+    {
+      "vendor": "demand-calendar",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/demand-calendar",
+      "name_on_list": "Demand Calendar"
+    },
+    {
+      "vendor": "derbysoft",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/derbysoft",
+      "name_on_list": "Derbysoft"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/dialogshift-chatbots",
+      "name_on_list": "DialogShift Hospitality AI"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/duetto-research",
+      "name_on_list": "Duetto Research"
+    },
+    {
+      "vendor": "duve",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/duve",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "event-temple",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/event-temple",
+      "name_on_list": "Event Temple"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/fairmas",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "fideltour",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/fideltour",
+      "name_on_list": "Fideltour"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/flexkeeping",
+      "name_on_list": "Flexkeeping"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/flyr",
+      "name_on_list": "FLYR (Formerly Pace Revenue)"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/foratable-by-lunchgate",
+      "name_on_list": "foratable by Lunchgate"
+    },
+    {
+      "vendor": "guestcentric",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/guestcentric",
+      "name_on_list": "GuestCentric"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/guestnet",
+      "name_on_list": "Guestnet"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/guestrevu",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/happyhotel",
+      "name_on_list": "happyhotel"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/hijiffy",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "holio",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/holio",
+      "name_on_list": "Holio"
+    },
+    {
+      "vendor": "hotelkit",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/hotelkit",
+      "name_on_list": "hotelkit"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/hotellistat-intelligent-offer",
+      "name_on_list": "Hotellistat AI Revenue Management"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/hoteza",
+      "name_on_list": "Hoteza"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ideas",
+      "name_on_list": "IDeaS"
+    },
+    {
+      "vendor": "infor",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/infor-ezrms",
+      "name_on_list": "Infor EzRMS"
+    },
+    {
+      "vendor": "innspire",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/innspire",
+      "name_on_list": "Innspire"
+    },
+    {
+      "vendor": "ireckonu",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ireckonu",
+      "name_on_list": "IReckonU"
+    },
+    {
+      "vendor": "ivvy",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ivvy-venues",
+      "name_on_list": "iVvy Venues"
+    },
+    {
+      "vendor": "juyo-analytics",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/juyo-analytics",
+      "name_on_list": "Juyo Analytics"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ota-insight-on-the-books",
+      "name_on_list": "Lighthouse - On the books"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/lobby",
+      "name_on_list": "Lobby"
+    },
+    {
+      "vendor": "lodgiq",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/lodgiq",
+      "name_on_list": "LodgIQ"
+    },
+    {
+      "vendor": "lybra-tech",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/lybra-tech",
+      "name_on_list": "Lybra Tech"
+    },
+    {
+      "vendor": "mara-solutions",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/mara-solutions",
+      "name_on_list": "MARA Solutions"
+    },
+    {
+      "vendor": "meetingpackage",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/meetingpackage",
+      "name_on_list": "MeetingPackage"
+    },
+    {
+      "vendor": "minut",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/minut",
+      "name_on_list": "Minut"
+    },
+    {
+      "vendor": "miqa",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/miqa",
+      "name_on_list": "Miqa"
+    },
+    {
+      "vendor": "mirai",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/mirai",
+      "name_on_list": "Mirai"
+    },
+    {
+      "vendor": "myma-ai",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/myma-ai",
+      "name_on_list": "Myma.ai"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/oaky",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/onsai",
+      "name_on_list": "Onsai"
+    },
+    {
+      "vendor": "optii-solutions",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/optii",
+      "name_on_list": "Optii"
+    },
+    {
+      "vendor": "otelier",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/intouch-data",
+      "name_on_list": "Otelier"
+    },
+    {
+      "vendor": "paraty-tech",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/paraty-tech-hotels",
+      "name_on_list": "Paraty Tech Hotels"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/passportscan",
+      "name_on_list": "PassportScan"
+    },
+    {
+      "vendor": "planday",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/planday",
+      "name_on_list": "Planday"
+    },
+    {
+      "vendor": "pricelabs",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/pricelabs",
+      "name_on_list": "PriceLabs"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/pricepoint",
+      "name_on_list": "Pricepoint"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/profitize",
+      "name_on_list": "profitize"
+    },
+    {
+      "vendor": "profitroom",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/profitroom",
+      "name_on_list": "Profitroom"
+    },
+    {
+      "vendor": "proposales",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/proposales",
+      "name_on_list": "Proposales"
+    },
+    {
+      "vendor": "quinta",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/quicktext",
+      "name_on_list": "Quinta"
+    },
+    {
+      "vendor": "ramsi",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/ramsi",
+      "name_on_list": "Ramsi"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/rateboard",
+      "name_on_list": "Rateboard"
+    },
+    {
+      "vendor": "rategain",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/rezgain",
+      "name_on_list": "RateGain"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/revcontrol",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revenue-analytics",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/n2pricing",
+      "name_on_list": "N2Pricing by Revenue Analytics"
+    },
+    {
+      "vendor": "reviewpro",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/reviewpro",
+      "name_on_list": "Reviewpro Reputation"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/revinate",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/roomchecking",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/roompricegenie",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/runnr-ai",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "sadie",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/sadie-ai",
+      "name_on_list": "Sadie AI"
+    },
+    {
+      "vendor": "sevenrooms",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/sevenrooms-vms",
+      "name_on_list": "SevenRooms VMS"
+    },
+    {
+      "vendor": "shiji",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/infrasys-cloud-pos",
+      "name_on_list": "Shiji Infrasys POS"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/siteminder",
+      "name_on_list": "SiteMinder"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/sojern",
+      "name_on_list": "Sojern"
+    },
+    {
+      "vendor": "staah",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/staah",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/straiv",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/suitepad",
+      "name_on_list": "SuitePad"
+    },
+    {
+      "vendor": "sweeply",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/sweeply",
+      "name_on_list": "Sweeply"
+    },
+    {
+      "vendor": "the-hotels-network",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/the-hotels-network",
+      "name_on_list": "The Hotels Network"
+    },
+    {
+      "vendor": "tripleseat",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/tripleseat",
+      "name_on_list": "Tripleseat"
+    },
+    {
+      "vendor": "triptease",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/direct-bookings-platform-by-triptease",
+      "name_on_list": "Direct Bookings Platform by Triptease"
+    },
+    {
+      "vendor": "trustyou",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/trust-you",
+      "name_on_list": "TrustYou"
+    },
+    {
+      "vendor": "trybe",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/trybe",
+      "name_on_list": "Trybe"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/upsellguru",
+      "name_on_list": "UpsellGuru"
+    },
+    {
+      "vendor": "viqal",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/viqal-virtual-concierge",
+      "name_on_list": "Viqal Virtual Concierge"
+    },
+    {
+      "vendor": "virdee",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/virdee",
+      "name_on_list": "Virdee"
+    },
+    {
+      "vendor": "visito",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/visito-ai",
+      "name_on_list": "Visito AI"
+    },
+    {
+      "vendor": "zenchef",
+      "pms": "mews",
+      "url": "https://www.mews.com/en/products/marketplace/zenchef",
+      "name_on_list": "Zenchef"
+    },
+    {
+      "vendor": "additive",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Additive"
+    },
+    {
+      "vendor": "additive",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Additive"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Amadeus Guest Management Solutions (GMS)"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Amadeus Guest Management Solutions (GMS)"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "better.guest by Betterspace"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "better.guest by Betterspace"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Chatlyn"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Chatlyn"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Civitfun Hospitality - Online Check-in software"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Civitfun Hospitality - Online Check-in software"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "LoungeUp by D-EDGE"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "LoungeUp by D-EDGE"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "name_on_list": "DialogShift Hospitality AI Platform"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "name_on_list": "DialogShift Hospitality AI Platform"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "name_on_list": "Duetto GameChanger"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "name_on_list": "Duetto GameChanger"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "forAtable by Lunchgate"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "forAtable by Lunchgate"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "name_on_list": "Guestnet (protel Cloud)"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "name_on_list": "Guestnet (protel Cloud)"
+    },
+    {
+      "vendor": "honeywell",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
+    },
+    {
+      "vendor": "honeywell",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "name_on_list": "IDeaS Revenue Solutions"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "name_on_list": "IDeaS Revenue Solutions"
+    },
+    {
+      "vendor": "infor",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Infor EzRMS"
+    },
+    {
+      "vendor": "infor",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Infor EzRMS"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "name_on_list": "Lighthouse Pricing Optimization"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "name_on_list": "Lighthouse Pricing Optimization"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Lobby AI"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Lobby AI"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "name_on_list": "Onsai - Digital Employee"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "name_on_list": "Onsai - Digital Employee"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "name_on_list": "Profitize"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "name_on_list": "Profitize"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "siemens",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Siemens - HotelSolution"
+    },
+    {
+      "vendor": "siemens",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Siemens - HotelSolution"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "name_on_list": "Sojern"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "name_on_list": "Sojern"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Suitepad"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Suitepad"
+    },
+    {
+      "vendor": "unifocus",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Unifocus - Knowcross"
+    },
+    {
+      "vendor": "unifocus",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Unifocus - Knowcross"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "name_on_list": "UpSellGuru"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "name_on_list": "UpSellGuru"
+    },
+    {
+      "vendor": "akia",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/virtual-hotel-concierge/akia/",
+      "name_on_list": "Akia"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/guestnet",
+      "name_on_list": "Guestnet"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/guestrevu",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/hijiffy",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "ivvy",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/",
+      "name_on_list": "IVvy"
+    },
+    {
+      "vendor": "pricelabs",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/pricelabs",
+      "name_on_list": "PriceLabs"
+    },
+    {
+      "vendor": "pricepoint",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/",
+      "name_on_list": "Pricepoint"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/revcontrol",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "smartness",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/smartness",
+      "name_on_list": "Smartness"
+    },
+    {
+      "vendor": "stripe",
+      "pms": "roomraccoon",
+      "url": "https://roomraccoon.com/integrations/stripe/",
+      "name_on_list": "Stripe"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "hijiffy",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace",
+      "name_on_list": "HiJiffy"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace",
+      "name_on_list": "Hoteza"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace/lighthouse",
+      "name_on_list": "Lighthouse Pricing Manager"
+    },
+    {
+      "vendor": "mirai",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace/mirai",
+      "name_on_list": "Mirai"
+    },
+    {
+      "vendor": "pricelabs",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace/pricelabs",
+      "name_on_list": "PriceLabs"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "stripe",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace/stripe",
+      "name_on_list": "Stripe"
+    },
+    {
+      "vendor": "viqal",
+      "pms": "sabeeapp",
+      "url": "https://www.sabeeapp.com/marketplace",
+      "name_on_list": "Viqal"
+    }
+  ],
+  "unsure": [
+    {
+      "name_on_list": "Room Allocation Agent by Apaleo",
+      "pms": "apaleo",
+      "maybe": "apaleo",
+      "why": "Apaleo's own app in its own store, not a third-party partner listing."
+    },
+    {
+      "name_on_list": "Mews x WOT Power BI",
+      "pms": "mews",
+      "maybe": "mews",
+      "why": "A WOT reporting app for Mews, not a Mews product as a partner."
+    },
+    {
+      "name_on_list": "NetSuite by Oracle",
+      "pms": "mews",
+      "maybe": "oracle",
+      "why": "Oracle NetSuite (accounting), while the vendor row is Oracle Hospitality (OPERA, Nor1)."
+    },
+    {
+      "name_on_list": "Oracle Netsuite",
+      "pms": "cloudbeds",
+      "maybe": "oracle",
+      "why": "Oracle NetSuite (accounting), not the Oracle Hospitality products in vendors.json."
+    },
+    {
+      "name_on_list": "Oracle Micros Simphony",
+      "pms": "cloudbeds",
+      "maybe": "oracle",
+      "why": "Oracle Simphony POS, not the OPERA/Nor1 products the vendor row covers."
+    },
+    {
+      "name_on_list": "Microsoft Dynamics 365 Business Central",
+      "pms": "mews",
+      "maybe": "microsoft",
+      "why": "Microsoft accounting ERP; vendor row is Copilot Studio (gm-2, it-2)."
+    },
+    {
+      "name_on_list": "Microsoft Dynamics Business Central",
+      "pms": "cloudbeds",
+      "maybe": "microsoft",
+      "why": "Microsoft accounting ERP; vendor row is Copilot Studio (gm-2, it-2)."
+    },
+    {
+      "name_on_list": "Mews for Salesforce",
+      "pms": "mews",
+      "maybe": "salesforce",
+      "why": "Connector listed under Mews' name; unclear whether Salesforce itself is the listed partner."
+    },
+    {
+      "name_on_list": "Google Free Booking Link / Google Hotel Ads / Google Analytics / Google Tag Manager",
+      "pms": "sabeeapp",
+      "maybe": "google",
+      "why": "Google products are listed, but the vendor row is Google Cloud (BigQuery, Vertex AI)."
+    },
+    {
+      "name_on_list": "Google Hotel Ads",
+      "pms": "roomraccoon",
+      "maybe": "google",
+      "why": "Google product listed; vendor row is Google Cloud (BigQuery, Vertex AI)."
+    },
+    {
+      "name_on_list": "Google Meta Search Links",
+      "pms": "apaleo",
+      "maybe": "google",
+      "why": "Google product listed; vendor row is Google Cloud (BigQuery, Vertex AI)."
+    },
+    {
+      "name_on_list": "MyBookings Reporter: Google Data Studio Connector for Mews",
+      "pms": "mews",
+      "maybe": "google",
+      "why": "Third-party connector to a Google tool, not Google as partner."
+    },
+    {
+      "name_on_list": "Voxel, an Amadeus company",
+      "pms": "apaleo",
+      "maybe": "amadeus",
+      "why": "Amadeus-owned subsidiary (Voxel, e-invoicing); Amadeus is matched on Apaleo through Amadeus iHotelier anyway."
+    },
+    {
+      "name_on_list": "Flip.to",
+      "pms": "cloudbeds",
+      "maybe": "flip",
+      "why": "Flip.to (hotel marketing) looks like a different company from the vendor Flip (staff app, gm-6)."
+    },
+    {
+      "name_on_list": "Iris By ReLUfy",
+      "pms": "mews",
+      "maybe": "iris",
+      "why": "Not clear that this is the same IRIS as the vendor row (fb-4)."
+    },
+    {
+      "name_on_list": "Siemens - HotelSolution",
+      "pms": "protel-air",
+      "maybe": "siemens",
+      "why": "Recorded as listed (company name on list); Siemens building interface, vendor row is Desigo CC / Building X energy. Same applies to protel-onprem."
+    },
+    {
+      "name_on_list": "apaleo / Mews / Cloudbeds",
+      "pms": "guestline",
+      "maybe": "apaleo, mews, cloudbeds",
+      "why": "Recorded as listed: these PMS companies appear on the Access Hospitality partner list (likely as PMS connections, not AI apps)."
+    }
+  ]
+}
