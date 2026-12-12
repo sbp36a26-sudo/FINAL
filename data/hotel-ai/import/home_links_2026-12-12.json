@@ -1,0 +1,654 @@
+{
+  "checked": "2026-12-12",
+  "how": "Candidates from the Oracle and protel partner records, the vendor's own proof links and likely domains; each opened (or, where a bot check answered, the domain matched the vendor name). Safa left without a link: no site of its own found.",
+  "home": {
+    "5mins-ai": {
+      "url": "https://www.5mins.ai/",
+      "seen": "opened"
+    },
+    "actabl": {
+      "url": "https://actabl.com/",
+      "seen": "opened"
+    },
+    "adyen": {
+      "url": "https://www.adyen.com/",
+      "seen": "opened"
+    },
+    "agilysys": {
+      "url": "https://www.agilysys.com/",
+      "seen": "opened"
+    },
+    "aiello": {
+      "url": "https://aiello.ai/",
+      "seen": "opened"
+    },
+    "all-gravy": {
+      "url": "https://allgravy.com/",
+      "seen": "search"
+    },
+    "alliants": {
+      "url": "https://www.alliants.com/",
+      "seen": "opened"
+    },
+    "altek-ai": {
+      "url": "https://altek.ai/",
+      "seen": "search"
+    },
+    "amazon-web-services": {
+      "url": "https://aws.amazon.com/",
+      "seen": "search"
+    },
+    "ariane-systems": {
+      "url": "https://www.ariane.com/",
+      "seen": "opened"
+    },
+    "atrium": {
+      "url": "https://atriumhotels.ai/",
+      "seen": "opened"
+    },
+    "basware": {
+      "url": "https://www.basware.com/",
+      "seen": "opened"
+    },
+    "because": {
+      "url": "https://because.eco/",
+      "seen": "opened"
+    },
+    "bookline": {
+      "url": "https://bookline.ai/",
+      "seen": "opened"
+    },
+    "boostlingo": {
+      "url": "https://boostlingo.com/",
+      "seen": "opened"
+    },
+    "bounte": {
+      "url": "https://bounte.net/",
+      "seen": "opened"
+    },
+    "chargerback": {
+      "url": "https://chargerback.com/",
+      "seen": "search"
+    },
+    "chatlyn": {
+      "url": "https://chatlyn.com/",
+      "seen": "opened"
+    },
+    "check-point": {
+      "url": "https://www.checkpoint.com/",
+      "seen": "opened"
+    },
+    "chekin": {
+      "url": "https://chekin.com/",
+      "seen": "opened"
+    },
+    "cisco-meraki": {
+      "url": "https://meraki.cisco.com/",
+      "seen": "search"
+    },
+    "civitfun": {
+      "url": "https://en.civitfun.com/",
+      "seen": "opened"
+    },
+    "craftable": {
+      "url": "https://craftable.com/",
+      "seen": "opened"
+    },
+    "crowdstrike": {
+      "url": "https://www.crowdstrike.com/",
+      "seen": "opened"
+    },
+    "d2o": {
+      "url": "https://www.d2o.com/",
+      "seen": "opened"
+    },
+    "darktrace": {
+      "url": "https://www.darktrace.com/",
+      "seen": "opened"
+    },
+    "deputy": {
+      "url": "https://www.deputy.com/",
+      "seen": "opened"
+    },
+    "docyt": {
+      "url": "https://www.docyt.com/",
+      "seen": "opened"
+    },
+    "draftwise": {
+      "url": "https://draftwise.com/",
+      "seen": "search"
+    },
+    "dstny": {
+      "url": "https://www.dstny.com/",
+      "seen": "search"
+    },
+    "duve": {
+      "url": "https://duve.com/",
+      "seen": "search"
+    },
+    "ei3": {
+      "url": "https://ei3.com/",
+      "seen": "opened"
+    },
+    "event-temple": {
+      "url": "https://www.eventtemple.com/",
+      "seen": "opened"
+    },
+    "fairmas": {
+      "url": "https://fairmas.com/",
+      "seen": "opened"
+    },
+    "flip": {
+      "url": "https://www.getflip.com/",
+      "seen": "search"
+    },
+    "flyr-hospitality": {
+      "url": "https://flyrhospitality.com/",
+      "seen": "search"
+    },
+    "foratable": {
+      "url": "https://www.foratable.com/",
+      "seen": "search"
+    },
+    "fourth": {
+      "url": "https://www.fourth.com/",
+      "seen": "opened"
+    },
+    "franklin-energy": {
+      "url": "https://www.franklinenergy.com/",
+      "seen": "opened"
+    },
+    "futurelog": {
+      "url": "https://www.futurelog.com/",
+      "seen": "opened"
+    },
+    "get-into-more": {
+      "url": "https://www.getintomore.com/",
+      "seen": "opened"
+    },
+    "glynt-ai": {
+      "url": "https://glynt.ai/",
+      "seen": "opened"
+    },
+    "google": {
+      "url": "https://cloud.google.com/",
+      "seen": "opened"
+    },
+    "guestcentric": {
+      "url": "https://guestcentric.com/",
+      "seen": "opened"
+    },
+    "guestnet": {
+      "url": "https://www.guest.net/",
+      "seen": "opened"
+    },
+    "hoteligy": {
+      "url": "https://hoteligy.com/",
+      "seen": "opened"
+    },
+    "hyperbots": {
+      "url": "https://www.hyperbots.com/",
+      "seen": "opened"
+    },
+    "hyring": {
+      "url": "https://hyring.com/",
+      "seen": "opened"
+    },
+    "ideas": {
+      "url": "https://ideas.com/",
+      "seen": "opened"
+    },
+    "inhotel": {
+      "url": "https://www.inhotel.io/",
+      "seen": "opened"
+    },
+    "innspire": {
+      "url": "https://www.innspire.com/",
+      "seen": "search"
+    },
+    "ireckonu": {
+      "url": "https://ireckonu.com/",
+      "seen": "opened"
+    },
+    "iris": {
+      "url": "https://www.iris.net/",
+      "seen": "opened"
+    },
+    "ivvy": {
+      "url": "https://www.ivvy.com/",
+      "seen": "opened"
+    },
+    "johnson-controls": {
+      "url": "https://www.johnsoncontrols.com/",
+      "seen": "opened"
+    },
+    "justt": {
+      "url": "https://justt.ai/",
+      "seen": "opened"
+    },
+    "kone": {
+      "url": "https://www.kone.com/",
+      "seen": "search"
+    },
+    "laundris": {
+      "url": "https://laundris.com/",
+      "seen": "opened"
+    },
+    "leanpath": {
+      "url": "https://www.leanpath.com/",
+      "seen": "opened"
+    },
+    "lingio": {
+      "url": "https://www.lingio.com/",
+      "seen": "opened"
+    },
+    "lobby": {
+      "url": "https://joinlobby.com/",
+      "seen": "opened"
+    },
+    "lodgiq": {
+      "url": "https://lodgiq.com/",
+      "seen": "opened"
+    },
+    "lynxight": {
+      "url": "https://www.lynxight.com/",
+      "seen": "opened"
+    },
+    "m3": {
+      "url": "https://www.m3as.com/",
+      "seen": "opened"
+    },
+    "mapal-group": {
+      "url": "https://mapal-os.com/",
+      "seen": "opened"
+    },
+    "medallia": {
+      "url": "https://www.medallia.com/",
+      "seen": "opened"
+    },
+    "meetingpackage": {
+      "url": "https://www.meetingpackage.com/",
+      "seen": "opened"
+    },
+    "menutech": {
+      "url": "https://menutech.com/",
+      "seen": "opened"
+    },
+    "minut": {
+      "url": "https://www.minut.com/",
+      "seen": "opened"
+    },
+    "nesto": {
+      "url": "https://www.nesto-software.com/",
+      "seen": "opened"
+    },
+    "notlost": {
+      "url": "https://notlost.com/",
+      "seen": "opened"
+    },
+    "oaky": {
+      "url": "https://www.oaky.com/",
+      "seen": "search"
+    },
+    "olery": {
+      "url": "https://olery.com/",
+      "seen": "opened"
+    },
+    "omnilert": {
+      "url": "https://www.omnilert.com/",
+      "seen": "opened"
+    },
+    "onsai": {
+      "url": "https://onsai.com/",
+      "seen": "opened"
+    },
+    "openai": {
+      "url": "https://openai.com/",
+      "seen": "opened"
+    },
+    "optii-solutions": {
+      "url": "https://www.optiisolutions.com/",
+      "seen": "opened"
+    },
+    "orbisk": {
+      "url": "https://orbisk.com/",
+      "seen": "opened"
+    },
+    "otelier": {
+      "url": "https://otelier.io/",
+      "seen": "search"
+    },
+    "paradox": {
+      "url": "https://www.paradox.ai/",
+      "seen": "opened"
+    },
+    "proposales": {
+      "url": "https://proposales.com/",
+      "seen": "opened"
+    },
+    "purchaseplus": {
+      "url": "https://www.purchaseplus.com/",
+      "seen": "opened"
+    },
+    "quinyx": {
+      "url": "https://www.quinyx.com/",
+      "seen": "opened"
+    },
+    "re-spondelligent": {
+      "url": "https://respondelligent.com/",
+      "seen": "opened"
+    },
+    "restaurant365": {
+      "url": "https://www.restaurant365.com/",
+      "seen": "opened"
+    },
+    "revenue-analytics": {
+      "url": "https://www.revenueanalytics.com/",
+      "seen": "opened"
+    },
+    "revinate": {
+      "url": "https://www.revinate.com/",
+      "seen": "search"
+    },
+    "roommaster": {
+      "url": "https://www.roommaster.com/",
+      "seen": "opened"
+    },
+    "roubler": {
+      "url": "https://roublerint.com/",
+      "seen": "opened"
+    },
+    "sadie": {
+      "url": "https://www.heysadie.ai/",
+      "seen": "opened"
+    },
+    "salesforce": {
+      "url": "https://www.salesforce.com/",
+      "seen": "opened"
+    },
+    "sertifi": {
+      "url": "https://corp.sertifi.com/",
+      "seen": "opened"
+    },
+    "sevenrooms": {
+      "url": "https://sevenrooms.com/",
+      "seen": "opened"
+    },
+    "shayp": {
+      "url": "https://www.shayp.com/",
+      "seen": "opened"
+    },
+    "slang-ai": {
+      "url": "https://www.slang.ai/",
+      "seen": "opened"
+    },
+    "smartness": {
+      "url": "https://www.smartness.com/",
+      "seen": "opened"
+    },
+    "softr": {
+      "url": "https://www.softr.io/",
+      "seen": "opened"
+    },
+    "softworks": {
+      "url": "https://www.softworks.com/",
+      "seen": "opened"
+    },
+    "stripe": {
+      "url": "https://stripe.com/",
+      "seen": "opened"
+    },
+    "superb-ai": {
+      "url": "https://superb-ai.com/",
+      "seen": "search"
+    },
+    "thomson-reuters": {
+      "url": "https://www.thomsonreuters.com/",
+      "seen": "search"
+    },
+    "thrive": {
+      "url": "https://www.thrivelearning.com/",
+      "seen": "opened"
+    },
+    "thunai": {
+      "url": "https://www.thunai.ai/",
+      "seen": "opened"
+    },
+    "timetrex": {
+      "url": "https://timetrex.com/",
+      "seen": "search"
+    },
+    "travel-outlook": {
+      "url": "https://traveloutlook.com/",
+      "seen": "opened"
+    },
+    "trybe": {
+      "url": "https://try.be/",
+      "seen": "opened"
+    },
+    "typewise": {
+      "url": "https://www.typewise.app/",
+      "seen": "opened"
+    },
+    "vaidio": {
+      "url": "https://www.vaidio.ai/",
+      "seen": "opened"
+    },
+    "viqal": {
+      "url": "https://www.viqal.com/",
+      "seen": "opened"
+    },
+    "yooz": {
+      "url": "https://www.getyooz.com/",
+      "seen": "opened"
+    },
+    "zenchef": {
+      "url": "https://www.zenchef.com/",
+      "seen": "opened"
+    },
+    "3clogic": {
+      "url": "https://www.3clogic.com/",
+      "seen": "opened"
+    },
+    "abnormal-ai": {
+      "url": "https://abnormal.ai/",
+      "seen": "search"
+    },
+    "accenture": {
+      "url": "https://www.accenture.com/",
+      "seen": "opened"
+    },
+    "aedifion": {
+      "url": "https://aedifion.com/",
+      "seen": "opened"
+    },
+    "agentic-hospitality": {
+      "url": "https://www.agentichospitality.com/",
+      "seen": "opened"
+    },
+    "avvio": {
+      "url": "https://www.avvio.com/",
+      "seen": "opened",
+      "note": "redirects to The Access Group, which owns Avvio"
+    },
+    "book-me-bob": {
+      "url": "https://www.bookmebob.com/",
+      "seen": "opened",
+      "note": "redirects to myma.ai (Book Me Bob is part of Myma)"
+    },
+    "convotherm": {
+      "url": "https://www.convotherm.com/",
+      "seen": "opened"
+    },
+    "deepki": {
+      "url": "https://www.deepki.com/",
+      "seen": "opened"
+    },
+    "ehva-ai": {
+      "url": "https://ehva.ai/",
+      "seen": "opened"
+    },
+    "eyefeelit": {
+      "url": "https://www.eyefeelit.com/",
+      "seen": "opened"
+    },
+    "foodsight": {
+      "url": "https://foodsight.com/",
+      "seen": "opened"
+    },
+    "genesys": {
+      "url": "https://www.genesys.com/",
+      "seen": "opened"
+    },
+    "goodbytz": {
+      "url": "https://www.goodbytz.com/",
+      "seen": "opened"
+    },
+    "hotelplanner": {
+      "url": "https://www.hotelplanner.com/",
+      "seen": "opened"
+    },
+    "hotelport": {
+      "url": "https://hotelport.com/",
+      "seen": "opened"
+    },
+    "hpe-juniper-networking": {
+      "url": "https://www.juniper.net/",
+      "seen": "search"
+    },
+    "inn-flow": {
+      "url": "https://inn-flow.com/",
+      "seen": "search"
+    },
+    "iveda": {
+      "url": "https://iveda.com/",
+      "seen": "opened"
+    },
+    "kitro": {
+      "url": "https://www.kitro.ch/",
+      "seen": "opened"
+    },
+    "konecta": {
+      "url": "https://konecta.com/",
+      "seen": "opened"
+    },
+    "miqa": {
+      "url": "https://mi-qa.nl/",
+      "seen": "opened"
+    },
+    "mirai": {
+      "url": "https://www.mirai.com/",
+      "seen": "opened"
+    },
+    "mobi2go": {
+      "url": "https://www.mobihq.com/",
+      "seen": "opened"
+    },
+    "nexaro": {
+      "url": "https://nexaro.com/",
+      "seen": "opened"
+    },
+    "onetrust": {
+      "url": "https://www.onetrust.com/",
+      "seen": "opened"
+    },
+    "paathz": {
+      "url": "https://paathz.com/",
+      "seen": "opened"
+    },
+    "polyai": {
+      "url": "https://poly.ai/",
+      "seen": "search"
+    },
+    "pricelabs": {
+      "url": "https://pricelabs.co/",
+      "seen": "opened",
+      "note": "opens at hello.pricelabs.co"
+    },
+    "proposalpath": {
+      "url": "https://proposalpath.com/",
+      "seen": "opened"
+    },
+    "revenuepilot": {
+      "url": "https://www.septeo.com/en",
+      "seen": "search",
+      "note": "RevenuePilot is a Septeo product; link is the owner's site"
+    },
+    "reviewpro": {
+      "url": "https://www.reviewpro.com/",
+      "seen": "opened"
+    },
+    "robotise": {
+      "url": "https://robotise.eu/",
+      "seen": "opened"
+    },
+    "sabre": {
+      "url": "https://www.sabre.com/",
+      "seen": "opened"
+    },
+    "safeguest": {
+      "url": "https://safeguest.ai/",
+      "seen": "opened"
+    },
+    "sift": {
+      "url": "https://sift.com/",
+      "seen": "opened"
+    },
+    "skello": {
+      "url": "https://www.skello.io/",
+      "seen": "opened"
+    },
+    "spotta": {
+      "url": "https://www.spotta.co/",
+      "seen": "opened"
+    },
+    "stampli": {
+      "url": "https://www.stampli.com/",
+      "seen": "opened"
+    },
+    "stayntouch": {
+      "url": "https://www.stayntouch.com/",
+      "seen": "opened"
+    },
+    "superblocks": {
+      "url": "https://www.superblocks.com/",
+      "seen": "search"
+    },
+    "sweetrush": {
+      "url": "https://www.sweetrush.com/",
+      "seen": "opened"
+    },
+    "telefonica": {
+      "url": "https://www.telefonica.com/",
+      "seen": "opened"
+    },
+    "trane-technologies": {
+      "url": "https://www.tranetechnologies.com/",
+      "seen": "opened"
+    },
+    "tripleseat": {
+      "url": "https://tripleseat.com/",
+      "seen": "opened"
+    },
+    "ukg": {
+      "url": "https://www.ukg.com/",
+      "seen": "search"
+    },
+    "visito": {
+      "url": "https://www.visitoai.com/",
+      "seen": "search"
+    },
+    "vsr": {
+      "url": "https://vsrnt.com/",
+      "seen": "opened"
+    },
+    "workforce-com": {
+      "url": "https://www.workforce.com/",
+      "seen": "opened"
+    },
+    "amazon": {
+      "url": "https://developer.amazon.com/en-US/alexa/alexa-smart-properties",
+      "seen": "search"
+    }
+  }
+}

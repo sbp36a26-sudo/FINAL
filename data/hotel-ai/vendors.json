@@ -120,7 +120,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.3clogic.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -167,7 +174,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.5mins.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -360,7 +374,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://abnormal.ai/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -397,7 +418,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.accenture.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -680,7 +708,14 @@
     "me",
     "pr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://actabl.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -838,7 +873,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.adyen.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -894,7 +936,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://aedifion.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -931,7 +980,14 @@
    "catalogueDepts": [
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.agentichospitality.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -1051,7 +1107,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.agilysys.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -1139,7 +1202,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://aiello.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -1397,7 +1467,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://allgravy.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -1434,7 +1511,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.alliants.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -1484,7 +1568,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://altek.ai/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "clock": {
@@ -1818,7 +1909,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://developer.amazon.com/en-US/alexa/alexa-smart-properties",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -1862,7 +1960,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://aws.amazon.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -2329,7 +2434,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.ariane.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -2715,7 +2827,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://atriumhotels.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -3041,7 +3160,15 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.avvio.com/",
+      "seen": "opened",
+      "note": "redirects to The Access Group, which owns Avvio"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -3085,7 +3212,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.basware.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -3210,7 +3344,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://because.eco/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -3723,7 +3864,15 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.bookmebob.com/",
+      "seen": "opened",
+      "note": "redirects to myma.ai (Book Me Bob is part of Myma)"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -4005,7 +4154,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://bookline.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -4185,7 +4341,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://boostlingo.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -4286,7 +4449,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://bounte.net/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -4773,7 +4943,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://chargerback.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -4798,7 +4975,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://chatlyn.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -4879,7 +5063,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.checkpoint.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -4927,7 +5118,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://chekin.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -4989,7 +5187,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://meraki.cisco.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -5043,7 +5248,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://en.civitfun.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -5687,7 +5899,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.convotherm.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -5889,7 +6108,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://craftable.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -6006,7 +6232,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.crowdstrike.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -6530,7 +6763,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.d2o.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -6780,7 +7020,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.darktrace.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -6978,7 +7225,14 @@
    "catalogueDepts": [
     "lg"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.deepki.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -7113,7 +7367,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.deputy.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -7562,7 +7823,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.docyt.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -7605,7 +7873,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://draftwise.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -7642,7 +7917,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.dstny.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -7868,7 +8150,14 @@
     "fo",
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://duve.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -8026,7 +8315,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://ehva.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -8063,7 +8359,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://ei3.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -8171,7 +8474,14 @@
     "fb",
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.eventtemple.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -8360,7 +8670,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.eyefeelit.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -8404,7 +8721,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://fairmas.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -8748,7 +9072,14 @@
    "catalogueDepts": [
     "gm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.getflip.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -8818,7 +9149,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://flyrhospitality.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -9053,7 +9391,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://foodsight.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9097,7 +9442,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.foratable.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -9374,7 +9726,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.fourth.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9507,7 +9866,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.franklinenergy.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9685,7 +10051,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.futurelog.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9790,7 +10163,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.genesys.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9827,7 +10207,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.getintomore.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -9876,7 +10263,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://glynt.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9913,7 +10307,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.goodbytz.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -9982,7 +10383,14 @@
     "gm",
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://cloud.google.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -10187,7 +10595,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://guestcentric.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -10256,7 +10671,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.guest.net/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -11914,7 +12336,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://hoteligy.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -12264,7 +12693,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.hotelplanner.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -12301,7 +12737,14 @@
    "catalogueDepts": [
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://hotelport.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -12466,7 +12909,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.juniper.net/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -12576,7 +13026,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.hyperbots.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -12613,7 +13070,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://hyring.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -12703,7 +13167,14 @@
     "res",
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://ideas.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -13200,7 +13671,14 @@
    "catalogueDepts": [
     "lg"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.inhotel.io/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -13282,7 +13760,14 @@
     "fa",
     "pr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://inn-flow.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -13320,7 +13805,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.innspire.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -13553,7 +14045,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://ireckonu.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -13608,7 +14107,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.iris.net/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -13643,7 +14149,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://iveda.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -13685,7 +14198,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.ivvy.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -13871,7 +14391,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.johnsoncontrols.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "protel-air": {
@@ -13992,7 +14519,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://justt.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -14586,7 +15120,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.kitro.ch/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -14716,7 +15257,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.kone.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -14753,7 +15301,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://konecta.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -15043,7 +15598,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://laundris.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -15151,7 +15713,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.leanpath.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -15897,7 +16466,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.lingio.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -16006,7 +16582,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://joinlobby.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -16068,7 +16651,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://lodgiq.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -16405,7 +16995,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.lynxight.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -16442,7 +17039,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.m3as.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -16639,7 +17243,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://mapal-os.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -17073,7 +17684,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.medallia.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -17110,7 +17728,14 @@
    "catalogueDepts": [
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.meetingpackage.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -17300,7 +17925,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://menutech.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -17740,7 +18372,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.minut.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -17796,7 +18435,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://mi-qa.nl/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -17840,7 +18486,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.mirai.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -17977,7 +18630,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.mobihq.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -18500,7 +19160,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.nesto-software.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -18537,7 +19204,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://nexaro.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -18648,7 +19322,14 @@
    "catalogueDepts": [
     "fo"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://notlost.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -18972,7 +19653,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.oaky.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -19060,7 +19748,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://olery.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -19171,7 +19866,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.omnilert.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -19208,7 +19910,14 @@
    "catalogueDepts": [
     "lg"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.onetrust.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -19233,7 +19942,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://onsai.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -19312,7 +20028,14 @@
    "catalogueDepts": [
     "gm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://openai.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -19409,7 +20132,14 @@
     "hk",
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.optiisolutions.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -19584,7 +20314,14 @@
    "catalogueDepts": [
     "kc"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://orbisk.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -19836,7 +20573,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://otelier.io/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -20103,7 +20847,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://paathz.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -20219,7 +20970,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.paradox.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -20766,7 +21524,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://poly.ai/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -20852,7 +21617,15 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://pricelabs.co/",
+      "seen": "opened",
+      "note": "opens at hello.pricelabs.co"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -21454,7 +22227,14 @@
    "catalogueDepts": [
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://proposales.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -21505,7 +22285,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://proposalpath.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -21713,7 +22500,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.purchaseplus.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -21912,7 +22706,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.quinyx.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -22820,7 +23621,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://respondelligent.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -23070,7 +23878,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.restaurant365.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -23316,7 +24131,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.revenueanalytics.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -23380,7 +24202,15 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.septeo.com/en",
+      "seen": "search",
+      "note": "RevenuePilot is a Septeo product; link is the owner's site"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -23516,7 +24346,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.reviewpro.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -23590,7 +24427,14 @@
     "res",
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.revinate.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -23676,7 +24520,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://robotise.eu/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -23834,7 +24685,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.roommaster.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -24175,7 +25033,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://roublerint.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -24561,7 +25426,14 @@
     "gx",
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.sabre.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -24586,7 +25458,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.heysadie.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -24677,7 +25556,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://safeguest.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -24875,7 +25761,14 @@
    "catalogueDepts": [
     "sm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.salesforce.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -25473,7 +26366,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://corp.sertifi.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "opera-cloud": {
@@ -25674,7 +26574,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://sevenrooms.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -25722,7 +26629,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.shayp.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -26015,7 +26929,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://sift.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -26454,7 +27375,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.skello.io/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -26496,7 +27424,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.slang.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -26537,7 +27472,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.smartness.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "apaleo": {
@@ -26950,7 +27892,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.softr.io/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -27006,7 +27955,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.softworks.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -27338,7 +28294,14 @@
    "catalogueDepts": [
     "hk"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.spotta.co/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -27568,7 +28531,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.stampli.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -27805,7 +28775,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.stayntouch.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -28072,7 +29049,14 @@
    "catalogueDepts": [
     "fa"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://stripe.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -28263,7 +29247,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://superb-ai.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -28300,7 +29291,14 @@
    "catalogueDepts": [
     "gm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.superblocks.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -28539,7 +29537,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.sweetrush.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -28623,7 +29628,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.telefonica.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -28861,7 +29873,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.thomsonreuters.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -28966,7 +29985,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.thrivelearning.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29010,7 +30036,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.thunai.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29052,7 +30085,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://timetrex.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29326,7 +30366,14 @@
    "catalogueDepts": [
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.tranetechnologies.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29363,7 +30410,14 @@
    "catalogueDepts": [
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://traveloutlook.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29400,7 +30454,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://tripleseat.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -29717,7 +30778,14 @@
    "catalogueDepts": [
     "rm"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://try.be/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "guestline": {
@@ -29790,7 +30858,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.typewise.app/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -29923,7 +30998,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.ukg.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -30395,7 +31477,14 @@
    "catalogueDepts": [
     "it"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.vaidio.ai/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -30875,7 +31964,14 @@
    "catalogueDepts": [
     "gx"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.viqal.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {
@@ -31022,7 +32118,14 @@
     "gx",
     "res"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.visitoai.com/",
+      "seen": "search"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "cloudbeds": {
@@ -31163,7 +32266,14 @@
     "hk",
     "me"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://vsrnt.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -31587,7 +32697,14 @@
    "catalogueDepts": [
     "hr"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.workforce.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -31856,7 +32973,14 @@
     }
    ],
    "catalogueDepts": [],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.getyooz.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {},
     "size": null,
@@ -31893,7 +33017,14 @@
    "catalogueDepts": [
     "fb"
    ],
-   "links": {},
+   "links": {
+    "home": [
+     {
+      "url": "https://www.zenchef.com/",
+      "seen": "opened"
+     }
+    ]
+   },
    "match": {
     "pms": {
      "mews": {

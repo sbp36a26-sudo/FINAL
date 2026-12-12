@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.4
+# Hotel AI guide (`tools/suite/`), v0.8.5
+
+v0.8.5 (12 Dec 2026, owner): **website links for 161 more vendors.** Every vendor card now has a Website link except Safa, which has no site of its own we could find. The sources are in `data/hotel-ai/import/home_links_2026-12-12.json`.
+
 
 v0.8.4 (12 Dec 2026, owner): **protel (Planet) list complete.** The tool now reads all 24 categories (990 apps) from the data service the store page itself loads, with the owner's approval. That gives 60 of our vendors on protel, up from 35. Of those, 35 app pages need a login, so their link is the category page. All 10 published PMS lists are now read in full.
 
