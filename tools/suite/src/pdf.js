@@ -1,6 +1,6 @@
 /* Hotel AI guide: the strategy summary PDF (one A4 page). jsPDF and the "Register Sans" font are inlined by build.mjs. */
 (function (root) {
-  var COL = { ink: [23, 38, 43], ink2: [71, 76, 85], ink3: [99, 103, 111], line: [222, 220, 212], green: [46, 125, 91], greenS: [226, 240, 232], amber: [154, 91, 16], amberS: [250, 239, 213], cell: [245, 244, 239] };
+  var COL = { ink: [30, 36, 39], ink2: [62, 74, 78], ink3: [85, 101, 106], line: [201, 209, 211], green: [46, 125, 91], greenS: [255, 255, 255], amber: [154, 91, 16], amberS: [255, 255, 255], cell: [255, 255, 255], plum: [123, 74, 143] }; // design v0.9: skill neutrals, no tints
   function safe(t) { return String(t == null ? '' : t).replace(/[→←↑↓]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...'); }
 
   function build(C, S, a, sc, recs, names, jspdf, font, pc) {
@@ -16,7 +16,7 @@
     function stroke(c, w) { c = COL[c]; doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(w); }
     var L = S.label, Q = C.quadrants[sc.target.q];
 
-    f('bold', 8, 'green'); doc.text('HFTP · HOTEL AI GUIDE · 1 OF 3: AI STRATEGY', M, y); y += 5;
+    f('bold', 8, 'green'); doc.text('THE HOTEL AI GUIDE · 1 OF 3: AI STRATEGY', M, y); y += 5;
     para('Your AI strategy' + (a.name ? ': ' + a.name : ''), M, TW, 20, 'bold');
     y += 1;
     var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) + ' rooms' : ''), L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
@@ -29,6 +29,7 @@
     var mx = M, my = y, ms = 70, h2 = ms / 2, pos = { explore: [0, 1], automate: [1, 1], integrate: [0, 0], orchestrate: [1, 0] };
     S.QUADS.forEach(function (q) { var p = pos[q]; fill(q === sc.target.q ? 'greenS' : 'cell'); doc.rect(mx + p[0] * h2, my + p[1] * h2, h2, h2, 'F'); f(q === sc.target.q ? 'bold' : 'normal', 8, q === sc.target.q ? 'green' : 'ink3'); doc.text(C.quadrants[q].name, mx + p[0] * h2 + h2 / 2, my + p[1] * h2 + (p[1] ? h2 - 3 : 5), { align: 'center' }); });
     stroke('line', 0.3); doc.rect(mx, my, ms, ms); doc.line(mx + h2, my, mx + h2, my + ms); doc.line(mx, my + h2, mx + ms, my + h2);
+    (function () { var p = pos[sc.target.q]; stroke('green', 0.7); doc.rect(mx + p[0] * h2, my + p[1] * h2, h2, h2); })(); // the target quadrant: outlined in the page colour
     function px(v) { return mx + v / 100 * ms; } function py(v) { return my + (100 - v) / 100 * ms; }
     var tx = px(sc.target.agency), ty = py(sc.target.conn), dx = px(sc.today.agency), dy = py(sc.today.conn), d = Math.hypot(tx - dx, ty - dy);
     if (d > 6) { stroke('ink2', 0.35); doc.setLineDashPattern([1.2, 1], 0); var ux = (tx - dx) / d, uy = (ty - dy) / d; doc.line(dx + ux * 2.5, dy + uy * 2.5, tx - ux * 4, ty - uy * 4); doc.setLineDashPattern([], 0); }
@@ -49,7 +50,7 @@
     y = Math.max(y, my + ms + 12) + 4;
 
     var brand = a.structure === 'management-company' || a.structure === 'franchise' ? C.brandWarning : a.structure === 'soft-brand-consortium' ? C.softBrandNote : '';
-    if (brand) { var y0 = y; f('normal', 9); var bl = doc.splitTextToSize(safe(brand), TW - 10), bh = bl.length * lh(9) + 6; fill('amberS'); doc.rect(M, y0, TW, bh, 'F'); fill('amber'); doc.rect(M, y0, 1.2, bh, 'F'); y = y0 + 3; para(brand, M + 5, TW - 10, 9, 'normal', 'ink'); y = y0 + bh + 5; }
+    if (brand) { var y0 = y; f('normal', 9); var bl = doc.splitTextToSize(safe(brand), TW - 10), bh = bl.length * lh(9) + 6; stroke('line', 0.3); doc.rect(M, y0, TW, bh); fill('green'); doc.rect(M, y0, 1.2, bh, 'F'); y = y0 + 3; para(brand, M + 5, TW - 10, 9, 'normal', 'ink'); y = y0 + bh + 5; }
 
     para('AI ideas to check next', M, TW, 13, 'bold'); y += 0.5;
     para('From your target and your biggest headaches (' + S.rankOf(C, a).slice(0, 2).map(function (r) { return L(C.areas, r).toLowerCase(); }).join(', ') + ').', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
@@ -82,7 +83,7 @@
       doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
       doc.addFileToVFS('rs-bold.ttf', font.bold); doc.addFont('rs-bold.ttf', 'RS', 'bold'); FACE = 'RS';
     }
-    var BLUE = [31, 110, 140], LV = { ready: [31, 111, 67], almost: [126, 87, 0], notready: [163, 57, 42], noinfo: [95, 100, 109] };
+    var BLUE = [31, 110, 140], LV = { ready: BLUE, almost: BLUE, notready: BLUE, noinfo: [85, 101, 106] }; // design v0.9: the verdict word carries the meaning, one page colour
     function f(stl, sz, col) { doc.setFont(FACE, stl); doc.setFontSize(sz); var c = col || COL.ink; doc.setTextColor(c[0], c[1], c[2]); }
     function lh(sz) { return sz * 0.3528 * 1.32; }
     function room(h) { if (y + h > BOT) { doc.addPage(); y = TOP; } }
@@ -91,7 +92,7 @@
     function list(items) { items.forEach(function (it, i) { var y0 = y; room(lh(9.5) * 2); f('bold', 9.5, BLUE); doc.text(String(i + 1), M, y + lh(9.5) * 0.75); if (it.tag) para(it.tag, 7.5, 'normal', COL.ink3, M + 6, TW - 6); para(it.text, 9.5, 'normal', COL.ink, M + 6, TW - 6); y += 1.5; }); }
     var r = st.r, a = st.a, h = HR.hotel(r, TQ), ha = HR.hotelActions(h), rows = HR.overview(r, TQ), who = function (k) { return RC.WHO[k] || k; };
     var tq = st.done ? S.score(C, a).target.q : '';
-    f('bold', 8, BLUE); doc.text('HFTP · HOTEL AI GUIDE · 2 OF 3: AI READINESS', M, y); y += 5;
+    f('bold', 8, BLUE); doc.text('THE HOTEL AI GUIDE · 2 OF 3: AI READINESS', M, y); y += 5;
     para('Your AI readiness' + (a.name ? ': ' + a.name : ''), 20, 'bold');
     para([C.countries[a.country], S.label(C.structures, a.structure), S.pmsName(C, a), tq ? 'AI target: ' + C.quadrants[tq].name : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3);
@@ -101,7 +102,7 @@
     rows.forEach(function (x) {
       room(10); var y0 = y, off = HR.offStrategy(C, x.id, tq);
       para(names[x.id] || x.id, 9.5, 'bold', COL.ink, M, TW - 62);
-      if (off) para('Outside your target (' + C.quadrants[off].name + ')', 7.5, 'normal', COL.amber, M, TW - 62);
+      if (off) para('Outside your target (' + C.quadrants[off].name + ')', 7.5, 'normal', COL.ink2, M, TW - 62);
       f('bold', 9, LV[x.ev.level]); doc.text(safe(RC.LEVELS[x.ev.level].name), W - M - 58, y0 + 3.6);
       f('normal', 9, COL.ink2); doc.text(x.ev.pct == null ? '-' : x.ev.pct + '%', W - M, y0 + 3.6, { align: 'right' });
       y += 1.5; doc.setDrawColor(222, 220, 212); doc.setLineWidth(0.2); doc.line(M, y, W - M, y); y += 2;
@@ -115,7 +116,7 @@
       para(RC.LEVELS[ev.level].name + (ev.pct == null ? '' : ' · Score: ' + ev.pct + '%'), 12, 'bold', LV[ev.level]);
       if (ev.kind === 'mustNo' || ev.kind === 'fewMust') { para('Held back by the must-haves for the whole hotel (page 1).', 9.5, 'bold'); if (HR.ownLine(ev)) para(HR.ownLine(ev), 9.5); }
       else { if (ev.box) para(ev.box, 9.5, 'bold'); para(ev.reasonShown || ev.reason, 9.5); }
-      if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.amber); }
+      if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.ink); }
       if (ev.own && Object.keys(HR.ownOf(r).Q).length) {
         head('Is AI the answer? Your answers', 11); var OQ = HR.ownOf(r).Q;
         RC.QUESTIONS.forEach(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (z) { return z[0] === OQ[q.id]; })[0]; para(q.q, 9, 'normal', COL.ink2); para(w ? w[1] : 'Not answered', 9.5, 'bold'); y += 1; });
@@ -143,7 +144,7 @@
       doc.addFileToVFS('rs-regular.ttf', font.regular); doc.addFont('rs-regular.ttf', 'RS', 'normal');
       doc.addFileToVFS('rs-bold.ttf', font.bold); doc.addFont('rs-bold.ttf', 'RS', 'bold'); FACE = 'RS';
     }
-    var AMB = COL.amber;
+    var AMB = COL.plum; // design v0.9: implementation is plum
     function f(stl, sz, col) { doc.setFont(FACE, stl); doc.setFontSize(sz); var c = col || COL.ink; doc.setTextColor(c[0], c[1], c[2]); }
     function lh(sz) { return sz * 0.3528 * 1.32; }
     function room(h) { if (y + h > BOT) { doc.addPage(); y = TOP; } }
@@ -151,7 +152,7 @@
     function head(t, sz) { room(14); y += 3; para(t, sz || 13, 'bold'); y += 1; }
     function link(t, url, sz) { if (!url) return; f('normal', sz || 8, COL.ink3); room(lh(sz || 8)); doc.textWithLink(safe(t), M + 6, y + lh(sz || 8) * 0.75, { url: url }); y += lh(sz || 8); }
     function list(items) { items.forEach(function (it, i) { room(lh(9.5) * 2); f('bold', 9.5, AMB); doc.text(String(i + 1), M, y + lh(9.5) * 0.75); if (it.tag) para(it.tag, 7.5, 'normal', COL.ink3, M + 6, TW - 6); para(it.text, 9.5, 'normal', COL.ink, M + 6, TW - 6); y += 1.2; }); }
-    f('bold', 8, AMB); doc.text('HFTP · HOTEL AI GUIDE · 3 OF 3: IMPLEMENTATION', M, y); y += 5;
+    f('bold', 8, AMB); doc.text('THE HOTEL AI GUIDE · 3 OF 3: IMPLEMENTATION', M, y); y += 5;
     para('Your implementation plan' + (a.name ? ': ' + a.name : ''), 20, 'bold');
     para([m.hotel, m.target ? 'AI target: ' + m.target : ''].filter(Boolean).join(' · '), 9, 'normal', COL.ink3);
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + '. ' + m.snap, 9, 'normal', COL.ink3);

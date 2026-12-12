@@ -20,7 +20,7 @@
   function ucName(id) { return id === 'own' ? (st && st.r && HR.ownOf(st.r).name.trim() || 'Your own idea') : NAMES[id] || id; }
 
   // ---------- storage ----------
-  function fresh() { return { v: 1, a: S.blank(), screen: 'ai', pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP(), i: blankI() }; }
+  function fresh() { return { v: 1, a: S.blank(), screen: 'welcome',pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP(), i: blankI() }; }
   /* v0.8.0: section 3, implementation. uses: the use cases looked at; short[use]: vendor ids on the shortlist; ans['use|vendor|n']: the
      hotel's notes on question n (n 'note' = free note); pick[use]: the vendor chosen for the pilot; f: the GM's filters. */
   function blankI() { return { uses: [], seeded: false, cur: '', f: {}, short: {}, ans: {}, pick: {}, screen: '' }; }
@@ -64,13 +64,22 @@
   }
 
   // ---------- header: the three sections ----------
+  /* Design v0.9 (hotel-ai-guide-design skill): logo + name on the left, five tabs (Welcome, Introduction, 1 to 3) on the right.
+     Each page has one colour (--p); on a phone the tabs become one five-segment strip with the current page's name. */
+  function secOf(sc) { return sc === 'welcome' ? -1 : sc === 'ai' ? 0 : sc === 'readiness' || /^r(\d|res)$/.test(sc) ? 2 : isImpl(sc) ? 3 : 1; }
+  var PG = { '-1': 'pg-welcome', 0: 'pg-intro', 1: 'pg-strategy', 2: 'pg-ready', 3: 'pg-impl' };
   function renderHdr() {
-    var sec = st.screen === 'ai' ? 0 : st.screen === 'readiness' || /^r(\d|res)$/.test(st.screen) ? 2 : isImpl(st.screen) ? 3 : 1;
-    var items = [[0, 'Introduction', 'intro'], [1, 'AI strategy', 'strategy'], [2, 'AI readiness', 'readiness'], [3, 'Implementation', 'impl']];
-    hdr.innerHTML = '<p class="kicker">HFTP · Hotel AI guide</p>' +
+    var sec = secOf(st.screen);
+    var items = [[-1, 'Welcome', 'welcome', ''], [0, 'Introduction', 'intro', ''], [1, 'AI strategy', 'strategy', '1'], [2, 'AI readiness', 'readiness', '2'], [3, 'Implementation', 'impl', '3']];
+    var cur = items.filter(function (it) { return it[0] === sec; })[0];
+    hdr.innerHTML = '<div class="brand"><span class="logo" aria-hidden="true">' + (window.HG_LOGO || '') + '</span><span class="bname">The Hotel AI Guide</span></div>' +
       '<nav class="sections" aria-label="Sections"><ol>' + items.map(function (it) {
-        return '<li class="sec sec' + it[0] + (it[0] === sec ? ' on' : '') + (it[0] === 1 && st.done || it[0] === 0 && pDone() ? ' done' : '') + '"><button type="button" data-go="' + it[2] + '"' + (it[0] === sec ? ' aria-current="step"' : '') + '><span class="n"' + (it[0] ? '' : ' aria-hidden="true"') + '>' + (it[0] || 'i') + '</span> ' + it[1] + '</button></li>';
-      }).join('') + '</ol></nav>';
+        var done = it[0] === 1 && st.done || it[0] === 0 && pDone() || it[0] === 2 && st.r.done;
+        return '<li class="' + (it[0] < 0 ? 'secw' : 'sec sec' + it[0]) + ' ' + PG[it[0]] + (it[0] === sec ? ' on' : '') + (done ? ' done' : '') + '"><button type="button" data-go="' + it[2] + '"' + (it[0] === sec ? ' aria-current="step"' : '') + '>' +
+          '<span class="tl">' + (it[3] ? '<span class="n">' + it[3] + '</span> · ' : '') + it[1] + '</span>' + (done ? '<span class="ck" aria-label="done"> ✓</span>' : '') + '</button></li>';
+      }).join('') + '</ol><p class="curname" aria-hidden="true">' + (cur[3] ? cur[3] + ' · ' : '') + cur[1] + '</p></nav>';
+    var app = document.getElementById('app');
+    app.className = 'wrap ' + PG[sec];
   }
 
   function isImpl(sc) { return sc === 'impl' || /^i\d$/.test(sc); }
@@ -100,15 +109,38 @@
   }
 
   // ---------- screens ----------
+  /* Openers (design v0.9): a framed card on the left, "In this guide" on the right. Times are the ones each section's cover gives. */
+  var PARTS = [[0, 'Introduction', 'Is AI the answer? One problem, five questions.', 'About 2 minutes', 'intro'],
+    [1, 'AI strategy', 'Your AI target and up to five ideas to check.', 'About 7 minutes', 'strategy'],
+    [2, 'AI readiness', 'A verdict for the hotel and for each idea.', '3 minutes, then about 3 per idea', 'readiness'],
+    [3, 'Implementation', 'Vendors to look into and a 90-day plan.', 'About 10 minutes', 'impl']];
+  function partsCard(cur) {
+    return '<aside class="framed parts' + (cur < 0 ? ' keep' : '') + '" aria-label="In this guide"><p class="lbl">In this guide</p><ol class="pl">' + PARTS.map(function (x) {
+      return '<li class="' + PG[x[0]] + (x[0] === cur ? ' on' : '') + '"><span class="dot" aria-hidden="true"></span><button type="button" class="pn" data-go="' + x[4] + '">' + (x[0] ? x[0] + ' · ' : '') + esc(x[1]) + '</button><span class="pd">' + esc(x[2]) + ' ' + esc(x[3]) + '.</span></li>';
+    }).join('') + '</ol></aside>';
+  }
+  function opener(tab, inner, cur) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div>' + partsCard(cur) + '</section>'; }
+  var EUROSTAT = 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en';
+  function welcome() {
+    return opener('Welcome', '<p class="kicker">welcome</p><h1>The Hotel AI Guide</h1>' +
+      '<p class="lead">A free guide that helps independent hotels decide where AI is worth it.</p>' +
+      '<p>For general managers and owners of independent hotels in Europe. You do not need to know anything about AI.</p>' +
+      '<p class="privacy">Your answers stay in this browser. Nothing is sent.</p>' +
+      '<div class="nav start"><button type="button" class="btn" data-act="wstart">Start with one problem</button><span class="small">About 2 minutes for the first part</span></div>', -1) +
+      '<section class="why" aria-label="Why it matters"><p class="lbl">Why it matters</p><div class="tiles">' +
+      '<div class="tile"><p class="num">70%</p><p class="tm">named a lack of expertise</p></div>' +
+      '<div class="tile"><p class="num">46%</p><p class="tm">named systems that do not fit together</p></div>' +
+      '<div class="tile src"><p class="small">Base: EU accommodation businesses with 10 or more staff that had considered AI but did not use it. Source: Eurostat (2025), ICT usage in enterprises survey, dataset <a href="' + EUROSTAT + '" target="_blank" rel="noopener noreferrer">isoc_eb_ain2</a>.</p></div></div></section>';
+  }
   function cover() {
     var started = st.a.rooms || st.a.service || st.a.pms;
-    return '<section class="panel cover"><h1>Set your AI strategy</h1>' +
+    return opener('1 · AI strategy', '<p class="kicker">strategy: your AI target</p><h1>Set your AI strategy</h1>' +
       '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
       '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
         : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
-      '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p></section>';
+      '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p>', 1);
   }
   function aiCheck() { // the five questions offer Yes / No / Don’t know yet only ("Planned" does not fit them)
     var p = st.p, v = pVerdict(), sm = st.showMissing === 20, m = sm ? pMissing() : [], done = pDone(), vt = RL.verdictText(v, false), good = v.key === 'go' || v.key === 'find';
@@ -121,9 +153,9 @@
     var nav = !done ? '<div class="nav end"><button type="button" class="btn" data-act="pnext">See the answer</button></div>'
       : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pnew">Check another problem</button><button type="button" class="btn" data-act="pgo">Continue to 1: AI strategy</button></div>'
       : '<div class="nav end"><button type="button" class="btn" data-act="pnew">Check another problem</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
-    return '<section class="panel aiq"><p class="kicker">Introduction</p><h1>Is AI the answer?</h1>' +
+    return opener('Introduction', '<p class="kicker">Introduction</p><h1>Is AI the answer?</h1>' +
       '<p class="lead">Many hotel problems are solved better by a simple rule, a report or a change in the process than by AI. Before you plan any AI, think of one problem you would like it to solve and answer five questions about it.</p>' +
-      '<p class="small">Then the guide has three parts: 1 your AI strategy, 2 your readiness, 3 implementation. About 2 minutes for this page.</p>' +
+      '<p class="small">Then the guide has three parts: 1 your AI strategy, 2 your readiness, 3 implementation. About 2 minutes for this page.</p>', 0) + '<section class="panel aiq">' +
       '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '"><label class="lbl" for="p-name">Your problem in a few words</label><input type="text" id="p-name" data-p="name" maxlength="80" placeholder="For example: we answer the same guest emails all day" value="' + esc(p.name) + '"></div>' +
       RC.QUESTIONS.map(function (q, i) {
         var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
@@ -253,17 +285,21 @@
     var others = S.QUADS.filter(function (q) { return q !== sc.target.q; });
     var brand = a.structure === 'management-company' || a.structure === 'franchise' ? C.brandWarning : a.structure === 'soft-brand-consortium' ? C.softBrandNote : '';
     return '<section class="panel results">' + progress(6) +
-      '<p class="kicker">Your AI target</p><h1 class="headline">' + esc(Q.name) + '</h1><p class="lead">' + esc(S.reason(C, a, sc)) + '</p>' +
-      '<div class="two"><div class="mx">' + matrixSvg(sc) + '</div><div class="qbox"><h2>' + esc(Q.name) + '</h2><p>' + esc(Q.text) + '</p><p class="ex"><b>Example.</b> ' + esc(Q.example) + '</p><p class="small">' + esc(C.exampleNote) + '</p>' +
+      '<div class="band"><p class="kicker">Your AI target</p><h1 class="headline">' + esc(Q.name) + '</h1><p class="lead">' + esc(S.reason(C, a, sc)) + '</p></div>' +
+      '<div class="tiles" aria-label="Your numbers">' +
+        '<div class="tile"><p class="lbl">Your target · ' + esc(Q.name) + '</p><p class="num giant pair"><span>' + sc.target.agency + '<small>AI decides</small></span><span>' + sc.target.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
+        '<div class="tile"><p class="lbl">Today · ' + esc(C.quadrants[sc.today.q].name) + '</p><p class="num pair"><span>' + sc.today.agency + '<small>AI decides</small></span><span>' + sc.today.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
+        '<div class="tile"><p class="lbl">AI ideas to check</p><p class="num">' + recs.length + '</p><p class="tm">From your target and your biggest headaches</p></div></div>' +
+      '<div class="two"><div class="mx">' + matrixSvg(sc) + '</div><div class="qbox framed"><h2>What ' + esc(Q.name) + ' means</h2><p>' + esc(Q.text) + '</p><p class="ex"><b>Example.</b> ' + esc(Q.example) + '</p><p class="small">' + esc(C.exampleNote) + '</p>' +
       '<p class="small">Today you are in <b>' + esc(C.quadrants[sc.today.q].name) + '</b>.</p></div></div>' +
       '<details class="fold"><summary>The other three</summary>' + others.map(function (q) { return '<div class="oq"><h3>' + C.quadrants[q].name + '</h3><p>' + esc(C.quadrants[q].text) + '</p><p class="ex"><b>Example.</b> ' + esc(C.quadrants[q].example) + '</p></div>'; }).join('') + '</details>' +
       '<details class="fold"><summary>How we placed you</summary><ul class="placed">' + S.placement(C, a, sc).map(function (l) { return '<li><b>' + esc(l.k) + ': ' + l.v + '</b> of 100. ' + esc(l.t) + '</li>'; }).join('') + '</ul><p class="small">Both lines are cut at 50. The rules are a draft and not yet tested with hotels.</p></details>' +
       (brand ? '<p class="warn">' + esc(brand) + '</p>' : '') +
       (pLine() ? '<p class="small pline">Is AI the answer? Your problem “' + esc(st.p.name.trim()) + '”: <b>' + esc(pLine()) + '</b> <button type="button" class="linkbtn" data-act="go0">See or change</button></p>' : '') +
       '<h2>AI ideas to check next</h2><p class="hint">From your target (' + esc(Q.name) + ') and your biggest headaches. Check each one for readiness.</p>' +
-      '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<button type="button" class="linkbtn rc" data-ract="checkOne" data-use="' + r.id + '">Check readiness</button></li>'; }).join('') + '</ol>' +
-      '<div class="nav"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="btn" data-go="readiness">Continue to readiness</button></div>' +
-      '<p class="small"><button type="button" class="linkbtn" data-act="go1">Change my answers</button> · <button type="button" class="linkbtn" data-act="reset">Start again</button></p></section>';
+      '<ol class="recs">' + recs.map(function (r) { return '<li><span class="ra">' + esc(L(C.areas, r.area)) + '</span><span class="rn">' + esc(ucName(r.id)) + '</span>' + (r.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<button type="button" class="btn ghost rc" data-ract="checkOne" data-use="' + r.id + '">Check readiness →</button></li>'; }).join('') + '</ol>' +
+      '<div class="nav actbar"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="linkbtn" data-act="go1">Change my answers</button><button type="button" class="btn primary" data-go="readiness">Continue to readiness →</button></div>' +
+      '<p class="small"><button type="button" class="linkbtn" data-act="reset">Start again</button></p></section>';
   }
 
   // ---------- sections 2 and 3 ----------
@@ -299,7 +335,7 @@
   function readiness() {
     var recs = recIds(), a = st.a, hotel = [a.name, C.countries[a.country], S.label(C.structures, a.structure), S.pmsName(C, a)].filter(Boolean).join(' · ');
     var started = st.r.uses.length || Object.keys(st.r.A).length;
-    return '<section class="panel p2"><p class="kicker">Section 2</p><h1>AI readiness</h1>' +
+    return '<div class="p2">' + opener('2 · AI readiness', '<p class="kicker">readiness: your hotel</p><h1>AI readiness</h1>' +
       '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for the hotel and for each idea, an action plan and questions to ask vendors.</p>' +
       '<ul class="facts f2"><li>3 minutes for the hotel, then about 3 minutes per idea</li><li>Questions for the whole hotel are asked once</li><li>Your answers stay in this browser</li></ul>' +
       (hotel ? '<p class="small">Your hotel: ' + esc(hotel) + ' (from your strategy).</p>' : '') +
@@ -307,7 +343,7 @@
       '<div class="nav start"><button type="button" class="btn" data-ract="start">' + (started ? 'Continue my check' : 'Start the check') + '</button>' +
       (st.r.done ? '<button type="button" class="btn ghost" data-rgo="rres">See my readiness</button>' : '') +
       (started ? '<button type="button" class="linkbtn" data-ract="rreset">Start the check again</button>' : '') + '</div>' +
-      '<p class="small">Prefer the single-idea check? <a href="' + esc(READINESS_URL) + '">Open the earlier readiness check</a>.</p></section>';
+      '<p class="small">Prefer the single-idea check? <a href="' + esc(READINESS_URL) + '">Open the earlier readiness check</a>.</p>', 2) + '</div>';
   }
   function r1() {
     var r = st.r, recs = recIds(), chosen = {};
@@ -382,14 +418,20 @@
       '<div class="nav"><button type="button" class="btn ghost" data-ract="' + (ix ? 'prevIdea' : 'back') + '">' + (ix ? 'Previous idea' : 'Back') + '</button>' +
       '<button type="button" class="btn" data-ract="' + (last ? 'next' : 'nextIdea') + '">' + (last ? 'See my readiness' : 'Next idea') + '</button></div></section>';
   }
-  function lvlTag(level) { return '<span class="lvl ' + level + '">' + esc(RC.LEVELS[level].name) + '</span>'; }
+  var VICON = { ready: '✓', almost: '◐', notready: '✕', noinfo: '?' };
+  function lvlTag(level) { return '<span class="lvl ' + level + '">' + esc(RC.LEVELS[level].name) + '</span>'; } // the icon comes from CSS (.lvl::before), so the text stays the verdict
   function rres() {
     var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h), rows = HR.overview(r, TQ), tq = target();
     try { var p = readProfile() || {}; p.readiness = HR.toProfile(r, TQ, new Date().toISOString()); p.updatedAt = p.readiness.at; localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* stays here */ }
     var who = function (k) { return RC.WHO[k] || k; };
+    var nMust = RC.MUSTS.length, nReady = rows.filter(function (x) { return x.ev.level === 'ready'; }).length;
     return '<section class="panel p2 results">' + rProg(4) +
-      '<p class="kicker">Your hotel</p><h1 class="headline h2c">' + esc(RC.LEVELS[h.level].name) + '</h1>' +
-      '<p class="lead">' + esc(h.reason) + '</p>' +
+      '<div class="band"><p class="kicker">Your hotel</p><div class="vline"><span class="vi" aria-hidden="true">' + VICON[h.level] + '</span><h1 class="headline h2c">' + esc(RC.LEVELS[h.level].name) + '</h1></div>' +
+      '<p class="lead">' + esc(h.reason) + '</p></div>' +
+      '<div class="tiles" aria-label="Your numbers">' +
+        '<div class="tile"><p class="lbl">Must-haves to do</p><p class="num giant">' + ha.length + '<span class="of"> of ' + nMust + '</span></p><p class="tm">' + (ha.length ? 'For the whole hotel: do these first' : 'Every must-have is in place') + '</p></div>' +
+        '<div class="tile"><p class="lbl">Ideas checked</p><p class="num">' + rows.length + '</p><p class="tm">Each with its own verdict below</p></div>' +
+        '<div class="tile"><p class="lbl">Ready to start a pilot</p><p class="num">' + nReady + '<span class="of"> of ' + rows.length + '</span></p><p class="tm">Ideas with this verdict</p></div></div>' +
       '<h2>Your ideas</h2><div class="tablewrap"><table class="ovw"><thead><tr><th>Idea</th><th>Verdict</th><th>Score</th></tr></thead><tbody>' + rows.map(function (x) {
         var off = HR.offStrategy(C, x.id, tq);
         return '<tr><td><a href="#idea-' + x.id + '">' + esc(ucName(x.id)) + '</a>' + (off ? '<span class="small offm"> · outside your target (' + esc(C.quadrants[off].name) + ')</span>' : '') + '</td><td>' + lvlTag(x.ev.level) + '</td><td>' + (x.ev.pct == null ? '–' : x.ev.pct + '%') + '</td></tr>';
@@ -409,8 +451,7 @@
           (x.id === HR.OWN ? '' : '<details class="fold"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
       }).join('') +
       '<p class="small">' + esc(RC.DISCLAIMER) + ' The verdicts use the same rules as the earlier readiness check; the cut-offs are the team’s judgement and not yet tested with hotels.</p>' +
-      '<div class="nav"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="btn" data-go="impl">Continue to implementation</button></div>' +
-      '<p class="small"><button type="button" class="linkbtn" data-rgo="r1">Change my ideas</button> · <button type="button" class="linkbtn" data-rgo="r3">Change my answers</button></p></section>';
+      '<div class="nav actbar"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="linkbtn" data-rgo="r1">Change my ideas</button><button type="button" class="linkbtn" data-rgo="r3">Change my answers</button><button type="button" class="btn primary" data-go="impl">Continue to implementation →</button></div></section>';
   }
   function ownAnswers() {
     var Q = HR.ownOf(st.r).Q;
@@ -435,14 +476,14 @@
   function shortOf(u) { return (st.i.short[u] || []).filter(function (id) { return VEND.v[id]; }); }
   function implCover() {
     var started = st.i.seeded && st.i.uses.length, pn = pmsName();
-    return '<section class="panel p3"><p class="kicker">Section 3</p><h1>Implementation</h1>' +
+    return '<div class="p3">' + opener('3 · Implementation', '<p class="kicker">implementation: vendors and a plan</p><h1>Implementation</h1>' +
       '<p class="lead">Find vendors you could look into for each AI idea, ask them the right questions and plan a 90-day pilot.</p>' +
       '<ul class="facts f3"><li>A list of vendors per idea, not a ranking</li><li>About 10 minutes</li><li>Your shortlist and notes stay in this browser</li></ul>' +
       (pn ? '<p class="small">Your PMS: ' + esc(pn) + ' (from your strategy). Best matches use its partner list.</p>' : '<p class="small">No PMS named yet: you will see every vendor, but no best matches. <button type="button" class="linkbtn" data-go="s3">Name your PMS</button>.</p>') +
       (st.r.done ? '' : '<p class="small">No readiness check yet: you can still look at vendors. <button type="button" class="linkbtn" data-go="readiness">Check your readiness first (about 15 minutes)</button>.</p>') +
       '<div class="nav start"><button type="button" class="btn" data-iact="start">' + (started ? 'Continue' : 'Start') + '</button>' +
       (started ? '<button type="button" class="linkbtn" data-iact="ireset">Start this section again</button>' : '') + '</div>' +
-      '<details class="fold"><summary>How vendors get on this list</summary><p>' + esc(CI.inclusion) + '</p><p>' + esc(CI.bestRule) + '</p><p class="small">' + esc(snapLine()) + '</p></details></section>';
+      '<details class="fold"><summary>How vendors get on this list</summary><p>' + esc(CI.inclusion) + '</p><p>' + esc(CI.bestRule) + '</p><p class="small">' + esc(snapLine()) + '</p></details>', 3) + '</div>';
   }
   function i1() {
     seedI();
@@ -573,7 +614,7 @@
   function render(focus) {
     renderHdr();
     var s = st.screen, html;
-    if (s === 'cover') html = cover(); else if (s === 'ai') html = aiCheck();
+    if (s === 'welcome') html = welcome(); else if (s === 'cover') html = cover(); else if (s === 'ai') html = aiCheck();
     else if (s === 's1') html = step1(); else if (s === 's2') html = step2(); else if (s === 's3') html = step3(); else if (s === 's4') html = step4(); else if (s === 's5') html = step5();
     else if (s === 'results') html = results(); else if (s === 'readiness') html = readiness();
     else if (s === 'r1') html = r1(); else if (s === 'r2') { st.screen = 'r1'; html = r1(); } else if (s === 'r3') html = r3(); else if (s === 'r4') html = r4(); else if (s === 'rres') html = st.r.done ? rres() : r1(); else if (s === 'impl') html = implCover(); else if (s === 'i1') html = i1(); else if (s === 'i2') html = st.i.uses.length ? i2() : (st.screen = 'i1', i1()); else if (s === 'i3') html = st.i.uses.length ? i3() : (st.screen = 'i1', i1()); else if (s === 'i4') html = st.i.uses.length ? i4() : (st.screen = 'i1', i1()); else { st.screen = 'cover'; html = cover(); }
@@ -603,7 +644,7 @@
     }
     if (rClick(t)) return;
     if (iClick(t)) return;
-    if (act === 'go0') return go('ai');
+    if (act === 'go0' || act === 'wstart') return go('ai');
     if (act === 'go1') { adoptOnce(); return go('s1'); }
     if (act === 'resume') { adoptOnce(); return go(firstOpen()); }
     if (act === 'pnext') { if (!pDone()) { st.showMissing = 20; render(); var pm = view.querySelector('.missing, .warnline'); if (pm) { pm.scrollIntoView({ block: 'center' }); var pi = pm.querySelector('input'); if (pi) pi.focus({ preventScroll: true }); } } return; }

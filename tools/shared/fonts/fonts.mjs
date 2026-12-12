@@ -39,3 +39,25 @@ export function withPlex(html) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   for (const f of process.argv.slice(2)) { writeFileSync(f, withPlex(readFileSync(f, 'utf8'))); console.log('IBM Plex bundled in ' + f); }
 }
+
+// Montserrat (The Hotel AI Guide, tools/suite; design skill hotel-ai-guide-design): 300-700, Latin and Latin Extended,
+// @fontsource/montserrat 5.3.1, SIL OFL 1.1 (LICENSE-OFL-Montserrat.txt). PDFs use montserrat-pdf-*.ttf: the same font,
+// cut to Latin + Latin Extended with fontTools from the upstream TTFs (github.com/JulietaUla/Montserrat).
+let mcached = '';
+export function montserratCss() {
+  if (mcached) return mcached;
+  const out = [];
+  for (const w of [300, 400, 500, 600, 700]) for (const [sub, range] of [['latin-ext', LATIN_EXT], ['latin', LATIN]]) {
+    const b64 = readFileSync(join(here, `montserrat-${sub}-${w}-normal.woff2`)).toString('base64');
+    out.push(`@font-face{font-family:'Montserrat';font-style:normal;font-weight:${w};font-display:swap;src:url(data:font/woff2;base64,${b64}) format('woff2');unicode-range:${range}}`);
+  }
+  return (mcached = out.join('\n'));
+}
+const MBLOCK = /<style id="montserrat-font">[\s\S]*?<\/style>\n?/;
+export function withMontserrat(html) {
+  const tag = '<style id="montserrat-font">/* Montserrat, bundled: tools/shared/fonts (SIL OFL 1.1) */\n' + montserratCss() + '\n</style>\n';
+  html = html.replace(GOOGLE, '').replace(MBLOCK, '');
+  const m = /<head[^>]*>\n?/i.exec(html);
+  if (!m) throw new Error('withMontserrat: no <head> in page');
+  return html.slice(0, m.index + m[0].length) + tag + html.slice(m.index + m[0].length);
+}

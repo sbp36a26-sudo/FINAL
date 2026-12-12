@@ -21,3 +21,4 @@ Update that file when the project status changes.
 - Design: bird theme, must not look AI-made. `brand/brand.json` is law; the design never bends to fit content.
 - HFTP AI Essentials course material may inform the opening pages, but it must not be obvious the report copies HFTP.
 - Never cite the AI Hospitality Alliance (AIHA) or its material in any deliverable or tool: they are HFTP's competitors. Their lists may only be used internally as a gap check; anything taken forward is sourced independently.
+- For any work on tools/suite, load the hotel-ai-guide-design skill first; it overrides the other design skills in .claude/skills.

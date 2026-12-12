@@ -15,8 +15,10 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   // a profile written earlier by another tool: name, country and an old model value
   await pg.goto(base + '/suite/'); await pg.evaluate(() => localStorage.setItem('hftp-hotel-profile-v1', JSON.stringify({ name: 'Hotel Test', country: 'DE', model: 'owned', reps: 2 })));
   await pg.reload();
-  // v0.7.1: "Is AI the answer?" is its own section, the introduction, and the guide opens on it
-  ok(await pg.isVisible('h1:text-is("Is AI the answer?")') && await pg.isVisible('#hdr .sec0.on'), 'the guide opens on the introduction section');
+  // design v0.9 (owner, 12 Dec 2026): a Welcome page comes first; its button opens the introduction ("Is AI the answer?")
+  ok(await pg.isVisible('h1:text-is("The Hotel AI Guide")') && await pg.isVisible('#hdr .secw.on') && /70%/.test(await pg.textContent('.why')) && /isoc_eb_ain2/.test(await pg.textContent('.why')), 'the guide opens on the Welcome page, numbers with their source');
+  await pg.click('[data-act=wstart]');
+  ok(await pg.isVisible('h1:text-is("Is AI the answer?")') && await pg.isVisible('#hdr .sec0.on'), 'Welcome leads to the introduction section');
   ok(await pg.locator('#hdr .sec').count() === 4 && !(await pg.isVisible('#hdr .sec1.on')), 'four sections; the strategy is not marked');
   await pg.click('[data-act=pnext]');
   ok((await pg.textContent('.warnline')).includes('your problem in a few words') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing name and questions are named');
