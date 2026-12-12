@@ -8,7 +8,7 @@ const BASE = process.env.HG_BASE || 'http://127.0.0.1:8765/suite/public/';
 let seed = SEED; const rnd = () => ((seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648);
 const pick = a => a[Math.floor(rnd() * a.length)], chance = p => rnd() < p;
 const tap = async (h, how) => { try { if (how === 'check') await h.check({ force: true, timeout: 2000 }); else await h.click({ force: true, timeout: 2000 }); return true; } catch (e) { return false; } };
-const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/, /\b0 of 0\b/];
+const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/, /\b0 of 0\b/, /know yet/i];
 
 (async () => {
   const br = await chromium.launch(), findings = []; let actions = 0;

@@ -70,7 +70,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     return { i, I, a, r: { uses, seeded: true, own, A, T, cur: uses[0], kept: chance(0.3) ? Object.fromEntries(uses.map(u => [u, true])) : {}, done: true }, ownMode, mood, width, prior: chance(0.3), p };
   }
 
-  const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\{list\}|\{\w+\}/, /\b1 ideas\b/, /\b1 questions\b/, /\b1 actions\b/, /\b0 of 0\b/, /Score: %/, /\s\.(\s|$)/, /,,|\.\./];
+  const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\{list\}|\{\w+\}/, /\b1 ideas\b/, /\b1 questions\b/, /\b1 actions\b/, /\b0 of 0\b/, /Score: %/, /\s\.(\s|$)/, /,,|\.\./, /know yet/i];
   const SCREENS = ['ai', 'results', 'readiness', 'r1', 'r3', 'r4', 'rres', 'impl', 'i1', 'i2', 'i3', 'i4'];
 
   for (let i = 1; i <= N; i++) {

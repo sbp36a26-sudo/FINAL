@@ -132,7 +132,7 @@
   function aiCheck() { // the five questions offer Yes / No only (v0.10.1, owner) ("Planned" does not fit them)
     var p = st.p, v = pVerdict(), sm = st.showMissing === 20, m = sm ? pMissing() : [], done = pDone(), vt = RL.verdictText(v, false), good = v.key === 'go' || v.key === 'find';
     var box = !done ? '' : v.stop
-      ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">' + esc(RC.STOP.unsure) + '</p></div>'
+      ? '<div class="warn" role="note"><p><b>' + esc(RC.STOP.head) + '</b> ' + esc(RC.STOP.why) + '</p><p>' + esc(RC.STOP.instead) + '</p><p class="small">' + esc(RC.STOP.unsure.replace(/\s*If you are unsure[^]*$/, '')) /* v0.10.1: no Don’t know yet answer in the guide, so that advice is left off */ + '</p></div>'
       : '<div class="' + (good ? 'qbox' : 'warn') + ' verdict" role="note"><p><b>' + esc(v.key === 'go' ? 'Worth exploring with AI.' : vt.head) + '</b>' + (vt.second ? ' ' + esc(vt.second) : '') + '</p>' +
         (vt.carried.length ? '<ul>' + vt.carried.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
         (vt.find.length ? '<p class="small">To find out:</p><ul>' + vt.find.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') +
@@ -631,7 +631,16 @@
   }
 
   // ---------- render ----------
+  /* v0.10.1: a render can set off another one (removing a focused slider fires its pending change while innerHTML is being set);
+     the inner one waits until the outer one has finished. */
+  var rendering = false, renderAgain = null;
   function render(focus) {
+    if (rendering) { renderAgain = [focus]; return; }
+    rendering = true;
+    try { renderNow(focus); } finally { rendering = false; }
+    if (renderAgain) { var f = renderAgain[0]; renderAgain = null; render(f); }
+  }
+  function renderNow(focus) {
     renderHdr();
     var s = st.screen, html;
     if (s === 'welcome') html = welcome(); else if (s === 'cover') html = cover(); else if (s === 'ai') html = aiCheck();
@@ -828,6 +837,7 @@
   /* A slider not yet answered fires no change when tapped on its current stop: take the tap (or a key) as the answer. */
   function commitUnset(e) {
     var t = e.target; if (!t || t.type !== 'range' || !t.hasAttribute('data-unset')) return;
+    if (e.type === 'keyup' && !/^(Arrow|Home$|End$|Page)/.test(e.key)) return; // Tab into a slider is not an answer
     t.removeAttribute('data-unset'); var w = t.getAttribute('data-amb'); if (w === 'conn') st.a.conn = +t.value; else st.a.ambition[w] = +t.value;
     save(); render(); var b = document.getElementById(t.id); if (b) b.focus({ preventScroll: true });
   }
