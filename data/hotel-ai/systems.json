@@ -116,10 +116,10 @@
    "checkedOn": "2026-12-11",
    "listRead": {
     "checked": "2026-12-11",
-    "complete": false,
-    "partnersSeen": 169,
+    "complete": true,
+    "partnersSeen": 990,
     "source": "https://store.protel.io/",
-    "note": "Same planet Marketplace list as protel-air (one list for all Planet PMSs); every listing is recorded under both ids. Read 8 of 24 categories only, see protel-air."
+    "note": "All 24 categories read on 12 Dec 2026 (993 apps, 990 names) from the data service the store page itself loads, with the owner's approval. Matched on app name; near-misses where a vendor name is plainly part of the app name were accepted by hand (Adyen, Agilysys, Amadeus, Cendyn, DialogShift, Honeywell, hotelkit, Hotellistat, Hoteza, IDeaS, Infor, Interel, Lighthouse, PassportScan). Each url opens the app's own store page where it has one. 35 of the 60 matched apps have a store page that needs a login; for those the url is the app's category page."
    }
   },
   {
@@ -141,10 +141,10 @@
    "checkedOn": "2026-12-11",
    "listRead": {
     "checked": "2026-12-11",
-    "complete": false,
-    "partnersSeen": 169,
+    "complete": true,
+    "partnersSeen": 990,
     "source": "https://store.protel.io/",
-    "note": "planet Marketplace (one list for all Planet PMSs). Read 8 of 24 category views (RMS, GMS, CRM, UPS, BIS, HSK, KSK, MSC) at https://store.protel.io/#/service-store/sort/category/<CODE>, rendered with Context.dev. Each view showed at most about 25 apps, so larger categories may be cut off; the store says more than 1,000 apps. Partner page URLs only where the card linked to one (Preferred/Certified); Registered partners have no page, so the category view URL is given. The list does not separate Protel Air from on-premise."
+    "note": "All 24 categories read on 12 Dec 2026 (993 apps, 990 names) from the data service the store page itself loads, with the owner's approval. Matched on app name; near-misses where a vendor name is plainly part of the app name were accepted by hand (Adyen, Agilysys, Amadeus, Cendyn, DialogShift, Honeywell, hotelkit, Hotellistat, Hoteza, IDeaS, Infor, Interel, Lighthouse, PassportScan). Each url opens the app's own store page where it has one. 35 of the 60 matched apps have a store page that needs a login; for those the url is the app's category page."
    }
   },
   {

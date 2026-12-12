@@ -15,15 +15,15 @@
     },
     "protel-air": {
       "source": "https://store.protel.io/",
-      "complete": false,
-      "partnersSeen": 169,
-      "note": "planet Marketplace (one list for all Planet PMSs). Read 8 of 24 category views (RMS, GMS, CRM, UPS, BIS, HSK, KSK, MSC) at https://store.protel.io/#/service-store/sort/category/<CODE>, rendered with Context.dev. Each view showed at most about 25 apps, so larger categories may be cut off; the store says more than 1,000 apps. Partner page URLs only where the card linked to one (Preferred/Certified); Registered partners have no page, so the category view URL is given. The list does not separate Protel Air from on-premise."
+      "complete": true,
+      "partnersSeen": 990,
+      "note": "All 24 categories read on 12 Dec 2026 (993 apps, 990 names) from the data service the store page itself loads, with the owner's approval. Matched on app name; near-misses where a vendor name is plainly part of the app name were accepted by hand (Adyen, Agilysys, Amadeus, Cendyn, DialogShift, Honeywell, hotelkit, Hotellistat, Hoteza, IDeaS, Infor, Interel, Lighthouse, PassportScan). Each url opens the app's own store page where it has one. 35 of the 60 matched apps have a store page that needs a login; for those the url is the app's category page."
     },
     "protel-onprem": {
       "source": "https://store.protel.io/",
-      "complete": false,
-      "partnersSeen": 169,
-      "note": "Same planet Marketplace list as protel-air (one list for all Planet PMSs); every listing is recorded under both ids. Read 8 of 24 categories only, see protel-air."
+      "complete": true,
+      "partnersSeen": 990,
+      "note": "All 24 categories read on 12 Dec 2026 (993 apps, 990 names) from the data service the store page itself loads, with the owner's approval. Matched on app name; near-misses where a vendor name is plainly part of the app name were accepted by hand (Adyen, Agilysys, Amadeus, Cendyn, DialogShift, Honeywell, hotelkit, Hotellistat, Hoteza, IDeaS, Infor, Interel, Lighthouse, PassportScan). Each url opens the app's own store page where it has one. 35 of the 60 matched apps have a store page that needs a login; for those the url is the app's category page."
     },
     "cloudbeds": {
       "source": "https://www.cloudbeds.com/integrations/",
@@ -1786,426 +1786,6 @@
       "name_on_list": "Zenchef"
     },
     {
-      "vendor": "additive",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Additive"
-    },
-    {
-      "vendor": "additive",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Additive"
-    },
-    {
-      "vendor": "amadeus",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Amadeus Guest Management Solutions (GMS)"
-    },
-    {
-      "vendor": "amadeus",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Amadeus Guest Management Solutions (GMS)"
-    },
-    {
-      "vendor": "beonx",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "BEONx"
-    },
-    {
-      "vendor": "beonx",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "BEONx"
-    },
-    {
-      "vendor": "betterspace",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "better.guest by Betterspace"
-    },
-    {
-      "vendor": "betterspace",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "better.guest by Betterspace"
-    },
-    {
-      "vendor": "canary-technologies",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
-      "name_on_list": "Canary Technologies"
-    },
-    {
-      "vendor": "canary-technologies",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
-      "name_on_list": "Canary Technologies"
-    },
-    {
-      "vendor": "cendyn",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
-      "name_on_list": "Cendyn CRM"
-    },
-    {
-      "vendor": "cendyn",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
-      "name_on_list": "Cendyn CRM"
-    },
-    {
-      "vendor": "chatlyn",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "Chatlyn"
-    },
-    {
-      "vendor": "chatlyn",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "Chatlyn"
-    },
-    {
-      "vendor": "civitfun",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
-      "name_on_list": "Civitfun Hospitality - Online Check-in software"
-    },
-    {
-      "vendor": "civitfun",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
-      "name_on_list": "Civitfun Hospitality - Online Check-in software"
-    },
-    {
-      "vendor": "d-edge",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "LoungeUp by D-EDGE"
-    },
-    {
-      "vendor": "d-edge",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "LoungeUp by D-EDGE"
-    },
-    {
-      "vendor": "dialogshift",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
-      "name_on_list": "DialogShift Hospitality AI Platform"
-    },
-    {
-      "vendor": "dialogshift",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
-      "name_on_list": "DialogShift Hospitality AI Platform"
-    },
-    {
-      "vendor": "duetto",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
-      "name_on_list": "Duetto GameChanger"
-    },
-    {
-      "vendor": "duetto",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
-      "name_on_list": "Duetto GameChanger"
-    },
-    {
-      "vendor": "fairmas",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
-      "name_on_list": "Fairmas"
-    },
-    {
-      "vendor": "fairmas",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
-      "name_on_list": "Fairmas"
-    },
-    {
-      "vendor": "flyr-hospitality",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
-      "name_on_list": "FLYR Hospitality"
-    },
-    {
-      "vendor": "flyr-hospitality",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
-      "name_on_list": "FLYR Hospitality"
-    },
-    {
-      "vendor": "foratable",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "forAtable by Lunchgate"
-    },
-    {
-      "vendor": "foratable",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "forAtable by Lunchgate"
-    },
-    {
-      "vendor": "guestnet",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
-      "name_on_list": "Guestnet (protel Cloud)"
-    },
-    {
-      "vendor": "guestnet",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
-      "name_on_list": "Guestnet (protel Cloud)"
-    },
-    {
-      "vendor": "honeywell",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
-      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
-    },
-    {
-      "vendor": "honeywell",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
-      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
-    },
-    {
-      "vendor": "hotellistat",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "Hotellistat"
-    },
-    {
-      "vendor": "hotellistat",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "Hotellistat"
-    },
-    {
-      "vendor": "ideas",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
-      "name_on_list": "IDeaS Revenue Solutions"
-    },
-    {
-      "vendor": "ideas",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
-      "name_on_list": "IDeaS Revenue Solutions"
-    },
-    {
-      "vendor": "infor",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "Infor EzRMS"
-    },
-    {
-      "vendor": "infor",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
-      "name_on_list": "Infor EzRMS"
-    },
-    {
-      "vendor": "lighthouse",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
-      "name_on_list": "Lighthouse Pricing Optimization"
-    },
-    {
-      "vendor": "lighthouse",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
-      "name_on_list": "Lighthouse Pricing Optimization"
-    },
-    {
-      "vendor": "lobby",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "Lobby AI"
-    },
-    {
-      "vendor": "lobby",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
-      "name_on_list": "Lobby AI"
-    },
-    {
-      "vendor": "oaky",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
-      "name_on_list": "Oaky by Plusgrade"
-    },
-    {
-      "vendor": "oaky",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
-      "name_on_list": "Oaky by Plusgrade"
-    },
-    {
-      "vendor": "onsai",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
-      "name_on_list": "Onsai - Digital Employee"
-    },
-    {
-      "vendor": "onsai",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
-      "name_on_list": "Onsai - Digital Employee"
-    },
-    {
-      "vendor": "profitize",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
-      "name_on_list": "Profitize"
-    },
-    {
-      "vendor": "profitize",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
-      "name_on_list": "Profitize"
-    },
-    {
-      "vendor": "rateboard",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
-      "name_on_list": "RateBoard"
-    },
-    {
-      "vendor": "rateboard",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
-      "name_on_list": "RateBoard"
-    },
-    {
-      "vendor": "revinate",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Revinate"
-    },
-    {
-      "vendor": "revinate",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
-      "name_on_list": "Revinate"
-    },
-    {
-      "vendor": "roomchecking",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
-      "name_on_list": "RoomChecking"
-    },
-    {
-      "vendor": "roomchecking",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
-      "name_on_list": "RoomChecking"
-    },
-    {
-      "vendor": "roompricegenie",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
-      "name_on_list": "RoomPriceGenie"
-    },
-    {
-      "vendor": "roompricegenie",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
-      "name_on_list": "RoomPriceGenie"
-    },
-    {
-      "vendor": "runnr-ai",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
-      "name_on_list": "Runnr.ai"
-    },
-    {
-      "vendor": "runnr-ai",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
-      "name_on_list": "Runnr.ai"
-    },
-    {
-      "vendor": "siemens",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
-      "name_on_list": "Siemens - HotelSolution"
-    },
-    {
-      "vendor": "siemens",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
-      "name_on_list": "Siemens - HotelSolution"
-    },
-    {
-      "vendor": "sojern",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
-      "name_on_list": "Sojern"
-    },
-    {
-      "vendor": "sojern",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
-      "name_on_list": "Sojern"
-    },
-    {
-      "vendor": "straiv",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
-      "name_on_list": "Straiv"
-    },
-    {
-      "vendor": "straiv",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
-      "name_on_list": "Straiv"
-    },
-    {
-      "vendor": "suitepad",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "Suitepad"
-    },
-    {
-      "vendor": "suitepad",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "Suitepad"
-    },
-    {
-      "vendor": "unifocus",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "Unifocus - Knowcross"
-    },
-    {
-      "vendor": "unifocus",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
-      "name_on_list": "Unifocus - Knowcross"
-    },
-    {
-      "vendor": "upsellguru",
-      "pms": "protel-air",
-      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
-      "name_on_list": "UpSellGuru"
-    },
-    {
-      "vendor": "upsellguru",
-      "pms": "protel-onprem",
-      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
-      "name_on_list": "UpSellGuru"
-    },
-    {
       "vendor": "akia",
       "pms": "roomraccoon",
       "url": "https://roomraccoon.com/integrations/virtual-hotel-concierge/akia/",
@@ -2852,6 +2432,726 @@
       "pms": "cloudbeds",
       "url": "https://myfrontdesk.cloudbeds.com/hc/en-us/articles/10753531773083-Payments-Apps",
       "name_on_list": "Aiva by Myma.ai (Cloudbeds help centre: Payments Apps)"
+    },
+    {
+      "vendor": "additive",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Additive"
+    },
+    {
+      "vendor": "additive",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Additive"
+    },
+    {
+      "vendor": "adyen",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/PGW",
+      "name_on_list": "Adyen Payment service"
+    },
+    {
+      "vendor": "adyen",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/PGW",
+      "name_on_list": "Adyen Payment service"
+    },
+    {
+      "vendor": "agilysys",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "name_on_list": "Agilysys InfoGenesis"
+    },
+    {
+      "vendor": "agilysys",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "name_on_list": "Agilysys InfoGenesis"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.travelclick.ihotelier",
+      "name_on_list": "Amadeus iHotelier CRS"
+    },
+    {
+      "vendor": "amadeus",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.travelclick.ihotelier",
+      "name_on_list": "Amadeus iHotelier CRS"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "beonx",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "BEONx"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "better.guest by Betterspace"
+    },
+    {
+      "vendor": "betterspace",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "better.guest by Betterspace"
+    },
+    {
+      "vendor": "bookingwhizz",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "name_on_list": "Bookingwhizz"
+    },
+    {
+      "vendor": "bookingwhizz",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "name_on_list": "Bookingwhizz"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "canary-technologies",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.canary.kskca3",
+      "name_on_list": "Canary Technologies"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "cendyn",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Cendyn CRM"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Chatlyn"
+    },
+    {
+      "vendor": "chatlyn",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Chatlyn"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Civitfun Hospitality - Online Check-in software"
+    },
+    {
+      "vendor": "civitfun",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "name_on_list": "Civitfun Hospitality - Online Check-in software"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.customer-alliance.rpm",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "customer-alliance",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.customer-alliance.rpm",
+      "name_on_list": "Customer Alliance"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "d-edge",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "D-EDGE"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "name_on_list": "DialogShift Hospitality AI Platform"
+    },
+    {
+      "vendor": "dialogshift",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/open.api.dialogshift",
+      "name_on_list": "DialogShift Hospitality AI Platform"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "name_on_list": "Duetto GameChanger"
+    },
+    {
+      "vendor": "duetto",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.duettoresearch.rms",
+      "name_on_list": "Duetto GameChanger"
+    },
+    {
+      "vendor": "duve",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.duve.ksk2",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "duve",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.duve.ksk2",
+      "name_on_list": "Duve"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "fairmas",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/BIS",
+      "name_on_list": "Fairmas"
+    },
+    {
+      "vendor": "fideltour",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Fideltour"
+    },
+    {
+      "vendor": "fideltour",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Fideltour"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Flexkeeping"
+    },
+    {
+      "vendor": "flexkeeping",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Flexkeeping"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "flyr-hospitality",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.paceup.rms",
+      "name_on_list": "FLYR Hospitality"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/AMS",
+      "name_on_list": "forAtable by Lunchgate"
+    },
+    {
+      "vendor": "foratable",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/AMS",
+      "name_on_list": "forAtable by Lunchgate"
+    },
+    {
+      "vendor": "guestcentric",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "GuestCentric"
+    },
+    {
+      "vendor": "guestcentric",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "GuestCentric"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "name_on_list": "Guestnet (protel Cloud)"
+    },
+    {
+      "vendor": "guestnet",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/concierge.io.guestnet",
+      "name_on_list": "Guestnet (protel Cloud)"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "guestrevu",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "name_on_list": "GuestRevu"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.happyhotel.rmsv3",
+      "name_on_list": "happyhotel"
+    },
+    {
+      "vendor": "happyhotel",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.happyhotel.rmsv3",
+      "name_on_list": "happyhotel"
+    },
+    {
+      "vendor": "honeywell",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
+    },
+    {
+      "vendor": "honeywell",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Honeywell Enterprise Buildings Integrator (EBI)"
+    },
+    {
+      "vendor": "hotelkit",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.hotelkit.new",
+      "name_on_list": "hotelkit for protel Cloud PMS"
+    },
+    {
+      "vendor": "hotelkit",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.hotelkit.new",
+      "name_on_list": "hotelkit for protel Cloud PMS"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "hotellistat",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Hotellistat"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "Hoteza IPTV"
+    },
+    {
+      "vendor": "hoteza",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "Hoteza IPTV"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "name_on_list": "IDeaS Revenue Solutions"
+    },
+    {
+      "vendor": "ideas",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.ideas.rms",
+      "name_on_list": "IDeaS Revenue Solutions"
+    },
+    {
+      "vendor": "infor",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Infor EzRMS"
+    },
+    {
+      "vendor": "infor",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/RMS",
+      "name_on_list": "Infor EzRMS"
+    },
+    {
+      "vendor": "innspire",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "InnSpire"
+    },
+    {
+      "vendor": "innspire",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "InnSpire"
+    },
+    {
+      "vendor": "interel",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/KES",
+      "name_on_list": "Interel KES"
+    },
+    {
+      "vendor": "interel",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/KES",
+      "name_on_list": "Interel KES"
+    },
+    {
+      "vendor": "ivvy",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/SCB",
+      "name_on_list": "iVvy"
+    },
+    {
+      "vendor": "ivvy",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/SCB",
+      "name_on_list": "iVvy"
+    },
+    {
+      "vendor": "johnson-controls",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Johnson Controls - Metasys"
+    },
+    {
+      "vendor": "johnson-controls",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Johnson Controls - Metasys"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.otainsight.rms",
+      "name_on_list": "Lighthouse Performance"
+    },
+    {
+      "vendor": "lighthouse",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.otainsight.rms",
+      "name_on_list": "Lighthouse Performance"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Lobby AI"
+    },
+    {
+      "vendor": "lobby",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/GMS",
+      "name_on_list": "Lobby AI"
+    },
+    {
+      "vendor": "mara-solutions",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/api.mara.reputation",
+      "name_on_list": "MARA Solutions"
+    },
+    {
+      "vendor": "mara-solutions",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/api.mara.reputation",
+      "name_on_list": "MARA Solutions"
+    },
+    {
+      "vendor": "neobookings",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "Neobookings"
+    },
+    {
+      "vendor": "neobookings",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "Neobookings"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "oaky",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.getoaky.upg_2w",
+      "name_on_list": "Oaky by Plusgrade"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "name_on_list": "Onsai - Digital Employee"
+    },
+    {
+      "vendor": "onsai",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/openapi.de.onsai",
+      "name_on_list": "Onsai - Digital Employee"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DMS",
+      "name_on_list": "PassportScan Cloud"
+    },
+    {
+      "vendor": "passportscan",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DMS",
+      "name_on_list": "PassportScan Cloud"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "name_on_list": "Profitize"
+    },
+    {
+      "vendor": "profitize",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.profitize.bi",
+      "name_on_list": "Profitize"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "rateboard",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/info.rateboard.rms",
+      "name_on_list": "RateBoard"
+    },
+    {
+      "vendor": "rategain",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "RateGain"
+    },
+    {
+      "vendor": "rategain",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "RateGain"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.revcontrol.iov2",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revcontrol",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.revcontrol.iov2",
+      "name_on_list": "RevControl"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "revinate",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "name_on_list": "Revinate"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roomchecking",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.roomchecking.roomchecking",
+      "name_on_list": "RoomChecking"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "roompricegenie",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.roompricegenie.rpgv2",
+      "name_on_list": "RoomPriceGenie"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "runnr-ai",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/runnr.io.aigsm",
+      "name_on_list": "Runnr.ai"
+    },
+    {
+      "vendor": "siemens",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Siemens - HotelSolution"
+    },
+    {
+      "vendor": "siemens",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "name_on_list": "Siemens - HotelSolution"
+    },
+    {
+      "vendor": "simple-booking",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "Simple Booking - Hotel Reservation System"
+    },
+    {
+      "vendor": "simple-booking",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "Simple Booking - Hotel Reservation System"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.siteminder.crs",
+      "name_on_list": "SiteMinder - Channel Manager"
+    },
+    {
+      "vendor": "siteminder",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.siteminder.crs",
+      "name_on_list": "SiteMinder - Channel Manager"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "name_on_list": "Sojern"
+    },
+    {
+      "vendor": "sojern",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/io.sojern.gms",
+      "name_on_list": "Sojern"
+    },
+    {
+      "vendor": "staah",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "staah",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "name_on_list": "STAAH"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.code2order.kiosk",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "straiv",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.code2order.kiosk",
+      "name_on_list": "Straiv"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "SuitePad"
+    },
+    {
+      "vendor": "suitepad",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "name_on_list": "SuitePad"
+    },
+    {
+      "vendor": "trybe",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "name_on_list": "Trybe"
+    },
+    {
+      "vendor": "trybe",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "name_on_list": "Trybe"
+    },
+    {
+      "vendor": "unifocus",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Unifocus - Knowcross"
+    },
+    {
+      "vendor": "unifocus",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "name_on_list": "Unifocus - Knowcross"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "protel-air",
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "name_on_list": "UpSellGuru"
+    },
+    {
+      "vendor": "upsellguru",
+      "pms": "protel-onprem",
+      "url": "https://store.protel.io/#/service-store/detailed/com.upsellguru.rms",
+      "name_on_list": "UpSellGuru"
     }
   ],
   "unsure": [

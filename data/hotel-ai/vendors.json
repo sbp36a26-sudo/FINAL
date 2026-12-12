@@ -846,6 +846,18 @@
       "url": "https://marketplace.oracle.com/listings/adyen-global-payments-platform-for-hospitality/114544999",
       "checked": "2026-12-11",
       "nameOnList": "Adyen Global Payments Platform for Hospitality (Adyen)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/PGW",
+      "checked": "2026-12-11",
+      "nameOnList": "Adyen Payment service"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/PGW",
+      "checked": "2026-12-11",
+      "nameOnList": "Adyen Payment service"
      }
     },
     "size": null,
@@ -1059,6 +1071,18 @@
       "url": "https://marketplace.oracle.com/listings/agilysys-inc/175794971",
       "checked": "2026-12-11",
       "nameOnList": "Agilysys Inc. (Agilysys, Inc)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "checked": "2026-12-11",
+      "nameOnList": "Agilysys InfoGenesis"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "checked": "2026-12-11",
+      "nameOnList": "Agilysys InfoGenesis"
      }
     },
     "size": null,
@@ -1745,15 +1769,15 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "url": "https://store.protel.io/#/service-store/detailed/com.travelclick.ihotelier",
       "checked": "2026-12-11",
-      "nameOnList": "Amadeus Guest Management Solutions (GMS)"
+      "nameOnList": "Amadeus iHotelier CRS"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "url": "https://store.protel.io/#/service-store/detailed/com.travelclick.ihotelier",
       "checked": "2026-12-11",
-      "nameOnList": "Amadeus Guest Management Solutions (GMS)"
+      "nameOnList": "Amadeus iHotelier CRS"
      }
     },
     "size": null,
@@ -3915,6 +3939,18 @@
       "url": "https://marketplace.oracle.com/listings/bookingwhizz-crm/159173800",
       "checked": "2026-12-11",
       "nameOnList": "Bookingwhizz CRM (Bookingwhizz Ltd)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookingwhizz"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "checked": "2026-12-11",
+      "nameOnList": "Bookingwhizz"
      }
     },
     "size": null,
@@ -6181,6 +6217,18 @@
       "url": "https://marketplace.oracle.com/listings/customer-alliance/153947740",
       "checked": "2026-12-11",
       "nameOnList": "Customer Alliance (CA Customer Alliance GmbH)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.customer-alliance.rpm",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.customer-alliance.rpm",
+      "checked": "2026-12-11",
+      "nameOnList": "Customer Alliance"
      }
     },
     "size": null,
@@ -6414,15 +6462,15 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
       "checked": "2026-12-11",
-      "nameOnList": "LoungeUp by D-EDGE"
+      "nameOnList": "D-EDGE"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
       "checked": "2026-12-11",
-      "nameOnList": "LoungeUp by D-EDGE"
+      "nameOnList": "D-EDGE"
      }
     },
     "size": null,
@@ -7852,6 +7900,18 @@
       "url": "https://marketplace.oracle.com/listings/duve/ocid1.mktpublisting.oc1.iad.amaaaaaarg5uqjqam27mwqwqopx2j6wql6egmevyr3nsracrirsjk4yx47ca",
       "checked": "2026-12-11",
       "nameOnList": "Duve (Duve)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.duve.ksk2",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.duve.ksk2",
+      "checked": "2026-12-11",
+      "nameOnList": "Duve"
      }
     },
     "size": null,
@@ -8533,6 +8593,18 @@
       "url": "https://marketplace.oracle.com/listings/fideltour/182210288",
       "checked": "2026-12-11",
       "nameOnList": "Fideltour (Customa Builder S.L.)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Fideltour"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/CRM",
+      "checked": "2026-12-11",
+      "nameOnList": "Fideltour"
      }
     },
     "size": null,
@@ -8625,6 +8697,18 @@
       "url": "https://marketplace.oracle.com/listings/flexkeeping/148591902",
       "checked": "2026-12-11",
       "nameOnList": "Flexkeeping (Creatriks d.o.o.)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Flexkeeping"
      }
     },
     "size": null,
@@ -9024,13 +9108,13 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "url": "https://store.protel.io/#/service-store/sort/category/AMS",
       "checked": "2026-12-11",
       "nameOnList": "forAtable by Lunchgate"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "url": "https://store.protel.io/#/service-store/sort/category/AMS",
       "checked": "2026-12-11",
       "nameOnList": "forAtable by Lunchgate"
      },
@@ -10117,6 +10201,18 @@
       "url": "https://www.mews.com/en/products/marketplace/guestcentric",
       "checked": "2026-12-11",
       "nameOnList": "GuestCentric"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestCentric"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestCentric"
      }
     },
     "size": null,
@@ -10346,6 +10442,18 @@
       "url": "https://roomraccoon.com/integrations/guestrevu",
       "checked": "2026-12-11",
       "nameOnList": "GuestRevu"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/GLS",
+      "checked": "2026-12-11",
+      "nameOnList": "GuestRevu"
      }
     },
     "size": null,
@@ -10536,6 +10644,18 @@
       "url": "https://marketplace.oracle.com/listings/happyhotel-revenue-management/ocid1.mktpublisting.oc1.iad.amaaaaaar6toqciaxoy5tizgwybffikpnuuaknmjp4rq5aeqbijhb6hwofaq",
       "checked": "2026-12-11",
       "nameOnList": "happyhotel revenue management (revenue cloud solutions GmbH)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.happyhotel.rmsv3",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.happyhotel.rmsv3",
+      "checked": "2026-12-11",
+      "nameOnList": "happyhotel"
      }
     },
     "size": null,
@@ -11933,6 +12053,18 @@
       "url": "https://marketplace.oracle.com/listings/hotelkit-housekeeping/48064554",
       "checked": "2026-12-11",
       "nameOnList": "hotelkit Housekeeping (hotelkit)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.hotelkit.new",
+      "checked": "2026-12-11",
+      "nameOnList": "hotelkit for protel Cloud PMS"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/io.hotelkit.new",
+      "checked": "2026-12-11",
+      "nameOnList": "hotelkit for protel Cloud PMS"
      }
     },
     "size": null,
@@ -12284,6 +12416,18 @@
       "url": "https://marketplace.oracle.com/listings/hoteza-tv/ocid1.mktpublisting.oc1.iad.amaaaaaawg6djayad56ukq73agcswayjm3kaohvjgq5at2kk5jp7v2bcji2q",
       "checked": "2026-12-11",
       "nameOnList": "Hoteza TV (Hoteza)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza IPTV"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "checked": "2026-12-11",
+      "nameOnList": "Hoteza IPTV"
      }
     },
     "size": null,
@@ -13190,6 +13334,18 @@
       "url": "https://marketplace.oracle.com/listings/innspire-digital-guest-journey/95798234",
       "checked": "2026-12-11",
       "nameOnList": "InnSpire Digital Guest Journey (InnSpire Intelligent Hotels AB)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "checked": "2026-12-11",
+      "nameOnList": "InnSpire"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
+      "checked": "2026-12-11",
+      "nameOnList": "InnSpire"
      }
     },
     "size": null,
@@ -13269,6 +13425,18 @@
       "url": "https://marketplace.oracle.com/listings/interel-ohip-connector/176712470",
       "checked": "2026-12-11",
       "nameOnList": "Interel OHIP Connector (Interel US Inc)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KES",
+      "checked": "2026-12-11",
+      "nameOnList": "Interel KES"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/KES",
+      "checked": "2026-12-11",
+      "nameOnList": "Interel KES"
      }
     },
     "size": null,
@@ -13531,6 +13699,18 @@
       "url": "https://roomraccoon.com/integrations/",
       "checked": "2026-12-11",
       "nameOnList": "IVvy"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/SCB",
+      "checked": "2026-12-11",
+      "nameOnList": "iVvy"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/SCB",
+      "checked": "2026-12-11",
+      "nameOnList": "iVvy"
      }
     },
     "size": null,
@@ -13693,7 +13873,20 @@
    ],
    "links": {},
    "match": {
-    "pms": {},
+    "pms": {
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Johnson Controls - Metasys"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/HSK",
+      "checked": "2026-12-11",
+      "nameOnList": "Johnson Controls - Metasys"
+     }
+    },
     "size": null,
     "languages": null,
     "dataInEurope": null
@@ -15529,15 +15722,15 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "url": "https://store.protel.io/#/service-store/detailed/com.otainsight.rms",
       "checked": "2026-12-11",
-      "nameOnList": "Lighthouse Pricing Optimization"
+      "nameOnList": "Lighthouse Performance"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/detailed/rms.lighthouse.pricingtool",
+      "url": "https://store.protel.io/#/service-store/detailed/com.otainsight.rms",
       "checked": "2026-12-11",
-      "nameOnList": "Lighthouse Pricing Optimization"
+      "nameOnList": "Lighthouse Performance"
      },
      "sabeeapp": {
       "listed": true,
@@ -16576,6 +16769,18 @@
       "url": "https://marketplace.oracle.com/listings/mara-solutions/ocid1.mktpublisting.oc1.iad.amaaaaaasf7ewwiabr3l3j2xn3nqndseenowafb7i4ao4qvoor5yb3cklprq",
       "checked": "2026-12-11",
       "nameOnList": "MARA Solutions (MARA Solutions GmbH)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/api.mara.reputation",
+      "checked": "2026-12-11",
+      "nameOnList": "MARA Solutions"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/api.mara.reputation",
+      "checked": "2026-12-11",
+      "nameOnList": "MARA Solutions"
      }
     },
     "size": null,
@@ -18244,6 +18449,18 @@
      "cloudbeds": {
       "listed": true,
       "url": "https://www.cloudbeds.com/integrations/neobookings/",
+      "checked": "2026-12-11",
+      "nameOnList": "Neobookings"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "Neobookings"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
       "checked": "2026-12-11",
       "nameOnList": "Neobookings"
      }
@@ -20226,6 +20443,18 @@
       "url": "https://marketplace.oracle.com/listings/passportscan-cloud/72592722",
       "checked": "2026-12-11",
       "nameOnList": "PassportScan Cloud (Passportscan LTD)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DMS",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan Cloud"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DMS",
+      "checked": "2026-12-11",
+      "nameOnList": "PassportScan Cloud"
      }
     },
     "size": null,
@@ -22283,6 +22512,18 @@
       "url": "https://marketplace.oracle.com/listings/rategain-uno-channel-manager/193063113",
       "checked": "2026-12-11",
       "nameOnList": "RateGain UNO Channel Manager (RateGain Travel technologies)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "RateGain"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "RateGain"
      }
     },
     "size": null,
@@ -23038,6 +23279,18 @@
       "url": "https://marketplace.oracle.com/listings/revcontrol/ocid1.mktpublisting.oc1.iad.amaaaaaa4laiunqavn2utmpq5465apc4pjeththxoj5dn6zccbm2rtmfqncq",
       "checked": "2026-12-11",
       "nameOnList": "RevControl (RevControl)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.revcontrol.iov2",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/com.revcontrol.iov2",
+      "checked": "2026-12-11",
+      "nameOnList": "RevControl"
      }
     },
     "size": null,
@@ -25854,6 +26107,18 @@
       "url": "https://www.cloudbeds.com/integrations/simple-booking-crs/",
       "checked": "2026-12-11",
       "nameOnList": "Simple Booking CRS"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "Simple Booking - Hotel Reservation System"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "Simple Booking - Hotel Reservation System"
      }
     },
     "size": null,
@@ -26149,6 +26414,18 @@
       "url": "https://marketplace.oracle.com/listings/siteminder-hotel-commerce-platform/ocid1.mktpublisting.oc1.iad.amaaaaaakzcvo5qa2y4fofexqum4dozflwho6crgos4xmrhsojetws3crmqq",
       "checked": "2026-12-11",
       "nameOnList": "SiteMinder Hotel Commerce Platform (SiteMinder Limited)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.siteminder.crs",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder - Channel Manager"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/detailed/ifc.siteminder.crs",
+      "checked": "2026-12-11",
+      "nameOnList": "SiteMinder - Channel Manager"
      }
     },
     "size": null,
@@ -27165,6 +27442,18 @@
       "url": "https://marketplace.oracle.com/listings/staah/167321463",
       "checked": "2026-12-11",
       "nameOnList": "STAAH (STAAH Limited)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/DBP",
+      "checked": "2026-12-11",
+      "nameOnList": "STAAH"
      }
     },
     "size": null,
@@ -27728,13 +28017,13 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "url": "https://store.protel.io/#/service-store/detailed/com.code2order.kiosk",
       "checked": "2026-12-11",
       "nameOnList": "Straiv"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/KSK",
+      "url": "https://store.protel.io/#/service-store/detailed/com.code2order.kiosk",
       "checked": "2026-12-11",
       "nameOnList": "Straiv"
      },
@@ -27927,15 +28216,15 @@
      },
      "protel-air": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
       "checked": "2026-12-11",
-      "nameOnList": "Suitepad"
+      "nameOnList": "SuitePad"
      },
      "protel-onprem": {
       "listed": true,
-      "url": "https://store.protel.io/#/service-store/sort/category/MSC",
+      "url": "https://store.protel.io/#/service-store/sort/category/IPTV",
       "checked": "2026-12-11",
-      "nameOnList": "Suitepad"
+      "nameOnList": "SuitePad"
      }
     },
     "size": null,
@@ -29448,6 +29737,18 @@
       "url": "https://marketplace.oracle.com/listings/trybe/190053603",
       "checked": "2026-12-11",
       "nameOnList": "TRYBE (Five Nines Digital Ltd)"
+     },
+     "protel-air": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "checked": "2026-12-11",
+      "nameOnList": "Trybe"
+     },
+     "protel-onprem": {
+      "listed": true,
+      "url": "https://store.protel.io/#/service-store/sort/category/POS",
+      "checked": "2026-12-11",
+      "nameOnList": "Trybe"
      }
     },
     "size": null,

@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.3
+# Hotel AI guide (`tools/suite/`), v0.8.4
+
+v0.8.4 (12 Dec 2026, owner): **protel (Planet) list complete.** The tool now reads all 24 categories (990 apps) from the data service the store page itself loads, with the owner's approval. That gives 60 of our vendors on protel, up from 35. Of those, 35 app pages need a login, so their link is the category page. All 10 published PMS lists are now read in full.
+
 
 v0.8.3 (12 Dec 2026, owner): **Cloudbeds list complete.** The Cloudbeds list was checked against the 18 category directories in the Cloudbeds help centre (about 300 apps). They added only 2 matches (Virdee, Myma.ai), so the list now counts as read in full. SynXis (now Aven) is in `unsure`. protel (Planet) is still read only in part, 8 of 24 categories: reading the rest needs the store's own data service, which this session was not allowed to call.
 
