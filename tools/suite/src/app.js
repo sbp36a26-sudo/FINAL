@@ -109,38 +109,21 @@
   }
 
   // ---------- screens ----------
-  /* Openers (design v0.9): a framed card on the left, "In this guide" on the right. Times are the ones each section's cover gives. */
-  var PARTS = [[0, 'Introduction', 'Is AI the answer? One problem, five questions.', 'About 2 minutes', 'intro'],
-    [1, 'AI strategy', 'Your AI target and up to five ideas to check.', 'About 7 minutes', 'strategy'],
-    [2, 'AI readiness', 'A verdict for the hotel and for each idea.', '3 minutes, then about 3 per idea', 'readiness'],
-    [3, 'Implementation', 'Vendors to look into and a 90-day plan.', 'About 10 minutes', 'impl']];
-  function partsCard(cur) {
-    return '<aside class="framed parts' + (cur < 0 ? ' keep' : '') + '" aria-label="In this guide"><p class="lbl">In this guide</p><ol class="pl">' + PARTS.map(function (x) {
-      return '<li class="' + PG[x[0]] + (x[0] === cur ? ' on' : '') + '"><span class="dot" aria-hidden="true"></span><button type="button" class="pn" data-go="' + x[4] + '">' + (x[0] ? x[0] + ' · ' : '') + esc(x[1]) + '</button><span class="pd">' + esc(x[2]) + ' ' + esc(x[3]) + '.</span></li>';
-    }).join('') + '</ol></aside>';
-  }
-  function opener(tab, inner, cur) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div>' + partsCard(cur) + '</section>'; }
-  var EUROSTAT = 'https://ec.europa.eu/eurostat/databrowser/view/isoc_eb_ain2/default/table?lang=en';
-  function welcome() {
+  /* Openers (design v0.9.1, owner): one framed card; no "In this guide" list. */
+  function opener(tab, inner) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div></section>'; }
+  function welcome() { // v0.9.1 (owner): a short description and one button, nothing else
     return opener('Welcome', '<p class="kicker">welcome</p><h1>The Hotel AI Guide</h1>' +
-      '<p class="lead">A free guide that helps independent hotels decide where AI is worth it.</p>' +
-      '<p>For general managers and owners of independent hotels in Europe. You do not need to know anything about AI.</p>' +
-      '<p class="privacy">Your answers stay in this browser. Nothing is sent.</p>' +
-      '<div class="nav start"><button type="button" class="btn" data-act="wstart">Start with one problem</button><span class="small">About 2 minutes for the first part</span></div>', -1) +
-      '<section class="why" aria-label="Why it matters"><p class="lbl">Why it matters</p><div class="tiles">' +
-      '<div class="tile"><p class="num">70%</p><p class="tm">named a lack of expertise</p></div>' +
-      '<div class="tile"><p class="num">46%</p><p class="tm">named systems that do not fit together</p></div>' +
-      '<div class="tile src"><p class="small">Base: EU accommodation businesses with 10 or more staff that had considered AI but did not use it. Source: Eurostat (2025), ICT usage in enterprises survey, dataset <a href="' + EUROSTAT + '" target="_blank" rel="noopener noreferrer">isoc_eb_ain2</a>.</p></div></div></section>';
+      '<p class="lead">A guide that helps hotels implement AI: from understanding whether AI is the right solution for them, to setting their strategy and finding the right solutions.</p>' +
+      '<div class="nav start"><button type="button" class="btn" data-act="wstart">Start with one problem</button></div>');
   }
   function cover() {
     var started = st.a.rooms || st.a.service || st.a.pms;
     return opener('1 · AI strategy', '<p class="kicker">strategy: your AI target</p><h1>Set your AI strategy</h1>' +
       '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
-      '<ul class="facts"><li>About 7 minutes</li><li>For independent hotels in Europe</li><li>Your answers stay in this browser</li></ul>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
         : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
-      '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p>', 1);
+      '<p class="small">Already know which AI idea to test? <button type="button" class="linkbtn" data-go="readiness">Go straight to the readiness check</button>.</p>');
   }
   function aiCheck() { // the five questions offer Yes / No / Don’t know yet only ("Planned" does not fit them)
     var p = st.p, v = pVerdict(), sm = st.showMissing === 20, m = sm ? pMissing() : [], done = pDone(), vt = RL.verdictText(v, false), good = v.key === 'go' || v.key === 'find';
@@ -154,8 +137,8 @@
       : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pnew">Check another problem</button><button type="button" class="btn" data-act="pgo">Continue to 1: AI strategy</button></div>'
       : '<div class="nav end"><button type="button" class="btn" data-act="pnew">Check another problem</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
     return opener('Introduction', '<p class="kicker">Introduction</p><h1>Is AI the answer?</h1>' +
-      '<p class="lead">Many hotel problems are solved better by a simple rule, a report or a change in the process than by AI. Before you plan any AI, think of one problem you would like it to solve and answer five questions about it.</p>' +
-      '<p class="small">Then the guide has three parts: 1 your AI strategy, 2 your readiness, 3 implementation. About 2 minutes for this page.</p>', 0) + '<section class="panel aiq">' +
+      '<p class="lead">First, check whether you need AI at all. Many hotel problems can be solved with cheaper solutions: a simple rule, a report or a change in the process.</p><p>Think of one problem you would like to solve and answer five questions about it.</p>' +
+      '<p class="small">Then the guide has three parts: 1 your AI strategy, 2 your readiness, 3 implementation. About 2 minutes for this page.</p>') + '<section class="panel aiq">' +
       '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '"><label class="lbl" for="p-name">Your problem in a few words</label><input type="text" id="p-name" data-p="name" maxlength="80" placeholder="For example: we answer the same guest emails all day" value="' + esc(p.name) + '"></div>' +
       RC.QUESTIONS.map(function (q, i) {
         var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
@@ -337,13 +320,12 @@
     var started = st.r.uses.length || Object.keys(st.r.A).length;
     return '<div class="p2">' + opener('2 · AI readiness', '<p class="kicker">readiness: your hotel</p><h1>AI readiness</h1>' +
       '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for the hotel and for each idea, an action plan and questions to ask vendors.</p>' +
-      '<ul class="facts f2"><li>3 minutes for the hotel, then about 3 minutes per idea</li><li>Questions for the whole hotel are asked once</li><li>Your answers stay in this browser</li></ul>' +
       (hotel ? '<p class="small">Your hotel: ' + esc(hotel) + ' (from your strategy).</p>' : '') +
-      (recs.length ? '<p class="small">Your strategy suggests ' + recs.length + ' ideas. They are ticked for you in the first step.</p>' : '<p class="small">No strategy yet: you can still check any idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button>.</p>') +
+      (recs.length ? '' : '<p class="small">No strategy yet: you can still check any idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button>.</p>') +
       '<div class="nav start"><button type="button" class="btn" data-ract="start">' + (started ? 'Continue my check' : 'Start the check') + '</button>' +
       (st.r.done ? '<button type="button" class="btn ghost" data-rgo="rres">See my readiness</button>' : '') +
       (started ? '<button type="button" class="linkbtn" data-ract="rreset">Start the check again</button>' : '') + '</div>' +
-      '<p class="small">Prefer the single-idea check? <a href="' + esc(READINESS_URL) + '">Open the earlier readiness check</a>.</p>', 2) + '</div>';
+      '<p class="small">Prefer the single-idea check? <a href="' + esc(READINESS_URL) + '">Open the earlier readiness check</a>.</p>') + '</div>';
   }
   function r1() {
     var r = st.r, recs = recIds(), chosen = {};
@@ -478,12 +460,10 @@
     var started = st.i.seeded && st.i.uses.length, pn = pmsName();
     return '<div class="p3">' + opener('3 · Implementation', '<p class="kicker">implementation: vendors and a plan</p><h1>Implementation</h1>' +
       '<p class="lead">Find vendors you could look into for each AI idea, ask them the right questions and plan a 90-day pilot.</p>' +
-      '<ul class="facts f3"><li>A list of vendors per idea, not a ranking</li><li>About 10 minutes</li><li>Your shortlist and notes stay in this browser</li></ul>' +
-      (pn ? '<p class="small">Your PMS: ' + esc(pn) + ' (from your strategy). Best matches use its partner list.</p>' : '<p class="small">No PMS named yet: you will see every vendor, but no best matches. <button type="button" class="linkbtn" data-go="s3">Name your PMS</button>.</p>') +
-      (st.r.done ? '' : '<p class="small">No readiness check yet: you can still look at vendors. <button type="button" class="linkbtn" data-go="readiness">Check your readiness first (about 15 minutes)</button>.</p>') +
+      (pn ? '<p class="small">Your PMS: ' + esc(pn) + ' (from your strategy). Best matches use its partner list.</p>' : '') +
       '<div class="nav start"><button type="button" class="btn" data-iact="start">' + (started ? 'Continue' : 'Start') + '</button>' +
       (started ? '<button type="button" class="linkbtn" data-iact="ireset">Start this section again</button>' : '') + '</div>' +
-      '<details class="fold"><summary>How vendors get on this list</summary><p>' + esc(CI.inclusion) + '</p><p>' + esc(CI.bestRule) + '</p><p class="small">' + esc(snapLine()) + '</p></details>', 3) + '</div>';
+      '<details class="fold"><summary>How vendors get on this list</summary><p>' + esc(CI.inclusion) + '</p><p>' + esc(CI.bestRule) + '</p><p class="small">' + esc(snapLine()) + '</p></details>') + '</div>';
   }
   function i1() {
     seedI();
@@ -806,5 +786,20 @@
   function toggle(list, v, on) { var i = list.indexOf(v); if (on && i < 0) list.push(v); if (!on && i >= 0) list.splice(i, 1); }
 
   if (!st.adopted && st.screen === 'cover') { /* the profile is read when the GM starts, so a cleared profile is not brought back */ }
+  /* v0.9.1 (owner): opening the link always lands on the Welcome page, after a short logo animation. A reload in the same tab
+     keeps the page you were on (sessionStorage), so answers and place are never lost. */
+  var fresh1 = true; try { fresh1 = !sessionStorage.getItem('hg-opened'); sessionStorage.setItem('hg-opened', '1'); } catch (e) { fresh1 = true; }
+  if (fresh1) st.screen = 'welcome';
   render();
+  if (fresh1) intro();
+  function intro() {
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !window.HG_LOGO) return;
+    var o = document.createElement('div'); o.className = 'intro'; o.setAttribute('aria-hidden', 'true');
+    o.innerHTML = '<div class="intro-in"><span class="intro-logo">' + window.HG_LOGO + '</span><span class="intro-name">The Hotel AI Guide</span></div>';
+    document.body.appendChild(o);
+    var done = false, end = function () { if (done) return; done = true; o.classList.add('out'); setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 450); };
+    o.addEventListener('click', end); document.addEventListener('keydown', end, { once: true });
+    setTimeout(end, 1900);
+  }
 })();

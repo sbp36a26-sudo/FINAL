@@ -49,7 +49,9 @@ Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections
 
 ## Layout
 
-- **Openers (Welcome, Introduction, section covers):** white page, content up to 1,100 px. Left: a framed card (white, `--frame-inset` padding, then a 1 px frame in `--p`) with a small tab naming the page, kicker, title, lead, a short paragraph, primary button and time ("About 2 minutes"). Right: "In this guide" card: a vertical line with ringed dots, one per part in its own colour, name in spaced capitals, one-line description with time. On phone the two cards stack, button first.
+- **Openers (Welcome, Introduction, section covers):** white page, one framed card up to 760 px wide (white, `--frame-inset` padding, then a 1 px frame in `--p`) with a small tab naming the page, kicker, title, lead and the primary button. **No "In this guide" list, no fact bullets (times, "for independent hotels", "answers stay in this browser"), no status lines** such as "Your strategy suggests n ideas", "No PMS named yet", "No readiness check yet" (Ludo, 12 Dec 2026).
+- **Welcome:** only the name, one short description ("A guide that helps hotels implement AI: from understanding whether AI is the right solution for them, to setting their strategy and finding the right solutions.") and the start button. No audience line, privacy line, numbers or sources.
+- **Introduction:** says first that the goal is to check whether AI is needed at all, because many problems have cheaper solutions.
 - **Results:** a full-width band in `--p` (label, title = the target or verdict, lead, white text), then a **row of three number tiles** on white (1 px lines in `--p` between them; the first holds the giant number), then the hero (strategy: matrix beside "What it means"; readiness: must-haves missing + score), then "Do this first" (white, 2 px rules top and bottom in `--p`, large thin "01"), then the ideas as **cards** (white, light grey outline, 4 px top rule in `--p`, area label, name, outlined button "Check readiness →"; 3 columns on laptop, 1 on phone), then the action bar.
 - **Laptop 1280:** two columns where it helps (matrix + numbers, meaning + problem line). **Phone 390:** one column, 16 px gutter, main button pinned at the bottom in thumb reach.
 - Both: works at 200% zoom and at 320 px with no sideways scroll.
@@ -79,6 +81,7 @@ Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections
 
 ## Motion (calm)
 
+- Opening the link (a new tab or visit) always lands on Welcome after a logo animation: the five circles appear clockwise, then the name, under 2 s; a tap or key skips it; none under reduced motion. A reload in the same tab keeps the current page.
 - 200–300 ms fade when the step changes; the matrix dot moves once from today to target; result numbers count up in under 600 ms.
 - Nothing moves while someone answers. No parallax, autoplay or loops.
 - All off under `prefers-reduced-motion`.
@@ -102,3 +105,4 @@ When Ludo gives design feedback, update this skill in the same turn and add a li
 ### Log
 - 12 Dec 2026: created from the design brief and Ludo's answers D11–D19 (mix layout leaning app-like; logo in Playbook order at 20%; no photos; light only; no HFTP, team credit; Continue in current page colour; old check untouched).
 - 12 Dec 2026: Ludo approved the v0.9 build wording (kickers, Welcome text, tile labels, "What <target> means"), removed HFTP from the PDF footer and vendor note, and gave the team names for the footer.
+- 12 Dec 2026 (v0.9.1): liked the colours and font. Removed the "In this guide" list, fact bullets and status lines from openers; Welcome reduced to a short description and the button; Introduction leads with checking whether AI is needed; opening animation with the logo, always landing on Welcome.

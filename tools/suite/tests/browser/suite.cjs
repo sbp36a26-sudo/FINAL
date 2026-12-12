@@ -16,7 +16,10 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.goto(base + '/suite/'); await pg.evaluate(() => localStorage.setItem('hftp-hotel-profile-v1', JSON.stringify({ name: 'Hotel Test', country: 'DE', model: 'owned', reps: 2 })));
   await pg.reload();
   // design v0.9 (owner, 12 Dec 2026): a Welcome page comes first; its button opens the introduction ("Is AI the answer?")
-  ok(await pg.isVisible('h1:text-is("The Hotel AI Guide")') && await pg.isVisible('#hdr .secw.on') && /70%/.test(await pg.textContent('.why')) && /isoc_eb_ain2/.test(await pg.textContent('.why')), 'the guide opens on the Welcome page, numbers with their source');
+  // v0.9.1 (owner): a short description and one button; opening the link always lands here, after a short logo animation
+  ok(await pg.isVisible('h1:text-is("The Hotel AI Guide")') && await pg.isVisible('#hdr .secw.on') && /whether AI is the right solution/.test(await pg.textContent('#view .lead')) && !(await pg.$('#view .tiles')), 'the guide opens on the Welcome page: short description, no numbers');
+  { const c2 = await br.newContext(), p2 = await c2.newPage(); await p2.goto(base + '/suite/'); ok(await p2.isVisible('.intro .intro-logo svg'), 'opening the link plays the logo animation');
+    await p2.waitForSelector('.intro', { state: 'detached', timeout: 5000 }); ok(await p2.isVisible('#hdr .secw.on'), 'then shows the Welcome page'); await c2.close(); }
   await pg.click('[data-act=wstart]');
   ok(await pg.isVisible('h1:text-is("Is AI the answer?")') && await pg.isVisible('#hdr .sec0.on'), 'Welcome leads to the introduction section');
   ok(await pg.locator('#hdr .sec').count() === 4 && !(await pg.isVisible('#hdr .sec1.on')), 'four sections; the strategy is not marked');
@@ -92,7 +95,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const pdfPath = (shots || '/tmp') + '/strategy.pdf'; await dl.saveAs(pdfPath);
   ok(dl.suggestedFilename() === 'hotel-test_ai-strategy.pdf' && fs.statSync(pdfPath).size > 20000, 'PDF downloads (' + dl.suggestedFilename() + ')');
   await pg.click('text=Continue to readiness');
-  ok(await pg.isVisible('text=Your strategy suggests 5 ideas'), 'readiness cover names the 5 ideas');
+  ok(!(await pg.isVisible('text=Your strategy suggests')), 'readiness cover: no "Your strategy suggests" line (owner, v0.9.1)');
   if (shots) await pg.screenshot({ path: shots + '/r0-cover.png', fullPage: true });
   await pg.click('text=Start the check');
   ok(await pg.locator('.idea.on').count() === 5, 'step 1: the 5 recommended ideas are ticked');

@@ -70,32 +70,19 @@ b,strong{font-weight:600;color:var(--ink)}
 /* ---------- openers: framed card + "In this guide" ---------- */
 .framed{position:relative;background:var(--paper);padding:calc(var(--frame-inset) + 28px) calc(var(--frame-inset) + 28px);display:flex;flex-direction:column;gap:18px}
 .framed::before{content:"";position:absolute;inset:var(--frame-inset);border:1px solid var(--p);pointer-events:none}
-.opener{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start;padding-top:12px}
+.opener{display:block;max-width:760px;padding-top:12px}
 .opener .main{box-shadow:0 0 0 1px var(--line2)}
 .ftab{align-self:flex-start;background:var(--p);color:#fff;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px}
 .opener .facts{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.9rem;color:var(--ink2)}
 .opener .facts li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--p);margin-right:8px;vertical-align:middle}
-.privacy{font-weight:600;color:var(--ink)}
-.parts{box-shadow:0 0 0 1px var(--line2);gap:14px}
-.parts::before{border-color:var(--line)}
-.pl{list-style:none;margin:0;padding:0 0 0 2px;display:flex;flex-direction:column;gap:18px;position:relative}
-.pl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
-.pl li{display:grid;grid-template-columns:16px 1fr;column-gap:14px;position:relative}
-.pl .dot{grid-row:1 / span 2;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--p);margin-top:4px;position:relative}
-.pl li.on .dot{background:var(--p)}
-.pl .pn{font:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--p);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase;min-height:24px}
-.pl .pn:hover{text-decoration:underline}
-.pl .pd{font-size:.85rem;font-style:italic;color:var(--ink2)}
-@media (max-width:820px){ .opener{grid-template-columns:1fr} .opener .parts:not(.keep){display:none} .framed{padding:calc(var(--frame-inset) + 14px)} }
+@media (max-width:820px){ .opener{grid-template-columns:1fr} .framed{padding:calc(var(--frame-inset) + 14px)} }
 @media (max-width:420px){ h1{font-size:32px} .framed{padding:calc(var(--frame-inset) + 10px)} }
 
-/* why it matters (Welcome) and number tiles (results) */
-.why{display:flex;flex-direction:column;gap:10px;margin-top:12px}
 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--p);border-bottom:1px solid var(--p)}
 .tile{padding:18px 22px;display:flex;flex-direction:column;gap:4px;min-width:0}
 .tile+.tile{border-left:1px solid var(--p)}
 .tile .num{font-size:var(--t-num2);font-weight:300;line-height:1;color:var(--p);letter-spacing:-.02em;font-variant-numeric:lining-nums}
-.tile .num.giant,.why .tile .num{font-size:var(--t-giant)}
+.tile .num.giant{font-size:var(--t-giant)}
 .tile .pair{display:flex;gap:28px;align-items:flex-end}
 .tile .pair>span{display:flex;flex-direction:column;gap:6px}
 .tile .pair small{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.2}
@@ -227,7 +214,6 @@ input:focus,select:focus,textarea:focus{outline:2px solid var(--p);outline-offse
 .fold>details.fold{border-left:0;padding-left:0;margin-left:0}
 .oq{display:flex;flex-direction:column;gap:4px;padding:10px 0;border-top:1px solid var(--line2)}
 .oq h3{color:var(--p)}
-.placed{display:flex;flex-direction:column;gap:6px;padding-left:18px;margin-bottom:8px}
 
 /* idea cards */
 .recs{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;counter-reset:r}
@@ -307,7 +293,6 @@ input.num{width:160px}
 .star{font:inherit;font-size:.85rem;font-weight:600;border:1.5px solid var(--p);background:var(--paper);color:var(--p);border-radius:2px;padding:6px 12px;cursor:pointer;min-height:44px}
 .star.on{background:var(--p);color:#fff}
 .why{font-size:.85rem;font-weight:600;color:var(--p);margin:0}
-section.why{font-size:inherit;font-weight:inherit;color:inherit}
 .vw{margin:0;color:var(--ink);font-size:.92rem;overflow-wrap:anywhere}
 .vw .src{font-size:.8rem;white-space:nowrap}
 .vf{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;font-size:.84rem;color:var(--ink2)}
@@ -324,3 +309,16 @@ section.why{font-size:inherit;font-weight:inherit;color:inherit}
 .phase .acts{list-style:disc}
 @media (max-width:620px){ .vgrid{grid-template-columns:1fr} .vh .star{width:100%} }
 .p3 .idea .tick{flex-wrap:wrap;row-gap:2px} .p3 .idea .tick .small{white-space:nowrap}
+
+/* v0.9.1: the opening animation (owner). The five circles appear clockwise, then the name; under 2 s; tap or key skips; off with reduced motion. */
+.intro{position:fixed;inset:0;z-index:50;background:var(--paper);display:grid;place-items:center;cursor:pointer;transition:opacity .45s var(--ease)}
+.intro.out{opacity:0;pointer-events:none}
+.intro-in{display:flex;flex-direction:column;align-items:center;gap:18px}
+.intro-logo{width:min(180px,44vw);aspect-ratio:1}
+.intro-logo svg{width:100%;height:100%;overflow:visible}
+.intro-logo svg circle{opacity:0;transform-box:fill-box;transform-origin:center;animation:hg-pop .5s var(--ease) forwards}
+.intro-logo svg circle:nth-of-type(1){animation-delay:.05s} .intro-logo svg circle:nth-of-type(2){animation-delay:.17s} .intro-logo svg circle:nth-of-type(3){animation-delay:.29s}
+.intro-logo svg circle:nth-of-type(4){animation-delay:.41s} .intro-logo svg circle:nth-of-type(5){animation-delay:.53s}
+.intro-logo svg circle:nth-of-type(6),.intro-logo svg circle:nth-of-type(7){animation-delay:.75s}
+.intro-name{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);opacity:0;animation:hg-in .5s var(--ease) .95s forwards}
+@keyframes hg-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}

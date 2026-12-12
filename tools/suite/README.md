@@ -1,4 +1,6 @@
-# The Hotel AI Guide (`tools/suite/`), v0.9.0
+# The Hotel AI Guide (`tools/suite/`), v0.9.1
+
+v0.9.1 (12 Dec 2026, owner): openers lose the "In this guide" list, the fact bullets and the status lines; the Welcome page is a short description and one button (no audience line, privacy line or Eurostat numbers); the Introduction says first to check whether AI is needed at all; opening the link plays a short logo animation and lands on Welcome (a reload in the same tab keeps the page).
 
 v0.9.0 (12 Dec 2026, owner): **new design, Playbook look.** Look, layout and wording only; questions, scoring and verdicts unchanged. Rules in the skill `.claude/skills/hotel-ai-guide-design/` (load it first for any work here), decisions in `spec/DESIGN_BRIEF_2026-12-11.md` (sections 3, 4, 11). Name "The Hotel AI Guide" with the five-circle logo (`assets/logo.svg`, Playbook colours clockwise from the top, 20% fill); one exact Playbook colour per page (Welcome amber, Introduction oxblood, strategy green, readiness blue, implementation plum), no tints, light only; Montserrat bundled for the page and the PDFs; new Welcome page with the two Eurostat numbers and their source; openers as framed cards; results open with a colour band and three number tiles; ideas as cards; footer credits the team, no HFTP (also removed from the PDF footer and the vendor note). Screenshots: `reports/suite-design/v0.9/`.
 
