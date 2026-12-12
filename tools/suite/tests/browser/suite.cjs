@@ -56,6 +56,10 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   // v0.5.0: the catalogue's four areas, in its order; the example ranks Guest-facing first
   ok((await pg.locator('.rank .rn').allTextContents()).map(t => t.split(/(?=[A-Z][a-z]+ing |Selling|Serving|Running|Finance,)/)[0]).join('|') === 'Commercial|Guest-facing|Operational|Administrative', 'the catalogue\'s four areas');
   await pg.click('text=This order is right');
+  { const h = await pg.locator('.rank .rh').nth(3).boundingBox(), t = await pg.locator('.rank li').nth(0).boundingBox();
+    await pg.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await pg.mouse.down(); await pg.mouse.move(h.x + h.width / 2, t.y + 4, { steps: 8 }); await pg.mouse.up();
+    ok(/^Administrative/.test(await pg.locator('.rank .rn').first().textContent()), 'drag to rank moves an area to the top (v0.10.0)');
+    await pg.click('[aria-label="Move Administrative down"]'); await pg.click('[aria-label="Move Administrative down"]'); await pg.click('[aria-label="Move Administrative down"]'); }
   await pg.click('[aria-label="Move Guest-facing up"]');
   ok(/^Guest-facing/.test(await pg.locator('.rank .rn').first().textContent()), 'ranking moves');
   ok(await pg.locator('[data-dept]').count() === 15 && await pg.locator('.grph').count() === 4, 'the catalogue\'s 15 departments under its 4 areas');
@@ -66,8 +70,8 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.fill('#f-pmsother', 'Hotelkit'); ok(await pg.inputValue('#f-pmsother') === 'Hotelkit', 'PMS name typed');
   ok(await pg.locator('#s-gds').count() === 1 && await pg.locator('#s-crs').count() === 1 && await pg.locator('#s-door-locks').count() === 1, 'GDS, CRS and door locks among the systems');
   await pg.selectOption('#f-pms', 'mews'); await pg.check('#s-channel-manager', { force: true }); await pg.check('#s-pos', { force: true });
-  ok(/Which systems are connected\?/.test(await pg.textContent('[data-field="which systems are connected"] legend')), 'question 14 asks which systems are connected');
-  ok(await pg.locator('[data-csys]').count() === 3, 'question 14 lists the two ticked systems and None of them');
+  ok(/which are connected\?/.test(await pg.textContent('[data-field="systems"] legend')), 'question 13 asks which systems are used and connected (v0.10.0)');
+  ok(await pg.locator('[data-csys]').count() === 3, 'a Connected switch on each of the two ticked systems, and None of them');
   await pg.check('#c-none', { force: true }); await pg.check('#c-channel-manager', { force: true });
   ok(!(await pg.isChecked('#c-none')), 'ticking a system clears None of them');
   await pg.click('text=Next');
@@ -77,7 +81,9 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   if (shots) await pg.screenshot({ path: shots + '/4-tools.png', fullPage: true });
   await pg.click('text=Next');
   ok(/drafts/i.test(await pg.textContent('.qbox.explain')) && /Approve/.test(await pg.textContent('.qbox.explain')) && await pg.locator('.qbox.explain dt').count() === 4, 'ambition: the four answers explained with an example');
-  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.check('#a-' + k + '-' + v, { force: true });
+  ok(await pg.locator('.sld.unset').count() === 5, 'ambition: five sliders, none answered yet');
+  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.fill('#a-' + k, String(v));
+  ok(/AI acts, we check afterwards/.test(await pg.textContent('[data-sld="guest"] .slive')), 'the slider text says what the chosen stop means');
   if (shots) await pg.screenshot({ path: shots + '/5-ambition.png', fullPage: true });
   await pg.click('text=See my AI strategy');
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate');

@@ -322,3 +322,62 @@ input.num{width:160px}
 .intro-logo svg circle:nth-of-type(6),.intro-logo svg circle:nth-of-type(7){animation-delay:.75s}
 .intro-name{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);opacity:0;animation:hg-in .5s var(--ease) .95s forwards}
 @keyframes hg-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+
+/* ---------- v0.10.0 (owner, 12 Dec 2026): lighter answers ---------- */
+/* Answer bars: one joined bar of real radios; the chosen answer is filled in the page colour. */
+.chips.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:2px solid var(--p);border-radius:2px;max-width:640px}
+.chips.seg .chip{border:0;border-left:1px solid var(--line);border-radius:0;min-height:48px;padding:6px 8px;align-items:center;text-align:center;box-shadow:none}
+.chips.seg .chip:first-child{border-left:0}
+.chips.seg .chip:hover .cl{text-decoration:underline}
+.chips.seg .chip.on{background:var(--p);color:#fff}
+.chips.seg .chip.on .cl::before{content:none}
+.chips.seg .chip .cl{font-weight:600;line-height:1.2}
+.chips.seg .chip:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-4px}
+@media (max-width:420px){.chips.seg .chip{padding:6px 4px;font-size:.875rem}}
+.pmonth{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-size:.875rem;color:var(--ink2)}
+.pmonth select{width:auto;min-width:200px}
+
+/* Sliders: four stops on a line; the text under it says what the stop means. */
+.sld{max-width:640px;padding:4px 14px 0}
+.strack{position:relative;height:44px}
+.strack input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:44px;margin:0;opacity:0;cursor:pointer}
+.srail,.sfill{position:absolute;left:0;top:20px;height:4px}
+.srail{right:0;background:var(--line2)}
+.sfill{background:var(--p)}
+.sdot{position:absolute;top:15px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.sdot.on{background:var(--p);border-color:var(--p)}
+.sthumb{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--paper);border:3px solid var(--p);pointer-events:none}
+.strack:has(input:focus-visible) .sthumb{outline:2px solid var(--ink);outline-offset:2px}
+.sld.unset .sthumb{border-color:var(--line)}
+.sticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px -14px 0;font-size:12px;line-height:1.3;color:var(--muted);text-align:center}
+.sticks span:first-child{text-align:left}.sticks span:last-child{text-align:right}
+.sticks .on{color:var(--p);font-weight:700}
+.slive{margin:12px -14px 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--p);color:var(--ink2);font-size:.9375rem}
+.slive b{display:block;color:var(--ink)}
+.sld.unset .slive{border-left-color:var(--line);color:var(--muted)}
+
+/* Ranking: a drag handle before each row; the arrows stay. */
+.rank li{touch-action:pan-y}
+.rh{display:grid;place-items:center;width:28px;height:44px;margin-left:-8px;color:var(--muted);cursor:grab;touch-action:none}
+.rank li.drag{border-color:var(--p);box-shadow:0 4px 14px rgba(30,36,39,.16);position:relative;z-index:1}
+.rank li.drag .rh{color:var(--p);cursor:grabbing}
+
+/* Systems: tiles; a ticked tile opens its Connected switch. */
+.systiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.systile{border:1px solid var(--line);border-radius:2px;background:var(--paper)}
+.systile:hover{border-color:var(--p)}
+.systile.on{border:2px solid var(--p)}
+.systile .pick{display:flex;gap:10px;align-items:flex-start;padding:12px;min-height:48px;cursor:pointer;font-weight:500;color:var(--ink);line-height:1.3}
+.systile .pick input{width:20px;height:20px;margin:0;flex:none}
+.systile:has(.pick input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.systile .conn{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line2);padding:8px 12px;font-size:.875rem;color:var(--ink2);cursor:pointer;min-height:44px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:14px;background:var(--line)}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);transition:transform var(--t-step) var(--ease)}
+.sw input:checked+i{background:var(--p)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.connsum{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px;padding-top:12px;border-top:1px solid var(--p)}
+.connres{margin:0;color:var(--ink2)} .connres b{color:var(--p)}
+@media (prefers-reduced-motion:reduce){.sw i::after{transition:none}}

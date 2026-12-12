@@ -64,9 +64,10 @@ Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections
 | Step progress | Segmented bar in `--p`, step names below, current in ink bold, done in `--muted`. | Phone: bar + "Step 2 of 5 · Name". |
 | Kicker + title + lead | As type scale. | — |
 | Answer choices | Real radio groups / checkboxes; full-width rows ≥ 48 px; 1 px `--line` outline; selected: 2 px `--p` outline + filled dot or tick in `--p`; focus ring 2 px `--ink` offset 2 px (visible on every page colour). | Full width on both. |
-| 4-stop scale | Four equal segments, labels under each; selected segment filled `--p`, white text. | Labels wrap under on phone. |
-| Ranking list | Numbered rows with large thin numerals in `--p`, move up/down buttons ≥ 44 px. | — |
-| Tick tiles | Tile grid, 1 px outline; ticked: 2 px `--p` outline + ✓ in `--p`. | 1 column phone, 2–3 laptop. |
+| Answer bar | Yes / No / Don't know yet (and Planned) as one joined bar of real radios, 2 px `--p` frame; chosen answer filled `--p`, white 600. "Planned" on a must-have opens an optional "Done by" month in place. | Full width on both, labels wrap inside. |
+| Slider (ambition) | Four stops on a line in `--p`, a white thumb with a `--p` ring, stop names under it; the box under it says what the stop means and changes while dragging. Grey thumb and "Not answered yet" until set. | Same. |
+| Ranking list | Numbered rows with large thin numerals in `--p`, a drag handle on the left, move up/down buttons ≥ 44 px for keyboards. Dropping saves the order. | — |
+| Tick tiles | Tile grid, 1 px outline; ticked: 2 px `--p` outline + ✓ in `--p`. A ticked system tile opens a "Connected" switch inside it; a line below says None / Some / Most. | 1 column phone, 2–3 laptop. |
 | Search / filter | For any list over 15 items (ideas, vendors). 16 px input, 1 px outline, focus 2 px `--p`. | — |
 | Number tile | Label (caps), number (giant or second size, 300, `--p`), one-line meaning, source line if research. | Tiles stack on phone; 3 across on laptop. |
 | Verdict | Word + icon (✓ ready, ◐ almost, ✕ not yet, ? not enough information) in ink on white with a 2 px `--p` left rule; the reason sits directly under it. | — |
@@ -106,3 +107,4 @@ When Ludo gives design feedback, update this skill in the same turn and add a li
 - 12 Dec 2026: created from the design brief and Ludo's answers D11–D19 (mix layout leaning app-like; logo in Playbook order at 20%; no photos; light only; no HFTP, team credit; Continue in current page colour; old check untouched).
 - 12 Dec 2026: Ludo approved the v0.9 build wording (kickers, Welcome text, tile labels, "What <target> means"), removed HFTP from the PDF footer and vendor note, and gave the team names for the footer.
 - 12 Dec 2026 (v0.9.1): liked the colours and font. Removed the "In this guide" list, fact bullets and status lines from openers; Welcome reduced to a short description and the button; Introduction leads with checking whether AI is needed; opening animation with the logo, always landing on Welcome.
+- 12 Dec 2026 (v0.10, owner "do it" after the prototype): lighter answers. Answer bars for the yes/no-style questions (intro, must-haves, per-idea questions), Planned opens a month picker; ambition as sliders with a live meaning; drag to rank; systems and "which are connected" merged into one question with a switch per ticked system (questions renumbered 13–19).

@@ -39,6 +39,8 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
       const po = await pg.$('#f-pmsother'); if (po && chance(0.8)) try { await po.fill(pick(['Hotelkit', 'Ein sehr langer PMS-Name GmbH & Co. KG', '<b>x</b>', ''])); await po.dispatchEvent('change'); } catch (e) {}
       const txt = await pg.$('#view input[type=text]:not(#own-name):not(#f-rooms):not(#f-pmsother):not(#p-name), #view input:not([type])'); if (txt && chance(0.5)) try { await txt.fill(pick(['Hôtel Łódź', '', 'Grand <i>Hotel</i>']), { timeout: 2000 }); } catch (e) {}
       const pn = await pg.$('#p-name'); if (pn && chance(0.9)) try { await pn.fill(pick(['Guest emails take all day', 'Ö', '<b>x</b>', ''])); } catch (e) {}
+      // v0.10.0: ambition sliders (sometimes left unanswered)
+      const sl = await pg.$$eval('#view input[type=range][data-amb]', els => els.map(e => e.id)); for (const id of sl) { if (chance(0.06)) continue; try { await pg.fill('#' + id, String(Math.floor(rnd() * 4)), { timeout: 2000 }); } catch (e) {} }
       const order = await pg.$('text=This order is right'); if (order) await tap(order);
       for (let k = 0; k < 3; k++) { const mv = await pg.$$('[data-up]:not([disabled]), [data-down]:not([disabled])'); if (mv.length && chance(0.5)) await tap(pick(mv)); }
     }

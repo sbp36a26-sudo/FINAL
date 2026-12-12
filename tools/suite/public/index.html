@@ -344,6 +344,65 @@ input.num{width:160px}
 .intro-name{font-size:clamp(22px,3vw,30px);font-weight:700;color:var(--ink);opacity:0;animation:hg-in .5s var(--ease) .95s forwards}
 @keyframes hg-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 
+/* ---------- v0.10.0 (owner, 12 Dec 2026): lighter answers ---------- */
+/* Answer bars: one joined bar of real radios; the chosen answer is filled in the page colour. */
+.chips.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;border:2px solid var(--p);border-radius:2px;max-width:640px}
+.chips.seg .chip{border:0;border-left:1px solid var(--line);border-radius:0;min-height:48px;padding:6px 8px;align-items:center;text-align:center;box-shadow:none}
+.chips.seg .chip:first-child{border-left:0}
+.chips.seg .chip:hover .cl{text-decoration:underline}
+.chips.seg .chip.on{background:var(--p);color:#fff}
+.chips.seg .chip.on .cl::before{content:none}
+.chips.seg .chip .cl{font-weight:600;line-height:1.2}
+.chips.seg .chip:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:-4px}
+@media (max-width:420px){.chips.seg .chip{padding:6px 4px;font-size:.875rem}}
+.pmonth{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-size:.875rem;color:var(--ink2)}
+.pmonth select{width:auto;min-width:200px}
+
+/* Sliders: four stops on a line; the text under it says what the stop means. */
+.sld{max-width:640px;padding:4px 14px 0}
+.strack{position:relative;height:44px}
+.strack input{position:absolute;inset:0 -14px;width:calc(100% + 28px);height:44px;margin:0;opacity:0;cursor:pointer}
+.srail,.sfill{position:absolute;left:0;top:20px;height:4px}
+.srail{right:0;background:var(--line2)}
+.sfill{background:var(--p)}
+.sdot{position:absolute;top:15px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
+.sdot.on{background:var(--p);border-color:var(--p)}
+.sthumb{position:absolute;top:8px;width:28px;height:28px;margin-left:-14px;border-radius:50%;background:var(--paper);border:3px solid var(--p);pointer-events:none}
+.strack:has(input:focus-visible) .sthumb{outline:2px solid var(--ink);outline-offset:2px}
+.sld.unset .sthumb{border-color:var(--line)}
+.sticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px -14px 0;font-size:12px;line-height:1.3;color:var(--muted);text-align:center}
+.sticks span:first-child{text-align:left}.sticks span:last-child{text-align:right}
+.sticks .on{color:var(--p);font-weight:700}
+.slive{margin:12px -14px 0;padding:10px 14px;border:1px solid var(--line);border-left:3px solid var(--p);color:var(--ink2);font-size:.9375rem}
+.slive b{display:block;color:var(--ink)}
+.sld.unset .slive{border-left-color:var(--line);color:var(--muted)}
+
+/* Ranking: a drag handle before each row; the arrows stay. */
+.rank li{touch-action:pan-y}
+.rh{display:grid;place-items:center;width:28px;height:44px;margin-left:-8px;color:var(--muted);cursor:grab;touch-action:none}
+.rank li.drag{border-color:var(--p);box-shadow:0 4px 14px rgba(30,36,39,.16);position:relative;z-index:1}
+.rank li.drag .rh{color:var(--p);cursor:grabbing}
+
+/* Systems: tiles; a ticked tile opens its Connected switch. */
+.systiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.systile{border:1px solid var(--line);border-radius:2px;background:var(--paper)}
+.systile:hover{border-color:var(--p)}
+.systile.on{border:2px solid var(--p)}
+.systile .pick{display:flex;gap:10px;align-items:flex-start;padding:12px;min-height:48px;cursor:pointer;font-weight:500;color:var(--ink);line-height:1.3}
+.systile .pick input{width:20px;height:20px;margin:0;flex:none}
+.systile:has(.pick input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.systile .conn{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid var(--line2);padding:8px 12px;font-size:.875rem;color:var(--ink2);cursor:pointer;min-height:44px}
+.sw{position:relative;width:46px;height:28px;flex:none}
+.sw input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.sw i{position:absolute;inset:0;border-radius:14px;background:var(--line)}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--paper);transition:transform var(--t-step) var(--ease)}
+.sw input:checked+i{background:var(--p)}
+.sw input:checked+i::after{transform:translateX(18px)}
+.sw input:focus-visible+i{outline:2px solid var(--ink);outline-offset:2px}
+.connsum{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:14px;padding-top:12px;border-top:1px solid var(--p)}
+.connres{margin:0;color:var(--ink2)} .connres b{color:var(--p)}
+@media (prefers-reduced-motion:reduce){.sw i::after{transition:none}}
+
 </style>
 </head>
 <body>
@@ -2754,6 +2813,7 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
   // ---------- screens ----------
   /* Openers (design v0.9.1, owner): one framed card; no "In this guide" list. */
   function opener(tab, inner) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div></section>'; }
+  var GRIP = '<svg width="16" height="20" viewBox="0 0 16 20"><g fill="currentColor"><circle cx="5" cy="4" r="1.7"/><circle cx="11" cy="4" r="1.7"/><circle cx="5" cy="10" r="1.7"/><circle cx="11" cy="10" r="1.7"/><circle cx="5" cy="16" r="1.7"/><circle cx="11" cy="16" r="1.7"/></g></svg>';
   function welcome() { // v0.9.1 (owner): a short description and one button, nothing else
     return opener('Welcome', '<p class="kicker">welcome</p><h1>The Hotel AI Guide</h1>' +
       '<p class="lead">A guide that helps hotels implement AI: from understanding whether AI is the right solution for them, to setting their strategy and finding the right solutions.</p>' +
@@ -2831,18 +2891,29 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
     return '<section class="panel">' + progress(2) + '<h2>What matters to you</h2>' +
       field('service', 9, 'What service do your guests expect?', radios('service', C.service, a.service, 'service', { cards: true })) +
       field('ranking', 10, 'Rank these areas from biggest headache to smallest', '<ol class="rank">' + rank.map(function (r, i) {
-        return '<li><span class="rk">' + (i + 1) + '</span><span class="rn">' + esc(L(C.areas, r)) + '<span class="cs">' + esc(areaLine(r)) + '</span></span><span class="rb"><button type="button" class="mini" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' up">↑</button><button type="button" class="mini" data-down="' + i + '"' + (i < rank.length - 1 ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' down">↓</button></span></li>';
-      }).join('') + '</ol>' + (a.rankSet ? '<p class="okline">Order saved. Move an area to change it.</p>' : '<button type="button" class="btn ghost small" data-act="rankok">This order is right</button>'), 'Use the arrows. Your biggest headache counts most in your target.') +
+        return '<li data-area="' + r + '"><span class="rh" aria-hidden="true" title="Drag to move">' + GRIP + '</span><span class="rk">' + (i + 1) + '</span><span class="rn">' + esc(L(C.areas, r)) + '<span class="cs">' + esc(areaLine(r)) + '</span></span><span class="rb"><button type="button" class="mini" data-up="' + i + '"' + (i ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' up">↑</button><button type="button" class="mini" data-down="' + i + '"' + (i < rank.length - 1 ? '' : ' disabled') + ' aria-label="Move ' + esc(L(C.areas, r)) + ' down">↓</button></span></li>';
+      }).join('') + '</ol>' + (a.rankSet ? '<p class="okline">Order saved. Move an area to change it.</p>' : '<button type="button" class="btn ghost small" data-act="rankok">This order is right</button>'), 'Drag an area by its handle, or use the arrows. Your biggest headache counts most in your target.') +
       field('departments', 11, 'Which departments feel it most?', byArea(C.departments, 'data-dept', 'd-', a.depts), 'Tick any. Optional. The same departments as the use-case catalogue.') +
       navBtns(2) + '</section>';
   }
-  function connQ(a) {
-    if (!a.systems.length) return '<p class="hint">You ticked no other systems in question 13, so nothing is connected yet. Tick them there if you have some.</p>';
+  /* v0.10.0 (owner, 12 Dec 2026): questions 13 and 14 in one. Each ticked system tile opens a "Connected" switch (the same
+     data-csys / connSys answer as the old question 14); "None of them" stays for a hotel whose systems pass nothing on. */
+  function sysTiles(a) {
     var cs = S.connSysOf(a);
-    return '<div class="chips">' + C.systems.filter(function (x) { return a.systems.indexOf(x[0]) >= 0; }).map(function (x) {
-      var on = cs.indexOf(x[0]) >= 0;
-      return '<label class="chip' + (on ? ' on' : '') + '" for="c-' + x[0] + '"><input type="checkbox" id="c-' + x[0] + '" data-csys="' + x[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(x[1]) + '</span></label>';
-    }).join('') + '<label class="chip' + (a.connSet && a.connNone ? ' on' : '') + '" for="c-none"><input type="checkbox" id="c-none" data-csys="none"' + (a.connSet && a.connNone ? ' checked' : '') + '><span class="cl">None of them</span></label></div>';
+    return C.areas.map(function (ar) {
+      var xs = C.systems.filter(function (x) { return x[2] === ar[0]; }); if (!xs.length) return '';
+      return '<div class="grp"><p class="grph">' + esc(ar[1]) + '</p><div class="systiles">' + xs.map(function (x) {
+        var on = a.systems.indexOf(x[0]) >= 0, c = cs.indexOf(x[0]) >= 0;
+        return '<div class="systile' + (on ? ' on' : '') + '"><label class="pick" for="s-' + x[0] + '"><input type="checkbox" id="s-' + x[0] + '" data-sys="' + x[0] + '"' + (on ? ' checked' : '') + '><span class="cl">' + esc(x[1]) + '</span></label>' +
+          (on ? '<label class="conn" for="c-' + x[0] + '"><span>Connected</span><span class="sw"><input type="checkbox" role="switch" id="c-' + x[0] + '" data-csys="' + x[0] + '"' + (c ? ' checked' : '') + '><i aria-hidden="true"></i></span></label>' : '') + '</div>';
+      }).join('') + '</div></div>';
+    }).join('');
+  }
+  function connSum(a) {
+    if (!a.systems.length) return '';
+    var n = a.systems.length, c = S.connSysOf(a).length, w = S.connectedOf(C, a);
+    return '<div class="connsum"><label class="chip' + (a.connSet && a.connNone ? ' on' : '') + '" for="c-none"><input type="checkbox" id="c-none" data-csys="none"' + (a.connSet && a.connNone ? ' checked' : '') + '><span class="cl">None of them</span></label>' +
+      '<p class="connres" aria-live="polite">Connected: <b>' + (w ? esc(S.label(C.connected, w)) : 'not answered yet') + '</b>' + (c ? ' · ' + c + ' of ' + n + ' systems pass data on by themselves' : '') + '</p></div>';
   }
   function areaLine(id) { for (var i = 0; i < C.areas.length; i++) if (C.areas[i][0] === id) return C.areas[i][2] || ''; return ''; }
   function step3() {
@@ -2851,14 +2922,14 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
       field('PMS', 12, 'Which property management system (PMS)?', '<select id="f-pms" data-k="pms"><option value="">Choose your PMS</option>' + C.pms.map(function (p) { return '<option value="' + p[0] + '"' + (p[0] === a.pms ? ' selected' : '') + '>' + esc(p[1]) + '</option>'; }).join('') + '</select>' +
         (a.pms === 'other' ? '<label class="lbl sub' + (miss('the name of your PMS') ? ' warnline' : '') + '" for="f-pmsother">Which PMS is it?</label><input id="f-pmsother" data-k="pmsOther" maxlength="' + C.pmsOtherMax + '" value="' + esc(a.pmsOther) + '" placeholder="Name of your PMS">' : ''),
         'Pick the version you use: on-premise (installed at the hotel) or cloud.', 'pms') +
-      field('systems', 13, 'Which other systems do you use?', byArea(C.systems, 'data-sys', 's-', a.systems), 'Tick all you have, grouped like the use-case catalogue.', 'systems') +
-      field('which systems are connected', 14, 'Which systems are connected?', connQ(a), a.systems.length ? 'Tick the systems that pass data to your PMS or to each other by themselves, so nobody types it in twice.' : '', 'connected') +
+      '<fieldset class="q' + (miss('systems') || miss('which systems are connected')) + '" data-field="systems"><legend><span class="qn">13</span> Which other systems do you use, and which are connected?' + preTag(st.pre.indexOf('systems') >= 0 ? 'systems' : 'connected') + '</legend>' +
+        '<p class="hint">Tick all you have. Then switch on Connected for each one that passes data to your PMS or to other systems by itself, so nobody types it in twice.</p>' + sysTiles(a) + connSum(a) + '</fieldset>' +
       navBtns(3) + '</section>';
   }
   function step4() {
     var a = st.a;
     return '<section class="panel">' + progress(4) + '<h2>AI you already use</h2>' +
-      field('tools', 15, 'Which AI tools do you use, and do they work well?', '<ul class="tools">' + C.aiTools.map(function (t) {
+      field('tools', 14, 'Which AI tools do you use, and do they work well?', '<ul class="tools">' + C.aiTools.map(function (t) {
         var on = Object.prototype.hasOwnProperty.call(a.tools, t[0]), r = a.tools[t[0]] || '';
         return '<li class="' + (on ? 'on' : '') + (on && st.showMissing === 4 && !r ? ' missing' : '') + '"><label class="tick" for="t-' + t[0] + '"><input type="checkbox" id="t-' + t[0] + '" data-tool="' + t[0] + '"' + (on ? ' checked' : '') + '> ' + esc(t[1]) + '</label>' +
           (on ? '<span class="rate" role="radiogroup" aria-label="' + esc(t[1]) + ': does it work well?">' + [['works', 'Works well'], ['not', 'Not really']].map(function (o) {
@@ -2869,20 +2940,37 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
       navBtns(4) + '</section>';
   }
   function preTagText(k) { return st.pre.indexOf(k) >= 0 ? ' (Filled in from your earlier answers.)' : ''; }
+  /* v0.10.0 (owner, 12 Dec 2026): the ambition answers as sliders with four stops (the same 0-3 value as the old radios).
+     The text under each slider shows what the chosen stop means and changes while dragging; nothing is saved until release. */
+  function sliderText(name, v) {
+    if (v == null) return 'Not answered yet. Drag the slider or tap a point on the line.';
+    return name === 'conn' ? '<b>' + esc(C.connStops[v]) + '</b>' : '<b>' + esc(C.agencyStops[v]) + '</b>' + esc(C.agencyExplain[v][1]);
+  }
+  function slider(name, cur, label) {
+    var set = typeof cur === 'number' && cur >= 0 && cur <= 3, v = set ? cur : 0, pc = v / 3 * 100;
+    var ticks = name === 'conn' ? ['1', '2', '3', '4'] : C.agencyExplain.map(function (x) { return x[0]; });
+    return '<div class="sld' + (set ? '' : ' unset') + '" data-sld="' + name + '"><div class="strack"><span class="srail"></span><span class="sfill" style="width:' + (set ? pc : 0) + '%"></span>' +
+      [0, 1, 2, 3].map(function (i) { return '<span class="sdot' + (set && i <= v ? ' on' : '') + '" style="left:' + (i / 3 * 100) + '%"></span>'; }).join('') +
+      '<span class="sthumb" style="left:' + pc + '%"></span><input type="range" id="a-' + name + '" min="0" max="3" step="1" value="' + v + '" data-amb="' + name + '"' + (set ? '' : ' data-unset="1"') +
+      ' aria-label="' + esc(label) + '" aria-valuetext="' + esc(set ? (name === 'conn' ? C.connStops[v] : C.agencyStops[v]) : 'Not answered yet') + '"></div>' +
+      '<div class="sticks">' + ticks.map(function (t, i) { return '<span' + (set && i === v ? ' class="on"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<p class="slive">' + sliderText(name, set ? v : null) + '</p></div>';
+  }
+  function sliderLive(t) { // while dragging: move the picture and the text only
+    var box = t.closest('.sld'), v = +t.value, name = t.getAttribute('data-amb'); if (!box) return;
+    box.classList.remove('unset');
+    box.querySelector('.sfill').style.width = (v / 3 * 100) + '%'; box.querySelector('.sthumb').style.left = (v / 3 * 100) + '%';
+    [].forEach.call(box.querySelectorAll('.sdot'), function (d, i) { d.classList.toggle('on', i <= v); });
+    [].forEach.call(box.querySelectorAll('.sticks span'), function (d, i) { d.classList.toggle('on', i === v); });
+    box.querySelector('.slive').innerHTML = sliderText(name, v);
+  }
   function step5() {
     var a = st.a, rank = S.rankOf(C, a);
-    var stops = C.agencyStops.map(function (t, i) { return [i, t]; });
-    function scale(name, cur, list) {
-      return '<div class="scale" role="radiogroup">' + list.map(function (o) {
-        var id = 'a-' + name + '-' + o[0], on = cur === o[0];
-        return '<label class="stop' + (on ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="amb-' + name + '" value="' + o[0] + '" data-amb="' + name + '"' + (on ? ' checked' : '') + '><span class="sn">' + (o[0] + 1) + '</span><span class="st">' + esc(o[1]) + '</span></label>';
-      }).join('') + '</div>';
-    }
     return '<section class="panel">' + progress(5) + '<h2>Your ambition</h2>' +
       '<div class="qbox explain"><p><b>What the answers mean.</b> ' + esc(C.agencyIntro) + '</p><dl>' + C.agencyExplain.map(function (x, i) { return '<div><dt><span class="sn">' + (i + 1) + '</span> ' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>' +
-      '<p class="hint">For each situation, pick how you would like it handled ' + esc(C.horizon) + '. Areas are in your headache order.</p>' +
-      rank.map(function (r, i) { return field(L(C.areas, r), 16 + i, L(C.areas, r), '<p class="scen">' + esc(C.scenarios[r]) + '</p>' + scale(r, a.ambition[r], stops)); }).join('') +
-      field('connectivity', 21, 'How connected should your tools be?', '<p class="scen">' + esc(C.connScenario) + '</p>' + scale('conn', a.conn, C.connStops.map(function (t, i) { return [i, t]; }))) +
+      '<p class="hint">For each situation, drag to how you would like it handled ' + esc(C.horizon) + '. Areas are in your headache order.</p>' +
+      rank.map(function (r, i) { return field(L(C.areas, r), 15 + i, L(C.areas, r), '<p class="scen">' + esc(C.scenarios[r]) + '</p>' + slider(r, a.ambition[r], L(C.areas, r) + ': ' + C.scenarios[r])); }).join('') +
+      field('connectivity', 15 + rank.length, 'How connected should your tools be?', '<p class="scen">' + esc(C.connScenario) + '</p>' + slider('conn', a.conn, C.connScenario)) +
       navBtns(5) + '</section>';
   }
 
@@ -2947,8 +3035,8 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
     if (st.done) { var sc = S.score(C, st.a); return S.recommend(C, st.a, sc.target.q).map(function (x) { return x.id; }); }
     var p = readProfile(); return p && p.strategy && Array.isArray(p.strategy.recommended) ? p.strategy.recommended.filter(function (id) { return NAMES[id]; }) : [];
   }
-  function ans(name, list, cur, attr) {
-    return '<div class="chips" role="radiogroup">' + list.map(function (o) {
+  function ans(name, list, cur, attr) { // v0.10.0 (owner): one joined answer bar (real radios inside)
+    return '<div class="chips seg n' + list.length + '" role="radiogroup">' + list.map(function (o) {
       var id = 'x-' + name.replace(/[^\w-]/g, '_') + '-' + o[0];
       return '<label class="chip' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + esc(name) + '" value="' + o[0] + '" ' + attr + '="' + esc(name) + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>';
     }).join('') + '</div>';
@@ -3009,6 +3097,13 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
       '<div class="nav start">' + (added ? '<p class="small okline">Added to your check.</p><button type="button" class="btn ghost small" data-ract="ownDrop">Remove it from my check</button>' : '<button type="button" class="btn ghost" data-ract="ownAdd">Add it to my check</button>') + '</div>' +
       '</details>';
   }
+  /* v0.10.0 (owner, 12 Dec 2026): "Planned" opens an optional month in place. Kept in st.r.PD; it does not change any verdict. */
+  function planMonth(id) {
+    var pd = (st.r.PD || {})[id] || '', d = new Date(), o = '';
+    for (var i = 0; i < 18; i++) { var x = new Date(d.getFullYear(), d.getMonth() + i, 1), v = x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2); o += '<option value="' + v + '"' + (v === pd ? ' selected' : '') + '>' + esc(x.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })) + '</option>'; }
+    if (pd && o.indexOf('"' + pd + '"') < 0) o = '<option value="' + esc(pd) + '" selected>' + esc(pd) + '</option>' + o;
+    return '<div class="pmonth"><label for="pd-' + id + '">Done by (optional)</label><select id="pd-' + id + '" data-rpd="' + id + '"><option value="">Choose a month</option>' + o + '</select></div>';
+  }
   function r3() {
     var r = st.r, a = st.a, sys = [S.pmsName(C, a)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
     return '<section class="panel p2">' + rProg(2) + '<h2>Must-haves for your hotel</h2>' +
@@ -3018,7 +3113,7 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
         return '<fieldset class="q' + (miss ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(m.name) + '</legend><p>' + esc(m.q) + '</p>' +
           (m.gloss ? '<p class="hint">' + esc(m.gloss) + '</p>' : '') +
           (m.id === 'm4' && sys.length ? '<p class="hint pre2">Your systems (from your strategy): ' + esc(sys.join(', ')) + (S.connectedOf(C, a) ? '; connected: ' + esc(S.label(C.connected, S.connectedOf(C, a)).toLowerCase()) : '') + '.</p>' : '') +
-          ans(m.id, RC.ANSWERS, r.A[m.id], 'data-ra') +
+          ans(m.id, RC.ANSWERS, r.A[m.id], 'data-ra') + (r.A[m.id] === 'pl' ? planMonth(m.id) : '') +
           '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(m.why) + '</p><p class="small">Good looks like: ' + esc(m.good) + '</p></details></fieldset>';
       }).join('') +
       rNav(3) + '</section>';
@@ -3387,6 +3482,7 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
       st.p.Q[t.name.replace(/^p-/, '')] = t.value; if (st.showMissing === 20 && pDone()) st.showMissing = 0;
       save(); var kq = t.id; render(); var kqb = document.getElementById(kq); if (kqb) kqb.focus({ preventScroll: true }); return;
     }
+    if (t.hasAttribute('data-rpd')) { st.r.PD = st.r.PD || {}; if (t.value) st.r.PD[t.getAttribute('data-rpd')] = t.value; else delete st.r.PD[t.getAttribute('data-rpd')]; save(); return; }
     if (t.hasAttribute('data-ra') || t.hasAttribute('data-rt')) {
       var box = t.hasAttribute('data-ra') ? st.r.A : st.r.T;
       box[t.name] = t.value; save(); var keep = t.id; render(); var kb = document.getElementById(keep); if (kb) kb.focus({ preventScroll: true }); return;
@@ -3419,6 +3515,7 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
   function dropOwnIfNotReady() { if (st.r.uses.indexOf(HR.OWN) >= 0 && !HR.ownReady(st.r)) { st.r.uses = st.r.uses.filter(function (x) { return x !== HR.OWN; }); if (!st.r.uses.length) st.r.done = false; } }
   view.addEventListener('input', function (e) {
     var t = e.target;
+    if (t.type === 'range' && t.hasAttribute('data-amb')) { sliderLive(t); return; }
     if (t.getAttribute('data-p') === 'name') { st.p.name = t.value.slice(0, 80); save(); return; }
     if (t.hasAttribute('data-ians')) { var ak = t.getAttribute('data-ians'); if (t.value.trim()) st.i.ans[ak] = t.value.slice(0, 600); else delete st.i.ans[ak]; save(); return; }
     if (t.getAttribute('data-own') === 'name') { st.r.own = HR.ownOf(st.r); st.r.own.name = t.value.slice(0, 80); if (st.r.own.from === 'start' && st.r.own.name.trim() !== st.p.name.trim()) { st.r.own.Q = {}; st.r.own.from = ''; } dropOwnIfNotReady(); save(); return; } if (!t.hasAttribute('data-k') || t.tagName !== 'INPUT' || t.type === 'radio') return;
@@ -3426,6 +3523,32 @@ window.HG_LOGO = "\u003csvg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-194 
     if (t.getAttribute('data-k') === 'roomCount') { st.a.rooms = S.roomBucket(C, st.a.roomCount); var rb = document.getElementById('rooms-b'); if (rb) rb.textContent = roomsLine(st.a); }
     save();
   });
+  /* A slider not yet answered fires no change when tapped on its current stop: take the tap (or a key) as the answer. */
+  function commitUnset(e) {
+    var t = e.target; if (!t || t.type !== 'range' || !t.hasAttribute('data-unset')) return;
+    t.removeAttribute('data-unset'); var w = t.getAttribute('data-amb'); if (w === 'conn') st.a.conn = +t.value; else st.a.ambition[w] = +t.value;
+    save(); render(); var b = document.getElementById(t.id); if (b) b.focus({ preventScroll: true });
+  }
+  view.addEventListener('pointerup', commitUnset); view.addEventListener('keyup', commitUnset);
+  /* v0.10.0 (owner): drag an area by its handle to rank it; the arrows stay for keyboards. Dropping saves the order. */
+  var drag = null;
+  view.addEventListener('pointerdown', function (e) {
+    var h = e.target.closest && e.target.closest('.rank .rh'); if (!h) return;
+    e.preventDefault(); var li = h.closest('li'); drag = { li: li, list: li.parentNode, moved: false }; li.classList.add('drag');
+    try { h.setPointerCapture(e.pointerId); } catch (x) {}
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!drag) return; var items = [].slice.call(drag.list.children), to = items.length - 1;
+    for (var k = 0; k < items.length; k++) { var r = items[k].getBoundingClientRect(); if (e.clientY < r.top + r.height / 2) { to = k; break; } }
+    var from = items.indexOf(drag.li); if (to === from) return;
+    drag.list.insertBefore(drag.li, to > from ? items[to].nextSibling : items[to]); drag.moved = true;
+    [].forEach.call(drag.list.children, function (x, i) { x.querySelector('.rk').textContent = i + 1; });
+  });
+  function endDrag() {
+    if (!drag) return; var d = drag; drag = null; d.li.classList.remove('drag'); if (!d.moved) return;
+    st.a.rank = [].map.call(d.list.children, function (x) { return x.getAttribute('data-area'); }); st.a.rankSet = true; save(); render();
+  }
+  view.addEventListener('pointerup', endDrag); view.addEventListener('pointercancel', endDrag);
   function toggle(list, v, on) { var i = list.indexOf(v); if (on && i < 0) list.push(v); if (!on && i >= 0) list.splice(i, 1); }
 
   if (!st.adopted && st.screen === 'cover') { /* the profile is read when the GM starts, so a cleared profile is not brought back */ }
