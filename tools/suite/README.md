@@ -1,4 +1,7 @@
-# Hotel AI guide (`tools/suite/`), v0.8.5
+# Hotel AI guide (`tools/suite/`), v0.8.6
+
+v0.8.6 (12 Dec 2026, owner): **privacy and integration links.** 198 vendors gain a "Data protection" link and 131 an "Integrations" link. Each was opened before it was kept, and the sources are in `data/hotel-ai/import/policy_integration_links_2026-12-12.json`. 407 of 424 vendors now have a privacy link and 317 an integrations page. The rest show none, because many companies publish no integrations page.
+
 
 v0.8.5 (12 Dec 2026, owner): **website links for 161 more vendors.** Every vendor card now has a Website link except Safa, which has no site of its own we could find. The sources are in `data/hotel-ai/import/home_links_2026-12-12.json`.
 

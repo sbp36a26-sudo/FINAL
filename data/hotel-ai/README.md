@@ -85,6 +85,8 @@ How to record a match fact (the check refuses one without a link and a date):
 
 **Website links:** every shipped vendor has a `links.home` except Safa (12 Dec 2026: 161 added, see `import/home_links_2026-12-12.json` for how each was found; `seen: opened` where the page was opened, `search` where a bot check answered and the domain matched the name).
 
+**Privacy and integration links:** 12 Dec 2026: 198 privacy and 131 integrations links added (now 407 and 317 of 424 vendors), each opened; how each was found is in `import/policy_integration_links_2026-12-12.json`. Some privacy links are the parent company's (Avvio → Access Group, Juniper → HPE) or a PDF (BeCause, re:spondelligent).
+
 **Match facts:** 510 `match.pms` facts, read 11–12 Dec 2026 from 10 public PMS partner lists (`import/pms_listings_2026-12-11.json`, merged by `import/merge_pms_listings.mjs`; each PMS in `systems.json` has a `listRead` block). Cloudbeds is read in full (its site map plus the 18 category directories in its help centre). protel (Planet) is read in full (all 24 categories, 990 apps, from the data service its store page loads; read with the owner's approval on 12 Dec 2026). Oracle OPERA Cloud is read in full (984 apps) from the public data feed its marketplace page loads. 20 doubtful listings are in the file's `unsure` list and were not merged. To refresh: read the lists again, write a new listings file, and rerun the merge.
 
 **What the check flags (warnings):**

@@ -1,0 +1,1754 @@
+{
+  "checked": "2026-12-12",
+  "how": "Links found on each vendor's home page, in its site map or at a common address (/privacy-policy, /integrations, ...), each opened and kept only if it answered 200 and its address still named privacy or integrations; sites that blocked plain requests were read as loaded pages. Article-like pages (blog, news, case study) were dropped.",
+  "links": {
+    "3clogic": {
+      "privacy": {
+        "url": "https://www.3clogic.com/privacy-policy",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://www.3clogic.com/products/computer-telephony-integration",
+        "how": "home page link"
+      }
+    },
+    "5mins-ai": {
+      "privacy": {
+        "url": "https://www.5mins.ai/platform/security-and-privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.5mins.ai/platform/integrations-and-sso",
+        "how": "home page link"
+      }
+    },
+    "abnormal-ai": {
+      "privacy": {
+        "url": "https://abnormal.ai/legal/privacy",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://abnormal.ai/partners",
+        "how": "common address"
+      }
+    },
+    "accenture": {
+      "privacy": {
+        "url": "https://www.accenture.com/en/support/privacy-policy?country=US",
+        "how": "common address"
+      }
+    },
+    "accoclix": {
+      "privacy": {
+        "url": "https://www.accoclix.com/legal/privacy-policy-en.pdf",
+        "how": "home page link"
+      }
+    },
+    "actabl": {
+      "privacy": {
+        "url": "https://actabl.com/data-privacy-security/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://actabl.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "additive": {
+      "privacy": {
+        "url": "https://www.additive.eu/en/legal/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "adyen": {
+      "privacy": {
+        "url": "https://www.adyen.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.adyen.com/partners",
+        "how": "site map"
+      }
+    },
+    "aedifion": {
+      "privacy": {
+        "url": "https://aedifion.com/datenschutz",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://aedifion.com/partner",
+        "how": "home page link"
+      }
+    },
+    "agentic-hospitality": {
+      "privacy": {
+        "url": "https://www.agentichospitality.com/privacy",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://www.agentichospitality.com/integrations",
+        "how": "common address"
+      }
+    },
+    "agilysys": {
+      "privacy": {
+        "url": "https://www.agilysys.com/en/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "aiello": {
+      "integrations": {
+        "url": "https://aiello.ai/partners",
+        "how": "site map"
+      }
+    },
+    "alliants": {
+      "privacy": {
+        "url": "https://www.alliants.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.alliants.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "altek-ai": {
+      "integrations": {
+        "url": "https://www.altek.ai/integrations",
+        "how": "common address"
+      },
+      "privacy": {
+        "url": "https://www.altek.ai/privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "alveni-ai": {
+      "privacy": {
+        "url": "https://alveni.ai/en/privacy/",
+        "how": "common address"
+      }
+    },
+    "amazon-web-services": {
+      "privacy": {
+        "url": "https://aws.amazon.com/privacy/?nc1=f_pr",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://aws.amazon.com/marketplace?nc2=h_utmp",
+        "how": "home page link"
+      }
+    },
+    "ariane-systems": {
+      "privacy": {
+        "url": "https://www.ariane.com/privacy",
+        "how": "home page link"
+      }
+    },
+    "atrium": {
+      "privacy": {
+        "url": "https://atriumhotels.ai/privacy",
+        "how": "home page link"
+      }
+    },
+    "basware": {
+      "privacy": {
+        "url": "https://www.basware.com/en/footer/privacy-notice",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.basware.com/en/solutions/e-procurement/marketplace/",
+        "how": "home page link"
+      }
+    },
+    "beonx": {
+      "privacy": {
+        "url": "https://beonx.com/privacy-policy/",
+        "how": "common address"
+      }
+    },
+    "bookingwhizz": {
+      "privacy": {
+        "url": "https://bookingwhizz.com/en/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "bookline": {
+      "privacy": {
+        "url": "https://bookline.ai/politica-de-privacidad",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://bookline.ai/en/integrations",
+        "how": "site map"
+      }
+    },
+    "boostlingo": {
+      "privacy": {
+        "url": "https://boostlingo.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "bounte": {
+      "privacy": {
+        "url": "https://bounte.net/privacy-2/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://bounte.net/partners/",
+        "how": "home page link"
+      }
+    },
+    "canary-technologies": {
+      "privacy": {
+        "url": "https://www.canarytechnologies.com/privacy",
+        "how": "home page link"
+      }
+    },
+    "chatlyn": {
+      "privacy": {
+        "url": "https://chatlyn.com/en/legal/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://chatlyn.com/en/integrations/email/",
+        "how": "home page link"
+      }
+    },
+    "check-point": {
+      "privacy": {
+        "url": "https://www.checkpoint.com/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.checkpoint.com/partners/channel/",
+        "how": "home page link"
+      }
+    },
+    "chekin": {
+      "privacy": {
+        "url": "https://chekin.com/privacidad/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://chekin.com/de/partner/",
+        "how": "site map"
+      }
+    },
+    "cisco-meraki": {
+      "privacy": {
+        "url": "https://www.cisco.com/site/us/en/about/legal/privacy.html",
+        "how": "home page link"
+      }
+    },
+    "civitfun": {
+      "privacy": {
+        "url": "https://en.civitfun.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://en.civitfun.com/pms-integrations/",
+        "how": "home page link"
+      }
+    },
+    "climber": {
+      "integrations": {
+        "url": "https://www.climberrms.com/en/integrations/",
+        "how": "home page link"
+      }
+    },
+    "convotherm": {
+      "privacy": {
+        "url": "https://www.convotherm.com/de/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "coople": {
+      "integrations": {
+        "url": "https://www.coople.com/integrations",
+        "how": "common address"
+      }
+    },
+    "covermanager": {
+      "privacy": {
+        "url": "https://www.covermanager.com/en/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "craftable": {
+      "privacy": {
+        "url": "https://craftable.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://craftable.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "crowdstrike": {
+      "privacy": {
+        "url": "https://www.crowdstrike.com/en-us/legal/privacy-notice/",
+        "how": "home page link"
+      }
+    },
+    "d2o": {
+      "privacy": {
+        "url": "https://www.d2o.com/privacy/",
+        "how": "home page link"
+      }
+    },
+    "dailypoint": {
+      "privacy": {
+        "url": "https://www.dailypoint.com/system/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "darktrace": {
+      "privacy": {
+        "url": "https://www.darktrace.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.darktrace.com/partners",
+        "how": "home page link"
+      }
+    },
+    "deepki": {
+      "privacy": {
+        "url": "https://www.deepki.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.deepki.com/partners/",
+        "how": "home page link"
+      }
+    },
+    "deputy": {
+      "integrations": {
+        "url": "https://www.deputy.com/integrations",
+        "how": "home page link"
+      },
+      "privacy": {
+        "url": "https://privacy.deputy.com/policies?name=privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "docyt": {
+      "privacy": {
+        "url": "https://www.docyt.com/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.docyt.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "dstny": {
+      "privacy": {
+        "url": "https://www.dstny.com/security-and-privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.dstny.com/solutions/microsoft-teams-integration",
+        "how": "home page link"
+      }
+    },
+    "ehva-ai": {
+      "privacy": {
+        "url": "https://ehva.ai/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "ei3": {
+      "privacy": {
+        "url": "https://ei3.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://ei3.com/platform/iiot-feature/integrations",
+        "how": "home page link"
+      }
+    },
+    "event-temple": {
+      "privacy": {
+        "url": "https://www.eventtemple.com/legal-articles/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.eventtemple.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "extreme-networks": {
+      "privacy": {
+        "url": "https://www.extremenetworks.com/resources/blogs/data-privacy-day",
+        "how": "site map"
+      }
+    },
+    "fairmas": {
+      "privacy": {
+        "url": "https://fairmas.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://fairmas.com/who-we-are/integrations/",
+        "how": "home page link"
+      }
+    },
+    "fideltour": {
+      "privacy": {
+        "url": "https://www.fideltour.com/en/politica-de-privacidad/",
+        "how": "home page link"
+      }
+    },
+    "foodsight": {
+      "privacy": {
+        "url": "https://foodsight.com/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://foodsight.com/platform/integrations/",
+        "how": "home page link"
+      }
+    },
+    "foratable": {
+      "privacy": {
+        "url": "https://go.foratable.com/datenschutzerklarung",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://go.foratable.com/produkt/integrationen",
+        "how": "home page link"
+      }
+    },
+    "forvideo-ai": {
+      "privacy": {
+        "url": "https://forvideo.ai/privacy",
+        "how": "home page link"
+      }
+    },
+    "fourth": {
+      "privacy": {
+        "url": "https://www.fourth.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.fourth.com/partner/integrations",
+        "how": "home page link"
+      }
+    },
+    "franklin-energy": {
+      "privacy": {
+        "url": "https://www.franklinenergy.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "futurelog": {
+      "privacy": {
+        "url": "https://www.futurelog.com/en/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "genesys": {
+      "privacy": {
+        "url": "https://www.genesys.com/company/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.genesys.com/capabilities/integrations-apps",
+        "how": "home page link"
+      }
+    },
+    "get-into-more": {
+      "privacy": {
+        "url": "https://www.getintomore.com/privacy-policy",
+        "how": "site map"
+      }
+    },
+    "glynt-ai": {
+      "privacy": {
+        "url": "https://glynt.ai/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://glynt.ai/partners/",
+        "how": "home page link"
+      }
+    },
+    "goodbytz": {
+      "privacy": {
+        "url": "https://www.goodbytz.com/legal/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "google": {
+      "privacy": {
+        "url": "https://policies.google.com/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://cloud.google.com/partners/ai",
+        "how": "home page link"
+      }
+    },
+    "gridbit": {
+      "privacy": {
+        "url": "https://www.gridbit.tech/privacy",
+        "how": "home page link"
+      }
+    },
+    "guestcentric": {
+      "privacy": {
+        "url": "https://guestcentric.com/hotel-gdpr/",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://guestcentric.com/guestcentric-integrations/",
+        "how": "home page link"
+      }
+    },
+    "guestnet": {
+      "privacy": {
+        "url": "https://www.guest.net/en/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.guest.net/en/integrations",
+        "how": "home page link"
+      }
+    },
+    "holoconnects": {
+      "integrations": {
+        "url": "https://holoconnects.com/about/partners",
+        "how": "home page link"
+      }
+    },
+    "honeywell": {
+      "privacy": {
+        "url": "https://www.honeywell.com/us/en/legal/privacy-statement",
+        "how": "home page link"
+      }
+    },
+    "hotelbee": {
+      "privacy": {
+        "url": "https://hotelbee.co/legal/privacy",
+        "how": "common address"
+      }
+    },
+    "hoteligy": {
+      "privacy": {
+        "url": "https://hoteligy.com/es/politica-privacidad/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://hoteligy.com/es/partners/",
+        "how": "home page link"
+      }
+    },
+    "hotelplanner": {
+      "privacy": {
+        "url": "https://www.hotelplanner.com/Privacy.htm",
+        "how": "home page link"
+      }
+    },
+    "hotelport": {
+      "privacy": {
+        "url": "https://hotelport.com/privacy",
+        "how": "site map"
+      }
+    },
+    "hyperbots": {
+      "privacy": {
+        "url": "https://www.hyperbots.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.hyperbots.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "hyring": {
+      "privacy": {
+        "url": "https://hyring.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://hyring.com/learn/java/interface",
+        "how": "site map"
+      }
+    },
+    "ideas": {
+      "privacy": {
+        "url": "https://ideas.com/privacy-statement/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://ideas.com/about/partners/integration-partners/",
+        "how": "home page link"
+      }
+    },
+    "infor": {
+      "privacy": {
+        "url": "https://www.infor.com/about/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.infor.com/partners",
+        "how": "home page link"
+      }
+    },
+    "inhotel": {
+      "privacy": {
+        "url": "https://www.inhotel.io/use-cases/gdpr-compliance-for-peace-of-mind",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://www.inhotel.io/partners",
+        "how": "home page link"
+      }
+    },
+    "innspire": {
+      "privacy": {
+        "url": "https://innspire.com/legal/privacy-policy",
+        "how": "common address"
+      },
+      "integrations": {
+        "url": "https://innspire.com/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "ireckonu": {
+      "privacy": {
+        "url": "https://ireckonu.com/legal-privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://ireckonu.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "iris": {
+      "privacy": {
+        "url": "https://www.iris.net/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "iveda": {
+      "privacy": {
+        "url": "https://iveda.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "ivvy": {
+      "privacy": {
+        "url": "https://www.ivvy.com/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.ivvy.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "johnson-controls": {
+      "privacy": {
+        "url": "https://www.johnsoncontrols.com/trust-center/privacy/your-privacy-choices",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.johnsoncontrols.com/security/access-control/integrated-solutions",
+        "how": "home page link"
+      }
+    },
+    "justt": {
+      "privacy": {
+        "url": "https://justt.ai/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://justt.ai/integrations/",
+        "how": "home page link"
+      }
+    },
+    "kitro": {
+      "privacy": {
+        "url": "https://www.kitro.ch/policies/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "kone": {
+      "privacy": {
+        "url": "https://www.kone.com/global/en/privacy-statement.html",
+        "how": "home page link"
+      }
+    },
+    "konecta": {
+      "privacy": {
+        "url": "https://konecta.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "laundris": {
+      "privacy": {
+        "url": "https://laundris.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "leanpath": {
+      "privacy": {
+        "url": "https://www.leanpath.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "legora": {
+      "integrations": {
+        "url": "https://legora.com/product/integrations",
+        "how": "home page link"
+      }
+    },
+    "levee": {
+      "integrations": {
+        "url": "https://levee.io/platform/interfaces/",
+        "how": "home page link"
+      }
+    },
+    "lightcater": {
+      "privacy": {
+        "url": "https://www.lightcater.com/en/easy-catering-software/privacy",
+        "how": "home page link"
+      }
+    },
+    "linentech": {
+      "privacy": {
+        "url": "https://www.linentech.net/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.linentech.net/rfid-integration",
+        "how": "home page link"
+      }
+    },
+    "lingio": {
+      "privacy": {
+        "url": "https://www.lingio.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "lobby": {
+      "privacy": {
+        "url": "https://joinlobby.com/legal/privacy-policy",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://joinlobby.com/integrations",
+        "how": "common address"
+      }
+    },
+    "lodgiq": {
+      "privacy": {
+        "url": "https://lodgiq.com/lodgiq-privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "lumapps": {
+      "privacy": {
+        "url": "https://legal.lumapps.com/legal/lumapps-privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "luminance": {
+      "integrations": {
+        "url": "https://www.luminance.com/partners",
+        "how": "site map"
+      }
+    },
+    "lynxight": {
+      "privacy": {
+        "url": "https://www.lynxight.com/legal/privacy-policy-website",
+        "how": "home page link"
+      }
+    },
+    "m3": {
+      "privacy": {
+        "url": "https://www.m3as.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.m3as.com/partners",
+        "how": "home page link"
+      }
+    },
+    "maindhotel": {
+      "privacy": {
+        "url": "https://connect24.io/privacidad/",
+        "how": "home page link"
+      }
+    },
+    "mapal-group": {
+      "privacy": {
+        "url": "https://mapal-os.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://mapal-os.com/solutions/integrations/",
+        "how": "home page link"
+      }
+    },
+    "marketman": {
+      "integrations": {
+        "url": "https://www.marketman.com/partners",
+        "how": "home page link"
+      }
+    },
+    "matterport": {
+      "integrations": {
+        "url": "https://matterport.com/partners/amazon-web-services",
+        "how": "home page link"
+      }
+    },
+    "medallia": {
+      "privacy": {
+        "url": "https://www.medallia.com/legal/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.medallia.com/partners/",
+        "how": "home page link"
+      }
+    },
+    "meetingpackage": {
+      "privacy": {
+        "url": "https://www.meetingpackage.com/legal/privacy-policy",
+        "how": "site map"
+      },
+      "integrations": {
+        "url": "https://www.meetingpackage.com/integrations-api",
+        "how": "home page link"
+      }
+    },
+    "memcyco": {
+      "privacy": {
+        "url": "https://www.memcyco.com/privacy/",
+        "how": "home page link"
+      }
+    },
+    "menutech": {
+      "privacy": {
+        "url": "https://menutech.com/en/data-privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://menutech.com/en/features/integrations",
+        "how": "site map"
+      }
+    },
+    "microsoft": {
+      "privacy": {
+        "url": "https://www.microsoft.com/en-us/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.microsoft.com/en-us/partner",
+        "how": "common address"
+      }
+    },
+    "mintec": {
+      "privacy": {
+        "url": "https://www.expanamarkets.com/wp-content/uploads/2025/10/Privacy-Policy-November-2025_FINAL.pdf?utm_source=mintec&utm_medium=referral&utm_campaign=always-on-mintec-referral&hsLang=en",
+        "how": "home page link"
+      }
+    },
+    "minut": {
+      "privacy": {
+        "url": "https://www.minut.com/features/privacy-at-minut",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.minut.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "miqa": {
+      "privacy": {
+        "url": "https://mi-qa.nl/privacyverklaring/",
+        "how": "home page link"
+      }
+    },
+    "mirai": {
+      "privacy": {
+        "url": "https://www.mirai.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.mirai.com/what-we-do/booking-engine/integrations/",
+        "how": "site map"
+      }
+    },
+    "mobi2go": {
+      "privacy": {
+        "url": "https://www.mobihq.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "nesto": {
+      "privacy": {
+        "url": "https://www.nesto-software.com/datenschutz",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.nesto-software.com/produkt/integrationen",
+        "how": "home page link"
+      }
+    },
+    "nexaro": {
+      "privacy": {
+        "url": "https://nexaro.com/policies/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "notlost": {
+      "privacy": {
+        "url": "https://policies.google.com/privacy",
+        "how": "home page link"
+      }
+    },
+    "nuvlost": {
+      "integrations": {
+        "url": "https://nuvlost.com/marketplace",
+        "how": "common address"
+      }
+    },
+    "oaky": {
+      "integrations": {
+        "url": "https://oaky.com/en/integrations",
+        "how": "common address"
+      },
+      "privacy": {
+        "url": "https://oaky.com/en/security?page=privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "olery": {
+      "privacy": {
+        "url": "https://olery.com/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://olery.com/partners/",
+        "how": "site map"
+      }
+    },
+    "omnilert": {
+      "privacy": {
+        "url": "https://www.omnilert.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.omnilert.com/partners",
+        "how": "home page link"
+      }
+    },
+    "onetrust": {
+      "privacy": {
+        "url": "https://www.onetrust.com/solutions/privacy-automation/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.onetrust.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "onsai": {
+      "privacy": {
+        "url": "https://onsai.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://onsai.com/integrations/mews/",
+        "how": "home page link"
+      }
+    },
+    "openai": {
+      "privacy": {
+        "url": "https://openai.com/security-and-privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://openai.com/business/partners/",
+        "how": "home page link"
+      }
+    },
+    "optii-solutions": {
+      "privacy": {
+        "url": "https://www.optiisolutions.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.optiisolutions.com/partners-and-integrations",
+        "how": "home page link"
+      }
+    },
+    "oracle": {
+      "privacy": {
+        "url": "https://www.oracle.com/legal/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.oracle.com/hospitality/integration-platform/",
+        "how": "home page link"
+      }
+    },
+    "orbisk": {
+      "privacy": {
+        "url": "https://orbisk.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "otis": {
+      "integrations": {
+        "url": "https://www.otis.com/en/us/products-services/products/otis-integrated-dispatch",
+        "how": "home page link"
+      }
+    },
+    "paathz": {
+      "privacy": {
+        "url": "https://paathz.com/privacy/",
+        "how": "home page link"
+      }
+    },
+    "paradox": {
+      "privacy": {
+        "url": "https://www.workday.com/en-us/privacy.html",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.paradox.ai/partners/workday",
+        "how": "home page link"
+      }
+    },
+    "percy-labs": {
+      "privacy": {
+        "url": "https://www.percylabs.ai/privacy",
+        "how": "home page link"
+      }
+    },
+    "polyai": {
+      "privacy": {
+        "url": "https://poly.ai/privacy-policy",
+        "how": "common address"
+      },
+      "integrations": {
+        "url": "https://poly.ai/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "pomolabs": {
+      "integrations": {
+        "url": "https://pomolabs.ai/partners/",
+        "how": "site map"
+      }
+    },
+    "pricelabs": {
+      "privacy": {
+        "url": "https://hello.pricelabs.co/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://hello.pricelabs.co/integrations/",
+        "how": "home page link"
+      }
+    },
+    "pricepoint": {
+      "privacy": {
+        "url": "https://pricepoint.co/legal/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "proofsight": {
+      "integrations": {
+        "url": "https://proofsight.com/integrations",
+        "how": "common address"
+      }
+    },
+    "proposales": {
+      "privacy": {
+        "url": "https://proposales.com/legal/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "proposalpath": {
+      "privacy": {
+        "url": "https://proposalpath.com/privacy-policy",
+        "how": "common address"
+      },
+      "integrations": {
+        "url": "https://proposalpath.com/integrations",
+        "how": "common address"
+      }
+    },
+    "purchaseplus": {
+      "privacy": {
+        "url": "https://www.purchaseplus.com/privacy-policy",
+        "how": "common address"
+      },
+      "integrations": {
+        "url": "https://www.purchaseplus.com/accounting-systems",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "quinyx": {
+      "privacy": {
+        "url": "https://www.quinyx.com/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.quinyx.com/solutions/integrations",
+        "how": "home page link"
+      }
+    },
+    "ramsi": {
+      "privacy": {
+        "url": "https://ramsi.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://ramsi.com/integration-partners/",
+        "how": "home page link"
+      }
+    },
+    "rapideye": {
+      "integrations": {
+        "url": "https://rapideyeinspections.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "resmio": {
+      "privacy": {
+        "url": "https://www.resmio.com/en/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "restaurant365": {
+      "privacy": {
+        "url": "https://www.restaurant365.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.restaurant365.com/partner-ecosystem/",
+        "how": "home page link"
+      }
+    },
+    "revcontrol": {
+      "privacy": {
+        "url": "https://policies.google.com/privacy",
+        "how": "home page link"
+      }
+    },
+    "revenue-analytics": {
+      "privacy": {
+        "url": "https://www.revenueanalytics.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.revenueanalytics.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "revenuepilot": {
+      "privacy": {
+        "url": "https://www.septeo.com/en/legal/confidentiality-policy",
+        "how": "home page link"
+      }
+    },
+    "reviewpro": {
+      "privacy": {
+        "url": "https://www.shijigroup.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.shijigroup.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "roomchecking": {
+      "privacy": {
+        "url": "https://www.roomchecking.com/en/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "roommaster": {
+      "privacy": {
+        "url": "https://www.roommaster.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.roommaster.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "roubler": {
+      "privacy": {
+        "url": "https://roublerint.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "sabre": {
+      "privacy": {
+        "url": "https://www.sabre.com/privacy-policy",
+        "how": "common address"
+      },
+      "integrations": {
+        "url": "https://www.sabre.com/integrations",
+        "how": "common address"
+      }
+    },
+    "sadie": {
+      "privacy": {
+        "url": "https://www.heysadie.ai/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.heysadie.ai/resto-integrations/integrates-with-now-book-it",
+        "how": "home page link"
+      }
+    },
+    "safeguest": {
+      "privacy": {
+        "url": "https://safeguest.ai/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://safeguest.ai/partners",
+        "how": "home page link"
+      }
+    },
+    "saidot": {
+      "privacy": {
+        "url": "https://help.saidot.ai/knowledge-base/saidot-privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "salesforce": {
+      "privacy": {
+        "url": "https://www.salesforce.com/company/legal/privacy/?bc=HL",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.salesforce.com/partners/?bc=HL",
+        "how": "home page link"
+      }
+    },
+    "securiti": {
+      "integrations": {
+        "url": "https://securiti.ai/gencore/integrations/",
+        "how": "site map"
+      }
+    },
+    "sendsquared": {
+      "privacy": {
+        "url": "https://sendsquared.com/privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "sertifi": {
+      "privacy": {
+        "url": "https://www.flywire.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://corp.sertifi.com/partnerships/why-integrate/",
+        "how": "home page link"
+      }
+    },
+    "shayp": {
+      "privacy": {
+        "url": "https://www.shayp.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.shayp.com/partners",
+        "how": "home page link"
+      }
+    },
+    "siemens": {
+      "privacy": {
+        "url": "https://www.siemens.com/en-us/privacy-notice/",
+        "how": "site map"
+      }
+    },
+    "sift": {
+      "privacy": {
+        "url": "https://sift.com/legal-and-compliance/website-privacy-notice/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://sift.com/partners/technology/",
+        "how": "site map"
+      }
+    },
+    "skello": {
+      "privacy": {
+        "url": "https://www.skello.io/landing/politique-de-confidentialite",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.skello.io/fonctionnalites/integrations-et-partenaires",
+        "how": "home page link"
+      }
+    },
+    "slang-ai": {
+      "privacy": {
+        "url": "https://www.slang.ai/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.slang.ai/integrations",
+        "how": "home page link"
+      }
+    },
+    "smartness": {
+      "privacy": {
+        "url": "https://www.iubenda.com/privacy-policy/50108679",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.smartness.com/en/integration",
+        "how": "home page link"
+      }
+    },
+    "softr": {
+      "integrations": {
+        "url": "https://www.softr.io/integrations",
+        "how": "home page link"
+      },
+      "privacy": {
+        "url": "https://www.softr.io/policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "softworks": {
+      "privacy": {
+        "url": "https://www.softworks.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.softworks.com/partners/",
+        "how": "home page link"
+      }
+    },
+    "spotta": {
+      "privacy": {
+        "url": "https://www.spotta.co/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "stampli": {
+      "privacy": {
+        "url": "https://www.stampli.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.stampli.com/partners/",
+        "how": "home page link"
+      }
+    },
+    "stay": {
+      "privacy": {
+        "url": "https://www.stay-app.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "staylight": {
+      "privacy": {
+        "url": "https://staylight.io/privacy",
+        "how": "common address"
+      }
+    },
+    "stayntouch": {
+      "privacy": {
+        "url": "https://www.stayntouch.com/privacy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.stayntouch.com/integrations/",
+        "how": "home page link"
+      }
+    },
+    "stripe": {
+      "privacy": {
+        "url": "https://stripe.com/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://stripe.com/partners",
+        "how": "home page link"
+      }
+    },
+    "sweetrush": {
+      "privacy": {
+        "url": "https://www.sweetrush.com/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "telefonica": {
+      "privacy": {
+        "url": "https://www.telefonica.com/es/politica-de-privacidad/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.telefonica.com/es/nosotros/partners/",
+        "how": "home page link"
+      }
+    },
+    "thomson-reuters": {
+      "privacy": {
+        "url": "https://www.thomsonreuters.com/en/privacy-statement",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.thomsonreuters.com/en/partners",
+        "how": "home page link"
+      }
+    },
+    "thrive": {
+      "privacy": {
+        "url": "https://www.thrivelearning.com/privacy-policy-terms-and-conditions/recruiter-terms-and-conditions",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.thrivelearning.com/lms/integrations",
+        "how": "home page link"
+      }
+    },
+    "thunai": {
+      "privacy": {
+        "url": "https://www.thunai.ai/privacy-policy",
+        "how": "home page link"
+      }
+    },
+    "trane-technologies": {
+      "privacy": {
+        "url": "https://www.tranetechnologies.com/en/index/privacy-policy.html",
+        "how": "home page link"
+      }
+    },
+    "travel-outlook": {
+      "privacy": {
+        "url": "https://traveloutlook.com/travel-outlook-privacy-policy/",
+        "how": "home page link"
+      }
+    },
+    "tripleseat": {
+      "privacy": {
+        "url": "https://tripleseat.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://tripleseat.com/partners/",
+        "how": "home page link"
+      }
+    },
+    "trybe": {
+      "privacy": {
+        "url": "https://try.be/privacy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://try.be/integrations",
+        "how": "home page link"
+      }
+    },
+    "typewise": {
+      "privacy": {
+        "url": "https://www.typewise.app/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.typewise.app/integrations",
+        "how": "home page link"
+      }
+    },
+    "vaidio": {
+      "privacy": {
+        "url": "https://www.vaidio.ai/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.vaidio.ai/integrations",
+        "how": "home page link"
+      }
+    },
+    "viqal": {
+      "privacy": {
+        "url": "https://www.viqal.com/legal/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.viqal.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "vsr": {
+      "privacy": {
+        "url": "https://vsrnt.com/privacy-policy/",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://vsrnt.com/partner/mews/",
+        "how": "site map"
+      }
+    },
+    "weeva": {
+      "privacy": {
+        "url": "https://weeva.earth/wp-content/uploads/2023/02/privacy-policy.pdf",
+        "how": "home page link"
+      }
+    },
+    "workday": {
+      "integrations": {
+        "url": "https://www.workday.com/en-us/company/partners/overview.html",
+        "how": "home page link"
+      }
+    },
+    "workforce-com": {
+      "privacy": {
+        "url": "https://www.workforce.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.workforce.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "yooz": {
+      "privacy": {
+        "url": "https://www.getyooz.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.getyooz.com/partners",
+        "how": "home page link"
+      }
+    },
+    "zenchef": {
+      "privacy": {
+        "url": "https://www.zenchef.com/privacy-policy",
+        "how": "home page link"
+      },
+      "integrations": {
+        "url": "https://www.zenchef.com/integrations",
+        "how": "home page link"
+      }
+    },
+    "all-gravy": {
+      "privacy": {
+        "url": "https://www.allgravy.com/about-us/privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.allgravy.com/platform/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "avvio": {
+      "privacy": {
+        "url": "https://www.theaccessgroup.com/en-gb/privacy-notice/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "because": {
+      "privacy": {
+        "url": "https://cdn.prod.website-files.com/635fb04dc1edc93702fd59a7/6790c6e0d14b554072aa04d5_BeCause%20Privacy%20Policy.pdf",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "chargerback": {
+      "privacy": {
+        "url": "https://www.chargerback.com/privacy.asp",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "draftwise": {
+      "privacy": {
+        "url": "https://www.draftwise.com/privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "duve": {
+      "privacy": {
+        "url": "https://duve.com/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://duve.com/integrations/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "escapelife": {
+      "privacy": {
+        "url": "https://escapelife.ai/legal/privacy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "flip": {
+      "privacy": {
+        "url": "https://www.getflip.com/legal/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.getflip.com/integrations/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "flyr-hospitality": {
+      "privacy": {
+        "url": "https://www.flyrhospitality.com/legal/website-privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.flyrhospitality.com/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "greenview": {
+      "privacy": {
+        "url": "https://app.termly.io/policy-viewer/policy.html?policyUUID=aeeae080-91e1-4975-bf75-50b9bf0ec470",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "hotellistat": {
+      "privacy": {
+        "url": "https://hotellistat.com/en/data-protection",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "hpe-juniper-networking": {
+      "privacy": {
+        "url": "https://www.hpe.com/us/en/legal/privacy.html",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "inn-flow": {
+      "privacy": {
+        "url": "https://www.inn-flow.com/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.inn-flow.com/integrations/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "kitchen-cut": {
+      "privacy": {
+        "url": "https://kitchencut.com/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "nutritics": {
+      "privacy": {
+        "url": "https://www.nutritics.com/en/terms-conditions/#privacy-policy-nutritics",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "otelier": {
+      "privacy": {
+        "url": "https://otelier.io/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://otelier.io/hotel-software-integrations/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "planday": {
+      "integrations": {
+        "url": "https://www.planday.com/how-it-works/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "re-spondelligent": {
+      "privacy": {
+        "url": "https://respondelligent.com/wp-content/uploads/2024/06/Datenschutzerklaerung_respondelligent_Juni2024.pdf",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://respondelligent.com/de/integrationen/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "revinate": {
+      "privacy": {
+        "url": "https://www.revinate.com/website-privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.revinate.com/partners/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "ruckus-networks": {
+      "privacy": {
+        "url": "https://www.belden.com/privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "schindler": {
+      "privacy": {
+        "url": "https://www.schindler.com/en/system/disclaimer/privacy-policy.html",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "sevenrooms": {
+      "privacy": {
+        "url": "https://sevenrooms.com/privacy-policy/",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://sevenrooms.com/platform/integrations-apis/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "shiftbase": {
+      "privacy": {
+        "url": "https://www.shiftbase.com/terms/privacy-policy",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "superb-ai": {
+      "privacy": {
+        "url": "https://superbai.notion.site/Privacy-Policy-880523efa01649708e64696332d1ca60",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "timetrex": {
+      "integrations": {
+        "url": "https://www.timetrex.com/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "ukg": {
+      "privacy": {
+        "url": "https://www.ukg.com/privacy",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://marketplace.ukg.com/",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "unilever-food-solutions": {
+      "privacy": {
+        "url": "https://www.unilevernotices.com/privacy-notices/united-kingdom-english.html",
+        "how": "loaded page (Firecrawl)"
+      }
+    },
+    "visito": {
+      "privacy": {
+        "url": "https://www.visitoai.com/privacy",
+        "how": "loaded page (Firecrawl)"
+      },
+      "integrations": {
+        "url": "https://www.visitoai.com/integrations",
+        "how": "loaded page (Firecrawl)"
+      }
+    }
+  }
+}
