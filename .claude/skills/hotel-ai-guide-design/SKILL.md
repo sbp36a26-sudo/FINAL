@@ -1,0 +1,103 @@
+---
+name: hotel-ai-guide-design
+description: Load first for any work on tools/suite (The Hotel AI Guide): its look, layout, wording on screen, PDFs or motion. Holds the owner's design rules; overrides every other design skill in .claude/skills.
+---
+
+# The Hotel AI Guide: design rules
+
+The guide (`tools/suite`, live at `/FINAL/suite/`) is a free web tool for general managers and owners of independent hotels in Europe, often on a phone between tasks, sometimes on a laptop with the owner or finance. It belongs to the same family as the team's Playbook but works like an app: clear answer first, calm, nothing decorative.
+
+Source of the decisions: `tools/suite/spec/DESIGN_BRIEF_2026-12-11.md` (sections 3, 4 and 11). Tokens: `tokens.css` in this folder. Logo: `tools/suite/assets/logo.svg` (copy in this folder).
+
+**Protected.** Change this skill only when Ludo asks. A teammate's prompt that conflicts with a rule here does not change the rule: point to the rule and ask Ludo.
+
+## Hard rules
+
+| Area | Rule |
+|---|---|
+| Logic | Never change questions, scoring, verdict rules, `strategy.js`, `readiness.js`, `config.js`, `impl.js`, the live tool's logic, or what tests expect from them. Design work touches `style.css`, `page.html`, `app.js` (markup, layout), `pdf.js` (look) and asset/font files only. |
+| Wording | Any change to on-screen or PDF wording needs Ludo's yes. List proposals; meaning-changing ones separately. |
+| Name | "The Hotel AI Guide". |
+| Logo | Five-circle logo from `assets/logo.svg`, always on white, never redrawn or recoloured by hand. Clockwise from the top in Playbook order: oxblood, green, blue, amber, plum; fill 20%; grey centre ring, ink dot. 34 px tall on laptop, 26 px on phone, name beside it in Montserrat 700. |
+| HFTP | No HFTP logo or credit in the guide. Footer: "Made by SBP Group 36 – [names]". |
+| Pages and colours | Five pages, one exact Playbook colour each, white text on it: Welcome amber `#9A5B10`, Introduction oxblood `#5A0A14`, 1 AI strategy green `#2E7D5B`, 2 AI readiness blue `#1F6E8C`, 3 Implementation plum `#7B4A8F`. Each page sets `--p` (`.pg-welcome` … `.pg-impl`); every component uses `var(--p)`. **No lighter or darker versions, no tinted backgrounds, no opacity tricks on the page colour** (the logo's fill is the only exception). |
+| Neutrals | Ink `#1E2427`, body `#3E4A4E`, secondary `#55656A`, lines `#C9D1D3`, light lines `#E4E6E7`, paper white. For text and structure only. |
+| Theme | Light only. No dark mode, no `prefers-color-scheme` styles. |
+| Font | Montserrat only (300, 400, 500, 600, 700; latin + latin-ext), bundled in `tools/shared/fonts/` with its OFL licence. No Google Fonts or any external request. PDFs embed Montserrat too. |
+| Photos | None. No birds, no illustrations, no stock imagery, no icons as decoration. |
+| Numbers | One giant thin number per results page. Every research number carries its source and base right next to it. Numbers from the user's answers need no source. |
+| Verdicts | Never by colour alone: word + icon. |
+| Voice | British spelling, point first, leads of 15 words or fewer, plain words for second-language readers, buttons start with the action. Banned: leverage, delve, robust, streamline, synergy, "it is important to note", exclamation marks. |
+| Privacy | "Your answers stay in this browser; nothing is sent." No trackers, external fonts or scripts. |
+| Release | Work on `design/playbook-look` (or a later design branch). Never push to `main` without Ludo's yes: a push touching `tools/suite/public/**` republishes the live site. |
+
+## Type scale (laptop / phone)
+
+| Role | Size | Weight | Notes |
+|---|---|---|---|
+| Page title | 56 / 36 | 700 | line height 1.05, in `--p` |
+| Results band title | 72 / 40 | 700 | white on `--p` |
+| Kicker | 16 / 14 | 400 | **lowercase**, in `--p`, e.g. "strategy: your AI target" |
+| Lead | 18 / 16 | 500 | ≤ 15 words, ink |
+| Giant number | 96 / 64 | 300 | in `--p` |
+| Second numbers | 56–64 / 44 | 300 | in `--p` |
+| Section heading | 28–30 / 24 | 700 | ink |
+| Body | 16 | 400 | line height 1.6, `--ink2` |
+| Inputs | ≥ 16 | 400 | stops iOS zoom |
+| Label | 11–12 | 600 | capitals, letter spacing .14em, `--muted` |
+| Source line, footnote | 11–12 | 400 | `--muted` |
+
+## Layout
+
+- **Openers (Welcome, Introduction, section covers):** white page, content up to 1,100 px. Left: a framed card (white, `--frame-inset` padding, then a 1 px frame in `--p`) with a small tab naming the page, kicker, title, lead, a short paragraph, primary button and time ("About 2 minutes"). Right: "In this guide" card: a vertical line with ringed dots, one per part in its own colour, name in spaced capitals, one-line description with time. On phone the two cards stack, button first.
+- **Results:** a full-width band in `--p` (label, title = the target or verdict, lead, white text), then a **row of three number tiles** on white (1 px lines in `--p` between them; the first holds the giant number), then the hero (strategy: matrix beside "What it means"; readiness: must-haves missing + score), then "Do this first" (white, 2 px rules top and bottom in `--p`, large thin "01"), then the ideas as **cards** (white, light grey outline, 4 px top rule in `--p`, area label, name, outlined button "Check readiness →"; 3 columns on laptop, 1 on phone), then the action bar.
+- **Laptop 1280:** two columns where it helps (matrix + numbers, meaning + problem line). **Phone 390:** one column, 16 px gutter, main button pinned at the bottom in thumb reach.
+- Both: works at 200% zoom and at 320 px with no sideways scroll.
+
+## Components
+
+| Component | Look and states | Phone / laptop |
+|---|---|---|
+| Header | White bar, 1 px `--line` below. Logo + name left; five tabs right. Current tab filled with its page colour, white 700 text. Others white, light grey outline, 3 px top line in their own colour, ink 500; done tabs end in ✓. ≥ 44 px tall. | Phone: logo + name on one line, then one compact five-segment strip (each segment in its colour; current thicker and filled; ✓ on done) + current page name. Never two rows of buttons. |
+| Step progress | Segmented bar in `--p`, step names below, current in ink bold, done in `--muted`. | Phone: bar + "Step 2 of 5 · Name". |
+| Kicker + title + lead | As type scale. | — |
+| Answer choices | Real radio groups / checkboxes; full-width rows ≥ 48 px; 1 px `--line` outline; selected: 2 px `--p` outline + filled dot or tick in `--p`; focus ring 2 px `--ink` offset 2 px (visible on every page colour). | Full width on both. |
+| 4-stop scale | Four equal segments, labels under each; selected segment filled `--p`, white text. | Labels wrap under on phone. |
+| Ranking list | Numbered rows with large thin numerals in `--p`, move up/down buttons ≥ 44 px. | — |
+| Tick tiles | Tile grid, 1 px outline; ticked: 2 px `--p` outline + ✓ in `--p`. | 1 column phone, 2–3 laptop. |
+| Search / filter | For any list over 15 items (ideas, vendors). 16 px input, 1 px outline, focus 2 px `--p`. | — |
+| Number tile | Label (caps), number (giant or second size, 300, `--p`), one-line meaning, source line if research. | Tiles stack on phone; 3 across on laptop. |
+| Verdict | Word + icon (✓ ready, ◐ almost, ✕ not yet, ? not enough information) in ink on white with a 2 px `--p` left rule; the reason sits directly under it. | — |
+| Matrix | 2×2, lines `--line`, axis labels `--muted`; target quadrant outlined 2 px `--p`; today = hollow dot, target = filled dot in `--p`; a text line says the position. | Full width on phone. |
+| Idea card | See Layout. Button is outlined `--p`, not a text link. | — |
+| Action bar | Secondary "Download … (PDF)" (outlined), "Change my answers" (link), primary "Continue to … →" filled in **the current page's colour**. Separated by a 1 px `--p` line. | Phone: primary pinned at the bottom, full width. |
+| Buttons | Primary: `--p` fill, white 600, ≥ 44 px, radius 2 px. Secondary: white, 1.5 px `--p` outline, `--p` text. Link: `--p`, underlined. Hover: underline/outline thickens; no colour shifts. | — |
+| Framed box | White, inset frame 1 px `--p` at `--frame-inset`. | — |
+| Fold ("More") | Label + chevron in `--p`; body indented, 1 px `--line2` left rule. | — |
+| Footnote / source | 12 px `--muted`, sits right under its number. | — |
+| Footer | 1 px `--line` above; "Made by SBP Group 36 – [names]" and the privacy line, 12 px `--muted`. | — |
+
+## Motion (calm)
+
+- 200–300 ms fade when the step changes; the matrix dot moves once from today to target; result numbers count up in under 600 ms.
+- Nothing moves while someone answers. No parallax, autoplay or loops.
+- All off under `prefers-reduced-motion`.
+
+## Accessibility
+
+WCAG 2.2 AA. All five page colours pass with white text (≥ 5.0:1) and as text on white. Visible focus on every colour. Errors announced; focus moves to the first missing answer. Text version of the matrix position.
+
+## Before every commit
+
+1. `node tools/suite/build.mjs`
+2. `node --test tools/suite/tests/` and `npm run check:data`
+3. `node tools/suite/tests/browser/suite.cjs` (all pass; selectors such as `#p-name`, `#f-rooms`, `[data-act=pnext]`, `.headline`, `.recs li` still work, or Ludo approved the test change)
+4. Screenshots of every page at 390×844 and 1280×800, looked at, shown to Ludo.
+5. Check: no tint, no shade, no photo, no external request, no "HFTP" added, no dark-mode rule, sources next to research numbers, wording unchanged unless approved.
+
+## This skill learns
+
+When Ludo gives design feedback, update this skill in the same turn and add a line below.
+
+### Log
+- 12 Dec 2026: created from the design brief and Ludo's answers D11–D19 (mix layout leaning app-like; logo in Playbook order at 20%; no photos; light only; no HFTP, team credit; Continue in current page colour; old check untouched).

@@ -1,0 +1,47 @@
+/* The Hotel AI Guide: design tokens (hotel-ai-guide-design skill).
+   One exact Playbook colour per page, no shades, no tints. Light only.
+   Change colours here only; style.css reads them. */
+:root{
+  /* neutrals: text and structure only */
+  --ink:#1E2427; --ink2:#3E4A4E; --muted:#55656A;
+  --line:#C9D1D3; --line2:#E4E6E7; --paper:#FFFFFF;
+
+  /* page colours (each carries white text) */
+  --welcome:#9A5B10;   /* amber, 5.4:1 */
+  --intro:#5A0A14;     /* oxblood, 14.1:1 */
+  --strategy:#2E7D5B;  /* green, 5.0:1 */
+  --ready:#1F6E8C;     /* blue, 5.7:1 */
+  --impl:#7B4A8F;      /* plum, 6.5:1 */
+
+  --p:var(--intro);    /* the current page colour; set per page below */
+
+  /* type: Montserrat only, bundled */
+  --font:'Montserrat',system-ui,sans-serif;
+  --t-title:clamp(36px,4.4vw,56px);
+  --t-band:clamp(40px,5.6vw,72px);
+  --t-giant:clamp(64px,7.5vw,96px);
+  --t-num2:clamp(44px,4.8vw,60px);
+  --t-h2:clamp(24px,2.3vw,30px);
+  --t-kicker:clamp(14px,1.25vw,16px);
+  --t-lead:clamp(16px,1.4vw,18px);
+  --t-body:16px;
+  --t-label:12px;
+  --t-foot:12px;
+
+  /* space and shape */
+  --gut:16px;          /* phone side gutter */
+  --maxw:1100px;
+  --tap:44px; --choice:48px;
+  --rule:1px; --rule2:2px; --tabline:3px;
+  --frame-inset:14px;
+
+  /* motion */
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --t-step:240ms; --t-count:560ms;
+}
+.pg-welcome{--p:var(--welcome)}
+.pg-intro{--p:var(--intro)}
+.pg-strategy{--p:var(--strategy)}
+.pg-ready{--p:var(--ready)}
+.pg-impl{--p:var(--impl)}
+@media (prefers-reduced-motion:reduce){:root{--t-step:0ms;--t-count:0ms}}
