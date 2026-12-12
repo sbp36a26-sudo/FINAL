@@ -1,0 +1,262 @@
+<title>Plan timeline prototype</title>
+<meta name="claude:search" content="A clickable test page for The Hotel AI Guide's implementation timeline. A sample hotel's AI ideas are drawn as rows of phases over months (get ready, set up, pilot, roll out), with ranges instead of dates. Change the must-haves, systems and hotel type and the timeline, the target estimate and the sources update. Plum on white, like a Gantt chart.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an app test page, calm and exact
+   IDEA the guide's implementation page with a planner's month chart: one row per idea, phases as bars
+   PICTURE the timeline drawn large, changing live as the hotel's answers below change
+   COLOUR white ground, ink neutrals, the implementation plum #7B4A8F only (filled, outlined, dashed, striped)
+   TYPE Montserrat only
+   LAYOUT title and three number tiles, then the timeline at full width, then the controls in idea cards, then sources */
+:root{color-scheme:light;--ink:#1E2427;--ink2:#3E4A4E;--muted:#55656A;--line:#C9D1D3;--line2:#E4E6E7;--p:#7B4A8F}
+*{box-sizing:border-box;min-width:0}
+html,body{background:#fff;color:var(--ink)}
+body{margin:0;font:16px/1.6 'Montserrat',system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
+header svg{height:34px;width:34px}
+header b{font-weight:700;font-size:17px}
+header .tab{margin-left:auto;background:var(--p);color:#fff;font-weight:700;font-size:14px;padding:10px 14px;border-radius:2px}
+.proto{font-size:13px;color:var(--muted);border-bottom:1px solid var(--line2);padding-block:8px}
+.kicker{color:var(--p);font-size:16px;margin:36px 0 4px}
+h1{color:var(--p);font-size:clamp(36px,5vw,56px);line-height:1.05;letter-spacing:-.02em;margin:0 0 10px;font-weight:700}
+.lead{font-weight:500;font-size:18px;margin:0 0 26px;color:var(--ink)}
+h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;margin:44px 0 6px}
+.hint{color:var(--ink2);margin:0 0 16px;max-width:70ch}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--p);border-bottom:1px solid var(--p)}
+.tile{padding:18px 20px 16px;border-left:1px solid var(--p)}
+.tile:first-child{border-left:0;padding-left:0}
+.lab{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.big{font-weight:300;color:var(--p);font-size:clamp(44px,5.4vw,64px);line-height:1.05;margin:6px 0 4px;white-space:nowrap}
+.tile:first-child .big{font-size:clamp(44px,6vw,80px)}
+.tile .big{white-space:normal}
+.mean{font-size:15px;color:var(--ink2);margin:0}
+.src{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.legend{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--ink2);margin:4px 0 14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{display:inline-block;width:28px;height:14px}
+.work{background:var(--p)}
+.wait{border:1.5px dashed var(--p);background:#fff}
+.maybe{background:repeating-linear-gradient(135deg,var(--p) 0 2px,#fff 2px 7px);border:1px solid var(--p)}
+.gantt{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.name{font-weight:700;line-height:1.3}
+.verd{font-size:14px;color:var(--ink2);margin-top:2px}
+.track{position:relative;height:34px;background:#fff}
+.grid{position:absolute;inset:0;pointer-events:none}
+.grid i{position:absolute;top:0;bottom:0;border-left:1px solid var(--line2)}
+.seg{position:absolute;top:3px;height:28px;font-size:12px;font-weight:600;color:#fff;padding:0 6px;line-height:28px;overflow:hidden;white-space:nowrap;text-overflow:clip;border-right:2px solid #fff}
+.seg.wait,.seg.maybe{color:var(--p);border-right:0}
+.seg.maybe{color:transparent}
+.steps{font-size:13px;color:var(--ink2);margin-top:6px;font-variant-numeric:tabular-nums}
+.steps b{color:var(--ink);font-weight:600}
+.axis{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}
+.axis .ticks{position:relative;height:26px;font-size:12px;color:var(--muted)}
+.axis .ticks span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap}
+.axis .ticks span:first-child{transform:none}
+.value{margin-top:18px;padding:14px 0 14px 16px;border-left:2px solid var(--p);max-width:80ch}
+.value p{margin:0;color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{border:1px solid var(--line);border-top:4px solid var(--p);padding:16px 18px 18px}
+.card h3{margin:2px 0 2px;font-size:19px}
+.area{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.type{font-size:14px;color:var(--ink2);margin:0 0 10px}
+.mh{margin:10px 0 0}
+.mh legend{font-size:15px;font-weight:500;padding:0;margin-bottom:6px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:2px solid var(--p)}
+.bar label{position:relative;text-align:center;padding:9px 4px;font-size:15px;cursor:pointer;border-left:1px solid var(--p);min-height:44px;display:flex;align-items:center;justify-content:center}
+.bar label:first-child{border-left:0}
+.bar input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.bar label:has(input:checked){background:var(--p);color:#fff;font-weight:600}
+.bar label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px;z-index:1}
+.pm{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:15px;color:var(--ink2)}
+select{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:#fff;color:var(--ink)}
+select:focus-visible{outline:2px solid var(--p);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:15px;cursor:pointer}
+.chk input{width:20px;height:20px;accent-color:var(--p);margin-top:2px;flex:none}
+.hotel{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-bottom:22px}
+.hotel label{display:block;font-size:15px;font-weight:500;margin-bottom:6px}
+.hotel select{width:100%}
+.strat{border:1px solid var(--p);outline:1px solid var(--p);outline-offset:-15px;padding:30px 32px;max-width:760px}
+.strat .big{font-size:clamp(36px,4.4vw,52px);white-space:normal}
+details{border-top:1px solid var(--line);margin-top:44px;padding-top:14px}
+summary{color:var(--p);font-weight:600;cursor:pointer;font-size:18px;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-top:10px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line2)}
+th{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+td:nth-child(2){white-space:nowrap}
+.tj{font-weight:600;color:var(--p)}
+footer{border-top:1px solid var(--line);margin-top:56px;padding-block:18px 40px;font-size:12px;color:var(--muted)}
+@media(max-width:760px){
+ .tiles{grid-template-columns:minmax(0,1fr)}
+ .tile{border-left:0;border-top:1px solid var(--p);padding-left:0}
+ .tile:first-child{border-top:0}
+ .row,.axis{grid-template-columns:minmax(0,1fr);gap:6px}
+ .axis>div:first-child{display:none}
+ .cards,.hotel{grid-template-columns:minmax(0,1fr)}
+ .strat{padding:26px 22px;outline-offset:-10px}
+ header svg{height:26px;width:26px}
+ .seg{font-size:0}
+ header .tab{font-size:13px;padding:8px 10px}
+ table{font-size:13px}
+}
+</style>
+
+<header><div class="wrap">
+<svg viewBox="-194 -194 388 388" role="img" aria-label="The Hotel AI Guide logo"><circle cx="0.0" cy="-93.8" r="94.8" fill="#5A0A14" fill-opacity="0.2" stroke="#5A0A14" stroke-width="8.5"/><circle cx="89.2" cy="-29.0" r="94.8" fill="#2E7D5B" fill-opacity="0.2" stroke="#2E7D5B" stroke-width="8.5"/><circle cx="55.1" cy="75.9" r="94.8" fill="#1F6E8C" fill-opacity="0.2" stroke="#1F6E8C" stroke-width="8.5"/><circle cx="-55.1" cy="75.9" r="94.8" fill="#9A5B10" fill-opacity="0.2" stroke="#9A5B10" stroke-width="8.5"/><circle cx="-89.2" cy="-29.0" r="94.8" fill="#7B4A8F" fill-opacity="0.2" stroke="#7B4A8F" stroke-width="8.5"/><circle r="34.5" fill="#FFFFFF" stroke="#C9D1D3" stroke-width="4"/><circle r="18.5" fill="#1E2427"/></svg>
+<b>The Hotel AI Guide</b><span class="tab">3 Implementation</span>
+</div></header>
+<div class="proto"><div class="wrap">Prototype for the team. A sample hotel; change its answers below and the timeline follows. The live guide is unchanged.</div></div>
+
+<main class="wrap">
+<p class="kicker">implementation: your plan and timeline</p>
+<h1>About how long each idea takes</h1>
+<p class="lead">Ranges from today to full use, not fixed dates.</p>
+
+<div class="tiles">
+ <div class="tile"><div class="lab">Reaching your target</div><div class="big" id="t-target"></div><p class="mean">Until your last idea is in full use.</p><p class="src">An estimate from your answers and the times under “Where these times come from”.</p></div>
+ <div class="tile"><div class="lab">First idea in full use</div><div class="big" id="t-first"></div><p class="mean" id="t-first-name"></p><p class="src">From your answers.</p></div>
+ <div class="tile"><div class="lab">Pilots at once</div><div class="big">2</div><p class="mean">At most. The other ideas wait for a place.</p><p class="src">The guide’s own rule.</p></div>
+</div>
+
+<h2>Your timeline</h2>
+<p class="hint">One row per idea, in months from today. Ideas that are ready go first.</p>
+<div class="legend">
+ <span><i class="sw work"></i>Work, at the shortest</span>
+ <span><i class="sw maybe"></i>Can take until here</span>
+ <span><i class="sw wait"></i>Waiting for a pilot place</span>
+</div>
+<div class="gantt" id="gantt" aria-live="polite"></div>
+<div class="axis"><div></div><div class="ticks" id="ticks"></div></div>
+
+<div class="value"><p>Most organisations see a satisfactory return on a typical AI use case within two to four years; only 6% saw it within a year.</p>
+<p class="src">Deloitte, State of AI in the Enterprise 2025: 1,854 executives in 12 European countries plus Saudi Arabia and the UAE, surveyed Aug–Sep 2025. All industries, not hotels only.</p></div>
+
+<h2>Change the sample hotel</h2>
+<p class="hint">These answers come from the strategy and readiness sections in the guide. Here you can change them to see the timeline move.</p>
+<div class="hotel">
+ <div><label for="h-struct">How the hotel is run</label><select id="h-struct"><option value="owner">Owner-operated</option><option value="mgmt">Run by a management company</option><option value="fran">Franchise</option><option value="soft">Soft brand or consortium</option></select></div>
+ <div><label for="h-conn">Systems connected</label><select id="h-conn"><option value="none">None</option><option value="some" selected>Some</option><option value="most">Most</option></select></div>
+ <div><label for="h-n">Ideas in the plan</label><select id="h-n"><option value="3">3</option><option value="4" selected>4</option></select></div>
+</div>
+<div class="cards" id="cards"></div>
+
+<h2>On the strategy results</h2>
+<p class="hint">One line joins the results page, under the target.</p>
+<div class="strat"><div class="lab">Reaching your target</div><div class="big" id="s-target"></div><p class="mean">An estimate from your plan in Implementation: ranges, not dates.</p></div>
+
+<details>
+<summary>Where these times come from</summary>
+<p class="hint">No survey measures how long a hotel takes from choosing an AI tool to full use. The times are put together phase by phase. <span class="tj">TJ</span> marks team judgement, where no source was found.</p>
+<div class="scroll"><table>
+<thead><tr><th>Phase</th><th>Months</th><th>Source and base</th></tr></thead>
+<tbody>
+<tr><td>Get ready: choose a vendor</td><td>1–3</td><td>About 3 months for satisfied buyers, 5 on average. Capterra software buying surveys 2024–2026, about 3,400–3,500 buyers a year, all industries.</td></tr>
+<tr><td>Get ready: agree the budget</td><td>0–3</td><td>Up to about 3 months in the yearly budget cycle of managed hotels. One industry account; weak.</td></tr>
+<tr><td>Get ready: train a manager</td><td>1–2</td><td>About 6 weeks part-time. Course lengths of Elements of AI (University of Helsinki) and eCornell.</td></tr>
+<tr><td>Get ready: measure today</td><td>1–2</td><td>4–8 weeks to set a baseline. Practitioner guidance; weak.</td></tr>
+<tr><td>Get ready: overall</td><td>0–3</td><td>The longest missing item, not the sum: they run side by side. A “Done by” month replaces its item’s range. <span class="tj">TJ</span></td></tr>
+<tr><td>Data protection check</td><td>+2–3½</td><td>Only for high-risk ideas where the regulator must be consulted. GDPR Art. 36(2): answer within 8 weeks, plus up to 6 (ICO guidance). Swiss FADP Art. 23: 2 months, plus 1.</td></tr>
+<tr><td>Brand approval</td><td>+1–2</td><td>Guest-facing ideas in a franchise, managed hotel or soft brand. <span class="tj">TJ</span></td></tr>
+<tr><td>Set up: quick tools</td><td>0–1</td><td>Guest chat, voice, review replies, online check-in. Vendors’ own statements (chat under 1 day to 10 days; one independent hotelier: about a month to answer well).</td></tr>
+<tr><td>Set up: medium tools</td><td>1–3</td><td>Revenue management (a few days to 12 weeks), upselling (7–30 days), invoices (4–6 weeks), food waste (2–4 weeks to first data). Vendors’ own statements.</td></tr>
+<tr><td>Set up: building work</td><td>2–4</td><td>Energy with room controls: 8–16 weeks for 200 rooms. One vendor statement.</td></tr>
+<tr><td>Set up: other tools</td><td>1–3</td><td>Not enough found (housekeeping, scheduling, CRM and others). <span class="tj">TJ</span></td></tr>
+<tr><td>Set up: no connected systems</td><td>+1</td><td><span class="tj">TJ</span></td></tr>
+<tr><td>Pilot</td><td>3</td><td>The guide’s 90-day plan. Hotel cases: 4 weeks (Carlson Rezidor pricing test, 23 hotels, US, 2008, academic paper), 2 months (Ovolo, vendor case), 90 days (Langham, CoStar column).</td></tr>
+<tr><td>Roll out in the hotel</td><td>1–3</td><td>MIT NANDA 2025: top mid-market firms about 90 days from pilot to full use (52 interviews, 153 survey answers, not random). Gartner: 8 months on average, prototype to production (644 organisations, US, Germany, UK, Q4 2023), mostly large firms.</td></tr>
+</tbody></table></div>
+</details>
+</main>
+<footer><div class="wrap">Made by SBP Group 36 – Annabel Hermann · Ludovic von Ledersteger-Falkenegg · Nicolas Allet · Alban Delespaul · Federico Tomasini · Alexis Salsali · Lucia Augustinoy. Prototype: sample data only.</div></footer>
+
+<script>
+{
+const MH=[['vendor','A vendor is chosen',[1,3]],['budget','The budget is agreed',[0,3]],['trained','A manager is trained',[1,2]],['measure','Today’s measures are known',[1,2]]];
+const TYPES={quick:['Quick to set up',[0,1]],medium:['Medium set-up',[1,3]],build:['Building work',[2,4]],other:['Set-up time not known',[1,3]]};
+const IDEAS=[
+ {id:'chat',name:'Guest messaging assistant',area:'Guest-facing',type:'quick',guest:true,a:{vendor:'y',budget:'y',trained:'y',measure:'y'},pd:{},dp:false},
+ {id:'rm',name:'Pricing and revenue management',area:'Commercial',type:'medium',guest:false,a:{vendor:'n',budget:'y',trained:'y',measure:'y'},pd:{},dp:false},
+ {id:'sched',name:'Staff scheduling',area:'Administrative',type:'other',guest:false,a:{vendor:'y',budget:'y',trained:'y',measure:'n'},pd:{},dp:false},
+ {id:'energy',name:'Energy and room controls',area:'Operational',type:'build',guest:false,a:{vendor:'n',budget:'n',trained:'pl',measure:'n'},pd:{trained:4},dp:false}
+];
+const H={struct:'owner',conn:'some',n:4};
+const LV={ready:['✓','Ready'],almost:['◐','Almost ready'],notready:['✕','Not ready yet']};
+const ORDER=['ready','almost','notready'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const level=i=>{const y=MH.filter(m=>i.a[m[0]]==='y').length;return y===MH.length?'ready':y>=2?'almost':'notready';};
+const fm=x=>{const w=Math.floor(x),f=x-w;const fr=f>=.74?'¾':f>=.49?'½':f>=.24?'¼':'';return (w||!fr?String(w):'')+fr;};
+const rng=(a,b)=>Math.abs(a-b)<.01?fm(a):fm(a)+'–'+fm(b);
+function ranges(i){
+ let gr=[0,0],any=false;
+ MH.forEach(([k,,r])=>{const v=i.a[k];if(v==='y')return;let c=r;if(v==='pl'&&i.pd[k])c=[i.pd[k],i.pd[k]];else if(gr[1]<3||v!=='pl')c=r;gr=[Math.max(gr[0],c[0]),Math.max(gr[1],c[1])];any=true;});
+ const capped=MH.some(([k])=>i.a[k]==='pl'&&i.pd[k])?gr:[Math.min(gr[0],3),Math.min(gr[1],3)];
+ let g=any?capped:[0,0];
+ if(i.dp)g=[g[0]+2,g[1]+3.5];
+ if(i.guest&&H.struct!=='owner')g=[g[0]+1,g[1]+2];
+ let s=TYPES[i.type][1].slice();if(H.conn==='none')s=[s[0]+1,s[1]+1];
+ return {g,s,p:[3,3],r:[1,3]};
+}
+function schedule(list,k){
+ const slots=[0,0];const out={};
+ list.forEach(i=>{const R=ranges(i);const ready=R.g[k];let si=slots[0]<=slots[1]?0:1;const start=Math.max(ready,slots[si]);const wait=start-ready;const setEnd=start+R.s[k];const pilEnd=setEnd+3;slots[si]=pilEnd;out[i.id]={ready,wait,start,setEnd,pilEnd,end:pilEnd+R.r[k],R};});
+ return out;
+}
+function quarterText(a,b){
+ if(b<12){return 'about '+Math.max(1,Math.floor(a))+' to '+Math.ceil(b)+' months';}
+ const qa=Math.max(.25,Math.round(a/3)/4),qb=Math.ceil(b/3)/4;
+ const y=x=>x<1?Math.round(x*12)+' months':fm(x)+(x===1?' year':' years');
+ return 'about '+(qa<1?y(qa):fm(qa))+' to '+y(qb);
+}
+function draw(){
+ const list=IDEAS.slice(0,H.n).map((x,ix)=>({x,ix,l:level(x)})).sort((a,b)=>ORDER.indexOf(a.l)-ORDER.indexOf(b.l)||a.ix-b.ix).map(o=>o.x);
+ const lo=schedule(list,0),hi=schedule(list,1);
+ const maxM=Math.max(12,Math.ceil(Math.max(...list.map(i=>hi[i.id].end))/6)*6);
+ const pc=m=>(m/maxM*100)+'%';
+ const step=maxM>24?6:3;
+ const grid='<div class="grid">'+Array.from({length:maxM/step+1},(_,k)=>'<i style="left:'+pc(k*step)+'"></i>').join('')+'</div>';
+ $('gantt').innerHTML=list.map(i=>{
+  const a=lo[i.id],b=hi[i.id],R=a.R,L=LV[level(i)];
+  const seg=(c,from,to,label)=>to-from>.01?'<div class="seg '+c+'" style="left:'+pc(from)+';width:calc('+pc(to-from)+')" title="'+esc(label)+'">'+(to-from>=2.5?esc(label):'')+'</div>':'';
+  const bars=seg('work',0,a.ready,'Get ready')+seg('wait',a.ready,a.start,'Wait')+seg('work',a.start,a.setEnd,'Set up')+seg('work',a.setEnd,a.pilEnd,'Pilot')+seg('work',a.pilEnd,a.end,'Roll out')+seg('maybe',a.end,b.end,'');
+  const waitTxt=a.wait>.01||b.wait>.01?' · <b>Wait</b> '+rng(a.wait,b.wait):'';
+  return '<div class="row"><div><div class="name">'+esc(i.name)+'</div><div class="verd">'+L[0]+' '+L[1]+'</div></div><div><div class="track">'+grid+bars+'</div><div class="steps"><b>Get ready</b> '+rng(R.g[0],R.g[1])+waitTxt+' · <b>Set up</b> '+rng(R.s[0],R.s[1])+' · <b>Pilot</b> 3 · <b>Roll out</b> 1–3 → in full use in month '+rng(Math.ceil(a.end),Math.ceil(b.end))+'</div></div></div>';
+ }).join('');
+ $('ticks').innerHTML=Array.from({length:maxM/step+1},(_,k)=>'<span style="left:'+pc(k*step)+'">'+(k?k*step:'Today')+'</span>').join('').replace(/<span style="left:100%">/,'<span style="left:100%;transform:translateX(-100%)">');
+ const ends=list.map(i=>[lo[i.id].end,hi[i.id].end]);
+ const tA=Math.max(...ends.map(e=>e[0])),tB=Math.max(...ends.map(e=>e[1]));
+ const t=quarterText(tA,tB).replace(/^about /,'');
+ $('t-target').textContent=t;$('s-target').textContent='About '+t;
+ const first=list.reduce((m,i)=>lo[i.id].end<lo[m.id].end?i:m,list[0]);
+ $('t-first').textContent='Month '+rng(Math.ceil(lo[first.id].end),Math.ceil(hi[first.id].end));
+ $('t-first-name').textContent=first.name+'.';
+}
+function cards(){
+ $('cards').innerHTML=IDEAS.slice(0,H.n).map(i=>{
+  const mh=MH.map(([k,label])=>{
+   const opt=[['y','Yes'],['pl','Planned'],['n','No']].map(([v,t])=>'<label><input type="radio" name="'+i.id+'-'+k+'" value="'+v+'" data-i="'+i.id+'" data-k="'+k+'"'+(i.a[k]===v?' checked':'')+'>'+t+'</label>').join('');
+   const pm=i.a[k]==='pl'?'<div class="pm"><label for="pd-'+i.id+'-'+k+'">Done by</label><select id="pd-'+i.id+'-'+k+'" data-pd="'+i.id+'" data-k="'+k+'"><option value="">Not sure</option>'+Array.from({length:12},(_,m)=>'<option value="'+(m+1)+'"'+(i.pd[k]===m+1?' selected':'')+'>Month '+(m+1)+' from now</option>').join('')+'</select></div>':'';
+   return '<fieldset class="mh"><legend>'+esc(label)+'</legend><div class="bar" role="radiogroup">'+opt+'</div>'+pm+'</fieldset>';
+  }).join('');
+  return '<div class="card"><div class="area">'+esc(i.area)+'</div><h3>'+esc(i.name)+'</h3><p class="type">'+esc(TYPES[i.type][0])+': '+rng(...TYPES[i.type][1])+' months</p>'+mh+'<label class="chk"><input type="checkbox" data-dp="'+i.id+'"'+(i.dp?' checked':'')+'>High-risk: the data protection regulator must be consulted first</label></div>';
+ }).join('');
+}
+const byId=id=>IDEAS.find(i=>i.id===id);
+document.addEventListener('change',e=>{
+ const t=e.target;
+ if(t.dataset.k&&t.dataset.i){const i=byId(t.dataset.i);i.a[t.dataset.k]=t.value;if(t.value!=='pl')delete i.pd[t.dataset.k];cards();draw();const f=document.querySelector('input[name="'+t.name+'"]:checked');if(f)f.focus();return;}
+ if(t.dataset.pd){const i=byId(t.dataset.pd);if(t.value)i.pd[t.dataset.k]=+t.value;else delete i.pd[t.dataset.k];draw();return;}
+ if(t.dataset.dp){byId(t.dataset.dp).dp=t.checked;draw();return;}
+ if(t.id==='h-struct'){H.struct=t.value;draw();}
+ if(t.id==='h-conn'){H.conn=t.value;draw();}
+ if(t.id==='h-n'){H.n=+t.value;cards();draw();}
+});
+cards();draw();
+}
+</script>
