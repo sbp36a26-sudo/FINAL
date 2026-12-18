@@ -660,11 +660,13 @@ li.missing,.tools li.missing{outline:2px solid var(--err);outline-offset:2px}
 @keyframes hg-flash{0%{box-shadow:0 0 0 0 rgba(180,35,24,.45)}100%{box-shadow:0 0 0 12px rgba(180,35,24,0)}}
 .flash{animation:hg-flash .9s ease-out 2}
 @media (prefers-reduced-motion:reduce){.flash{animation:none}}
-/* The strategy is the real next step after "Is AI the answer?": one big button. */
-.nav.nextbig{justify-content:flex-start;margin-top:26px}
-.btn.big{font-size:1.2rem;font-weight:700;padding:18px 34px;min-height:62px}
-.nav.after{margin-top:12px}
-@media (max-width:640px){.btn.big{width:100%;justify-content:center}}
+/* v0.14.0 (team copy 18 Dec): after the answer, Continue bottom right in the strategy green (the colour of the page it opens). */
+.nav.endnav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px}
+.navl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px}
+.btn.strat{background:#2E7D5B;border-color:#2E7D5B;color:#fff}
+.stillset{margin:18px 0 0}
+.tlabel{display:inline-block;font-size:.8rem;font-weight:600;letter-spacing:.04em;color:var(--p);border:1px solid var(--p);padding:2px 8px;margin:0 0 4px}
+@media (max-width:640px){.nav.endnav .btn.strat{width:100%}}
 /* Readiness results: title band and the plan as a to-do list (team copy 18 Dec 2026), white with lines, no tints. */
 .rband{margin:0 0 28px}
 .plan{gap:8px;max-width:860px}
@@ -680,3 +682,70 @@ li.missing,.tools li.missing{outline:2px solid var(--err);outline-offset:2px}
 .plan .linkbtn{margin-left:8px;font-weight:600}
 .unl{margin-top:6px}
 @media (max-width:640px){.plan li{grid-template-columns:20px 1fr;padding:12px}}
+
+/* v0.14.0 (team copy 18 Dec 2026): strategy results as plain rows, "Before you add more AI", the PDF line (S-3..S-5, S-7). */
+.recs.ideas2{display:block;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.recs.ideas2 li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border:0;border-bottom:1px solid var(--line);background:none}
+.recs.ideas2 li::before{content:none}
+.recs.ideas2 .rn{font-weight:600;color:var(--ink)}
+.recs.ideas2 .rl{grid-column:1;font-size:.84rem;color:var(--muted)}
+.recs.ideas2 .rc{grid-column:2;grid-row:1/span 2;margin:0;align-self:center;font-size:.9rem;min-height:44px;padding:8px 16px}
+@media (max-width:620px){.recs.ideas2 li{grid-template-columns:1fr}.recs.ideas2 .rc{grid-column:1;grid-row:auto;justify-self:start}}
+.isec{border-top:3px solid var(--p);margin-top:28px;padding-top:4px}
+.rg h3{margin:18px 0 6px}
+.oth{margin-top:18px}
+.gq{margin:0 0 4px;font-size:1rem}
+.rsec.bsec{margin-top:48px;border-bottom:0}
+.bsec .warn{margin:8px 0 16px}
+.pdfmore{margin:40px 0 6px;font-size:.95rem;color:var(--ink2)}
+.opt{font-weight:400;color:var(--muted)}
+.tools{max-width:760px}
+
+/* v0.14.0 (team copy 18 Dec 2026, owner D5 exception for the readiness section): neutral grey panels #F4F6F7; must-have status
+   colours planned #E0A33A and missing #B8432F; everything else stays in the page colour. */
+.ov-gl,.ov-gi{background:#F4F6F7;border:0;padding:24px 26px}
+.ov-big{font-size:clamp(32px,4vw,40px);font-weight:700;line-height:1.1}
+.ov-seg,.ov-sw{background:#D5DBDD;border:0}
+.ov-seg.yes,.ov-sw.yes{background:var(--p);border:0}
+.ov-seg.planned,.ov-sw.planned{background:#E0A33A;border:0}
+.ov-seg.no,.ov-sw.no{background:#B8432F;border:0}
+.ov-seg.unknown,.ov-sw.unknown{background:#D5DBDD;border:0}
+.ov-gr+.ov-gr{border-top:0}
+.ov-gn{flex:1 1 220px;text-decoration:none}
+.ov-gn:hover{text-decoration:underline}
+.ov-sbar{height:12px;border:0;background:#DDE2E4}
+.ov-tk{background:var(--muted)}
+.ov-sp{color:var(--ink);font-weight:400}
+.lvl{border:1px solid var(--line);border-left:1px solid var(--line);padding:2px 10px;background:#fff}
+.pblock{background:#F4F6F7;padding:22px 24px;margin:28px 0 12px}
+.ideac{border:0;background:#F4F6F7}
+.ideac>summary{padding:18px 24px}
+.ideac[open]>summary{border-bottom:0}
+.ideac>summary .cn{font-size:1.15rem}
+.ib{padding:0 24px 24px 66px;max-width:none;border:0}
+.res .ideac>.ib{border-left:0}
+.plan li{background:#fff;border:0;padding:12px 16px}
+.plan li.done{background:#fff}
+@media (max-width:640px){.ov-gl,.ov-gi,.pblock{padding:18px 16px}.ideac>summary{padding:16px 14px}.ib{padding:0 14px 18px}.plan li{padding:12px}}
+/* R-3: picker rows stay plain when ticked; departments are grey bands */
+.row2 label,.row2:hover label,.row2.on label{border:0;box-shadow:none}
+.row2:hover{background:#F4F6F7}
+.dfold>summary{border:0;background:#F4F6F7}
+/* R-4: tabs wrap on wide screens; on a phone one line with Previous and Next */
+.tabs{flex-wrap:wrap;overflow:visible}
+.tabm{display:none}
+@media (max-width:640px){.tabs{display:none}.tabm{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.tabm p{flex:1;margin:0;font-size:.92rem;text-align:center}.tabm .btn{flex:none;min-height:44px}}
+/* R-6, R-7: "Differs per potential use case" on one line; each use case's name on its own line above its answers */
+.chips.seg.n4{grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,2.2fr);max-width:860px}
+@media (max-width:640px){.chips.seg.n4{grid-auto-flow:row;grid-template-columns:repeat(3,minmax(0,1fr))}.chips.seg.n4 .chip:nth-child(4){grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}}
+.per{margin:14px 0 4px;padding-left:16px;max-width:640px;display:flex;flex-direction:column;gap:12px}
+.perrow{margin:0}
+.perrow .pern{margin:0 0 6px;font-weight:600;font-size:.95rem;color:var(--ink)}
+.fold.ideac{border-top:0;padding:0}
+.fold.ideac>:not(summary){margin-left:0;border-left:0}
+.fold.ideac[open]>summary{margin-bottom:0}
+.fold.ideac>.ib{padding:0 24px 24px 66px}
+.rsec:has(.pblock){border-bottom:0}
+.ov-sc,.ov-tkl,.ov-gr .ov-lg,.ov-why,.ov-gr .ov-offm{margin-left:42px}
+@media (max-width:640px){.fold.ideac>.ib{padding:0 14px 18px}.ov-sc,.ov-tkl,.ov-gr .ov-lg,.ov-why,.ov-gr .ov-offm{margin-left:0}}
+@media (max-width:640px){.tabm{display:grid;grid-template-columns:1fr 1fr;gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}.tabm p{grid-column:1/-1;grid-row:1;text-align:left;font-size:.95rem}.tabm .btn:last-child{justify-self:end}.tabm .btn:first-of-type{justify-self:start}}

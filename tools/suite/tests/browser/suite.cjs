@@ -27,7 +27,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isVisible('#p-sym') && await pg.isVisible('#p-name') && !(await pg.isVisible('.verdict')), 'introduction: the symptom and the step, no answer yet');
   // v0.12.2 (council, owner yes 18 Dec 2026): no kicker; what AI means; a way out for problems that are not one step; example open; hints, not placeholders; question 1 the same way round
   ok(!(await pg.$('#view .kicker')) && /Fixed rules and automatic messages are not AI/.test(await pg.textContent('#view .aimeans')) && await pg.isVisible('[data-act=pgo]:text("Start with the strategy instead")'), 'introduction: what AI means and the way to the strategy');
-  ok(await pg.isVisible('.exf .chain') && !(await pg.getAttribute('#p-sym', 'placeholder')) && !(await pg.getAttribute('#p-name', 'placeholder')) && /For example: planning the cleaning order/.test(await pg.textContent('#p-name-h')), 'example open, hints under the fields, no placeholders');
+  ok(!(await pg.isVisible('.exf .chain')) && await pg.isVisible('.tlabel:text("About 3 minutes")') && !(await pg.getAttribute('#p-sym', 'placeholder')) && !(await pg.getAttribute('#p-name', 'placeholder')) && /For example: planning the cleaning order/.test(await pg.textContent('#p-name-h')), 'example closed, time tag, hints under the fields, no placeholders (team copy 18 Dec)');
   ok((await pg.textContent('label[for=x-p-q1-n]')).trim() === 'Yes' && (await pg.textContent('label[for=x-p-q1-y]')).trim() === 'No' && /need judgement/.test(await pg.textContent('fieldset.q legend')), 'question 1 asks about judgement: Yes points to AI');
   await pg.click('[data-act=pnext]');
   ok((await pg.textContent('.warnline')).includes('a step that causes it') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing step and questions are named');
@@ -36,13 +36,13 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok((await pg.$eval('#w-step', e => getComputedStyle(e).borderTopColor)) === 'rgb(180, 35, 24)' && (await pg.evaluate(() => document.activeElement.id)) === 'p-name', 'missing answer: red frame, focus on the field');
   await pg.fill('#p-sym', 'Guests wait for answers'); await pg.fill('#p-name', 'Guest emails take all day');
   await pg.check('#x-p-q1-y', { force: true });
-  ok(await pg.isVisible('text=A simpler fix will do for') && await pg.isVisible('[data-act=pgo].btn.big:text("Continue to 1: AI strategy")'), 'question 1 No (a rule will do): simpler fix, the big button to the strategy');
+  ok(await pg.isVisible('text=A simpler fix will do for') && await pg.isVisible('.endnav [data-act=pgo].btn.strat:text("Continue to 1: AI strategy")') && await pg.isVisible('.stillset'), 'question 1 No (a rule will do): simpler fix, Continue to the strategy bottom right');
   if (shots) await pg.screenshot({ path: shots + '/ai-stop.png', fullPage: true });
   await pg.check('#x-p-q1-n', { force: true });
   for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-p-' + q + '-y', { force: true });
   ok(await pg.isVisible('.verdict >> text=Worth exploring with AI for') && await pg.isVisible('.verdict >> text=✓'), 'all good answers: worth exploring, word and icon');
   // v0.13.1: Yes on questions 2 to 5 is saved as Yes (v0.12.2 to v0.13.0 saved it as No)
-  ok(JSON.stringify(await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')).p.Q)) === '{"q1":"n","q2":"y","q3":"y","q4":"y","q5":"y"}' && await pg.isVisible('[data-act=pgo].btn.big'), 'Yes is saved as Yes; the big button to the strategy');
+  ok(JSON.stringify(await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')).p.Q)) === '{"q1":"n","q2":"y","q3":"y","q4":"y","q5":"y"}' && await pg.isVisible('.endnav .navl [data-act=pstep]') && await pg.isVisible('.endnav .navl [data-act=pnew]') && !(await pg.isVisible('.stillset')) && (await pg.$eval('.btn.strat', e => getComputedStyle(e).backgroundColor)) === 'rgb(46, 125, 91)', 'Yes is saved as Yes; Continue in the strategy green, Check another step and Start again on the left');
   if (shots) await pg.screenshot({ path: shots + '/ai-go.png', fullPage: true });
   await pg.click('text=Continue to 1: AI strategy');
   ok(await pg.isVisible('text=Set your AI strategy') && await pg.isVisible('#hdr .sec1.on') && await pg.isVisible('#hdr .sec0.done'), 'continue leads to the strategy cover; the introduction is marked done');
@@ -107,15 +107,16 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   if (shots) await pg.screenshot({ path: shots + '/5-hotel.png', fullPage: true });
   await pg.click('text=See my AI strategy');
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate'); ok(!(await pg.isVisible('.reach')) && !/Reaching your target/.test(await pg.textContent('.results')), 'no time to the target on the strategy results (owner, 18 Dec 2026)');
-  ok(await pg.locator('.tiles .tile').count() === 3 && await pg.isVisible('.gaps'), 'three number tiles, then the gap bars');
+  ok(await pg.locator('.tiles .tile').count() === 0 && await pg.isVisible('.gaps') && /5 potential use cases to check/.test(await pg.textContent('.gq')), 'no number tiles; the gap bars with the count (team copy, 18 Dec 2026)');
   ok((await pg.textContent('.pline')).includes('Guest emails take all day'), 'results name the step checked at the start');
   await pg.click('summary:text("How we placed you")');
   const placed = await pg.textContent('.placed'); ok(/1 of your 2 other systems/.test(placed) && /counts 4 times/.test(placed), 'placement explained: connected systems, ranking weights');
-  ok(await pg.locator('.rsec .arows > li').count() === 5, 'how much AI in each area: four areas and your tools');
-  ok(await pg.locator('.recs li').count() === 5 && await pg.isVisible('h2:text("Potential use cases")') && !/AI ideas/.test(await pg.textContent('.results')), '5 potential use cases (owner wording, 18 Dec 2026)');
+  ok(await pg.locator('.arows').count() === 0 && !(await pg.isVisible('.bsec')) && /The PDF has the details/.test(await pg.textContent('.pdfmore')), 'areas only in the PDF; no "Before you add more AI" with nothing to add (team copy, 18 Dec 2026)');
+  ok(await pg.locator('.recs li').count() === 5 && await pg.isVisible('h2:text("Potential use cases to check next")') && await pg.locator('.recs.ideas2 li').count() === 5 && !/AI ideas/.test(await pg.textContent('.results')), '5 potential use cases (owner wording, 18 Dec 2026)');
   ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
   ok(await pg.locator('.warn').count() === 0 && !(await pg.isVisible('.shadow')), 'no brand or shadow-AI warning (owner-operated, company accounts)');
   if (shots) await pg.screenshot({ path: shots + '/6-results.png', fullPage: true });
+  if (shots) require('fs').writeFileSync(shots + '/6-results.json', await pg.evaluate(() => localStorage.getItem('hftp-hotel-guide-v1')));
   const prof = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
   ok(prof.reps === 2 && prof.model === 'owned' && prof.type === 'independent' && prof.structure === 'owner-operated' && prof.strategy.target.quadrant === 'orchestrate' && prof.strategy.chatAccounts === 'company', 'profile written, other fields kept');
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download strategy summary (PDF)')]);
@@ -184,6 +185,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const prof2 = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
   ok(prof2.readiness && prof2.readiness.uses.length === 6 && prof2.readiness.own === 'Sort supplier invoices' && prof2.readiness.hotel === 'notready' && prof2.strategy, 'profile keeps strategy and readiness');
   if (shots) await pg.screenshot({ path: shots + '/r5-result.png', fullPage: true });
+  if (shots) require('fs').writeFileSync(shots + '/r5-result.json', await pg.evaluate(() => localStorage.getItem('hftp-hotel-guide-v1')));
   const [dl2] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download readiness (PDF)')]);
   const pdf2 = (shots || '/tmp') + '/readiness.pdf'; await dl2.saveAs(pdf2);
   ok(dl2.suggestedFilename() === 'hotel-test_ai-readiness.pdf' && fs.statSync(pdf2).size > 20000, 'readiness PDF downloads');
@@ -232,7 +234,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.click('[data-go=readiness]');
   await pg.click('[data-ract=next]'); { ok(await pg.locator('.btag').count() === 4 && await pg.isVisible('.btag >> text=Agree with your brand'), 'franchise: budget, target, systems and personal data say "Agree with your brand"'); }
   await pg.click('#hdr [data-go=strategy]');
-  ok(await pg.isVisible('.warn'), 'franchise shows the brand warning');
+  ok(await pg.isVisible('.bsec .warn') && (await pg.textContent('.bsec h2')) === 'Before you add more AI', 'franchise shows the brand warning under "Before you add more AI"');
   // reload keeps the answers
   await pg.reload(); ok((await pg.textContent('.headline')) === 'Orchestrate' || await pg.isVisible('text=See my AI strategy'), 'answers kept after reload');
   // phone width: no horizontal scroll

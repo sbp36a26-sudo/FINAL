@@ -62,8 +62,8 @@
     var watch = [].concat(brand ? [brand] : [], S.isShadow(a) ? [C.shadow.head + ': ' + C.shadow.text + ' ' + C.shadow.steps.join(' ')] : []), reg = S.registerList(C, a);
     if (watch.length) { head('Watch out'); bullets(watch, 9); }
     if (reg.length) { head(C.register.head); bullets(reg, 9); }
-    head('Potential use cases');
-    para('Each area’s use cases match the level you chose for it; most go to the areas you ranked first.', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
+    head('Potential use cases to check next');
+    para('Each area’s potential use cases match the level you chose for it; most go to the areas you ranked first.', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
     var n = 0;
     rank.forEach(function (r) {
       var xs = recs.filter(function (x) { return x.area === r; }); if (!xs.length) return;
@@ -73,7 +73,7 @@
     });
     y += 2; room(14);
     para('Next step', M, TW, 11, 'bold');
-    para('Check each idea in the readiness check (section 2): it shows what your hotel needs in place and what to ask vendors.', M, TW, 9, 'normal', 'ink2');
+    para('Check each potential use case in the readiness check (section 2): it shows what your hotel needs in place and what to ask vendors.', M, TW, 9, 'normal', 'ink2');
 
     for (var pg = 1, np = doc.getNumberOfPages(); pg <= np; pg++) {
       doc.setPage(pg); stroke('line', 0.2); doc.line(M, 282, W - M, 282);
@@ -117,7 +117,7 @@
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3); y += 3;
     para('The basics for the whole hotel: ' + m.mustYes + ' of ' + m.mustN + ' must-haves in place', 13, 'bold', BLUE);
     if (m.mustTodo.length) para('Still to do: ' + m.mustTodo.join('; ') + '.', 9.5);
-    head('Your AI ideas');
+    head('Your potential use cases');
     m.ideas.forEach(function (x) { para(x.letter + '. ' + x.name + ': ' + x.level + (x.pct == null ? '' : ' (' + x.pct + '%)'), 10, 'bold'); if (x.answers) para('Answers: ' + x.answers, 9, 'normal', COL.ink3); y += 0.8; });
     head('Your plan'); para('Tick things off as you go.', 9, 'normal', COL.ink3); sub('A. For the whole hotel'); if (m.ha.length) steps(m.ha); else para('Every must-have is in place.', 9.5);
     m.ideas.forEach(function (x) {
@@ -125,7 +125,7 @@
       head(x.letter + '. ' + x.name + ': ' + x.level + (x.pct == null ? '' : ' (' + x.pct + '%)'));
       para(x.reason, 9.5, 'normal', COL.ink2); x.notes.forEach(function (t) { para(t, 9, 'normal', COL.ink3); });
       if (x.before.length) { sub((++n) + '. Check what you already have'); steps(x.before.map(function (b) { return ['from your strategy', 'General manager', b[0], b[1]]; })); }
-      sub((++n) + '. Close the gaps before a pilot'); if (x.acts.length) steps(x.acts); else para('Nothing open for this AI idea’s own questions.', 9.5);
+      sub((++n) + '. Close the gaps before a pilot'); if (x.acts.length) steps(x.acts); else para('Nothing open for this potential use case’s own questions.', 9.5);
       if (x.vendor.length) { sub((++n) + '. Ask vendors before you sign'); bullets(x.vendor); }
     });
     if (m.base.length) { head('Ask every vendor'); bullets(m.base); }
