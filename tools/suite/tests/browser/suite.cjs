@@ -77,9 +77,10 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   if (shots) await pg.screenshot({ path: shots + '/3-tools.png', fullPage: true });
   await pg.click('[data-act=next]');
   // step 4: ambition, four levels per area and the allergy scenario for connectivity
-  ok(await pg.locator('.amb4').count() === 5, 'ambition: four areas and the tools question');
-  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.check('#a-' + k + '-' + v, { force: true });
+  ok(await pg.locator('.sld.unset').count() === 5, 'ambition: five sliders (four areas, the tools), none answered yet (v0.12.1)');
+  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.fill('#a-' + k, String(v));
   ok(/nut allergy/.test(await pg.textContent('#view')), 'connectivity asks with the allergy example');
+  ok(/AI does it, you check after/.test(await pg.textContent('[data-sld="guest"] .slive')) && /late checkout/i.test(await pg.textContent('#view')), 'the box under the line says what the chosen point means');
   if (shots) await pg.screenshot({ path: shots + '/4-ambition.png', fullPage: true });
   await pg.click('[data-act=next]');
   // step 5: about your hotel, prefilled from the profile
@@ -96,13 +97,13 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.check('#r-role-gm', { force: true });
   if (shots) await pg.screenshot({ path: shots + '/5-hotel.png', fullPage: true });
   await pg.click('text=See my AI strategy');
-  ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate'); ok(await pg.isVisible('.reach') && /^About \d/.test(await pg.textContent('.reach .num')), 'the strategy results say how long until the target');
+  ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate'); ok(!(await pg.isVisible('.reach')) && !/Reaching your target/.test(await pg.textContent('.results')), 'no time to the target on the strategy results (owner, 18 Dec 2026)');
   ok(await pg.locator('.tiles .tile').count() === 3 && await pg.isVisible('.gaps'), 'three number tiles, then the gap bars');
   ok((await pg.textContent('.pline')).includes('Guest emails take all day'), 'results name the step checked at the start');
   await pg.click('summary:text("How we placed you")');
   const placed = await pg.textContent('.placed'); ok(/1 of your 2 other systems/.test(placed) && /counts 4 times/.test(placed), 'placement explained: connected systems, ranking weights');
   ok(await pg.locator('.rsec .arows > li').count() === 5, 'how much AI in each area: four areas and your tools');
-  ok(await pg.locator('.recs li').count() === 5, '5 ideas');
+  ok(await pg.locator('.recs li').count() === 5 && await pg.isVisible('h2:text("Potential use cases")') && !/AI ideas/.test(await pg.textContent('.results')), '5 potential use cases (owner wording, 18 Dec 2026)');
   ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
   ok(await pg.locator('.warn').count() === 0 && !(await pg.isVisible('.shadow')), 'no brand or shadow-AI warning (owner-operated, company accounts)');
   if (shots) await pg.screenshot({ path: shots + '/6-results.png', fullPage: true });

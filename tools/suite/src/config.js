@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.12.0',
+    version: '0.12.1',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -97,6 +97,9 @@
     horizon: 'two to three years from now',
     /* v0.12.0 (team copy 16 Dec 2026): four plain boxes per area, a key at the top, and a text for each area at each level. */
     agencyStops: ['AI helps, you do it', 'AI prepares, you approve', 'AI does it, you check after', 'AI does it alone, within your rules'],
+    // v0.12.1 (team copy 18 Dec 2026): short names under the four points of each ambition line
+    agencyShort: ['AI helps', 'AI prepares', 'AI does it, you check', 'AI alone, in your rules'],
+    connShort: ['Separate', 'Some pass it on', 'All through the PMS', 'One shared profile'],
     agencyKey: [['AI drafts or suggests', 'a person decides and does it'], ['AI prepares the whole decision', 'a person approves each one'], ['AI does it straight away', 'a person checks afterwards'], ['AI acts within limits you set', 'people check the results']],
     scenarios: {
       commercial: 'Demand for next Saturday suddenly jumps.',

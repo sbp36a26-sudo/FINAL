@@ -133,7 +133,7 @@
   function cover() {
     var started = st.a.rooms || st.a.service || st.a.pms;
     return opener('1 · AI strategy', '<p class="kicker">strategy: your AI target</p><h1>Set your AI strategy</h1>' +
-      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five AI ideas to check next.</p>' +
+      '<p class="lead">Five short steps place your hotel on a simple map: how much AI should decide, and how connected your systems should be. You get a target, a plain reason and up to five potential use cases to check next.</p>' +
       '<div class="nav start">' + (st.done ? '<button type="button" class="btn" data-act="results">See my AI strategy</button><button type="button" class="btn ghost" data-act="go1">Change my answers</button>'
         : started ? '<button type="button" class="btn" data-act="resume">Continue where I stopped</button>' : '<button type="button" class="btn" data-act="go1">Start</button>') +
       (started || st.done ? '<button type="button" class="linkbtn" data-act="reset">Start again</button>' : '') + '</div>' +
@@ -295,8 +295,28 @@
   }
   /* v0.12.0 (team copy, owner yes): four plain boxes per area instead of sliders; a key at the top shows the four levels once. */
   function bars(v) { return '<span class="lb" aria-hidden="true">' + [0, 1, 2, 3].map(function (j) { return '<i' + (typeof v === 'number' && j <= v ? ' class="f"' : '') + '></i>'; }).join('') + '</span>'; }
-  function picker(name, cur, labels, label) {
-    return '<div class="amb4" role="radiogroup" aria-label="' + esc(label) + '">' + labels.map(function (t, i) { var id = 'a-' + name + '-' + i; return '<label class="lv' + (cur === i ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="lv-' + name + '" data-amb="' + name + '" value="' + i + '"' + (cur === i ? ' checked' : '') + '><span class="lt">' + esc(t) + '</span></label>'; }).join('') + '</div>';
+  /* v0.12.1 (team copy 18 Dec 2026, owner): each area is answered on a line with four points again, not four boxes. Same 0-3 value.
+     The box under the line says what the chosen point means and changes while dragging. */
+  function sliderText(name, v) {
+    if (v == null) return 'Not answered yet. Drag the slider or tap a point on the line.';
+    return name === 'conn' ? '<b>' + esc(C.connStops[v]) + '</b>' + esc(C.connText[v]) : '<b>' + esc(C.agencyStops[v]) + '</b>' + esc(C.scenarioLevels[name][v]);
+  }
+  function slider(name, cur, label) {
+    var set = typeof cur === 'number' && cur >= 0 && cur <= 3, v = set ? cur : 0, pc = v / 3 * 100, ticks = name === 'conn' ? C.connShort : C.agencyShort;
+    return '<div class="sld' + (set ? '' : ' unset') + '" data-sld="' + name + '"><div class="strack"><span class="srail"></span><span class="sfill" style="width:' + (set ? pc : 0) + '%"></span>' +
+      [0, 1, 2, 3].map(function (i) { return '<span class="sdot' + (set && i <= v ? ' on' : '') + '" style="left:' + (i / 3 * 100) + '%"></span>'; }).join('') +
+      '<span class="sthumb" style="left:' + pc + '%"></span><input type="range" id="a-' + name + '" min="0" max="3" step="1" value="' + v + '" data-amb="' + name + '"' + (set ? '' : ' data-unset="1"') +
+      ' aria-label="' + esc(label) + '" aria-valuetext="' + esc(set ? (name === 'conn' ? C.connStops[v] : C.agencyStops[v]) : 'Not answered yet') + '"></div>' +
+      '<div class="sticks">' + ticks.map(function (t, i) { return '<span' + (set && i === v ? ' class="on"' : '') + '>' + esc(t) + '</span>'; }).join('') + '</div>' +
+      '<p class="slive">' + sliderText(name, set ? v : null) + '</p></div>';
+  }
+  function sliderLive(t) { // while dragging: move the picture and the text only
+    var box = t.closest('.sld'), v = +t.value, name = t.getAttribute('data-amb'); if (!box) return;
+    box.classList.remove('unset');
+    box.querySelector('.sfill').style.width = (v / 3 * 100) + '%'; box.querySelector('.sthumb').style.left = (v / 3 * 100) + '%';
+    [].forEach.call(box.querySelectorAll('.sdot'), function (d, i) { d.classList.toggle('on', i <= v); });
+    [].forEach.call(box.querySelectorAll('.sticks span'), function (d, i) { d.classList.toggle('on', i === v); });
+    box.querySelector('.slive').innerHTML = sliderText(name, v);
   }
   function connSvg(v) {
     var sel = typeof v === 'number', W = 400, H = 270, cx = 200, cy = 132, rx = 138, ry = 98, g = '';
@@ -320,11 +340,10 @@
       rank.map(function (r, i) {
         var v = a.ambition[r];
         return '<fieldset class="q' + miss(L(C.areas, r)) + '" data-field="' + esc(L(C.areas, r)) + '"><legend><span class="qn">' + (10 + i) + '</span> ' + esc(L(C.areas, r)) + ' <span class="hd">· ranked ' + ORD[i] + '</span></legend><p class="scen">' + esc(C.scenarios[r]) + '</p>' +
-          (r === 'guest' && svc ? '<p class="hint">' + esc(svc) + '</p>' : '') + picker(r, v, C.agencyStops, L(C.areas, r) + ': ' + C.scenarios[r]) +
-          (typeof v === 'number' ? '<p class="stoptxt">' + esc(C.scenarioLevels[r][v]) + '</p>' : '') + '</fieldset>';
+          (r === 'guest' && svc ? '<p class="hint">' + esc(svc) + '</p>' : '') + slider(r, v, L(C.areas, r) + ': ' + C.scenarios[r]) + '</fieldset>';
       }).join('') +
-      '<fieldset class="q' + miss('how connected') + '" data-field="how connected"><legend><span class="qn">14</span> How connected should your tools be?</legend><p class="scen">' + esc(C.connScenario) + ' ' + esc(C.connAsk) + '</p>' + picker('conn', a.conn, C.connStops, C.connScenario) +
-        '<div class="spa"><div>' + (typeof a.conn === 'number' ? '<p class="stoptxt">' + esc(C.connText[a.conn]) + '</p>' : '<p class="hint">AI can only act across departments when your tools share data.</p>') + '</div>' + connSvg(a.conn) + '</div></fieldset>' +
+      '<fieldset class="q' + miss('how connected') + '" data-field="how connected"><legend><span class="qn">14</span> How connected should your tools be?</legend><p class="scen">' + esc(C.connScenario) + ' ' + esc(C.connAsk) + '</p>' + slider('conn', a.conn, C.connScenario) +
+        '<div class="spa"><div><p class="hint">AI can only act across departments when your tools share data. The picture shows where the allergy note travels at your answer.</p></div>' + connSvg(a.conn) + '</div></fieldset>' +
       navBtns(4) + '</section>';
   }
 
@@ -346,11 +365,6 @@
       '<text transform="translate(' + (P - 12) + ' ' + (P + W) + ') rotate(-90)" class="ax">Standalone</text><text transform="translate(' + (P - 12) + ' ' + P + ') rotate(-90)" class="ax" text-anchor="end">Connected →</text>' +
       arrow + '<circle cx="' + dx + '" cy="' + dy + '" r="6" class="today"/><circle cx="' + tx + '" cy="' + ty + '" r="11" class="target"/></svg>' +
       '<p class="legend"><span class="lg today"></span> Today · <span class="lg target"></span> Your target</p>';
-  }
-  /* v0.11.0: one line under the strategy's numbers: how long until the target, from the timeline. */
-  function reachHtml() {
-    var m = timeline(); if (!m) return '';
-    return '<div class="reach"><p class="lbl">Reaching your target</p><p class="num">About ' + esc(TL.span(m.end[0], m.end[1])) + '</p><p class="tm">An estimate from your plan in Implementation: ranges, not dates.</p></div>';
   }
   /* v0.12.0 (team copy 16 Dec 2026, owner yes): today and target on two bars, with the gap. */
   function gapRow(label, d, t) {
@@ -381,20 +395,19 @@
         return '<li><span class="ra">' + esc(L(C.areas, x.area)) + '</span><span class="rn">' + esc(ucName(x.id)) + '</span>' + (x.loop ? '<span class="rl">' + esc(C.loopNote) + '</span>' : '') + '<button type="button" class="btn ghost rc" data-ract="checkOne" data-use="' + x.id + '">Check readiness →</button></li>';
       }).join('') + '</ol></div>';
     }).join('');
-    var other = '<div class="oth"><h3>Another idea in mind?</h3><p class="hint">You can check readiness for any idea, not only these.</p><div class="othrow">' +
-      '<label class="vh2" for="oidea">Choose from all ' + Object.keys(NAMES).length + ' ideas</label><select id="oidea"><option value="">Choose from all ' + Object.keys(NAMES).length + ' ideas</option>' + C.departments.map(function (d) {
+    var other = '<div class="oth"><h3>Another use case in mind?</h3><p class="hint">You can check readiness for any use case, not only these.</p><div class="othrow">' +
+      '<label class="vh2" for="oidea">Choose from all ' + Object.keys(NAMES).length + ' use cases</label><select id="oidea"><option value="">Choose from all ' + Object.keys(NAMES).length + ' use cases</option>' + C.departments.map(function (d) {
         return '<optgroup label="' + esc(d[1]) + '">' + Object.keys(NAMES).filter(function (k) { return k.split('-')[0] === d[0]; }).map(function (k) { return '<option value="' + k + '">' + esc(NAMES[k]) + '</option>'; }).join('') + '</optgroup>';
-      }).join('') + '</select><span class="small">or</span><label class="vh2" for="oown">Name your own idea</label><input type="text" id="oown" maxlength="80" placeholder="Name your own idea"><button type="button" class="btn ghost" data-act="other">Check readiness →</button></div>' +
-      (st.showMissing === 30 ? '<p class="warnline" role="alert">Choose an idea or name your own first.</p>' : '') + '</div>';
+      }).join('') + '</select><span class="small">or</span><label class="vh2" for="oown">Name your own use case</label><input type="text" id="oown" maxlength="80" placeholder="Name your own use case"><button type="button" class="btn ghost" data-act="other">Check readiness →</button></div>' +
+      (st.showMissing === 30 ? '<p class="warnline" role="alert">Choose a use case or name your own first.</p>' : '') + '</div>';
     return '<section class="panel results">' + progress(6) +
       '<div class="band"><p class="kicker">Your AI target</p><h1 class="headline">' + esc(Q.name) + '</h1><p class="lead">' + esc(Q.mean) + '</p></div>' +
       '<div class="tiles" aria-label="Your numbers">' +
         '<div class="tile"><p class="lbl">Your target · ' + esc(Q.name) + '</p><p class="num giant pair"><span>' + sc.target.agency + '<small>AI decides</small></span><span>' + sc.target.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
         '<div class="tile"><p class="lbl">Today · ' + esc(C.quadrants[sc.today.q].name) + '</p><p class="num pair"><span>' + sc.today.agency + '<small>AI decides</small></span><span>' + sc.today.conn + '<small>Connected</small></span></p><p class="tm">Out of 100 on each line of the map</p></div>' +
-        '<div class="tile"><p class="lbl">AI ideas to check</p><p class="num">' + recs.length + '</p><p class="tm">From the level you chose in each area</p></div></div>' +
+        '<div class="tile"><p class="lbl">Potential use cases</p><p class="num">' + recs.length + '</p><p class="tm">From the level you chose in each area</p></div></div>' +
       '<div class="gaps"><p class="gq">Today: ' + qlink(sc.today.q) + ' <span aria-hidden="true">→</span> Your target: ' + qlink(sc.target.q) + '</p>' + gapRow('How much AI decides', sc.today.agency, sc.target.agency) + gapRow('How connected your tools are', sc.today.conn, sc.target.conn) + '</div>' +
       '<p class="limit">' + esc(C.ceiling) + (first ? ' It is two squares away from today: a first step is ' + qlink(first) + '.' : '') + '</p>' +
-      reachHtml() +
       '<div class="two"><div class="mx">' + matrixSvg(sc) + '</div><div class="qbox framed"><h2>What ' + esc(Q.name) + ' means</h2>' + axTags(sc.target.q) + '<p>' + esc(Q.text) + '</p><p class="ex"><b>Example.</b> ' + esc(Q.example) + '</p><p class="small">' + esc(C.exampleNote) + '</p>' +
       '<p class="small">Today you are in ' + qlink(sc.today.q) + '. <button type="button" class="linkbtn" data-q="' + sc.target.q + '">Compare the four quadrants</button></p></div></div>' +
       '<details class="fold" id="qcmp"><summary>How the four quadrants differ</summary>' + cmp + '</details>' +
@@ -404,7 +417,7 @@
         (shadow ? '<div class="shadow" role="note"><p class="sh"><span aria-hidden="true">⚠ </span>' + esc(C.shadow.head) + '</p><p>' + esc(C.shadow.text) + '</p><ul>' + C.shadow.steps.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') +
         (reg.length ? '<div class="reg"><p><b>' + esc(C.register.head) + '</b></p><ul>' + reg.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' : '') + '</section>' +
       (pLine() ? '<p class="small pline">Is AI the answer? The step you checked, “' + esc(st.p.name.trim()) + '”: <b>' + esc(pLine()) + '</b> <button type="button" class="linkbtn" data-act="go0">See or change</button></p>' : '') +
-      '<section class="isec"><h2>AI ideas to check next</h2><p class="hint">Each area’s ideas match the level you chose for it; most go to the areas you ranked first' + (a.depts.length ? ', your departments first' : '') + '.</p>' + groups + other + '</section>' +
+      '<section class="isec"><h2>Potential use cases</h2><p class="hint">Each area’s use cases match the level you chose for it; most go to the areas you ranked first' + (a.depts.length ? ', your departments first' : '') + '.</p>' + groups + other + '</section>' +
       '<div class="nav actbar"><button type="button" class="btn ghost" data-act="pdf">Download strategy summary (PDF)</button><button type="button" class="linkbtn" data-act="go1">Change my answers</button><button type="button" class="btn primary" data-go="readiness">Continue to readiness →</button></div>' +
       '<p class="small"><button type="button" class="linkbtn" data-act="reset">Start again</button></p></section>';
   }
@@ -987,10 +1000,19 @@
     render();
     var back = id && document.getElementById(id); if (back) back.focus({ preventScroll: true });
   });
+  /* A slider not yet answered fires no change when tapped on its current point: take the tap (or a key) as the answer. */
+  function commitUnset(e) {
+    var t = e.target; if (!t || t.type !== 'range' || !t.hasAttribute('data-unset')) return;
+    if (e.type === 'keyup' && !/^(Arrow|Home$|End$|Page)/.test(e.key)) return; // Tab into a slider is not an answer
+    t.removeAttribute('data-unset'); var w = t.getAttribute('data-amb'); if (w === 'conn') st.a.conn = +t.value; else st.a.ambition[w] = +t.value;
+    save(); render(); var b = document.getElementById(t.id); if (b) b.focus({ preventScroll: true });
+  }
+  view.addEventListener('pointerup', commitUnset); view.addEventListener('keyup', commitUnset);
   view.addEventListener('toggle', function (e) { if (e.target.id === 'own') st.ownOpen = e.target.open; }, true);
   function dropOwnIfNotReady() { if (st.r.uses.indexOf(HR.OWN) >= 0 && !HR.ownReady(st.r)) { st.r.uses = st.r.uses.filter(function (x) { return x !== HR.OWN; }); if (!st.r.uses.length) st.r.done = false; } }
   view.addEventListener('input', function (e) {
     var t = e.target;
+    if (t.type === 'range' && t.hasAttribute('data-amb')) { sliderLive(t); return; }
     if (t.hasAttribute('data-oname')) { var ox = st.a.others[+t.getAttribute('data-oname')]; if (ox) { ox.name = t.value.slice(0, 40); save(); } return; }
     if (t.getAttribute('data-p') === 'name') { st.p.name = t.value.slice(0, 80); save(); return; }
     if (t.getAttribute('data-p') === 'sym') { st.p.sym = t.value.slice(0, 120); save(); return; }

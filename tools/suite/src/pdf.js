@@ -62,8 +62,8 @@
     var watch = [].concat(brand ? [brand] : [], S.isShadow(a) ? [C.shadow.head + ': ' + C.shadow.text + ' ' + C.shadow.steps.join(' ')] : []), reg = S.registerList(C, a);
     if (watch.length) { head('Watch out'); bullets(watch, 9); }
     if (reg.length) { head(C.register.head); bullets(reg, 9); }
-    head('AI ideas to check next');
-    para('Each area’s ideas match the level you chose for it; most go to the areas you ranked first.', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
+    head('Potential use cases');
+    para('Each area’s use cases match the level you chose for it; most go to the areas you ranked first.', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
     var n = 0;
     rank.forEach(function (r) {
       var xs = recs.filter(function (x) { return x.area === r; }); if (!xs.length) return;

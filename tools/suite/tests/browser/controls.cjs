@@ -1,4 +1,4 @@
-// Targeted checks of the answer controls (v0.12.0 ambition pickers, ranking drag, systems switches, answer bars, Planned month, no Don't know yet).
+// Targeted checks of the answer controls (ambition sliders, ranking drag, systems switches, answer bars, Planned month, no Don't know yet).
 // Run: (cd tools && python3 -m http.server 8765 --bind 127.0.0.1) then  node tools/suite/tests/browser/controls.cjs
 const { chromium } = require('playwright'); const fs = require('fs');
 const URL = 'http://127.0.0.1:8765/suite/public/index.html', KEY = 'hftp-hotel-guide-v1';
@@ -17,19 +17,44 @@ let n = 0, bad = []; const ok = (c, m) => { n++; if (!c) { bad.push(m); console.
   const state = pg => pg.evaluate(k => JSON.parse(localStorage.getItem(k)), KEY);
   const sw = async (pg, w) => ok(await pg.evaluate(() => document.documentElement.scrollWidth) <= w, 'no sideways scroll at ' + w);
 
-  // ---- ambition (v0.12.0): four levels per area as radio boxes, the tools question with the allergy example
+  // ---- ambition sliders (v0.12.1, team copy 18 Dec 2026: a line with four points per area again)
   let pg = await open(s => { s.screen = 's4'; s.a.ambition = {}; s.a.conn = null; });
-  ok(await pg.locator('.amb4').count() === 5 && await pg.locator('.amb4 input:checked').count() === 0, 'five unanswered pickers');
-  await pg.click('label[for=a-guest-0]'); let s = await state(pg); ok(s.a.ambition.guest === 0, 'first box answers 0 (got ' + s.a.ambition.guest + ')');
-  await pg.click('label[for=a-commercial-3]'); s = await state(pg); ok(s.a.ambition.commercial === 3, 'fourth box answers 3');
-  await pg.focus('#a-ops-0'); await pg.keyboard.press('Space'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150);
-  s = await state(pg); ok(s.a.ambition.ops === 1, 'arrow keys move within the group (got ' + s.a.ambition.ops + ')');
-  ok(await pg.evaluate(() => document.activeElement && document.activeElement.id) === 'a-ops-1', 'focus stays on the answer after a key');
-  await pg.click('label[for=a-conn-2]'); s = await state(pg); ok(s.a.conn === 2, 'tools answer saves 2');
-  ok(/nut allergy/.test(await pg.textContent('#view')), 'the allergy example is there');
+  ok(await pg.locator('.sld.unset').count() === 5, 'five unset sliders');
+  await pg.locator('#a-guest').scrollIntoViewIfNeeded(); let bx = await pg.locator('#a-guest').boundingBox();
+  await pg.mouse.click(bx.x + 14, bx.y + bx.height / 2); // tap at stop 1 on an unset slider (value already 0)
+  await pg.waitForTimeout(150);
+  let s = await state(pg); ok(s.a.ambition.guest === 0, 'tap on stop 1 of an unset slider answers it (got ' + s.a.ambition.guest + ')');
+  ok(!(await pg.locator('[data-sld=guest]').getAttribute('class')).includes('unset'), 'slider no longer unset');
+  await pg.locator('#a-commercial').scrollIntoViewIfNeeded(); bx = await pg.locator('#a-commercial').boundingBox();
+  await pg.mouse.click(bx.x + bx.width - 14, bx.y + bx.height / 2); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.ambition.commercial === 3, 'tap on stop 4 sets 3 (got ' + s.a.ambition.commercial + ')');
+  ok(/AI does it alone, within your rules/.test(await pg.textContent('[data-sld=commercial] .slive')), 'text follows the stop');
+  await pg.focus('#a-ops'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.ambition.ops === 1, 'arrow key on an unset slider answers 1 (got ' + s.a.ambition.ops + ')');
+  ok(await pg.evaluate(() => document.activeElement && document.activeElement.id) === 'a-ops', 'focus stays on the slider after a key');
+  await pg.focus('#a-ops'); await pg.keyboard.press('Tab'); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.ambition.admin === undefined, 'tabbing onto an unset slider does not answer it (got ' + s.a.ambition.admin + ')');
+  await pg.keyboard.press('Shift+Tab'); s = await state(pg); ok(s.a.ambition.admin === undefined, 'tabbing away does not answer it');
+  await pg.focus('#a-admin'); await pg.keyboard.press('Home'); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.ambition.admin === 0, 'Home key on an unset slider answers 0 (got ' + s.a.ambition.admin + ')');
+  await pg.focus('#a-ops'); await pg.keyboard.press('ArrowRight'); await pg.keyboard.press('ArrowRight'); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.ambition.ops === 3, 'two more arrows: 3 (got ' + s.a.ambition.ops + ')');
+  // drag across: mouse down at stop 1, move to stop 3
+  await pg.locator('#a-conn').scrollIntoViewIfNeeded(); bx = await pg.locator('#a-conn').boundingBox();
+  await pg.mouse.move(bx.x + 14, bx.y + 22); await pg.mouse.down(); await pg.mouse.move(bx.x + bx.width * 0.66, bx.y + 22, { steps: 6 });
+  ok(/All through the PMS|One shared profile/.test(await pg.locator('[data-sld=conn] .sticks .on').textContent().catch(() => '')), 'dragging moves the tick highlight live');
+  await pg.mouse.up(); await pg.waitForTimeout(150);
+  s = await state(pg); ok(s.a.conn === 2, 'drag to stop 3 saves 2 (got ' + s.a.conn + ')');
+  ok(await pg.isVisible('.key') && await pg.locator('.key .kc').count() === 4, 'the key shows the four levels once');
+  await sw(pg, 390); ok(!pg.errs.length, 'no errors on sliders ' + pg.errs.join('|'));
+  await pg.context().close();
+  // aria
+  pg = await open(s => { s.screen = 's4'; s.a.ambition = { guest: 2 }; s.a.conn = null; });
+  ok(/AI does it, you check after/.test(await pg.getAttribute('#a-guest', 'aria-valuetext')), 'aria-valuetext names the stop');
+  ok(await pg.getAttribute('#a-commercial', 'aria-valuetext') === 'Not answered yet', 'unset aria-valuetext');
+  // missing flagged and focus
   await pg.click('[data-act=next]'); await pg.waitForTimeout(200);
-  ok(await pg.locator('.q.missing').count() === 1, 'one unanswered area flagged (got ' + await pg.locator('.q.missing').count() + ')');
-  await sw(pg, 390); ok(!pg.errs.length, 'no errors on ambition ' + pg.errs.join('|'));
+  ok(await pg.locator('.q.missing').count() === 4, 'four unanswered sliders flagged (got ' + await pg.locator('.q.missing').count() + ')');
   await pg.context().close();
   // 320 px
   pg = await open(s => { s.screen = 's4'; }, { width: 320, height: 700 }); await sw(pg, 320); await pg.context().close();
