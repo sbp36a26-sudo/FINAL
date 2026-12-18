@@ -8,6 +8,8 @@
   var DATA = JSON.parse(document.getElementById('hg-data').textContent), NAMES = DATA.names, DEPTS = DATA.depts;
   var TQ = JSON.parse(document.getElementById('hg-tq').textContent);
   var HR = window.HGReady, RL = window.R2Logic, RC = window.R2Content, HI = window.HGImpl, TL = window.HGTimeline;
+  // v0.13.0 (team copy 18 Dec 2026): the team's readiness edits, applied to the loaded questions (vendor questions out, rewordings)
+  var TEAM = JSON.parse(document.getElementById('hg-rteam').textContent), TEAMX = HR.applyTeam(TQ, RC, TEAM), VQ = TEAMX.VQ, QLAB = TEAMX.QLAB;
   var VEND = JSON.parse(document.getElementById('hg-vend').textContent), CI = C.impl, CT = C.timeline;
   var view = document.getElementById('view'), hdr = document.getElementById('hdr');
   var STEPS = ['What matters to you', 'Your systems today', 'AI you already use', 'Your ambition', 'About your hotel']; // v0.12.0: the hotel last
@@ -426,24 +428,43 @@
   }
 
   // ---------- sections 2 and 3 ----------
-  // ---------- section 2: readiness for several ideas (rules and texts of the live readiness check, R2Logic / R2Content) ----------
-  var RS = ['Your ideas', 'Must-haves', 'Questions per idea', 'Your readiness'];
+  // ---------- section 2: readiness for several AI ideas (rules and texts of the live readiness check, R2Logic / R2Content) ----------
+  /* v0.13.0 (team copy 18 Dec 2026, owner yes): the team's readiness copy built in. Short names and one-line descriptions of the
+     98 AI ideas, a plain list with search, area and department folds; nothing ticked on arrival; "More than you chose in your
+     strategy" instead of the off-strategy box; must-haves with brand tags, "Differs per AI idea" and click-again-to-clear; vendor
+     questions out of the check; results as one overview and one plan. Texts say "AI idea" throughout (W). */
+  var RS = ['Your AI ideas', 'Must-haves', 'Questions per AI idea', 'Your readiness'];
   var RSEQ = ['r1', 'r3', 'r4', 'rres']; // v0.3.0: the shared "Is it an AI problem?" step (r2) is gone
+  var ORD = ['1st', '2nd', '3rd', '4th'], SUG = 3, DIFF_ANS = [['d', 'Differs per AI idea']];
+  var TOOLIDEA = { chatbot: ['gx-2'], pricing: ['rm-2'], upselling: ['fo-5'], reviews: ['gx-1', 'gx-3'], translation: ['sm-1'] };
+  var TOOLNAME = { chatbot: 'a guest chatbot', pricing: 'a pricing tool', upselling: 'an upselling tool', reviews: 'a review tool', translation: 'a translation tool' };
+  var BRAND_MUST = { 'management-company': ['m2', 'm3', 'm4', 'm5'], 'franchise': ['m2', 'm3', 'm4', 'm5'], 'soft-brand-consortium': ['m4'] };
+  var BRAND_TXT = { 'management-company': 'Agree with your management company', 'franchise': 'Agree with your brand', 'soft-brand-consortium': 'Check with your brand or consortium' };
+  var RF = { q: '', area: '', open: {} }; // the picker's search and folds (not saved)
+  /* "AI idea" everywhere in this section, also in the texts of the live rules ("use case", "idea"). */
+  function W(t) { return String(t).replace(/\buse cases\b/gi, 'AI ideas').replace(/\buse case\b/gi, 'AI idea').replace(/(^|[^A-Za-z])(?<!AI )([Ii])dea(s?)\b/g, function (m0, pre, i, pl) { return pre + 'AI idea' + pl; }).replace(/AI AI/g, 'AI'); }
+  function wordPass(root) { var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { if (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) continue; var v = W(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
+  function rName(id) { return id === HR.OWN ? ucName(id) : TEAM.names[id] || NAMES[id] || id; }
+  function areaOf(id) { var d = C.departments.filter(function (x) { return x[0] === String(id).split('-')[0]; })[0]; return d ? d[2] : ''; }
+  function structureOf() { return st.a.structure || st.r.run || ''; }
   function rProg(i) {
     return '<div class="prog p2prog" aria-label="Step ' + i + ' of 4"><div class="bar"><span style="width:' + Math.round(i / 4 * 100) + '%"></span></div>' +
       '<ol class="steps">' + RS.map(function (t, j) { return '<li class="' + (j + 1 === i ? 'on' : j + 1 < i ? 'past' : '') + '">' + esc(t) + '</li>'; }).join('') + '</ol></div>';
   }
+  function rMiss(k) { var m = HR.missing(st.r, k); if (k === 3 && !structureOf()) m.unshift('how your hotel is run'); return m; }
   function rNav(i, nextLabel) {
-    var m = st.showMissing === 10 + i ? HR.missing(st.r, i) : [];
-    if (i === 1 && m.length) m = ['choose at least one idea, or add your own below'];
+    var m = st.showMissing === 10 + i ? rMiss(i) : [];
+    if (i === 1 && m.length) m = ['choose at least one AI idea, or add your own below'];
     return (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') +
       '<div class="nav"><button type="button" class="btn ghost" data-ract="back">Back</button><button type="button" class="btn" data-ract="next">' + esc(nextLabel || 'Next') + '</button></div>';
   }
   function target() { return st.done ? S.score(C, st.a).target.q : ''; }
-  function recIds() {
-    if (st.done) { var sc = S.score(C, st.a); return S.recommend(C, st.a, sc.target.q).map(function (x) { return x.id; }); }
-    var p = readProfile(); return p && p.strategy && Array.isArray(p.strategy.recommended) ? p.strategy.recommended.filter(function (id) { return NAMES[id]; }) : [];
+  /* The strategy's suggestions, with the area and the rank given to it ([] without a strategy). */
+  function recList() {
+    if (st.done) { var sc = S.score(C, st.a); return S.recommend(C, st.a, sc.target.q).filter(function (x) { return TQ.uses[x.id]; }); }
+    var p = readProfile(); return p && p.strategy && Array.isArray(p.strategy.recommended) ? p.strategy.recommended.filter(function (id) { return TQ.uses[id]; }).map(function (id) { return { id: id, area: areaOf(id), rank: -1 }; }) : [];
   }
+  function recIds() { return recList().map(function (x) { return x.id; }); }
   function ans(name, list, cur, attr) { // v0.10.0 (owner): one joined answer bar (real radios inside)
     list = list.filter(function (o) { return DKS.indexOf(o[0]) < 0; }); // v0.10.1 (owner): "Don't know yet" taken out
     return '<div class="chips seg n' + list.length + '" role="radiogroup">' + list.map(function (o) {
@@ -451,40 +472,67 @@
       return '<label class="chip' + (o[0] === cur ? ' on' : '') + '" for="' + id + '"><input type="radio" id="' + id + '" name="' + esc(name) + '" value="' + o[0] + '" ' + attr + '="' + esc(name) + '"' + (o[0] === cur ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>';
     }).join('') + '</div>';
   }
-  function offLine(id) {
-    var q = HR.offStrategy(C, id, target()); if (!q || st.r.kept[id]) return '';
-    return '<div class="off" role="note"><p>This idea sits in <b>' + esc(C.quadrants[q].name) + '</b>. Your target is <b>' + esc(C.quadrants[target()].name) + '</b>. You can still check it, or go back and change your ambition.</p>' +
-      '<div class="offb"><button type="button" class="btn ghost small" data-keep="' + id + '">Keep it</button><button type="button" class="btn ghost small" data-drop="' + id + '">Remove it</button><button type="button" class="btn ghost small" data-go="s5">Change my strategy</button></div></div>';
+  /* Where an AI idea sits on the strategy's map, and what it needs beyond what the strategy chose for its area (only upwards). */
+  function placeOf(id) { var out = null; Object.keys(C.mapping).forEach(function (a) { Object.keys(C.mapping[a]).forEach(function (q) { if (C.mapping[a][q].indexOf(id) >= 0) out = { area: a, q: q }; }); }); return out; }
+  function needsAI(q) { return q === 'automate' || q === 'orchestrate'; }
+  function needsData(q) { return q === 'integrate' || q === 'orchestrate'; }
+  function beyond(id) {
+    if (!st.done) return [];
+    var p = placeOf(id), a = st.a; if (!p) return [];
+    var out = [], lv = a.ambition ? a.ambition[p.area] : null;
+    if (needsAI(p.q) && typeof lv === 'number' && lv < 2) out.push('Lets AI act on its own. For ' + L(C.areas, p.area).toLowerCase() + ' work you chose “' + C.agencyStops[lv] + '”. You can still check it, or change that level in your strategy.');
+    if (needsData(p.q) && typeof a.conn === 'number' && a.conn < 2) out.push('Needs your systems to share data. You chose “' + C.connStops[a.conn] + '”.');
+    return out;
+  }
+  function axTag(id) { var p = placeOf(id); return p ? '<span class="ax' + (needsAI(p.q) ? ' dec' : '') + '" title="' + (needsAI(p.q) ? 'It acts within limits you set' : 'A person decides') + '">' + (needsAI(p.q) ? 'AI decides' : 'AI suggests') + '</span>' : '<span></span>'; }
+  /* "Check what you already have": a tool in daily use for this, or AI switched on in software for its area (from the strategy). */
+  function beforeBuy(id) {
+    if (!st.done || id === HR.OWN) return [];
+    var a = st.a, out = [], t = Object.keys(TOOLIDEA).filter(function (k) { return a.tools && a.tools[k] === 'works' && TOOLIDEA[k].indexOf(id) >= 0; })[0];
+    if (t) out.push('You already use ' + TOOLNAME[t] + ' every day. Check whether it can do this before you buy another tool.');
+    if (a.insideUse === 'yes' && (a.insideAreas || []).indexOf(areaOf(id)) >= 0) out.push('AI features are switched on in your software for ' + L(C.areas, areaOf(id)).toLowerCase() + ' work. Ask those vendors whether one of them already does this.');
+    return out;
   }
   function readiness() {
     var recs = recIds(), a = st.a, hotel = [a.name, C.countries[a.country], S.label(C.structures, a.structure), S.pmsName(C, a)].filter(Boolean).join(' · ');
     var started = st.r.uses.length || Object.keys(st.r.A).length;
     return '<div class="p2">' + opener('2 · AI readiness', '<p class="kicker">readiness: your hotel</p><h1>AI readiness</h1>' +
-      '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for the hotel and for each idea, an action plan and questions to ask vendors.</p>' +
+      '<p class="lead">Check what your hotel has in place for each AI idea: people, money, systems and data. You get a verdict for each AI idea, one plan and questions to ask vendors.</p>' +
       (hotel ? '<p class="small">Your hotel: ' + esc(hotel) + ' (from your strategy).</p>' : '') +
-      (recs.length ? '' : '<p class="small">No strategy yet: you can still check any idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button>.</p>') +
+      (recs.length ? '' : '<p class="small">No strategy yet: you can check any AI idea. <button type="button" class="linkbtn" data-go="strategy">Set your AI strategy first (7 minutes)</button> to get suggested AI ideas and a check against your target.</p>') +
       '<div class="nav start"><button type="button" class="btn" data-ract="start">' + (started ? 'Continue my check' : 'Start the check') + '</button>' +
       (st.r.done ? '<button type="button" class="btn ghost" data-rgo="rres">See my readiness</button>' : '') +
       (started ? '<button type="button" class="linkbtn" data-ract="rreset">Start the check again</button>' : '') + '</div>' +
       '<p class="small">Prefer the single-idea check? <a href="' + esc(READINESS_URL) + '">Open the earlier readiness check</a>.</p>') + '</div>';
   }
+  function row(id, why, compact) {
+    var on = st.r.uses.indexOf(id) >= 0, bz = beyond(id);
+    return '<li class="row2' + (on ? ' on' : '') + '"><label for="i-' + id + '"><input type="checkbox" id="i-' + id + '" data-idea="' + id + '"' + (on ? ' checked' : '') + '>' +
+      '<span class="rt"><span class="rn2">' + esc(rName(id)) + '</span>' + (why ? '<span class="rw">' + esc(why) + '</span>' : '') + (compact && !on ? '' : '<span class="rd">' + esc(TEAM.cards[id] || '') + '</span>') +
+      (bz.length ? '<span class="bz">' + (on ? esc(bz.join(' ')) : 'More than you chose in your strategy') + '</span>' : '') + '</span>' + axTag(id) + '</label></li>';
+  }
   function r1() {
-    var r = st.r, recs = recIds(), chosen = {};
-    r.uses.forEach(function (id) { chosen[id] = 1; });
-    function row(id, rec) {
-      var on = !!chosen[id];
-      return '<li class="idea' + (on ? ' on' : '') + '"><label class="tick" for="i-' + id + '"><input type="checkbox" id="i-' + id + '" data-idea="' + id + '"' + (on ? ' checked' : '') + '> <span>' + esc(ucName(id)) + '</span>' + (rec ? ' <span class="tag rec">Recommended</span>' : '') + '</label>' + (on ? offLine(id) : '') + '</li>';
-    }
-    var recSet = {}; recs.forEach(function (id) { recSet[id] = 1; });
-    return '<section class="panel p2">' + rProg(1) + '<h2>Choose your ideas</h2>' +
-      '<p class="hint">Pick as many as you like, but most hotels do best with two or three at a time. Each idea needs an owner, a budget and staff time, and every extra one adds about 3 minutes of questions here.</p>' +
-      '<p class="count" aria-live="polite"><b>' + r.uses.length + '</b> ' + (r.uses.length === 1 ? 'idea' : 'ideas') + ' chosen</p>' +
-      (recs.length ? '<h3>From your strategy</h3><ul class="ideas">' + recs.map(function (id) { return row(id, true); }).join('') + '</ul>' : '') +
-      '<h3>All ideas, by department</h3>' + DEPTS.map(function (d) {
-        var ids = d.uses.filter(function (id) { return !recSet[id]; }), n = ids.filter(function (id) { return chosen[id]; }).length;
-        if (!ids.length) return '';
-        return '<details class="fold dept"' + (n ? ' open' : '') + '><summary>' + esc(d.name) + ' <span class="small">(' + ids.length + (n ? ', ' + n + ' chosen' : '') + ')</span></summary><ul class="ideas">' + ids.map(function (id) { return row(id, false); }).join('') + '</ul></details>';
-      }).join('') +
+    var r = st.r, recs = recList(), sm = st.showMissing === 11 && !r.uses.length, q = RF.q.trim().toLowerCase(), all = Object.keys(TEAM.names).filter(function (id) { return TQ.uses[id]; });
+    var hit = function (id) { return !q || (rName(id) + ' ' + (TEAM.cards[id] || '') + ' ' + L(C.departments, id.split('-')[0])).toLowerCase().indexOf(q) >= 0; };
+    var inArea = function (id) { return RF.area === 'all' || areaOf(id) === RF.area; };
+    var active = !!(RF.area || q), shown = 0;
+    var folds = active ? DEPTS.map(function (d) {
+      var ids = d.uses.filter(function (id) { return TQ.uses[id] && (q ? true : inArea(id)) && hit(id); }); if (!ids.length) return ''; shown += ids.length;
+      var n = ids.filter(function (id) { return r.uses.indexOf(id) >= 0; }).length, open = q || RF.open[d.id] || n;
+      return '<details class="dfold" data-dept="' + d.id + '"' + (open ? ' open' : '') + '><summary>' + esc(d.name) + '<span class="dc">' + (n ? '<b>' + n + ' chosen</b> · ' : '') + ids.length + '</span></summary><ul class="rows2">' + ids.map(function (id) { return row(id, ''); }).join('') + '</ul></details>';
+    }).join('') : '';
+    var picks = r.uses.map(function (id) { return '<span class="pick">' + esc(rName(id)) + '<button type="button" data-unpick="' + id + '" aria-label="Remove ' + esc(rName(id)) + '">✕</button></span>'; }).join('');
+    return '<section class="panel p2">' + rProg(1) + '<h2>Choose your AI ideas</h2>' +
+      '<p class="hint">We suggest one to three at a time: each needs its own owner and budget, and adds about 3 minutes of questions.</p>' +
+      '<div class="tray' + (sm ? ' missing' : '') + '" id="tray" aria-live="polite"><span class="tt">Your check: ' + r.uses.length + '</span>' + (r.uses.length ? picks : '<span class="none">None yet</span>') + '</div>' +
+      (r.uses.length > SUG ? '<p class="small">' + r.uses.length + ' AI ideas: that is fine, but the check and your plan get longer. You could keep some for a second check.</p>' : '') +
+      (recs.length ? '<h3 class="sech">Based on your strategy</h3><ul class="rows2">' + recs.map(function (x) { return row(x.id, x.area ? L(C.areas, x.area) + (x.rank >= 0 ? ' · ranked ' + ORD[x.rank] : '') : '', true); }).join('') + '</ul>'
+        : '<p class="small">No strategy yet. <button type="button" class="linkbtn" data-go="strategy">Set it first (7 minutes)</button> to see AI ideas matched to your hotel.</p>') +
+      '<h3 class="sech">' + (recs.length ? 'Or find another AI idea' : 'Find an AI idea') + '</h3>' +
+      '<div class="filters"><label class="vh2" for="fq">Search AI ideas</label><input type="search" id="fq" placeholder="Search: “reviews”" value="' + esc(RF.q) + '" autocomplete="off"></div>' +
+      '<div class="fchips" role="group" aria-label="Area">' + C.areas.map(function (a) { return '<button type="button" data-farea="' + a[0] + '" class="' + (RF.area === a[0] ? 'on' : '') + '" aria-pressed="' + (RF.area === a[0]) + '">' + esc(a[1]) + ' <span class="nb">' + all.filter(function (id) { return areaOf(id) === a[0]; }).length + '</span></button>'; }).join('') +
+        '<button type="button" data-farea="all" class="' + (RF.area === 'all' ? 'on' : '') + '" aria-pressed="' + (RF.area === 'all') + '">All ' + all.length + '</button></div>' +
+      (active ? '<p class="cnt" aria-live="polite">' + shown + ' found' + (q ? ' in all ' + all.length : ': open a department') + '</p>' + folds : '') +
       ownBlock() + rNav(1) + '</section>';
   }
   /* v0.7.0 (owner): an idea of the GM's own joins by name only; the five questions now open the guide ("Is AI the answer?").
@@ -498,11 +546,11 @@
     seedOwn();
     var r = st.r, o = HR.ownOf(r), added = r.uses.indexOf(HR.OWN) >= 0, fromStart = r.own && r.own.from === 'start', open = added || !!o.name || st.ownOpen || st.showMissing === 19;
     var miss = st.showMissing === 19 ? HR.ownMissing(r) : [];
-    return '<details class="fold own" id="own"' + (open ? ' open' : '') + '><summary>Didn’t find what you were looking for? <span class="small">Add an idea of your own</span></summary>' +
+    return '<details class="fold own" id="own"' + (open ? ' open' : '') + '><summary>Not in the list? <span class="small">Add your own</span></summary>' +
       '<p class="hint">It joins your check with the must-haves. It has no tailored questions, because it is not in the catalogue.</p>' +
       '<div class="q' + (miss.length ? ' missing' : '') + '"><label class="lbl" for="own-name">Your idea in a few words</label><input type="text" id="own-name" data-own="name" maxlength="80" placeholder="For example: sort incoming supplier invoices" value="' + esc(o.name) + '"></div>' +
       (fromStart ? '<p class="small">From “Is AI the answer?” at the start: ' + esc(pLine()) + ' Your five answers there count for this idea.</p>'
-        : '<p class="small">Not sure it needs AI? <button type="button" class="linkbtn" data-rgo="ai">Check it with the five questions first</button>.</p>') +
+        : '<p class="small">Not sure it needs AI? <button type="button" class="linkbtn" data-rgo="ai">Check it first with “Is AI the answer?”</button>.</p>') +
       (miss.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(miss.join(', ')) + '.</p>' : '') +
       '<div class="nav start">' + (added ? '<p class="small okline">Added to your check.</p><button type="button" class="btn ghost small" data-ract="ownDrop">Remove it from my check</button>' : '<button type="button" class="btn ghost" data-ract="ownAdd">Add it to my check</button>') + '</div>' +
       '</details>';
@@ -514,75 +562,127 @@
     if (pd && o.indexOf('"' + pd + '"') < 0) o = '<option value="' + esc(pd) + '" selected>' + esc(pd) + '</option>' + o;
     return '<div class="pmonth"><label for="pd-' + id + '">Done by (optional)</label><select id="pd-' + id + '" data-rpd="' + id + '"><option value="">Choose a month</option>' + o + '</select></div>';
   }
+  function hotelLine() { var a = st.a; return st.done ? [a.name, a.roomCount ? a.roomCount + ' rooms' : '', S.label(C.structures, a.structure), S.pmsName(C, a)].filter(Boolean).join(' · ') : ''; }
   function r3() {
-    var r = st.r, a = st.a, sys = [S.pmsName(C, a)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
+    var r = st.r, a = st.a, sm = st.showMissing === 13, stc = structureOf(), bm = BRAND_MUST[stc] || [], hl = hotelLine();
+    var sys = [S.pmsName(C, a)].concat((a.systems || []).map(function (x) { return S.label(C.systems, x); })).filter(Boolean);
+    var runQ = a.structure ? '' : '<fieldset class="q' + (sm && !r.run ? ' missing' : '') + '"><legend><span class="qn">0</span> How is your hotel run?</legend><p class="hint">Some must-haves are not the hotel’s alone to decide in a brand, franchise or managed hotel. With a strategy, this comes from there.</p>' +
+      '<div class="chips" role="radiogroup">' + C.structures.map(function (o) { return '<label class="chip' + (r.run === o[0] ? ' on' : '') + '" for="x-run-' + o[0] + '"><input type="radio" id="x-run-' + o[0] + '" name="run" value="' + o[0] + '" data-run="run"' + (r.run === o[0] ? ' checked' : '') + '><span class="cl">' + esc(o[1]) + '</span></label>'; }).join('') + '</div></fieldset>';
     return '<section class="panel p2">' + rProg(2) + '<h2>Must-haves for your hotel</h2>' +
-      '<p class="hint">These apply to every AI idea, so they are asked once. Where a question says “the tool”, think of the ideas you chose.</p>' +
+      '<p class="hint">These apply to every AI idea, so they are asked once. Where a question says “the tool”, think of the AI ideas you chose.</p>' +
+      (hl ? '<p class="small">Your hotel: ' + esc(hl) + ' (from your strategy).</p>' : '') + runQ +
       RC.MUSTS.map(function (m, i) {
-        var miss = st.showMissing === 13 && !RL.A_OK[r.A[m.id]];
-        return '<fieldset class="q' + (miss ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(m.name) + '</legend><p>' + esc(m.q) + '</p>' +
+        var dOK = HR.DIFF.indexOf(m.id) >= 0 && (r.uses.length > 1 || r.A[m.id] === 'd'), d = HR.isD(r, m.id);
+        var miss = sm && (d ? HR.diffMissing(r, m.id) : !RL.A_OK[r.A[m.id]]);
+        var qt = dOK && r.uses.length > 1 ? m.q.replace('this AI project', 'each AI idea you chose').replace('this tool must improve', 'each AI idea must improve') : m.q;
+        return '<fieldset class="q' + (miss ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(m.name) + '</legend><p>' + esc(qt) + '</p>' +
           (m.gloss ? '<p class="hint">' + esc(m.gloss) + '</p>' : '') +
+          (bm.indexOf(m.id) >= 0 ? '<p class="btag">' + esc(BRAND_TXT[stc]) + '</p>' : '') +
           (m.id === 'm4' && sys.length ? '<p class="hint pre2">Your systems (from your strategy): ' + esc(sys.join(', ')) + (S.connectedOf(C, a) ? '; connected: ' + esc(S.label(C.connected, S.connectedOf(C, a)).toLowerCase()) : '') + '.</p>' : '') +
-          ans(m.id, RC.ANSWERS, r.A[m.id], 'data-ra') + (r.A[m.id] === 'pl' ? planMonth(m.id) : '') +
+          ans(m.id, dOK ? RC.ANSWERS.concat(DIFF_ANS) : RC.ANSWERS, r.A[m.id], 'data-ra') + (r.A[m.id] === 'pl' ? planMonth(m.id) : '') +
+          (d ? '<div class="per">' + r.uses.map(function (id) { return '<div class="perrow"><p class="pn">' + esc(rName(id)) + '</p>' + ans(m.id + '@' + id, RC.ANSWERS, ((r.AI || {})[id] || {})[m.id], 'data-rai') + '</div>'; }).join('') + '</div>' : '') +
           '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(m.why) + '</p><p class="small">Good looks like: ' + esc(m.good) + '</p></details></fieldset>';
       }).join('') +
-      rNav(3) + '</section>';
+      '<p class="small">Click a chosen answer again to clear it.</p>' + rNav(3) + '</section>';
   }
   function r4() {
     var r = st.r; if (r.uses.indexOf(r.cur) < 0) r.cur = r.uses[0];
-    var id = r.cur, qs = RL.useQs(TQ, id), ix = r.uses.indexOf(id);
+    var id = r.cur, qs = RL.useQs(TQ, id), ix = r.uses.indexOf(id), how = TEAM.how[id];
     var tabs = '<div class="tabs" role="tablist">' + r.uses.map(function (u) {
       var p = HR.progress(r, u, TQ);
-      return '<button type="button" role="tab" class="tab' + (u === id ? ' on' : '') + '" aria-selected="' + (u === id) + '" data-cur="' + u + '"><span class="tn">' + esc(ucName(u)) + '</span><span class="tp">' + (u === HR.OWN ? 'your idea' : p.done + ' of ' + p.n) + '</span></button>';
+      return '<button type="button" role="tab" class="tab' + (u === id ? ' on' : '') + '" aria-selected="' + (u === id) + '" data-cur="' + u + '"><span class="tn">' + esc(rName(u)) + '</span><span class="tp">' + (u === HR.OWN ? 'your idea' : p.done + ' of ' + p.n) + '</span></button>';
     }).join('') + '</div>';
     var last = ix === r.uses.length - 1;
-    return '<section class="panel p2">' + rProg(3) + '<h2>Questions per idea</h2>' + tabs +
-      '<h3 class="ideah">' + esc(ucName(id)) + '</h3>' + offLine(id) +
-      (TQ.uses[id] && TQ.uses[id].sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
-      (id === HR.OWN ? '<p>Your own idea is not in the catalogue, so it has no tailored questions. It is checked on the must-haves' + (Object.keys(HR.ownOf(st.r).Q).length ? ' and your five answers about it' : '') + '; its best verdict is “' + esc(RC.LEVELS.almost.name) + '”.</p>' + (Object.keys(HR.ownOf(st.r).Q).length ? ownAnswers() : '') : '') +
+    return '<section class="panel p2">' + rProg(3) + '<h2>Questions per AI idea</h2>' + tabs +
+      '<h3 class="ideah">' + esc(rName(id)) + '</h3>' +
+      (id === HR.OWN ? '<p>Your own idea is not in the catalogue, so it has no tailored questions. It is checked on the must-haves' + (Object.keys(HR.ownOf(st.r).Q).length ? ' and your five answers about it' : '') + '; its best verdict is “' + esc(RC.LEVELS.almost.name) + '”.</p>' + (Object.keys(HR.ownOf(st.r).Q).length ? ownAnswers() : '')
+        : '<p class="idesc">' + esc(TEAM.cards[id] || '') + '</p>' + (how ? '<details class="fold tiny"><summary>How the AI works</summary><p>' + esc(how) + '</p></details>' : '') +
+          beyond(id).map(function (t) { return '<p class="fit">' + esc(t) + '</p>'; }).join('') +
+          (TQ.uses[id] && TQ.uses[id].sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '')) +
       qs.map(function (q, i) {
         return '<fieldset class="q"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend><p class="hint">Who answers: ' + esc(q.whoLabel) + ' · ' + esc(TQ.areas[q.a] || '') + '</p>' +
           ans(q.id, RC.ANSWERS, r.T[q.id], 'data-rt') + (q.why ? '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.why) + '</p></details>' : '') + '</fieldset>';
       }).join('') +
-      '<p class="small">A question you skip counts as not answered yet.</p>' +
-      '<div class="nav"><button type="button" class="btn ghost" data-ract="' + (ix ? 'prevIdea' : 'back') + '">' + (ix ? 'Previous idea' : 'Back') + '</button>' +
-      '<button type="button" class="btn" data-ract="' + (last ? 'next' : 'nextIdea') + '">' + (last ? 'See my readiness' : 'Next idea') + '</button></div></section>';
+      (id === HR.OWN ? '' : '<p class="small">A question you skip counts as not answered yet. Questions about what a tool can do are not asked here: they are in your results, to ask vendors before you sign.</p>') +
+      '<div class="nav"><button type="button" class="btn ghost" data-ract="' + (ix ? 'prevIdea' : 'back') + '">' + (ix ? 'Previous AI idea' : 'Back') + '</button>' +
+      '<button type="button" class="btn" data-ract="' + (last ? 'next' : 'nextIdea') + '">' + (last ? 'See my readiness' : 'Next AI idea') + '</button></div></section>';
   }
   var VICON = { ready: '✓', almost: '◐', notready: '✕', noinfo: '?' };
   function lvlTag(level) { return '<span class="lvl ' + level + '">' + esc(RC.LEVELS[level].name) + '</span>'; } // the icon comes from CSS (.lvl::before), so the text stays the verdict
+  var STW = { no: 'No', planned: 'Planned', unknown: 'Not answered' }, SEGW = { yes: 'In place', planned: 'Planned', no: 'Missing', unknown: 'Not answered' }, ANSW = { yes: 'Yes', planned: 'Planned', no: 'No', unknown: 'not answered' };
+  function rwho(k) { return RC.WHO[k] || k; }
+  function brandOf(key) { var s = structureOf(); return (BRAND_MUST[s] || []).indexOf(key) >= 0 ? BRAND_TXT[s] : ''; }
+  function planText(a) { return a.state === 'unknown' && !a.old ? '“' + a.q + '”' : String(a.text).replace(/^Finish: /, ''); }
+  function planWho(a) { return a.must ? rwho(a.who) : (QLAB[a.key] || rwho(a.who)); }
+  function planLi(a) { var b = a.must ? brandOf(a.key) : ''; return '<li><span class="st ' + a.state + '">' + esc(STW[a.state] || a.word) + '</span><div><span class="pw">' + esc(planWho(a)) + '</span>' + esc(planText(a)) + (b ? ' <span class="btag">' + esc(b) + '</span>' : '') + '</div></li>'; }
+  function counts(ev) { var c = { yes: 0, planned: 0, no: 0, unknown: 0 }; ev.items.forEach(function (it) { if (c[it.state] != null) c[it.state]++; }); return c; }
+  function legend(c, words) { return '<p class="ov-lg">' + ['yes', 'planned', 'no', 'unknown'].filter(function (k) { return c[k]; }).map(function (k) { return '<span><i class="ov-sw ' + k + '" aria-hidden="true"></i>' + c[k] + ' ' + esc(words[k]) + '</span>'; }).join('') + '</p>'; }
+  function vendorBase(id, ev) { return RL.vendorQs(HR.rec(st.r, id), ev).map(function (q) { return typeof q === 'string' ? q : q.q || q.text || ''; }); }
   function rres() {
-    var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h), rows = HR.overview(r, TQ), tq = target();
+    var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h, r), rows = HR.overview(r, TQ);
     try { var p = readProfile() || {}; p.readiness = HR.toProfile(r, TQ, new Date().toISOString()); p.updatedAt = p.readiness.at; localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* stays here */ }
-    var who = function (k) { return RC.WHO[k] || k; };
-    var nMust = RC.MUSTS.length, nReady = rows.filter(function (x) { return x.ev.level === 'ready'; }).length;
-    return '<section class="panel p2 results">' + rProg(4) +
-      '<div class="band"><p class="kicker">Your hotel</p><div class="vline"><span class="vi" aria-hidden="true">' + VICON[h.level] + '</span><h1 class="headline h2c">' + esc(RC.LEVELS[h.level].name) + '</h1></div>' +
-      '<p class="lead">' + esc(h.reason) + '</p></div>' +
-      '<div class="tiles" aria-label="Your numbers">' +
-        '<div class="tile"><p class="lbl">Must-haves to do</p><p class="num giant">' + ha.length + '<span class="of"> of ' + nMust + '</span></p><p class="tm">' + (ha.length ? 'For the whole hotel: do these first' : 'Every must-have is in place') + '</p></div>' +
-        '<div class="tile"><p class="lbl">Ideas checked</p><p class="num">' + rows.length + '</p><p class="tm">Each with its own verdict below</p></div>' +
-        '<div class="tile"><p class="lbl">Ready to start a pilot</p><p class="num">' + nReady + '<span class="of"> of ' + rows.length + '</span></p><p class="tm">Ideas with this verdict</p></div></div>' +
-      '<h2>Your ideas</h2><div class="tablewrap"><table class="ovw"><thead><tr><th>Idea</th><th>Verdict</th><th>Score</th></tr></thead><tbody>' + rows.map(function (x) {
-        var off = HR.offStrategy(C, x.id, tq);
-        return '<tr><td><a href="#idea-' + x.id + '">' + esc(ucName(x.id)) + '</a>' + (off ? '<span class="small offm"> · outside your target (' + esc(C.quadrants[off].name) + ')</span>' : '') + '</td><td>' + lvlTag(x.ev.level) + '</td><td>' + (x.ev.pct == null ? '–' : x.ev.pct + '%') + '</td></tr>';
-      }).join('') + '</tbody></table></div>' +
-      '<h2>For the whole hotel</h2>' + (ha.length ? '<p class="hint">These must-haves apply to every idea. Do them first.</p><ol class="acts">' + ha.map(function (x) { return '<li><span class="aw">' + esc(who(x.who)) + ' · ' + esc(x.word) + '</span>' + esc(x.text) + '</li>'; }).join('') + '</ol>' : '<p>Every must-have is in place.</p>') +
-      '<h2>Each idea</h2>' + rows.map(function (x, i) {
-        var ev = x.ev, acts = HR.ideaActions(ev), top = acts.slice(0, 3), vq = RL.vendorQs(HR.rec(r, x.id), ev);
-        return '<details class="fold card" id="idea-' + x.id + '"' + (i === 0 ? ' open' : '') + '><summary><span class="cn">' + esc(ucName(x.id)) + '</span> ' + lvlTag(ev.level) + (ev.pct == null ? '' : ' <span class="small">Score: ' + ev.pct + '%</span>') + '</summary>' +
-          (ev.kind === 'mustNo' || ev.kind === 'fewMust' ? '<p class="boxl">Held back by the must-haves for the whole hotel (above).</p>' + (HR.ownLine(ev) ? '<p>' + esc(HR.ownLine(ev)) + '</p>' : '')
-            : (ev.box ? '<p class="boxl">' + esc(ev.box) + '</p>' : '') + '<p>' + esc(ev.reasonShown || ev.reason) + '</p>') +
-          (ev.sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
-          (top.length ? '<h3>' + esc(RL.firstLabel(top.length)) + '</h3><ol class="acts">' + top.map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol>' : '<p class="small">Nothing open for this idea’s own questions.</p>') +
-          (ha.length ? '<p class="small">Plus the ' + ha.length + ' hotel-wide must-have ' + (ha.length === 1 ? 'action' : 'actions') + ' above.</p>' : '') +
-          (acts.length > 3 ? '<details class="fold"><summary>All ' + acts.length + ' open points</summary><ol class="acts">' + acts.slice(3).map(function (a) { return '<li><span class="aw">' + esc(who(a.who)) + ' · ' + esc(a.word) + '</span>' + esc(a.text) + '</li>'; }).join('') + '</ol></details>' : '') +
-          '<details class="fold"><summary>Questions for the vendor</summary><ul>' + vq.map(function (q) { return '<li>' + esc(typeof q === 'string' ? q : q.q || q.text || '') + '</li>'; }).join('') + '</ul></details>' +
-          (x.id === HR.OWN && Object.keys(HR.ownOf(st.r).Q).length ? '<details class="fold"><summary>Is AI the answer? Your answers</summary>' + ownAnswers() + '</details>' : '') +
-          (x.id === HR.OWN ? '' : '<details class="fold"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</details>';
-      }).join('') +
-      '<p class="small">' + esc(RC.DISCLAIMER) + ' The verdicts use the same rules as the earlier readiness check; the cut-offs are the team’s judgement and not yet tested with hotels.</p>' +
-      '<div class="nav actbar"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="linkbtn" data-rgo="r1">Change my ideas</button><button type="button" class="linkbtn" data-rgo="r3">Change my answers</button><button type="button" class="btn primary" data-go="impl">Continue to implementation →</button></div></section>';
+    var mi = h.items.filter(function (it) { return it.grp === 'must'; }), mc = { yes: 0, planned: 0, no: 0, unknown: 0 }; mi.forEach(function (it) { mc[it.state]++; });
+    var basics = '<div class="ov-gl"><p class="ov-kick">The basics for the whole hotel</p><p class="ov-big">' + mc.yes + ' of ' + mi.length + ' <span>must-haves in place</span></p>' +
+      '<div class="ov-segs" role="img" aria-label="' + mc.yes + ' of ' + mi.length + ' must-haves in place">' + mi.map(function (it) { return '<span class="ov-seg ' + it.state + '" title="' + esc(it.name + ': ' + SEGW[it.state]) + '"></span>'; }).join('') + '</div>' +
+      legend(mc, SEGW) + (mi.length - mc.yes ? '<p class="ov-todo">Still to do: ' + mi.filter(function (it) { return it.state !== 'yes'; }).map(function (it) { return esc(it.name); }).join(' · ') + '. <a href="#plan-a">See the plan</a></p>' : '<p class="ov-todo">Every must-have is in place. These count for every AI idea below.</p>') + '</div>';
+    var ideas = '<div class="ov-gi"><p class="ov-kick">Your AI ideas</p>' + rows.map(function (x, i) {
+      var ev = x.ev, pc = ev.pct == null ? 0 : ev.pct;
+      return '<div class="ov-gr"><div class="ov-gh"><span class="pn">' + String.fromCharCode(66 + i) + '</span><a class="ov-gn" href="#idea-' + x.id + '">' + esc(rName(x.id)) + '</a>' + lvlTag(ev.level) + '</div>' +
+        '<div class="ov-sc"><div class="ov-sbar" role="img" aria-label="Score ' + (ev.pct == null ? 'not available' : ev.pct + '%') + '"><span class="ov-sf" style="width:' + pc + '%"></span><span class="ov-tk" style="left:50%"></span><span class="ov-tk" style="left:75%"></span></div><b class="ov-sp">' + (ev.pct == null ? '–' : ev.pct + '%') + '</b></div>' +
+        '<div class="ov-tkl" aria-hidden="true"><span style="left:50%">Almost ready</span><span style="left:75%">Ready</span></div>' +
+        (ev.box ? '<p class="ov-why">' + esc(ev.box) + '</p>' : '') + legend(counts(ev), ANSW) + (beyond(x.id).length ? '<p class="small ov-offm">More than you chose in your strategy</p>' : '') + '</div>';
+    }).join('') + '</div>';
+    var how = '<details class="fold howv"><summary>How the verdict and the score work</summary><ul>' +
+      '<li><b>Must-haves come first.</b> If one is answered No, the AI idea is “' + esc(RC.LEVELS.notready.name) + '”, whatever the score.</li>' +
+      '<li><b>The score</b> counts every question for that AI idea, including the 10 must-haves: Yes is 2 points, Planned 1, No or not answered 0. It is the share of points reached. You answer the must-haves once, and they count for every AI idea.</li>' +
+      '<li><b>' + esc(RC.LEVELS.ready.name) + ':</b> every must-have Yes, a score of 75% or more, and fewer than a quarter of the questions not answered. AI ideas that touch personal data or jobs stop one level lower, with advice to see an adviser.</li>' +
+      '<li><b>' + esc(RC.LEVELS.almost.name) + ':</b> a score of 50 to 74%, with at least half the must-haves Yes. <b>' + esc(RC.LEVELS.notready.name) + ':</b> below that.</li>' +
+      '<li><b>' + esc(RC.LEVELS.noinfo.name) + ':</b> more than half of all its questions, must-haves included, are not answered.</li></ul>' +
+      '<p class="small">The cut-offs are the team’s judgement and not yet tested with hotels.</p></details>';
+    var plan = '<section class="rsec"><h2>Your plan</h2><p class="hint">Everything to do, in order: first the must-haves for the whole hotel, then each AI idea. Each line says who does it.</p>' +
+      '<div class="pblock" id="plan-a"><h3 class="ph"><span class="pn">A</span> For the whole hotel</h3>' + (ha.length ? '<p class="small">These must-haves apply to every AI idea. Do them first.</p><ol class="plan">' + ha.map(planLi).join('') + '</ol>' : '<p>Every must-have is in place.</p>') + '</div>' +
+      rows.map(function (x, i) {
+        var ev = x.ev, acts = HR.ideaActions(ev, r), bb = beforeBuy(x.id), n = 0, kn = acts.filter(function (a) { return a.state !== 'unknown'; }), un = acts.filter(function (a) { return a.state === 'unknown'; });
+        var ph = function (t) { return '<h4 class="ph2"><span class="pn2">' + (++n) + '</span> ' + esc(t) + '</h4>'; }, vb = vendorBase(x.id, ev), vc = x.id === HR.OWN ? [] : VQ[x.id] || [];
+        return '<details class="fold ideac" id="idea-' + x.id + '"' + (i === 0 ? ' open' : '') + '><summary><span class="pn">' + String.fromCharCode(66 + i) + '</span><span class="cn">' + esc(rName(x.id)) + '</span><span class="sv">' + lvlTag(ev.level) + (ev.pct == null ? '' : ' <span class="small">' + ev.pct + '%</span>') + '</span></summary><div class="ib">' +
+          (ev.kind === 'mustNo' || ev.kind === 'fewMust' ? '<p class="why">Held back by the must-haves for the whole hotel (A).</p>' + (HR.ownLine(ev) ? '<p>' + esc(HR.ownLine(ev)) + '</p>' : '') : (ev.box ? '<p class="boxl">' + esc(ev.box) + '</p>' : '') + '<p class="why">' + esc(ev.reasonShown || ev.reason) + '</p>') +
+          beyond(x.id).map(function (t) { return '<p class="fit">' + esc(t) + '</p>'; }).join('') + (ev.sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
+          (bb.length ? ph('Check what you already have') + '<ol class="plan">' + bb.map(function (t) { return '<li><span class="st chk">Check</span><div><span class="pw">General manager · from your strategy</span>' + esc(t) + '</div></li>'; }).join('') + '</ol>' : '') +
+          ph('Close the gaps before a pilot') + (kn.length ? '<ol class="plan">' + kn.map(planLi).join('') + '</ol>' : '') +
+          (un.length ? '<div class="unans"><p><span class="st unknown">Not answered</span> ' + un.length + ' question' + (un.length === 1 ? '' : 's') + ' about this AI idea ' + (un.length === 1 ? 'is' : 'are') + ' not answered yet. <button type="button" class="linkbtn" data-rgo="r4" data-gocur="' + x.id + '">Answer ' + (un.length === 1 ? 'it' : 'them') + ' now</button></p><details class="fold tiny"><summary>See ' + (un.length === 1 ? 'it' : 'them') + '</summary><ol class="plan">' + un.map(planLi).join('') + '</ol></details></div>' : '') +
+          (!acts.length ? '<p class="small">Nothing open for this AI idea’s own questions.</p>' : '') +
+          (ha.length ? '<p class="small">Plus the ' + ha.length + ' must-have' + (ha.length === 1 ? '' : 's') + ' for the whole hotel (A).</p>' : '') +
+          (x.id === HR.OWN ? '' : ph('Ask vendors before you sign') + (vc.length ? '<p class="small">For this AI idea:</p><ul class="vlist">' + vc.map(function (q) { return '<li class="vc">' + esc(q) + '</li>'; }).join('') + '</ul>' : '') +
+            '<details class="fold tiny"><summary>' + vb.length + ' questions to ask every vendor</summary><ul class="vlist">' + vb.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></details>') +
+          (x.id === HR.OWN && Object.keys(HR.ownOf(st.r).Q).length ? '<details class="fold tiny"><summary>Is AI the answer? Your answers</summary>' + ownAnswers() + '</details>' : '') +
+          (x.id === HR.OWN ? '' : '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</div></details>';
+      }).join('') + '</section>';
+    return '<section class="panel p2 results res">' + rProg(4) + '<h1 class="ov-rh">Your readiness</h1>' + basics + ideas + how + plan +
+      '<p class="small disc">' + esc(RC.DISCLAIMER) + '</p>' +
+      '<div class="nav actbar"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="linkbtn" data-rgo="r1">Change my AI ideas</button><button type="button" class="linkbtn" data-rgo="r3">Change my answers</button><button type="button" class="btn primary" data-go="impl">Continue to implementation →</button></div></section>';
   }
+  /* Everything the readiness PDF shows, worked out here so the PDF stays a layout. */
+  function readinessModel() {
+    var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h, r), rows = HR.overview(r, TQ), mi = h.items.filter(function (it) { return it.grp === 'must'; });
+    var row = function (a) { return [STW[a.state] || a.word, planWho(a), planText(a) + (a.must && brandOf(a.key) ? ' (' + brandOf(a.key) + ')' : '')]; };
+    var base = [];
+    var m = {
+      name: st.a.name || '', hotel: hotelLine() || [st.a.name, S.label(C.structures, structureOf())].filter(Boolean).join(' · '),
+      mustYes: mi.filter(function (it) { return it.state === 'yes'; }).length, mustN: mi.length, mustTodo: mi.filter(function (it) { return it.state !== 'yes'; }).map(function (it) { return it.name; }),
+      ha: ha.map(row),
+      ideas: rows.map(function (x, i) {
+        var ev = x.ev, c = counts(ev); if (x.id !== HR.OWN) base = vendorBase(x.id, ev);
+        return { letter: String.fromCharCode(66 + i), name: rName(x.id), level: RC.LEVELS[ev.level].name, pct: ev.pct,
+          answers: [['yes', 'Yes'], ['planned', 'Planned'], ['no', 'No'], ['unknown', 'not answered']].filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + k[1]; }).join(', '),
+          reason: ev.kind === 'mustNo' || ev.kind === 'fewMust' ? 'Held back by the must-haves for the whole hotel (A).' : (ev.reasonShown || ev.reason),
+          notes: beyond(x.id).concat(ev.sensitive ? [RC.SENSITIVE_FLAG] : []), before: beforeBuy(x.id), acts: HR.ideaActions(ev, r).map(row), vendor: x.id === HR.OWN ? [] : VQ[x.id] || [] };
+      }),
+      disclaimer: RC.DISCLAIMER
+    };
+    m.base = base;
+    return JSON.parse(JSON.stringify(m), function (k, v) { return typeof v === 'string' ? W(v) : v; });
+  }
+  window.HGApp = { readinessModel: readinessModel, TQ: TQ }; // for the browser checks (tests/browser): the PDF's model of the page shown
   function ownAnswers() {
     var Q = HR.ownOf(st.r).Q;
     return '<ul class="answ">' + PQS.map(function (q) { var w = (q.id === 'q1' ? CX.q1Answers : RC.Q_ANSWERS).filter(function (x) { return x[0] === Q[q.id]; })[0]; return '<li><span>' + esc(q.q) + '</span><b>' + esc(w ? w[1] : 'Not answered') + '</b></li>'; }).join('') + '</ul>';
@@ -687,7 +787,7 @@
       '<div class="nav"><button type="button" class="btn ghost" data-iact="' + (ix ? 'prevUse' : 'back') + '">' + (ix ? 'Previous idea' : 'Back') + '</button>' +
       '<button type="button" class="btn" data-iact="' + (last ? 'next' : 'nextUse') + '">' + (last ? 'Continue to your shortlist' : 'Next idea') + '</button></div></section>';
   }
-  function vqs(u) { return RL.vendorQs(HR.rec(st.r, u), HR.evalIdea(st.r, u, TQ)).map(function (q) { return typeof q === 'string' ? q : q.q || q.text || ''; }); }
+  function vqs(u) { return RL.vendorQs(HR.rec(st.r, u), HR.evalIdea(st.r, u, TQ)).map(function (q) { return typeof q === 'string' ? q : q.q || q.text || ''; }).concat(u === HR.OWN ? [] : VQ[u] || []); } // v0.13.0: the tool's own questions after the general ones
   function i3() {
     var I = st.i;
     return '<section class="panel p3">' + iProg(3) + '<h2>Shortlist and questions</h2>' +
@@ -800,6 +900,7 @@
     else if (s === 'results') html = results(); else if (s === 'readiness') html = readiness();
     else if (s === 'r1') html = r1(); else if (s === 'r2') { st.screen = 'r1'; html = r1(); } else if (s === 'r3') html = r3(); else if (s === 'r4') html = r4(); else if (s === 'rres') html = st.r.done ? rres() : r1(); else if (s === 'impl') html = implCover(); else if (s === 'i1') html = i1(); else if (s === 'i2') html = st.i.uses.length ? i2() : (st.screen = 'i1', i1()); else if (s === 'i3') html = st.i.uses.length ? i3() : (st.screen = 'i1', i1()); else if (s === 'i4') html = st.i.uses.length ? i4() : (st.screen = 'i1', i1()); else { st.screen = 'cover'; html = cover(); }
     view.innerHTML = html + (storageOk ? '' : '<p class="small warnline">This browser does not keep your answers: finish in one go, or download the PDF.</p>');
+    if (s === 'readiness' || /^r(\d|res)$/.test(s)) wordPass(view); // v0.13.0: "AI idea" throughout the readiness section
     document.getElementById('app').setAttribute('data-screen', st.screen);
     if (focus) { var h = view.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } window.scrollTo(0, 0); }
   }
@@ -820,6 +921,13 @@
   view.addEventListener('keydown', function (e) { var g = e.target.closest && e.target.closest('[data-node]'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggleNode(g.getAttribute('data-node')); } });
   view.addEventListener('click', function (e) {
     var nd = e.target.closest && e.target.closest('[data-node]'); if (nd) return toggleNode(nd.getAttribute('data-node'));
+    /* v0.13.0 (team): in the readiness check, clicking a chosen answer again clears it */
+    var ct = e.target; if (ct.matches && ct.matches('input[type=radio]') && ct.closest('label.chip.on') && (ct.hasAttribute('data-ra') || ct.hasAttribute('data-rt') || ct.hasAttribute('data-rai') || ct.hasAttribute('data-run'))) {
+      var r0 = st.r, nm0 = ct.name;
+      if (ct.hasAttribute('data-ra')) { delete r0.A[nm0]; if (r0.PD) delete r0.PD[nm0]; } else if (ct.hasAttribute('data-rt')) delete r0.T[nm0];
+      else if (ct.hasAttribute('data-rai')) { var kv0 = nm0.split('@'); if (r0.AI && r0.AI[kv0[1]]) delete r0.AI[kv0[1]][kv0[0]]; } else r0.run = '';
+      ct.checked = false; save(); var cid = ct.id; render(); var cb0 = document.getElementById(cid); if (cb0) cb0.focus({ preventScroll: true }); return;
+    }
     var t = e.target.closest('button, a'); if (!t) return;
     if (t.hasAttribute('data-q')) { var cf = document.getElementById('qcmp'), qc = document.getElementById('qc-' + t.getAttribute('data-q')); if (cf) cf.open = true; if (qc) qc.scrollIntoView({ block: 'center' }); return; }
     if (t.hasAttribute('data-rmother')) { st.a.others.splice(+t.getAttribute('data-rmother'), 1); save(); render(); var ad = view.querySelector('[data-act=addother]'); if (ad) ad.focus({ preventScroll: true }); return; }
@@ -878,10 +986,10 @@
   function rStep() { var m = /^r(\d)$/.exec(st.screen); return m ? +m[1] : 0; }
   function rClick(t) {
     var r = st.r, ra = t.getAttribute('data-ract'), rg = t.getAttribute('data-rgo');
-    if (rg) { go(rg); return true; }
+    if (rg) { if (t.hasAttribute('data-gocur')) r.cur = t.getAttribute('data-gocur'); go(rg); return true; }
+    if (t.hasAttribute('data-unpick')) { var up = t.getAttribute('data-unpick'); r.uses = r.uses.filter(function (x) { return x !== up; }); if (!r.uses.length) r.done = false; save(); render(); var tr = document.getElementById('tray'); if (tr) { tr.setAttribute('tabindex', '-1'); tr.focus({ preventScroll: true }); } return true; }
+    if (t.hasAttribute('data-farea')) { var fa = t.getAttribute('data-farea'); RF.area = RF.area === fa ? '' : fa; render(); var fb = view.querySelector('[data-farea="' + fa + '"]'); if (fb) fb.focus({ preventScroll: true }); return true; }
     var hr = t.getAttribute('href') || ''; if (hr.indexOf('#idea-') === 0) { var dd = document.getElementById(hr.slice(1)); if (dd) dd.open = true; return false; }
-    if (t.hasAttribute('data-keep')) { r.kept[t.getAttribute('data-keep')] = true; save(); render(); return true; }
-    if (t.hasAttribute('data-drop')) { var d = t.getAttribute('data-drop'); r.uses = r.uses.filter(function (x) { return x !== d; }); if (!r.uses.length) r.done = false; save(); render(); return true; }
     if (t.hasAttribute('data-cur')) { r.cur = t.getAttribute('data-cur'); save(); render(true); return true; }
     if (!ra) return false;
     var k = rStep();
@@ -894,8 +1002,8 @@
     }
     if (ra === 'start') {
       adoptOnce();
-      if (!r.seeded) { r.uses = recIds().filter(function (id) { return TQ.uses[id]; }); r.seeded = true; return go('r1') || true; }
-      go(r.done ? 'rres' : !r.uses.length ? 'r1' : HR.missing(r, 3).length ? 'r3' : 'r4');
+      if (!r.seeded) { r.seeded = true; return go('r1') || true; } // v0.13.0 (team): no AI idea is ticked on arrival
+      go(r.done ? 'rres' : !r.uses.length ? 'r1' : rMiss(3).length ? 'r3' : 'r4');
     }
     else if (ra === 'rreset') { if (window.confirm('Start the readiness check again? Your readiness answers in this browser will be cleared.')) { st.r = HR.blank(); go('readiness'); } }
     else if (ra === 'back') { var bi = RSEQ.indexOf('r' + k); go(bi > 0 ? RSEQ[bi - 1] : 'readiness'); }
@@ -905,14 +1013,14 @@
     }
     else if (ra === 'ownDrop') { r.uses = r.uses.filter(function (x) { return x !== HR.OWN; }); if (!r.uses.length) r.done = false; save(); render(); var oa = view.querySelector('[data-ract=ownAdd]'); if (oa) oa.focus({ preventScroll: true }); }
     else if (ra === 'next') {
-      var m = HR.missing(r, k);
+      var m = rMiss(k);
       if (m.length) { st.showMissing = 10 + k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, button'); if (inp) inp.focus({ preventScroll: true }); } return true; }
       if (k === 4) { r.done = true; return go('rres') || true; }
       if (k === 3) r.cur = r.uses[0];
       go(RSEQ[RSEQ.indexOf('r' + k) + 1]);
     }
     else if (ra === 'nextIdea' || ra === 'prevIdea') { var i = r.uses.indexOf(r.cur) + (ra === 'nextIdea' ? 1 : -1); r.cur = r.uses[Math.max(0, Math.min(r.uses.length - 1, i))]; save(); render(true); }
-    else if (ra === 'rpdf') window.HGPdf.readiness(C, S, HR, RL, RC, TQ, st, Object.assign({}, NAMES, { own: ucName('own') }));
+    else if (ra === 'rpdf') window.HGPdf.readiness(C, readinessModel());
     return true;
   }
   function iClick(t) {
@@ -971,6 +1079,8 @@
       save(); var kq = t.id; render(); var kqb = document.getElementById(kq); if (kqb) kqb.focus({ preventScroll: true }); return;
     }
     if (t.hasAttribute('data-rpd')) { st.r.PD = st.r.PD || {}; if (t.value) st.r.PD[t.getAttribute('data-rpd')] = t.value; else delete st.r.PD[t.getAttribute('data-rpd')]; save(); return; }
+    if (t.hasAttribute('data-rai')) { var kv = t.name.split('@'); st.r.AI = st.r.AI || {}; (st.r.AI[kv[1]] = st.r.AI[kv[1]] || {})[kv[0]] = t.value; save(); var kr = t.id; render(); var krb = document.getElementById(kr); if (krb) krb.focus({ preventScroll: true }); return; }
+    if (t.hasAttribute('data-run')) { st.r.run = t.value; save(); var ku = t.id; render(); var kub = document.getElementById(ku); if (kub) kub.focus({ preventScroll: true }); return; }
     if (t.hasAttribute('data-ra') || t.hasAttribute('data-rt')) {
       var box = t.hasAttribute('data-ra') ? st.r.A : st.r.T;
       box[t.name] = t.value; save(); var keep = t.id; render(); var kb = document.getElementById(keep); if (kb) kb.focus({ preventScroll: true }); return;
@@ -1011,11 +1121,12 @@
     save(); render(); var b = document.getElementById(t.id); if (b) b.focus({ preventScroll: true });
   }
   view.addEventListener('pointerup', commitUnset); view.addEventListener('keyup', commitUnset);
-  view.addEventListener('toggle', function (e) { if (e.target.id === 'own') st.ownOpen = e.target.open; }, true);
+  view.addEventListener('toggle', function (e) { if (e.target.id === 'own') st.ownOpen = e.target.open; if (e.target.classList && e.target.classList.contains('dfold')) RF.open[e.target.getAttribute('data-dept')] = e.target.open; }, true);
   function dropOwnIfNotReady() { if (st.r.uses.indexOf(HR.OWN) >= 0 && !HR.ownReady(st.r)) { st.r.uses = st.r.uses.filter(function (x) { return x !== HR.OWN; }); if (!st.r.uses.length) st.r.done = false; } }
   view.addEventListener('input', function (e) {
     var t = e.target;
     if (t.type === 'range' && t.hasAttribute('data-amb')) { sliderLive(t); return; }
+    if (t.id === 'fq') { RF.q = t.value.slice(0, 60); var pos = t.selectionStart; render(); var fq = document.getElementById('fq'); if (fq) { fq.focus({ preventScroll: true }); try { fq.setSelectionRange(pos, pos); } catch (x) {} } return; }
     if (t.hasAttribute('data-oname')) { var ox = st.a.others[+t.getAttribute('data-oname')]; if (ox) { ox.name = t.value.slice(0, 40); save(); } return; }
     if (t.getAttribute('data-p') === 'name') { st.p.name = t.value.slice(0, 80); save(); return; }
     if (t.getAttribute('data-p') === 'sym') { st.p.sym = t.value.slice(0, 120); save(); return; }

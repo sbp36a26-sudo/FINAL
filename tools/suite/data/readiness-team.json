@@ -1,0 +1,870 @@
+{
+ "_about": "The team's readiness copy of 18 Dec 2026 (artifact MvCmbjjZ621niY1gi3EY4Z), taken verbatim: short names and one-line descriptions of the 98 AI ideas, how each AI works, the 55 vendor questions moved out of the check (vendorq: question id -> clause), and the content edits on the live question set (qedit: same ids). Read at build time by build.mjs; the shared readiness content stays unchanged.",
+ "names": {
+  "rm-1": "Forecasting room demand",
+  "rm-2": "Adjusting room rates to demand",
+  "rm-3": "Tracking competitor rates and market demand",
+  "rm-4": "Asking revenue questions in plain language",
+  "rm-5": "Revenue agents that monitor, suggest and act",
+  "rm-6": "Forecasting total revenue and budgets",
+  "rm-7": "Pricing upgrades and extras",
+  "rm-8": "Pricing spa treatments to demand",
+  "rm-9": "Keeping rates equal across booking channels",
+  "res-1": "AI voice agent for hotel phone calls",
+  "res-2": "Answering booking emails with priced offers",
+  "res-3": "Managing rates across booking channels",
+  "res-4": "Helping guests book on your website",
+  "res-5": "Predicting cancellations to set overbooking",
+  "res-6": "Loading group bookings and rooming lists",
+  "res-7": "Being bookable inside AI assistants",
+  "res-8": "Reviewing reservation calls to coach staff",
+  "sm-1": "Writing and translating marketing text",
+  "sm-2": "Answering group and event enquiries",
+  "sm-3": "Targeting guests with personal email offers",
+  "sm-4": "Making marketing images and videos",
+  "sm-5": "Managing online ads and metasearch bids",
+  "sm-6": "Being found and recommended by AI assistants",
+  "sm-7": "Finding and ranking sales leads",
+  "fo-1": "Online or kiosk check-in with ID scan",
+  "fo-2": "Assigning rooms automatically",
+  "fo-3": "Face check against the guest's ID",
+  "fo-4": "Front-desk assistant inside your PMS",
+  "fo-5": "Offering upgrades at and before check-in",
+  "fo-6": "Flagging risky bookings before arrival",
+  "fo-7": "Avatar receptionist at a check-in kiosk",
+  "fo-8": "Logging lost property and matching guest claims",
+  "gx-1": "Analysing guest reviews and feedback",
+  "gx-2": "Answering guest messages in any language",
+  "gx-3": "Drafting replies to online reviews",
+  "gx-4": "Personal service from one guest profile",
+  "gx-5": "Digital concierge during the stay",
+  "gx-6": "In-room voice assistant",
+  "fb-1": "Turning event enquiries into proposals and contracts",
+  "fb-2": "Ordering food and drinks by chat or voice",
+  "fb-3": "Analysing menus to set prices and dishes",
+  "fb-4": "Mobile ordering with suggested extras",
+  "fb-5": "Delivery and service robots",
+  "fb-6": "Taking table bookings and planning tables",
+  "hk-1": "Turning staff messages into tasks, in any language",
+  "hk-2": "Floor-cleaning robots",
+  "hk-3": "Forecasting and tracking linen",
+  "hk-4": "Room sensors that show when to clean",
+  "hk-5": "Checking cleaned rooms from photos",
+  "hk-6": "Planning the cleaning order and workloads",
+  "hk-7": "Bed-bug sensors with photo recognition",
+  "me-1": "Saving energy in heating, cooling and ventilation",
+  "me-2": "Logging repair requests and equipment",
+  "me-3": "Virtual model of the building (digital twin)",
+  "me-4": "Room heating and lights that follow occupancy",
+  "me-5": "Maker-run fault prediction for lifts and doors",
+  "me-6": "Predicting equipment faults before a breakdown",
+  "me-7": "Detecting water leaks",
+  "kc-1": "Measuring food waste with cameras",
+  "kc-2": "Labelling allergens on menus",
+  "kc-3": "Ovens that recognise the food",
+  "kc-4": "Forecasting covers and kitchen production",
+  "kc-5": "Creating recipes and menus",
+  "kc-6": "Robotic cooking stations",
+  "pr-1": "Suggesting purchase orders",
+  "pr-2": "Forecasting stock needs for purchasing",
+  "pr-3": "Checking supplier invoices against orders",
+  "pr-4": "Analysing spending and stock losses",
+  "pr-5": "Checking supplier prices against contracts",
+  "pr-6": "Forecasting supplier prices",
+  "fa-1": "Reading and booking supplier invoices",
+  "fa-2": "Spotting payment fraud",
+  "fa-3": "Matching payments to bookings and accounts",
+  "fa-4": "Forecasting cash flow and profit",
+  "fa-5": "AI agents for supplier-invoice tasks",
+  "fa-6": "Automating the night audit",
+  "fa-7": "Handling card chargebacks",
+  "hr-1": "Forecasting staff needs and building rotas",
+  "hr-2": "Screening and matching job applicants",
+  "hr-3": "Training staff with AI coaching",
+  "hr-4": "Predicting which staff may leave",
+  "hr-5": "Matching seasonal staff to hotels",
+  "hr-6": "Clocking in by face or fingerprint",
+  "gm-1": "KPI dashboards that explain the numbers",
+  "gm-2": "General AI assistant for managers",
+  "gm-3": "Automatic daily briefings and reports",
+  "gm-4": "Group-wide AI and data platform",
+  "gm-5": "Reports for owners and asset managers",
+  "gm-6": "Staff assistant for handbook questions",
+  "gm-7": "Building small in-house tools with AI",
+  "it-1": "Detecting and stopping cyber attacks",
+  "it-2": "IT help desk for staff",
+  "it-3": "Spotting fake bookings and booking-site scams",
+  "it-4": "Analysing security-camera video",
+  "it-5": "Keeping guest and staff Wi-Fi running",
+  "lg-1": "Collecting sustainability and carbon data",
+  "lg-3": "Reviewing contracts",
+  "lg-4": "Setting rules for staff use of AI"
+ },
+ "cards": {
+  "rm-1": "Predicts bookings, cancellations and price sensitivity by day, guest type and room type, to guide prices and availability.",
+  "rm-2": "Suggests rates many times a day, or publishes them itself, within the lowest and highest prices you set.",
+  "rm-3": "Collects competitors' rates and market demand, matches comparable rooms and flags unusual moves for pricing.",
+  "rm-4": "The revenue team asks about performance in plain words and gets answers and the reasons behind price suggestions.",
+  "rm-5": "Scan your data all the time, flag risks and suggest actions. Agents that change rates on their own are announced, not yet seen live.",
+  "rm-6": "Forecasts revenue and budgets beyond rooms, including meeting and event space, and which groups or events to accept at what price.",
+  "rm-7": "Sets prices for room upgrades and add-ons from rate gaps or the revenue forecast.",
+  "rm-8": "Forecasts spa demand, adjusts treatment prices and times, and avoids gaps that cannot be booked.",
+  "rm-9": "Spots booking sites that undercut your direct rate and matches a lower public rate on your website. The matching is mostly fixed rules; AI is claimed for spotting the gap.",
+  "res-1": "Answers reservation and front-desk calls 24/7 in many languages, takes or changes bookings and passes calls on with context.",
+  "res-2": "Reads booking emails and booking-site messages, checks live rates and availability and drafts priced replies for staff to check, or books directly.",
+  "res-3": "Suggests rates and promotions for each booking site, checks parity and sends rates and availability to the channels that sell best.",
+  "res-4": "A chat assistant and offers based on what each visitor does on your booking page, to raise direct bookings and extras.",
+  "res-5": "Forecasts cancellations and no-shows by room type and suggests how far to overbook.",
+  "res-6": "Turns rooming lists into group blocks, creates rate codes and changes many reservations at once.",
+  "res-7": "An app gives assistants such as ChatGPT your live rates and availability, so travellers can find you and sometimes book; most still send guests to your website to pay.",
+  "res-8": "Transcribes reservation calls, scores them against your service standards and flags coaching points and lost bookings.",
+  "sm-1": "Drafts and rewrites newsletters, offers, website and social posts and ads, and translates them.",
+  "sm-2": "Turns group and event enquiries into leads and drafts priced proposals for a salesperson to approve, fast enough to answer among the first.",
+  "sm-3": "Groups guests, predicts when they may book again and times personal email and loyalty offers. The grouping itself is mostly fixed rules.",
+  "sm-4": "Creates or edits campaign images and short videos instead of, or next to, photo shoots.",
+  "sm-5": "Sets bids, budgets and audiences for search, metasearch and social ads to bring more direct bookings.",
+  "sm-6": "Checks how often ChatGPT, Gemini and others recommend your hotel and fixes your content so they describe it correctly (also called GEO).",
+  "sm-7": "Ranks group and company leads by value and chance to book, fills in missing details and finds new prospects.",
+  "fo-1": "Guests scan their passport or ID before arrival or at a kiosk; the details fill in registration and police reporting.",
+  "fo-2": "Allocates rooms from booking details, preferences and stay history to speed up check-in.",
+  "fo-3": "Matches a selfie to the ID photo, online or at a kiosk, instead of staff checking the ID by eye.",
+  "fo-4": "Staff ask the PMS questions in plain words; agents draft replies or create and change reservations from emails.",
+  "fo-5": "Shows each guest the right upgrade or extra (room, early check-in, breakfast) before arrival or at the desk, and sends the sale to the PMS.",
+  "fo-6": "Scores each booking from ID checks, behaviour and stay history and flags high-risk guests for staff to review.",
+  "fo-7": "A life-size digital character at a kiosk talks to guests, checks them in and issues key cards.",
+  "fo-8": "Staff photograph a found item; AI writes the description and compares it with guests' claims.",
+  "gx-1": "Reads reviews, surveys and messages for what guests like or criticise, flags urgent complaints and sums up what to improve.",
+  "gx-2": "Answers common questions before booking and during the stay, 24/7, on your website, WhatsApp and booking-site inboxes, and hands harder cases to staff.",
+  "gx-3": "Drafts personal replies to reviews in your hotel's tone, for staff to approve.",
+  "gx-4": "Tailors replies, offers and service to stay history and preferences; the first step merges duplicate guest records into one profile.",
+  "gx-5": "Answers in-stay questions and suggests or books hotel services and local experiences by app, WhatsApp or phone.",
+  "gx-6": "Guests ask by voice in the room for room service, housekeeping, hotel information or room controls.",
+  "fb-1": "Turns event enquiries into leads and proposals, drafts contracts and forecasts event demand.",
+  "fb-2": "Guests order room service or from the restaurant or bar through messaging or a voice assistant that passes the order on.",
+  "fb-3": "Looks at each dish's profit and popularity to set prices and the menu mix. Claimed by vendors, not yet verified in hotels.",
+  "fb-4": "Guests order from their phone at the pool, bar or room and get suggested extras. Prices that change with demand were not found in use.",
+  "fb-5": "Robots bring amenities, drinks and snacks to rooms, or carry plates in restaurants and bars.",
+  "fb-6": "A voice agent answers restaurant calls and books, changes or cancels tables; software plans which table goes to whom.",
+  "hk-1": "Staff report issues by voice or chat in their own language; the message is translated and becomes a tracked task.",
+  "hk-2": "Robots vacuum and clean floors in corridors, public areas and rooms.",
+  "hk-3": "Tracks towels, sheets and uniforms through the laundry with radio tags and forecasts how much you need. The tracking is not AI; the forecast is.",
+  "hk-4": "Door-lock and room sensors show which rooms are empty or need cleaning. Mostly fixed rules, not AI. An alert should lead to a staff check, never to a charge.",
+  "hk-5": "Analyses photos of cleaned rooms to flag faults and missing items before the room is released.",
+  "hk-6": "Builds the daily cleaning plan from the PMS, predicts how long each room takes and re-plans for late check-outs.",
+  "hk-7": "A sensor by the bed photographs insects, recognises bed bugs and sends the room number and photo.",
+  "me-1": "Reads your building management system and adjusts settings and schedules to cut energy, and tracks energy and water use against a forecast.",
+  "me-2": "Turns photos, voice notes or chats into repair tickets, predicts due dates and builds the equipment list from photos.",
+  "me-3": "A virtual copy of the hotel predicts energy and water needs and tests settings before they are used.",
+  "me-4": "Turns heating, cooling and lights down in empty rooms and prepares rooms before check-in. Mostly fixed rules, not AI.",
+  "me-5": "The maker monitors lifts, escalators and doors remotely, predicts faults and sends a technician before a breakdown.",
+  "me-6": "Predicts faults in heating, kitchen and technical equipment from sensors and repair history. Announced by vendors, not yet seen live.",
+  "me-7": "Reads water meters to spot leaks and unusual use, and alerts engineering.",
+  "kc-1": "A camera and scale record what is thrown away, so the kitchen can cut overproduction and food cost.",
+  "kc-2": "Finds the 14 EU allergens in menu text, labels them and translates the menu.",
+  "kc-3": "Combi ovens detect what is loaded and start the right programme.",
+  "kc-4": "Predicts guest numbers and dish demand from occupancy and history to set prep quantities, breakfast buffet included.",
+  "kc-5": "Suggests recipes and menu changes, including ways to use surplus ingredients.",
+  "kc-6": "A robot portions, cooks and plates simple dishes around the clock, without a cook at the station.",
+  "pr-1": "Suggests order quantities and fills supplier baskets from approved suppliers; a person approves each order.",
+  "pr-2": "Predicts what each outlet will use from sales, recipes, stock and occupancy, so buyers order the right amounts.",
+  "pr-3": "Matches invoices line by line to orders and deliveries and flags price or quantity differences. The matching is fixed rules; AI reads and codes the invoices.",
+  "pr-4": "Analyses spending and stock movements across outlets and alerts on differences, losses and waste.",
+  "pr-5": "Compares invoice prices with agreed prices and price lists and flags overcharges and buying outside contracts.",
+  "pr-6": "Forecasts price changes for key purchases so buyers can time and prepare negotiations.",
+  "fa-1": "Reads invoices in any layout or language, extracts the lines, assigns the accounts and routes them for approval.",
+  "fa-2": "Scores card and online payments in real time to block fraud, and flags duplicate or risky supplier invoices.",
+  "fa-3": "Matches bank, card and booking-site payouts and commissions to bookings and ledgers, and shows only the mismatches.",
+  "fa-4": "Forecasts revenue, costs and profit, suggests budgets and flags variances early.",
+  "fa-5": "Run several invoice steps (split, read, match, code) for a person to approve. Plain-language finance questions were not found in use.",
+  "fa-6": "Runs the night-audit checks and reconciles the day's revenue.",
+  "fa-7": "Collects chargebacks from the payment provider, reads the guest bill and submits the evidence.",
+  "hr-1": "Forecasts staff hours per department from occupancy, departures, covers and events, and builds or adjusts the rota.",
+  "hr-2": "Answers candidates, collects applications, books interviews and matches CVs to roles; some tools run first interviews.",
+  "hr-3": "Turns handbooks into short lessons, links review issues to training and lets staff practise with an AI coach.",
+  "hr-4": "Predicts which staff are likely to leave, so managers can act early.",
+  "hr-5": "Proposes which seasonal staff go to which hotel from skills, languages and availability; people make the choice.",
+  "hr-6": "Staff clock in and out by face or fingerprint. A phone clock-in limited to the hotel's location is the option without biometrics.",
+  "gm-1": "Brings PMS, finance and F&B figures into one dashboard, explains changes and suggests next steps.",
+  "gm-2": "A company-licensed assistant such as ChatGPT, Copilot, Gemini or Claude, to draft, summarise and analyse.",
+  "gm-3": "Writes daily performance summaries and morning briefings and answers operational questions.",
+  "gm-4": "The data and AI base a hotel group builds once, on which staff and guest tools run. For groups, not single hotels.",
+  "gm-5": "Brings together data from several hotels or operators and drafts the explanation of variances. Not yet seen in a verified product.",
+  "gm-6": "Answers staff questions from your own handbook and procedures, in the staff app.",
+  "gm-7": "Staff build small tools (data pulls, dashboards, links between systems) with an AI coding assistant; core systems stay with vendors. Only US examples so far.",
+  "it-1": "Detects and contains break-ins, phishing, account takeovers and ransomware across your network, email and devices.",
+  "it-2": "Answers and routes staff IT requests, summarises calls and creates incidents across hotels.",
+  "it-3": "Detects fraudulent bookings, hacked booking-site accounts and phishing that poses as booking sites, before payment is taken.",
+  "it-4": "Spots intruders and incidents and counts people in busy areas. Uses that identify people face strict GDPR and AI Act limits.",
+  "it-5": "Watches the network, detects problems and fixes or flags them before guests notice.",
+  "lg-1": "Collects energy, water, waste and emissions data across hotels and produces sustainability (ESG) reports.",
+  "lg-3": "Reviews supplier and vendor contracts and flags unusual clauses.",
+  "lg-4": "Not a tool: the rules, oversight and staff agreements for how AI is used, kept with your AI Register."
+ },
+ "how": {
+  "rm-1": "It learns patterns from your past data to predict what will happen next.",
+  "rm-2": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "rm-3": "It learns patterns from your past data to predict what will happen next.",
+  "rm-4": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "rm-5": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "rm-6": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "rm-7": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "rm-8": "It learns patterns from your past data to predict what will happen next. The provider says this, but it is not proven.",
+  "rm-9": "Spotting the price difference is said to use AI, method not described; the price matching itself follows fixed rules, which is not AI.",
+  "res-1": "It understands speech, replies with a large language model (AI trained on huge amounts of text), and AI agents make the bookings.",
+  "res-2": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "res-3": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "res-4": "A large language model (AI trained on huge amounts of text) chats with guests, and pattern learning from past data shapes the suggestions.",
+  "res-5": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "res-6": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "res-7": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "res-8": "It understands speech and uses a large language model (AI trained on huge amounts of text) to score and summarise the call.",
+  "sm-1": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "sm-2": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "sm-3": "It learns from past data to predict guest behaviour, a large language model writes summaries, AI agents answer replies; grouping mostly follows fixed rules.",
+  "sm-4": "AI trained on huge numbers of pictures and videos creates new images and video from a written description.",
+  "sm-5": "It works out the best spend within your limits, predicts which audiences to target and writes ad text; some providers do not explain their AI.",
+  "sm-6": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "sm-7": "A large language model pulls out details and AI agents make qualifying calls; the scoring itself is not shown to be AI.",
+  "fo-1": "It reads the text on the ID document from a photo; the kiosk steps themselves follow fixed rules, which is not AI.",
+  "fo-2": "The provider says it uses AI but does not explain how it works.",
+  "fo-3": "It compares the face in a selfie with the ID photo and checks that a real, live person is in front of the camera.",
+  "fo-4": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "fo-5": "The provider says it uses AI but does not explain how it works.",
+  "fo-6": "It learns from past data to give each booking a risk score, and checks that the guest's identity document is real.",
+  "fo-7": "It understands what guests say and answers through an animated on-screen character.",
+  "fo-8": "Image recognition writes the item description; the matching is called AI but not explained, and shipping and payment are ordinary software.",
+  "gx-1": "It understands the tone and topics of written text, and a large language model (AI trained on huge amounts of text) writes the summaries.",
+  "gx-2": "A large language model (AI trained on huge amounts of text) writes answers based on the hotel's own information.",
+  "gx-3": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "gx-4": "It learns from past stays to suggest what suits each guest and writes personal replies with a large language model; methods are often unexplained.",
+  "gx-5": "A large language model (AI trained on huge amounts of text) writes the answers and speech recognition handles calls; providers do not name their models.",
+  "gx-6": "It understands spoken requests and turns them into actions; the hotel versions do not use a large language model.",
+  "fb-1": "A large language model (AI trained on huge amounts of text) writes the documents; forecasting from past data is claimed but not proven.",
+  "fb-2": "It understands written or spoken orders, using a large language model (AI trained on huge amounts of text); this is claimed, not proven.",
+  "fb-3": "Pattern learning from past sales and calculation of the best prices are claimed in the market but not verified.",
+  "fb-4": "One provider says it uses machine learning for suggestions but does not explain it; changing menu prices with AI is not shown.",
+  "fb-5": "A robot finds its way with lasers and 3D cameras; the sources do not show machine learning.",
+  "fb-6": "It understands speech to handle the call, and a calculation works out the best table plan.",
+  "hk-1": "It understands speech and uses a large language model (AI trained on huge amounts of text) to translate and create tasks.",
+  "hk-2": "A robot finds its way with sensors; the provider calls this AI-supported navigation without more detail.",
+  "hk-3": "It learns from past data to predict linen needs; the tag tracking itself is sensor technology, not AI.",
+  "hk-4": "Most of these sensors work on fixed thresholds or rules, which is not AI; a few providers claim AI without published tests.",
+  "hk-5": "It recognises what is in photos or camera images.",
+  "hk-6": "At one provider it predicts cleaning times from past data and works out the best plan; most others follow fixed rules, not AI.",
+  "hk-7": "Image recognition decides what insect is in the photo; camera traps where a person looks at the photo are not AI.",
+  "me-1": "It learns from past data to predict energy use and works out the best settings; some providers do not explain their AI.",
+  "me-2": "A large language model reads text and speech, image recognition reads equipment photos, and past data predicts due times.",
+  "me-3": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "me-4": "Mostly fixed rules set by people, which is not AI; a few providers claim AI without explaining it.",
+  "me-5": "It learns patterns from your past data to predict what will happen next. The method is not described.",
+  "me-6": "It learns patterns from your past data to predict what will happen next. This is announced, not yet shown.",
+  "me-7": "It learns what normal looks like in your data and flags anything unusual. Providers claim this but do not explain it.",
+  "kc-1": "Image recognition identifies the discarded food, and analysis of past data shows where waste comes from.",
+  "kc-2": "It reads the menu text to find allergens; the provider says this is AI but does not explain how.",
+  "kc-3": "A camera in the oven recognises the food; the maker calls this AI without more detail.",
+  "kc-4": "It learns patterns from your past data to predict what will happen next; one tool also estimates leftovers from photos.",
+  "kc-5": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "kc-6": "A robot follows set cooking steps; the sources do not say it uses AI.",
+  "pr-1": "The provider says it uses AI but does not explain how it works. No system orders on its own.",
+  "pr-2": "It learns patterns from your past data to predict what will happen next. This is claimed, not proven.",
+  "pr-3": "Matching follows fixed rules, not AI; AI is claimed for reading and coding invoices and spotting errors.",
+  "pr-4": "It learns what normal looks like in your data and flags anything unusual. Providers claim this but do not explain it.",
+  "pr-5": "It learns what normal looks like in your data and flags anything unusual. Providers claim this but do not explain it.",
+  "pr-6": "It learns patterns from your past data to predict what will happen next.",
+  "fa-1": "It reads the invoice from an image and learns from past coding how to code new invoices; some steps are done by AI agents.",
+  "fa-2": "It learns from past payments what fraud looks like and gives each new payment a risk score.",
+  "fa-3": "One provider says it uses AI; another states its tool uses no AI.",
+  "fa-4": "Prediction from past data is claimed but unclear; one tool forecasts with fixed rules and uses AI to flag differences.",
+  "fa-5": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "fa-6": "One provider says it uses AI to match figures; automatic posting to the accounts is not shown.",
+  "fa-7": "It learns from past cases, and a large language model (AI trained on huge amounts of text) reads the guest's bill.",
+  "hr-1": "It learns patterns from your past data to predict what will happen next, then works out the best option within the limits you set.",
+  "hr-2": "It understands written and spoken language, learns from past data to match candidates to roles, and AI agents send alerts.",
+  "hr-3": "A large language model (AI trained on huge amounts of text) creates lessons and plays the guest, and speech is turned into text.",
+  "hr-4": "It learns patterns from your past data to predict what will happen next. This is claimed, not proven.",
+  "hr-5": "It learns from past data to match people with the places that suit them best.",
+  "hr-6": "It matches the face or fingerprint against the stored record; phone clock-in by location follows a fixed rule, which is not AI.",
+  "gm-1": "A large language model (AI trained on huge amounts of text) writes the explanations; the forecasts follow fixed rules.",
+  "gm-2": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "gm-3": "A large language model (AI trained on huge amounts of text) reads and writes text, and AI agents carry out several steps on their own.",
+  "gm-4": "It combines large language models, prediction from past data and AI agents on one shared platform.",
+  "gm-5": "A large language model (AI trained on huge amounts of text) is the aim; checked products do not state any AI.",
+  "gm-6": "A large language model (AI trained on huge amounts of text) reads the hotel's own documents and writes the answers.",
+  "gm-7": "A large language model (AI trained on huge amounts of text) writes computer code from instructions given in everyday language.",
+  "it-1": "It learns what normal looks like on your systems, flags anything unusual, and AI agents act on their own to stop attacks.",
+  "it-2": "It turns speech into text and reads its tone, and a large language model (AI trained on huge amounts of text) writes the summaries.",
+  "it-3": "It learns patterns from your past data to predict what will happen next. Hotel tools claim this without explaining it.",
+  "it-4": "It recognises what is in photos or camera images.",
+  "it-5": "It learns what normal looks like in your data and flags anything unusual.",
+  "lg-1": "A large language model (AI trained on huge amounts of text) runs the assistants; AI for collecting data and calculating emissions is claimed but unclear.",
+  "lg-3": "A large language model (AI trained on huge amounts of text) reads and writes text the way a person would.",
+  "lg-4": "This is not an AI tool: it is how the hotel manages its own use of AI."
+ },
+ "vendorq": {
+  "rm-1.te1": {
+   "clause": "the tool receives new bookings and cancellations automatically from your booking system (PMS)"
+  },
+  "rm-4.te1": {
+   "clause": "the assistant can read your revenue and booking data directly"
+  },
+  "rm-4.n1": {
+   "clause": "the assistant can show which report or number each answer comes from"
+  },
+  "rm-6.te1": {
+   "clause": "the tool can read data from rooms, meeting rooms, restaurants and bars"
+  },
+  "rm-7.te1": {
+   "clause": "the tool can see which rooms and extras are free in your booking system"
+  },
+  "rm-9.te1": {
+   "clause": "the tool can read your rates from the booking engine and channel manager"
+  },
+  "res-1.te1a": {
+   "clause": "the agent can connect to your phone system and transfer calls to staff"
+  },
+  "res-1.te1b": {
+   "clause": "the agent can read live availability and create bookings in your booking system"
+  },
+  "res-2.te1a": {
+   "clause": "the tool can connect to your reservations mailbox"
+  },
+  "res-2.te1b": {
+   "clause": "the tool can read live rates and availability from your booking system"
+  },
+  "res-6.te1": {
+   "clause": "the tool can create group blocks and load rates in your booking system"
+  },
+  "res-8.te1": {
+   "clause": "the tool can link to your phone and call-recording systems"
+  },
+  "sm-2.te1a": {
+   "clause": "the tool can read your meeting-room calendar in your sales and events system"
+  },
+  "sm-2.te1b": {
+   "clause": "the tool receives enquiries from your inbox and event-booking platforms"
+  },
+  "sm-2.or1": {
+   "clause": "the tool can hold meeting rooms only after a person confirms the booking"
+  },
+  "fo-1.te1a": {
+   "clause": "the tool sends guest details straight into your booking system"
+  },
+  "fo-1.te1b": {
+   "clause": "the tool fills in the guest registration form you use today"
+  },
+  "fo-2.te1": {
+   "clause": "the tool can see free rooms and housekeeping status as they change"
+  },
+  "fo-4.te1": {
+   "clause": "the assistant can make changes in your booking system, with its own login"
+  },
+  "fo-5.te1a": {
+   "clause": "the tool can see which upgrades are free in your booking system"
+  },
+  "fo-5.te1b": {
+   "clause": "the tool can send offers to guests before arrival by email or message"
+  },
+  "fo-6.te1": {
+   "clause": "the tool can link to your booking system or booking engine"
+  },
+  "fo-7.te1a": {
+   "clause": "the kiosk can encode room key cards"
+  },
+  "fo-7.te1b": {
+   "clause": "the kiosk can create and update check-ins in your booking system"
+  },
+  "gx-1.te1": {
+   "clause": "the tool can collect reviews from the main review sites and your guest surveys"
+  },
+  "gx-2.te1a": {
+   "clause": "the assistant can connect to the channels guests use, such as your website and WhatsApp"
+  },
+  "gx-2.n1": {
+   "clause": "the assistant answers in the main languages your guests speak"
+  },
+  "gx-6.te1b": {
+   "clause": "the assistant can send requests to your task tool and booking system"
+  },
+  "fb-1.te1": {
+   "clause": "the tool can read your events calendar and receive enquiries from your inbox"
+  },
+  "fb-5.te1b": {
+   "clause": "the robots can call lifts and open doors on their own"
+  },
+  "fb-6.te1a": {
+   "clause": "the tool can answer calls from your restaurant phone line"
+  },
+  "fb-6.te1b": {
+   "clause": "the tool can write bookings into your table-booking system"
+  },
+  "fb-6.n1": {
+   "clause": "the tool asks callers about allergies or special needs and passes them on"
+  },
+  "hk-2.te1b": {
+   "clause": "the robots can use the lifts to reach every floor they clean"
+  },
+  "hk-3.da1a": {
+   "clause": "the tool receives your occupancy forecast from your booking system"
+  },
+  "hk-6.te1": {
+   "clause": "the tool receives departures and room status from your booking system as they change"
+  },
+  "hk-7.n1": {
+   "clause": "the tool can block the room in your booking system after an alert"
+  },
+  "kc-2.te1": {
+   "clause": "the tool can print or publish menus and labels you already use"
+  },
+  "kc-4.te1a": {
+   "clause": "the tool receives item sales from your till system"
+  },
+  "pr-1.or1": {
+   "clause": "the tool can order only from your approved suppliers"
+  },
+  "pr-2.te1a": {
+   "clause": "the tool receives sales from your till system and stock records"
+  },
+  "pr-6.te1": {
+   "clause": "the tool can read your purchasing data"
+  },
+  "fa-1.te1": {
+   "clause": "the tool can send coded invoices into your accounting system"
+  },
+  "fa-3.te1": {
+   "clause": "the tool receives statements from your bank, card provider and booking sites automatically"
+  },
+  "fa-4.te1": {
+   "clause": "the tool can read data from accounting, your booking system and payroll"
+  },
+  "fa-5.te1": {
+   "clause": "the tool can write entries into your accounting system"
+  },
+  "fa-7.te1": {
+   "clause": "the tool can read guest bills in your booking system and disputes from your payment provider"
+  },
+  "hr-1.te1a": {
+   "clause": "the tool receives occupancy and event forecasts from your booking and sales systems"
+  },
+  "hr-1.te1b": {
+   "clause": "the tool sends hours to time-recording and payroll"
+  },
+  "hr-1.or1": {
+   "clause": "the tool can apply each person's rest times and days off when it plans"
+  },
+  "gm-3.te1": {
+   "clause": "the tool can read data from your booking system or reports"
+  },
+  "gm-5.te1": {
+   "clause": "the tool receives data from every operator or management company automatically"
+  },
+  "gm-6.n1": {
+   "clause": "the assistant shows which handbook page each answer comes from"
+  },
+  "it-1.te1": {
+   "clause": "the tool covers the network, email and staff computers and phones at every site"
+  },
+  "it-3.te1": {
+   "clause": "the tool can see bookings from your booking engine, booking sites and payment systems"
+  }
+ },
+ "qedit": {
+  "who": {
+   "rm-1.pe1": "dept",
+   "rm-2.ACT_OFF": "dept",
+   "rm-2.r1": "dept",
+   "rm-3.pe1": "dept",
+   "rm-4.pe1": "dept",
+   "rm-4.r1": "dept",
+   "rm-5.pe1": "dept",
+   "rm-5.ACT_OFF": "dept",
+   "rm-9.pe1": "dept",
+   "rm-9.or1b": "dept",
+   "rm-9.ACT_OFF": "dept",
+   "res-1.pe1": "dept",
+   "res-1.ACT_OFF": "dept",
+   "res-2.pe1": "dept",
+   "res-2.or1": "dept",
+   "res-3.or1": "dept",
+   "res-3.r1": "dept",
+   "res-5.pe1": "dept",
+   "res-6.pe1": "dept",
+   "res-6.or1": "dept",
+   "res-7.ACT_OFF": "dept",
+   "sm-1.pe2": "dept",
+   "sm-2.pe1": "dept",
+   "sm-3.pe1": "dept",
+   "sm-3.r1": "dept",
+   "sm-4.pe2": "dept",
+   "sm-5.pe1": "dept",
+   "sm-6.pe1": "dept",
+   "sm-6.or1": "dept",
+   "sm-7.pe1": "dept",
+   "fo-1.pe2": "dept",
+   "fo-1.r2": "dept",
+   "fo-2.or2": "dept",
+   "fo-2.r1": "dept",
+   "fo-3.r1": "dept",
+   "fo-4.pe1": "dept",
+   "fo-4.pe2": "dept",
+   "fo-4.ACT_OFF": "dept",
+   "fo-5.r1": "dept",
+   "fo-6.pe1": "dept",
+   "fo-7.pe1": "dept",
+   "fo-7.ACT_OFF": "dept",
+   "fo-8.or1b": "dept",
+   "fo-8.r1": "dept",
+   "gx-1.pe1": "dept",
+   "gx-2.pe1a": "dept",
+   "gx-2.pe1b": "dept",
+   "gx-2.ACT_OFF": "dept",
+   "gx-3.or1": "dept",
+   "gx-5.pe1": "dept",
+   "gx-5.r1": "dept",
+   "fb-1.pe1": "dept",
+   "fb-2.pe2": "dept",
+   "fb-2.r1": "dept",
+   "fb-3.pe1": "dept",
+   "fb-3.or1": "dept",
+   "fb-4.pe1": "dept",
+   "fb-5.pe2": "dept",
+   "fb-5.ACT_OFF": "dept",
+   "fb-6.ACT_LIMITS": "dept",
+   "fb-6.ACT_OFF": "dept",
+   "fb-6.r1": "dept",
+   "hk-1.pe1": "dept",
+   "hk-1.or1": "dept",
+   "hk-2.ACT_LIMITS": "dept",
+   "hk-2.ACT_OFF": "dept",
+   "hk-2.r1": "dept",
+   "hk-3.pe1": "dept",
+   "hk-3.or1": "dept",
+   "hk-4.r1": "dept",
+   "hk-5.pe1a": "dept",
+   "hk-5.pe1b": "dept",
+   "hk-6.pe2": "dept",
+   "hk-7.pe1a": "dept",
+   "hk-7.pe1b": "dept",
+   "hk-7.sk1b": "dept",
+   "me-1.pe1": "dept",
+   "me-1.ACT_OFF": "dept",
+   "me-2.or1": "dept",
+   "me-2.r1": "dept",
+   "me-4.or1b": "dept",
+   "me-4.r1": "dept",
+   "me-5.pe1": "dept",
+   "me-6.or1": "dept",
+   "me-7.or1": "dept",
+   "me-7.r1": "dept",
+   "kc-1.pe1a": "dept",
+   "kc-1.pe1b": "dept",
+   "kc-1.or1": "dept",
+   "kc-2.pe1": "dept",
+   "kc-2.or1": "dept",
+   "kc-3.or1": "dept",
+   "kc-3.r1": "dept",
+   "kc-4.pe1": "dept",
+   "kc-4.or1": "dept",
+   "kc-5.pe1": "dept",
+   "kc-5.or1": "dept",
+   "kc-6.pe1": "dept",
+   "kc-6.or1a": "dept",
+   "kc-6.or1b": "dept",
+   "kc-6.ACT_LIMITS": "dept",
+   "kc-6.ACT_OFF": "dept",
+   "pr-2.pe1": "dept",
+   "pr-2.or1": "dept",
+   "pr-3.pe1": "dept",
+   "pr-4.or1": "dept",
+   "pr-5.or1": "dept",
+   "pr-5.r1": "dept",
+   "pr-6.pe1": "dept",
+   "pr-6.or1": "dept",
+   "fa-1.pe1a": "dept",
+   "fa-1.pe1b": "dept",
+   "fa-2.pe1": "dept",
+   "fa-3.pe1": "dept",
+   "fa-4.pe1": "dept",
+   "fa-4.r1": "dept",
+   "fa-5.ACT_OFF": "dept",
+   "fa-6.pe1": "dept",
+   "fa-7.pe1": "dept",
+   "hr-1.pe1b": "dept",
+   "hr-3.pe1": "dept",
+   "hr-3.or1": "dept",
+   "hr-4.r1": "dept",
+   "hr-5.pe1": "dept",
+   "hr-5.or1": "dept",
+   "hr-5.n1": "dept",
+   "hr-6.pe1a": "dept",
+   "hr-6.r1": "dept",
+   "it-1.pe1": "dept",
+   "it-1.ACT_OFF": "dept",
+   "it-2.pe1": "dept",
+   "it-2.or1": "dept",
+   "it-2.r1": "dept",
+   "it-3.or2": "dept",
+   "it-4.pe1": "dept",
+   "it-5.pe1": "dept",
+   "it-5.or1": "dept",
+   "lg-1.pe1": "dept",
+   "lg-3.pe1": "dept",
+   "hk-5.n1": "gm",
+   "pr-4.n1": "gm",
+   "hr-2.n2": "gm",
+   "hr-4.n1": "gm",
+   "hr-4.n2": "gm",
+   "hr-6.n1": "gm",
+   "rm-5.or1b": "it",
+   "gx-6.sk1": "it",
+   "fa-6.or1": "it",
+   "hr-6.sk1": "it",
+   "me-3.or1": "owner"
+  },
+  "role": {
+   "rm": "Revenue manager",
+   "res": "Reservations manager",
+   "sm": "Sales and marketing manager",
+   "fo": "Front office manager",
+   "gx": "Guest relations manager",
+   "fb": "F&B manager",
+   "hk": "Executive housekeeper",
+   "me": "Chief engineer",
+   "kc": "Head chef",
+   "pr": "Purchasing manager",
+   "fa": "Financial controller",
+   "hr": "HR manager",
+   "gm": "Department heads",
+   "it": "IT manager",
+   "lg": "Sustainability lead"
+  },
+  "roleq": {
+   "rm-7.n1": "Front office manager",
+   "rm-8.sk1": "Spa manager",
+   "rm-8.da1": "Spa manager",
+   "rm-8.or1b": "Spa manager",
+   "fb-3.or1": "Head chef",
+   "fb-2.GUEST_FACTS": "Head chef",
+   "fb-4.GUEST_FACTS": "Head chef",
+   "hk-7.sk1a": "Duty manager",
+   "pr-3.pe1": "Financial controller",
+   "pr-3.sk1": "Financial controller",
+   "pr-3.da1": "Purchasing manager",
+   "hr-1.sk1a": "Department heads",
+   "hr-1.sk1b": "Department heads",
+   "hr-1.n1": "Department heads",
+   "it-4.pe1": "Security manager",
+   "it-4.sk1": "Security manager",
+   "it-4.n2": "Security manager",
+   "it-4.r2": "Security manager",
+   "gm-4.sk1": "Group AI lead",
+   "gm-4.da1": "Group AI lead",
+   "gm-5.sk1": "Asset manager",
+   "gm-5.da1": "Financial controller",
+   "lg-3.pe1": "Contracts lead",
+   "lg-3.sk1": "Contracts lead",
+   "lg-3.da1": "Contracts lead",
+   "lg-4.sk1": "Owner of the AI rules",
+   "lg-4.da1": "IT manager",
+   "gx-6.pe2": "General manager"
+  },
+  "txt": {
+   "rm-1.or1": {
+    "q": "Is it written down who is allowed to change a forecast by hand?"
+   },
+   "rm-8.sk1": {
+    "q": "Can spa staff explain to guests why treatment prices change with demand?"
+   },
+   "res-5.or1": {
+    "q": "If the hotel is overbooked, is there an agreed plan with front office for moving a guest to another hotel?"
+   },
+   "res-6.da1": {
+    "q": "Do group rooming lists arrive in the same format every time, with your rate codes used correctly?"
+   },
+   "fo-1.pe2": {
+    "q": "Can front office staff still check in a guest by hand when the ID scan or online check-in fails?"
+   },
+   "fo-1.r1": {
+    "q": "Are guest names on bookings checked before arrival, so they match the name on the guest’s ID when it is scanned?",
+    "why": "If the booking says “J. Smith” and the passport says “John Smith”, the scan fails and the guest waits at reception.",
+    "act": "Check guest names on bookings before arrival so they match the ID that will be scanned."
+   },
+   "fo-2.or1": {
+    "q": "Is it agreed that front office staff may change the room the tool picks?"
+   },
+   "fo-6.sk1": {
+    "q": "Do staff know the risk score may only be used to review a booking, never to set prices or to treat a guest differently?"
+   },
+   "fo-8.or1b": {
+    "q": "Is one person named to confirm that a found item belongs to the guest before it is returned?"
+   },
+   "gx-3.sk1": {
+    "q": "Can the person approving edit replies so they sound personal, not like a template?"
+   },
+   "gx-4.sk1": {
+    "q": "Have staff been shown how to use guest preferences naturally, without making guests feel watched?"
+   },
+   "gx-4.n1": {
+    "q": "Have you listed which guest preferences staff will actually use, such as pillow type or room temperature?",
+    "why": "Collecting data no one uses adds risk and no value. Health details such as allergies need the guest’s explicit consent."
+   },
+   "gx-6.da1": {
+    "q": "Is there a written list of what guests can ask the in-room device for, and what it can control (lights, heating, TV)?"
+   },
+   "hk-1.or1": {
+    "q": "Does someone who speaks the language check translated safety messages before they are used?"
+   },
+   "hk-6.n2": {
+    "q": "Is there a daily limit on how many rooms each attendant can be given?",
+    "act": "Set a daily limit on how many rooms each attendant can be given."
+   },
+   "kc-6.te1a": {
+    "q": "Is there the power supply, water connection and space the robot station needs?"
+   },
+   "gm-2.x2": {
+    "q": "Is there one place where managers share the instructions (prompts) that work well with the assistant?"
+   },
+   "it-1.da1": {
+    "q": "Do your systems keep activity logs (who logged in, what changed) that the tool can read?"
+   }
+  },
+  "vextra": {
+   "rm-3.or1": "How do you collect competitor prices, from which sites, and how often?",
+   "res-3.n1": "Which changes does your tool make by itself, such as closing sales on a booking site, and which are fixed rules rather than AI?",
+   "sm-7.or1": "Where does your company contact data come from, and how often is it updated?",
+   "fo-3.x1": "Can you show test results that the face check works equally well for guests of every age and skin tone?",
+   "fb-5.n1": "Can you show that the robots slow down and give way to guests, children and wheelchairs in corridors and lifts?",
+   "hk-2.n1": "Can you show that the robots stop safely when a guest, child or bag is in the way?"
+  },
+  "must": {
+   "m1": {
+    "name": "An owner responsible for it",
+    "q": "Is there a named owner for this AI project, with agreed time each week for it?",
+    "gloss": "The owner decides on changes and answers for the results. Who it is depends on your hotel: a manager, a department head, someone who looks after AI, or another person you choose.",
+    "act": "Name the owner of this AI project and agree the time they will spend on it each week."
+   },
+   "m6": {
+    "name": "People who check the AI day to day",
+    "q": "Is it clear who checks the AI’s work during daily operations, and can they correct or stop it?",
+    "gloss": "Usually the staff or shift leaders who run the task. They report to the owner (question 1).",
+    "good": "For each shift, the person who reviews the AI’s results is named, knows which results to check before they are used, and can correct or stop the tool.",
+    "act": "Name who checks the AI’s work on each shift, and decide which results they must check before they are used."
+   },
+   "m8": {
+    "name": "The team using it is prepared",
+    "q": "Do the staff who will work with the tool know what is coming, why, and how it changes their work, and do they know whom to tell when it makes a mistake?",
+    "gloss": "Not the whole hotel: the people whose daily work changes.",
+    "why": "Staff who do not know why a tool is coming work around it, and mistakes nobody reports are never fixed.",
+    "good": "Their manager has explained the plan to them, they had a chance to ask questions, and they know who to tell about mistakes (the person in question 6).",
+    "act": "Explain the plan to the staff who will work with the tool (what changes for them, and why), and tell them who to report mistakes to."
+   }
+  },
+  "repl": [
+   [
+    "front-desk staff",
+    "front office staff"
+   ],
+   [
+    "Front-desk staff",
+    "Front office staff"
+   ],
+   [
+    "desk staff",
+    "front office staff"
+   ],
+   [
+    "front-desk procedures",
+    "front office procedures"
+   ],
+   [
+    "front-office",
+    "front office"
+   ],
+   [
+    "at the desk",
+    "at reception"
+   ],
+   [
+    "the desk must",
+    "front office must"
+   ],
+   [
+    "Desk staff",
+    "Front office staff"
+   ]
+  ]
+ },
+ "changes": [
+  [
+   "Must-haves 1, 6 and 8: question 1 is the owner (the word the report uses): the person who decides on changes and answers for the results; the guide leaves open who that is. Question 6 is who checks the AI during daily operations, usually the staff or shift leaders who run the task; they report to the owner. Question 8 asks whether the staff who will work with the tool know what is coming, why, how their work changes and whom to tell about mistakes.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "Who answers: 150 questions changed hands. The GM answers what changes a workflow, an authorisation, staff policy or data privacy; daily operations go to the department, named by its role (Front office manager, Head chef, Executive housekeeper…). “Desk” is now front office or reception.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "18 questions reworded where they were unclear (for example the ID scan and guest names), and the allergy example on guest profiles replaced: allergies are health data and need the guest’s consent.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "The must-haves are answered once and count for every AI idea, as in the live guide, so an AI idea can show a score before its own questions are answered. “How the verdict and the score work” explains the rules.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "The results open with a visual overview instead of a verdict band and number tiles: the ten must-haves as ten blocks (in place, planned, missing, not answered), then each AI idea with its score on a bar marked where “Almost ready” and “Ready” start, and the answers behind the score. Then one plan: A for the whole hotel, and each AI idea in up to three parts: check what you already have, close the gaps before a pilot (every open point, each with who and its status), and ask vendors before you sign.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "The intro box (title, time, what you get) shows only on the first page; once the check starts, each step begins with its own heading.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "Must-haves: click a chosen answer again to clear it. Clearer titles for must-haves 1, 3, 5 and 7, so each makes sense without the question under it. With two or more AI ideas, owner, budget and target can be answered “Differs per AI idea”, which opens one answer per AI idea; each AI idea is scored with its own answer and its gaps show under that AI idea.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "No AI idea is ticked on arrival. The page suggests one to three at a time, since each needs its own owner and budget and adds about 3 minutes of questions, but there is no limit: past three, a note says the check gets longer.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "“Based on your strategy” instead of “Recommended”: the list comes from your strategy without sounding like an endorsement. They are grouped under the area and the rank you gave it.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "The strategy’s AI ideas are a plain list: a tick box, the name, the area and rank in grey and what the AI does. The description opens once you tick it.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "Every other AI idea is the same kind of row, with the description on one line (in full once ticked). Tick boxes are drawn white until ticked. The list opens when you pick one of the four areas or “All 98”; each department is then a fold showing how many AI ideas it holds and how many you chose. A search always looks through all 98, whatever area is selected, and opens the folds with results. No lines between rows: departments are light grey bands, rows are set apart by space.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "“More than you chose in your strategy” marks an idea that needs more than you chose in your strategy for that area, so it needs no legend. It says “chose” because the strategy records your choice; it does not forbid anything. Once you tick it, the row says what and why. An idea that needs less raises nothing.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "The grey notes are gone from this step. “You already use a tool for this” and “AI is switched on in your software” now come in the result as “Before you buy”, actions for the GM. That your systems do not share data yet is left to must-have 4.",
+   "Team feedback, 17 Dec; Ira Vouk review, 14 Dec; interview dashboard 002CHEB (AI sold as paid add-ons)"
+  ],
+  [
+   "“AI idea” everywhere: in headings, buttons, results, the PDF, and in the texts that come from the live rules (which say “use case” or “idea”).",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "Vendor questions are no longer part of the check: you do not need to have chosen a tool to answer it. The 61 questions about what a tool can do (55 from the live set plus 6 it missed) move to “Ask vendors before you sign” under each AI idea, with the questions to ask every vendor below them. They are not scored.",
+   "Team feedback, 18 Dec"
+  ],
+  [
+   "Each action still names who does it. In a franchised or managed hotel, the must-haves on budget, the KPI, systems and personal data also say “Agree with your brand” (or management company); in a soft brand, the systems one says “Check with your brand or consortium”. The vendor never owns an action alone.",
+   "Team feedback, 17 Dec; Ira Vouk review, 14 Dec"
+  ],
+  [
+   "The check works without a strategy: nothing is suggested and there is no strategy warning, and the must-haves step asks once how the hotel is run. Switch the prototype view at the top to see both.",
+   "Team feedback, 17 Dec"
+  ],
+  [
+   "Kept from the live guide: the questions per AI idea (same IDs), every verdict rule and score cut-off, and the general vendor questions. Changed on top: see above.",
+   "Live guide v0.11.0"
+  ]
+ ]
+}

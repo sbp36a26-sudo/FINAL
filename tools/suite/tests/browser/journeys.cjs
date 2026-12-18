@@ -78,9 +78,9 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
         if (chance(0.2)) await click('[data-ract=ownDrop]', 'own drop');
       }
       for (let step = 0; step < 40; step++) {
-        if (await pg.$('.results .ovw')) break;
+        if (await pg.$('.results .ov-gi')) break;
         const s = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-guide-v1') || '{}').screen);
-        if (s === 'r1' && !(await pg.$$('[data-idea]:checked')).length && !(await pg.$('[data-ract=ownDrop]'))) { const any = await pg.$$('[data-idea]'); if (any.length) await tap(pick(any)); }
+        if (s === 'r1' && !(await pg.$$('[data-idea]:checked')).length && !(await pg.$('[data-ract=ownDrop]'))) { if (!(await pg.$$('[data-idea]')).length) { const ch = await pg.$$('[data-farea]'); if (ch.length) await tap(pick(ch)); const df = await pg.$$('details.dfold:not([open]) > summary'); if (df.length) await tap(pick(df)); } const any = await pg.$$('[data-idea]'); if (any.length) await tap(pick(any)); }
         if (s !== 'r1') { await answerAll(); await inspect('answers ' + s); }
         const r = rnd();
         if (r < 0.06) await click('[data-ract=back]', 'back ' + s);
@@ -88,21 +88,21 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
         else if (await pg.$('[data-ract=nextIdea]')) await click('[data-ract=nextIdea]', 'next idea');
         else if (!(await click('[data-ract=next]', 'next ' + s))) { if (!(await click('[data-ract=start]', 'start check'))) await click('#hdr [data-go=readiness]', 'header readiness'); }
       }
-      if (!(await pg.$('.results .ovw'))) flag('readiness never finished', await pg.evaluate(() => document.getElementById('view').innerText.slice(0, 200)));
+      if (!(await pg.$('.results .ov-gi'))) flag('readiness never finished', await pg.evaluate(() => document.getElementById('view').innerText.slice(0, 200)));
       else {
         // the result agrees with the logic on the state saved
         const bad = await pg.evaluate(() => {
-          const st = JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')), HR = window.HGReady, RC = window.R2Content, TQ = JSON.parse(document.getElementById('hg-tq').textContent);
-          const h = HR.hotel(st.r, TQ), rows = HR.overview(st.r, TQ), shown = [...document.querySelectorAll('.ovw tbody tr')].map(tr => tr.cells[1].innerText.trim());
+          const st = JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')), HR = window.HGReady, RC = window.R2Content, TQ = window.HGApp.TQ;
+          const h = HR.hotel(st.r, TQ), rows = HR.overview(st.r, TQ), shown = [...document.querySelectorAll('.ov-gr .lvl')].map(x => x.innerText.trim());
           const out = [];
-          if (document.querySelector('.headline').innerText.trim() !== RC.LEVELS[h.level].name) out.push('hotel verdict');
+          if (!document.querySelector('.ov-big').innerText.startsWith(h.items.filter(it => it.grp === 'must' && it.state === 'yes').length + ' of 10')) out.push('must-haves in place');
           if (shown.join('|') !== rows.map(x => RC.LEVELS[x.ev.level].name).join('|')) out.push('idea verdicts ' + shown.join('|'));
           return out.join('; ');
         });
         if (bad) flag('result differs from logic', bad);
         const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }).catch(() => null), click('text=Download readiness (PDF)', 'pdf')]);
         if (!dl) flag('readiness PDF did not download', '');
-        await click('text=Change my ideas', 'change ideas'); await click('[data-ract=next]', 'next'); await click('#hdr [data-go=readiness]', 'header');
+        await click('text=Change my AI ideas', 'change ideas'); await click('[data-ract=next]', 'next'); await click('#hdr [data-go=readiness]', 'header');
         // v0.8.0: implementation, clicked at random until the plan shows (or 40 steps)
         await click('#hdr [data-go=impl]', 'impl');
         // only elements a person can see (closed folds hold hidden ones)

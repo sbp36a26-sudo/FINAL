@@ -22,7 +22,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
   const errs = []; pg.on('pageerror', e => errs.push(String(e))); pg.on('console', m => { if (m.type() === 'error' && !/Failed to load resource|ERR_FAILED/.test(m.text())) errs.push('console: ' + m.text()); });
   await pg.goto(BASE);
   const M = await pg.evaluate(() => {
-    const C = window.HG_CFG, TQ = JSON.parse(document.getElementById('hg-tq').textContent), D = JSON.parse(document.getElementById('hg-data').textContent);
+    const C = window.HG_CFG, TQ = window.HGApp.TQ, D = JSON.parse(document.getElementById('hg-data').textContent);
     return { countries: Object.keys(C.countries), rooms: C.rooms.map(x => x[0]), classes: C.classes.map(x => x[0]), locations: C.locations.map(x => x[0]),
       structures: C.structures.map(x => x[0]), rolesBy: C.rolesByStructure, service: C.service.map(x => x[0]), areas: C.areas.map(x => x[0]), depts: C.departments.map(x => x[0]),
       pms: C.pms.map(x => x[0]), systems: C.systems.map(x => x[0]), connected: C.connected.map(x => x[0]), tools: C.jobTools.slice(), chatAcc: C.chatAccounts.map(x => x[0]),
@@ -91,7 +91,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
       // the expected values, from the page's own logic on the state the page loaded
       const got = await pg.evaluate(() => {
         const st = JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')), S = window.HGStrategy, C = window.HG_CFG, HR = window.HGReady, RC = window.R2Content;
-        const TQ = JSON.parse(document.getElementById('hg-tq').textContent);
+        const TQ = window.HGApp.TQ;
         // the page's own loading rule (app.js load): unknown ids and an own idea that is not complete or was stopped are dropped
         st.r.uses = st.r.uses.filter(id => TQ.uses[id] || (id === HR.OWN && HR.ownReady(st.r)));
         const view = document.getElementById('view') || document.querySelector('main');
@@ -100,9 +100,10 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
         let rd = null;
         if (st.r && st.r.uses.length) {
           const h = HR.hotel(st.r, TQ), rows = HR.overview(st.r, TQ);
-          rd = { hotel: RC.LEVELS[h.level].name, hotelLevel: h.level, rows: rows.map(x => ({ id: x.id, level: x.ev.level, name: RC.LEVELS[x.ev.level].name, pct: x.ev.pct, kind: x.ev.kind })) };
+          rd = { hotel: RC.LEVELS[h.level].name, hotelLevel: h.level, mustYes: h.items.filter(it => it.grp === 'must' && it.state === 'yes').length, rows: rows.map(x => ({ id: x.id, level: x.ev.level, name: RC.LEVELS[x.ev.level].name, pct: x.ev.pct, kind: x.ev.kind })) };
         }
-        const ovw = [...document.querySelectorAll('.ovw tbody tr')].map(tr => [...tr.cells].map(c => c.innerText.trim()));
+        const ovw = [...document.querySelectorAll('.ov-gr')].map(g => [g.querySelector('.ov-gn').innerText.trim(), g.querySelector('.lvl').innerText.trim(), g.querySelector('.ov-sp').innerText.trim()]);
+        const big = (document.querySelector('.ov-big') || {}).innerText || '';
         return { screen: st.screen, uses: st.r.uses, text, headline: (document.querySelector('.headline') || {}).innerText || '', scrollW: document.documentElement.scrollWidth, w: window.innerWidth,
           wide: [...document.querySelectorAll('#view *')].filter(e => e.getBoundingClientRect().right > window.innerWidth + 1).slice(-2).map(e => e.tagName + '.' + e.className + ': ' + (e.innerText || e.value || '').slice(0, 50)).join(' | '),
           target: C.quadrants[sc.target.q].name, today: sc.today, tgt: sc.target, recs: recs.map(r => r.id), recShown: [...document.querySelectorAll('.recs .rn')].map(x => x.innerText), rd, ovw,
@@ -111,7 +112,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
             if (u === 'own') return { own: true }; const pk = st.a.pms, b = HI.best(V, u, pk, st.i.uses.filter(x => x !== 'own'));
             return { all: HI.pool(V, u).length, shown: HI.filter(HI.pool(V, u), b.why === 'notread' ? Object.assign({}, st.i.f, { pms: false }) : st.i.f, pk).length, best: b.list.length }; })(),
           iUses: st.i ? st.i.uses : [], qas: document.querySelectorAll('.vq').length, phases: document.querySelectorAll('.phase').length,
-          tabs: document.querySelectorAll('.tab').length, cards: document.querySelectorAll('.fold.card').length, ideaRows: document.querySelectorAll('.idea').length, fnb: st.a.fnb, spa: st.a.spa };
+          tabs: document.querySelectorAll('.tab').length, cards: document.querySelectorAll('.ideac').length, ideaRows: document.querySelectorAll('.tray .pick').length, big, fnb: st.a.fnb, spa: st.a.spa };
       });
       checks++;
       const where = screen + '@' + sc.width;
@@ -142,11 +143,11 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
         const pdf3 = await pg.evaluate(() => { try { const b = [...document.querySelectorAll('[data-iact=ipdf]')][0]; return { ok: !!b }; } catch (e) { return { ok: false, e: String(e) }; } });
         if (!pdf3.ok) flag(sc, where, 'no PDF button', '');
       }
-      if (screen === 'r1' && got.ideaRows < got.uses.length) flag(sc, where, 'fewer idea rows than chosen ideas', got.ideaRows + ' < ' + got.uses.length);
+      if (screen === 'r1' && got.ideaRows !== got.uses.length) flag(sc, where, 'tray differs from chosen AI ideas', got.ideaRows + ' vs ' + got.uses.length);
       if (screen === 'r4' && got.tabs !== got.uses.length) flag(sc, where, 'tabs differ from ideas', got.tabs + ' vs ' + got.uses.length);
       if (screen === 'rres' && (sc.ownMode === 'stopped' || sc.ownMode === 'draft') && sc.r.own.name && got.ovw.some(r => (r[0] || '').indexOf(sc.r.own.name.slice(0, 20)) === 0)) flag(sc, where, 'stopped or unfinished own idea shown in the result', sc.r.own.name);
       if (screen === 'rres' && got.rd) {
-        if (got.headline.trim() !== got.rd.hotel) flag(sc, where, 'hotel verdict shown differs', got.headline + ' vs ' + got.rd.hotel);
+        if (!got.big.startsWith(got.rd.mustYes + ' of 10')) flag(sc, where, 'must-haves in place shown differ', got.big + ' vs ' + got.rd.mustYes);
         if (got.ovw.length !== got.rd.rows.length) flag(sc, where, 'overview rows differ', got.ovw.length + ' vs ' + got.rd.rows.length);
         got.rd.rows.forEach((r, k) => {
           const row = got.ovw[k] || [];
@@ -161,16 +162,16 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
         // the PDFs build without error
         const pdf = await pg.evaluate(() => {
           try {
-            const st = JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')), C = window.HG_CFG, S = window.HGStrategy, TQ = JSON.parse(document.getElementById('hg-tq').textContent);
+            const st = JSON.parse(localStorage.getItem('hftp-hotel-guide-v1')), C = window.HG_CFG, S = window.HGStrategy, TQ = window.HGApp.TQ;
             const D = JSON.parse(document.getElementById('hg-data').textContent), names = Object.assign({}, D.names, { own: (st.r.own && st.r.own.name) || 'Your own idea' });
             const sc = S.score(C, st.a), f = JSON.parse(document.getElementById('hg-font').textContent);
             const d1 = window.HGPdf.build(C, S, st.a, sc, S.recommend(C, st.a, sc.target.q), D.names, window.jspdf, f);
-            const d2 = window.HGPdf.readinessDoc(C, S, window.HGReady, window.R2Logic, window.R2Content, TQ, st, names, window.jspdf, f);
+            const d2 = window.HGPdf.readinessDoc(C, window.HGApp.readinessModel(), window.jspdf, f);
             return { ok: true, p1: d1.getNumberOfPages(), p2: d2.getNumberOfPages(), n: st.r.uses.length };
           } catch (e) { return { ok: false, e: String(e && e.stack || e).slice(0, 300) }; }
         });
         if (!pdf.ok) flag(sc, where, 'PDF failed', pdf.e);
-        else { if (pdf.p1 < 1 || pdf.p1 > 4) flag(sc, where, 'strategy PDF pages out of range (v0.12.0: flows over 1 to 4)', pdf.p1); if (pdf.p2 < pdf.n + 1) flag(sc, where, 'readiness PDF too short', pdf.p2 + ' pages for ' + pdf.n + ' ideas'); }
+        else { if (pdf.p1 < 1 || pdf.p1 > 4) flag(sc, where, 'strategy PDF pages out of range (v0.12.0: flows over 1 to 4)', pdf.p1); if (pdf.p2 < 1) flag(sc, where, 'readiness PDF empty', pdf.p2); }
       }
     }
     if (i % 50 === 0) console.log(i + ' scenarios, ' + checks + ' screens, ' + findings.length + ' findings');

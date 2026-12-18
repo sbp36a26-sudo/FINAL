@@ -83,7 +83,14 @@ export function buildPage() {
   if (bad.length) throw new Error('config.js mapping names use cases the readiness check does not have: ' + bad.join(' '));
   const json = o => JSON.stringify(o).replace(/</g, '\\u003c');
   const VEND = vendorModel(names);
-  const data = `<script type="application/json" id="hg-data">${json({ names, depts })}</script>\n<script type="application/json" id="hg-tq">${json(TQ)}</script>\n<script type="application/json" id="hg-vend">${json(VEND)}</script>`;
+  // v0.13.0 (team copy 18 Dec 2026): the team's readiness data (short names, descriptions, vendor questions, question edits).
+  // The build stops when it names an idea or a question the readiness check does not have.
+  const TEAM = JSON.parse(read('data/readiness-team.json')); delete TEAM._about; delete TEAM.changes;
+  const qids = new Set(Object.values(TQ.uses).flatMap(u => u.qs.map(q => q.id)));
+  const QE = TEAM.qedit, badQ = [...Object.keys(TEAM.vendorq), ...Object.keys(QE.vextra), ...Object.keys(QE.txt), ...Object.keys(QE.who), ...Object.keys(QE.roleq)].filter(id => !qids.has(id));
+  const badU = [...Object.keys(TEAM.names), ...Object.keys(TEAM.cards)].filter(id => !names[id]), missU = Object.keys(names).filter(id => !TEAM.names[id] || !TEAM.cards[id]);
+  if (badQ.length || badU.length || missU.length) throw new Error('data/readiness-team.json: unknown question ids ' + badQ.join(' ') + ' · unknown ideas ' + badU.join(' ') + ' · ideas without a short name or description ' + missU.join(' '));
+  const data = `<script type="application/json" id="hg-data">${json({ names, depts })}</script>\n<script type="application/json" id="hg-tq">${json(TQ)}</script>\n<script type="application/json" id="hg-vend">${json(VEND)}</script>\n<script type="application/json" id="hg-rteam">${json(TEAM)}</script>`;
   const font = { regular: readFileSync(join(here, '../shared/fonts/montserrat-pdf-regular.ttf')).toString('base64'), bold: readFileSync(join(here, '../shared/fonts/montserrat-pdf-bold.ttf')).toString('base64') };
   const fontBlock = `<script type="application/json" id="hg-font">${JSON.stringify(font)}</script>`;
   const safe = x => x.replace(/<\/script/gi, '<\\/script');

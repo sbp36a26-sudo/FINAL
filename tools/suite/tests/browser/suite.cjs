@@ -120,12 +120,19 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(!(await pg.isVisible('text=Your strategy suggests')), 'readiness cover: no "Your strategy suggests" line (owner, v0.9.1)');
   if (shots) await pg.screenshot({ path: shots + '/r0-cover.png', fullPage: true });
   await pg.click('text=Start the check');
-  ok(await pg.locator('.idea.on').count() === 5, 'step 1: the 5 recommended ideas are ticked');
-  await pg.uncheck('#i-kc-4');                                  // remove one
-  await pg.click('summary:has-text("Guest Experience")'); await pg.check('#i-gx-3'); // add one outside the target (Explore)
-  ok(await pg.isVisible('.off'), 'off-strategy warning on an idea outside the target');
-  await pg.click('[data-keep="gx-3"]'); ok(!(await pg.isVisible('.off')), 'Keep it hides the warning');
-  ok((await pg.textContent('.count')).includes('5 ideas'), 'counter: 5 ideas');
+  // v0.13.0 (team copy 18 Dec 2026, owner yes): nothing ticked on arrival; "Based on your strategy"; search, areas, department folds
+  ok(await pg.locator('.row2.on').count() === 0 && /None yet/.test(await pg.textContent('#tray')), 'step 1: no AI idea is ticked on arrival');
+  ok(await pg.isVisible('h3:text("Based on your strategy")') && !(await pg.isVisible('text=Recommended')), 'step 1: "Based on your strategy", not "Recommended"');
+  const recIds = await pg.$$eval('h3.sech + ul.rows2 input[data-idea]', els => els.map(e => e.getAttribute('data-idea')));
+  ok(recIds.length === 5, 'step 1: 5 AI ideas from the strategy (' + recIds.join(' ') + ')');
+  for (const id of recIds) await pg.check('#i-' + id);
+  await pg.uncheck('#i-' + recIds[recIds.length - 1]);           // remove one
+  ok(!(await pg.isVisible('.dfold')), 'the full list stays closed until an area or a search');
+  await pg.click('[data-farea=guest]'); ok(await pg.locator('.dfold').count() > 0, 'an area opens its departments');
+  await pg.fill('#fq', 'review'); ok(/found in all 98/.test(await pg.textContent('.cnt')) && await pg.isVisible('#i-gx-3'), 'search looks through all 98');
+  await pg.check('#i-gx-3');
+  ok(/Your check: 5/.test(await pg.textContent('#tray')), 'tray: 5 AI ideas');
+  ok(await pg.isVisible('text=that is fine, but the check and your plan get longer'), 'past three: a note, no limit');
   ok(!(await pg.isVisible('text=Is it an AI problem?')), 'no shared "Is it an AI problem?" step');
   // own idea at the end of the catalogue
   if (!(await pg.isVisible('#own-name'))) await pg.click('#own > summary');
@@ -135,29 +142,36 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.isVisible('#own .warnline'), 'own idea: missing name is named');
   await pg.fill('#own-name', 'Sort supplier invoices');
   await pg.click('[data-ract=ownAdd]');
-  ok(await pg.isVisible('text=Check it with the five questions first'), 'another own idea: link back to the five questions');
-  ok((await pg.textContent('.count')).includes('6 ideas') && await pg.isVisible('[data-ract=ownDrop]'), 'own idea added: 6 ideas');
+  ok(await pg.isVisible('text=Check it first with “Is AI the answer?”'), 'another own idea: link back to the five questions');
+  ok(/Your check: 6/.test(await pg.textContent('#tray')) && await pg.isVisible('[data-ract=ownDrop]'), 'own idea added: 6 AI ideas');
+  ok(!/\buse case|(^|[^A-Za-z])(?<!AI )idea\b/i.test((await pg.textContent('#view h2')) + (await pg.textContent('.p2 .hint'))), '"AI idea" in the headings');
   if (shots) await pg.screenshot({ path: shots + '/r1-ideas.png', fullPage: true });
   await pg.click('[data-ract=next]');
   ok(await pg.isVisible('text=Step 2 of 4') || (await pg.getAttribute('.p2prog', 'aria-label')) === 'Step 2 of 4', 'must-haves are step 2 of 4');
   ok(await pg.isVisible('text=Your systems (from your strategy): Mews, Channel manager'), 'must-have 4 shows the systems from the strategy');
+  ok(await pg.isVisible('legend:has-text("An owner responsible for it")') && await pg.isVisible('legend:has-text("An agreed target to measure success")'), 'team wording of the must-haves');
+  ok(await pg.isVisible('label[for=x-m1-d]') && !(await pg.isVisible('label[for=x-m4-d]')), 'owner, budget and target may differ per AI idea');
+  ok(await pg.locator('.btag').count() === 0 && !(await pg.isVisible('text=How is your hotel run?')), 'owner-operated: no brand tags, no "How is your hotel run?" (from the strategy)');
   for (let i = 1; i <= 10; i++) await pg.check('#x-m' + i + '-' + (i === 2 ? 'n' : 'y'), { force: true });
+  await pg.click('label[for=x-m3-y]'); ok(!(await pg.isChecked('#x-m3-y')), 'clicking a chosen answer again clears it');
+  await pg.check('#x-m3-y', { force: true });
   ok(await pg.locator('#view .chips.seg .chip:has-text("know yet")').count() === 0 && await pg.locator('#view .chips.seg').count() > 0, 'no "Don\'t know yet" answer (owner, v0.10.1)');
   if (shots) await pg.screenshot({ path: shots + '/r3-musts.png', fullPage: true });
   await pg.click('[data-ract=next]');
-  ok(await pg.locator('.tab').count() === 6, 'step 3: one tab per idea, own idea included');
+  ok(await pg.locator('.tab').count() === 6, 'step 3: one tab per AI idea, own idea included');
   // answer every question of the first two ideas Yes, leave the rest
   for (let k = 0; k < 2; k++) { const names = await pg.$$eval('.p2 fieldset input[value=y]', els => els.map(e => e.id)); for (const id of names) await pg.check('#' + id, { force: true }); await pg.click('[data-ract=nextIdea]'); }
   ok(/\d+ of \d+/.test(await pg.textContent('.tab >> nth=0 >> .tp')), 'tabs show progress');
   if (shots) await pg.screenshot({ path: shots + '/r4-questions.png', fullPage: true });
   while (await pg.isVisible('[data-ract=nextIdea]')) await pg.click('[data-ract=nextIdea]');
-  ok(await pg.isVisible('text=Your own idea is not in the catalogue'), 'own idea tab explains it has no tailored questions');
+  ok(await pg.isVisible('text=Your own AI idea is not in the catalogue'), 'own idea tab explains it has no tailored questions');
   await pg.click('text=See my readiness');
-  ok((await pg.textContent('.headline')) === 'Not ready yet', 'hotel-wide: Not ready yet (budget is No)');
-  ok(await pg.locator('.ovw tbody tr').count() === 6, 'overview: 6 ideas');
-  ok(await pg.isVisible('.ovw >> text=Sort supplier invoices'), 'overview names the own idea');
-  ok(/Budget/i.test(await pg.textContent('.acts >> nth=0')), 'hotel-wide action: the budget');
-  ok(await pg.locator('.ovw .offm').count() === 1, 'overview marks the idea outside the target');
+  ok(/^9 of 10/.test(await pg.textContent('.ov-big')) && await pg.locator('.ov-seg').count() === 10, 'overview: 9 of 10 must-haves in place, ten blocks');
+  ok(await pg.locator('.ov-gr').count() === 6, 'overview: 6 AI ideas, each with a score bar');
+  ok(await pg.isVisible('.ov-gi >> text=Sort supplier invoices'), 'overview names the own idea');
+  ok(/Budget/i.test(await pg.textContent('#plan-a .plan li >> nth=0')), 'plan A: the budget');
+  ok(await pg.isVisible('.ideac[open] >> text=Ask vendors before you sign') && await pg.locator('.ideac[open] .vlist li').count() > 0, 'vendor questions under the AI idea, not in the check');
+  ok(await pg.locator('.lvl').count() >= 6, 'verdicts as word and icon');
   const prof2 = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
   ok(prof2.readiness && prof2.readiness.uses.length === 6 && prof2.readiness.own === 'Sort supplier invoices' && prof2.readiness.hotel === 'notready' && prof2.strategy, 'profile keeps strategy and readiness');
   if (shots) await pg.screenshot({ path: shots + '/r5-result.png', fullPage: true });
@@ -198,15 +212,17 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const pdf3 = (shots || '/tmp') + '/implementation.pdf'; await dl3.saveAs(pdf3);
   ok(dl3.suggestedFilename() === 'hotel-test_ai-implementation.pdf' && fs.statSync(pdf3).size > 20000, 'implementation PDF downloads');
   await pg.click('#hdr [data-go=readiness]'); await pg.click('#hdr [data-go=impl]'); ok(await pg.isVisible('h1:text("Your plan and timeline")'), 'header returns to the implementation step left');
-  await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ovw'), 'header returns to the readiness result');
+  await pg.click('#hdr [data-go=readiness]'); ok(await pg.isVisible('.ov-gi'), 'header returns to the readiness result');
   // "Check readiness" beside a recommended idea opens this guide's step 1 with that idea ticked (not the older tool)
   await pg.click('#hdr [data-go=strategy]'); if (!(await pg.isVisible('.recs'))) await pg.click('text=See my AI strategy');
   const one = await pg.getAttribute('.recs li >> nth=4 >> .rc', 'data-use'); await pg.click('.recs li >> nth=4 >> .rc');
-  ok(await pg.isVisible('h2:text("Choose your ideas")') && await pg.isChecked('#i-' + one), '"Check readiness" opens step 1 with ' + one + ' ticked');
+  ok(await pg.isVisible('h2:text("Choose your AI ideas")') && await pg.isChecked('#i-' + one), '"Check readiness" opens step 1 with ' + one + ' ticked');
   // franchise: brand warning and head office role
   await pg.goto(base + '/suite/'); await pg.click('#hdr [data-go=strategy]'); await pg.click('text=Change my answers'); for (let k = 0; k < 4; k++) await pg.click('[data-act=next]'); await pg.check('#r-structure-franchise', { force: true });
   ok(await pg.locator('[name=role]').count() === 5, 'franchise: 5 role options');
-  await pg.click('[data-go=readiness]'); await pg.click('#hdr [data-go=strategy]');
+  await pg.click('[data-go=readiness]');
+  await pg.click('[data-ract=next]'); { ok(await pg.locator('.btag').count() === 4 && await pg.isVisible('.btag >> text=Agree with your brand'), 'franchise: budget, target, systems and personal data say "Agree with your brand"'); }
+  await pg.click('#hdr [data-go=strategy]');
   ok(await pg.isVisible('.warn'), 'franchise shows the brand warning');
   // reload keeps the answers
   await pg.reload(); ok((await pg.textContent('.headline')) === 'Orchestrate' || await pg.isVisible('text=See my AI strategy'), 'answers kept after reload');
