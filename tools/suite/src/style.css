@@ -439,6 +439,9 @@ ol.tl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 .cap{margin:14px 0 0;max-width:640px;color:var(--ink2)} .cap b{color:var(--ink)}
 .pair2{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:16px;align-items:start;max-width:900px}
 .pair2 .q{margin:0} .pair2 input[type=text]{width:100%}
+.hintl{margin:4px 0 0}
+.opener .draftnote{margin-top:10px;max-width:62ch}
+.opener .aimeans{margin-top:10px;max-width:62ch}
 .arr{font-size:1.6rem;color:var(--p);padding-top:34px;font-weight:300}
 .exf{margin-top:10px}
 .vend{display:flex;flex-direction:column;align-items:flex-start;margin:8px 0 6px}

@@ -3,7 +3,7 @@
    a stated fallback is used. Change values here, not in strategy.js or app.js. Loaded in the page and in the node tests. */
 (function (root) {
   var CFG = {
-    version: '0.12.1',
+    version: '0.12.2',
 
     /* ---------- Step 1. Your hotel (options AGREED, wording DRAFT) ---------- */
     /* v0.5.0 (team, 9 Dec 2026): the GM types the exact number of rooms; the tool puts it in a bucket (upper limits below,
@@ -255,14 +255,19 @@
     intro: {
       lead: 'First, check whether you need AI at all. Many problems have a simpler fix: an automatic email, a checklist or a change in who does what.',
       flowCap: ['Complaints and lost revenue are symptoms. The causes are steps in the process behind them.', 'Follow it from start to end and find the steps that slow it down. Check them here, one at a time.'],
-      sym: ['What goes wrong?', 'Guests wait for their room at check-in'],
-      step: ['A step that causes it', 'Planning the cleaning order'],
+      sym: ['What goes wrong?', 'For example: guests wait for their room at check-in'],
+      step: ['A step that causes it', 'For example: planning the cleaning order'],
+      /* v0.12.2 (council, owner yes 18 Dec 2026): question 1 asked the same way round as the others, so Yes points towards AI.
+         Only the labels turn: the saved values keep the shared rule's meaning ('y' = a rule will do, stop; 'n' = needs judgement). */
+      q1Answers: [['n', 'Yes'], ['y', 'No']],
+      aiMeans: 'Here, AI means software that learns from examples and handles cases that differ, like drafting replies or forecasting demand. Fixed rules and automatic messages are not AI.',
+      notStep: ['Is the problem staffing or demand, not one step?', 'Start with the strategy instead'],
       example: { lead: 'Guests wait at check-in because their room is not ready. The process behind it:',
         chain: [['Guest checks out'], ['Housekeeping learns the room is free', 'They hear late. Fix: the PMS alerts them at each check-out. No AI needed.'], ['Supervisor plans the cleaning order', 'Too many changes to plan by hand. Worth checking for AI.'], ['Room is cleaned and inspected'], ['Room shows as ready in the PMS']] },
       signs: ['information is typed twice or copied between systems', 'someone searches for information or calls a colleague', 'someone waits for another person', 'mistakes are fixed or work is redone', 'the same question is answered again and again', 'information stays on paper, a whiteboard or WhatsApp', 'work runs into overtime', 'only one person knows how to do it'],
       signsNote: 'These show lost time, not that AI is the fix.',
       questions: {
-        q1: { q: 'Can each case of this step be fixed with an “if this, then that” rule?', yes: '“send an email 3 days before arrival”, “reorder towels below 200”', no: 'every case is different, like guest emails or tomorrow’s demand',
+        q1: { q: 'Does this step need judgement, because each case is different?', yes: 'guest emails, tomorrow’s demand', no: 'a fixed rule does it, like “send an email 3 days before arrival” or “reorder towels below 200”',
           why: 'AI only helps when a step needs judgement. If fixed rules can do it, ordinary software is cheaper and easier to fix.', who: 'the head of the department, and your software vendor or IT' },
         q2: { q: 'Does this step happen often enough, or cost enough, to be worth improving?', why: 'AI costs money to set up, run and check. A rare or small step will not pay that back.', who: 'the head of the department, and finance or the GM' },
         q3: { q: 'Are there past records of this step that show what a good result looks like?', yes: 'past emails and replies, arrival times, photos; paper counts once digitised', no: 'never written down',

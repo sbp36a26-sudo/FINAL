@@ -126,8 +126,10 @@
   function opener(tab, inner) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div></section>'; }
   var GRIP = '<svg width="16" height="20" viewBox="0 0 16 20"><g fill="currentColor"><circle cx="5" cy="4" r="1.7"/><circle cx="11" cy="4" r="1.7"/><circle cx="5" cy="10" r="1.7"/><circle cx="11" cy="10" r="1.7"/><circle cx="5" cy="16" r="1.7"/><circle cx="11" cy="16" r="1.7"/></g></svg>';
   function welcome() { // v0.9.1 (owner): a short description and one button, nothing else
-    return opener('Welcome', '<p class="kicker">welcome</p><h1>The Hotel AI Guide</h1>' +
-      '<p class="lead">A guide that helps hotels implement AI: from understanding whether AI is the right solution for them, to setting their strategy and finding the right solutions.</p>' +
+    /* v0.12.2 (council, owner yes 18 Dec 2026): no kicker repeating the tab; a lead that says what you do; the draft note up front. */
+    return opener('Welcome', '<h1>The Hotel AI Guide</h1>' +
+      '<p class="lead">Check whether AI fits one problem in your hotel, then set your AI strategy, check your readiness and get a 90-day plan.</p>' +
+      '<p class="small draftnote">This is a first version: the questions, scoring and examples have not yet been tested with hotels. Your feedback helps.</p>' +
       '<div class="nav start"><button type="button" class="btn" data-act="wstart">Start with one problem</button></div>');
   }
   function cover() {
@@ -143,7 +145,7 @@
   function pCard(p) { return '<div class="pcard2"><dl><dt>What goes wrong</dt><dd>' + esc(p.sym.trim() || 'Not named') + '</dd><dt>Step checked</dt><dd>' + esc(p.name.trim()) + '</dd></dl></div>'; }
   function exampleFold() {
     var E = CX.example;
-    return '<details class="fold tiny exf"><summary>See an example</summary><p>' + esc(E.lead) + '</p><div class="vend"><span class="pill">Start</span></div><ol class="chain">' +
+    return '<details class="fold tiny exf" open><summary>See an example</summary><p>' + esc(E.lead) + '</p><div class="vend"><span class="pill">Start</span></div><ol class="chain">' +
       E.chain.map(function (c) { return c[1] ? '<li class="stuck">' + esc(c[0]) + '<span class="ct">← cause</span><span class="cw">' + esc(c[1]) + '</span></li>' : '<li>' + esc(c[0]) + '</li>'; }).join('') +
       '</ol><div class="vend dn"><span class="pill">End</span></div></details>';
   }
@@ -165,17 +167,18 @@
       : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pstep">Check another step</button><button type="button" class="btn" data-act="pgo">Continue to 1: AI strategy</button></div>'
       : '<div class="nav"><button type="button" class="btn ghost" data-act="pstep">Check another step</button><button type="button" class="btn ghost" data-act="pnew">Start again</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
     var flow = '<div class="flow" aria-hidden="true"><span class="pill">Start</span>' + ['', ' hot', '', ' hot', ''].map(function (h) { return '<span class="sg"></span><span class="dot' + h + '"><i>' + (h ? 'cause' : 'step') + '</i></span>'; }).join('') + '<span class="sg"></span><span class="pill">End</span></div>';
-    return opener('Introduction', '<p class="kicker">Introduction</p><h1>Is AI the answer?</h1><p class="lead">' + esc(CX.lead) + '</p>') + '<section class="panel aiq">' +
+    return opener('Introduction', '<h1>Is AI the answer?</h1><p class="lead">' + esc(CX.lead) + '</p><p class="small aimeans">' + esc(CX.aiMeans) + '</p>' +
+      '<p class="small">' + esc(CX.notStep[0]) + ' <button type="button" class="linkbtn" data-act="pgo">' + esc(CX.notStep[1]) + '</button>.</p>') + '<section class="panel aiq">' +
       '<div class="top">' + flow + '<p class="cap"><b>' + esc(CX.flowCap[0]) + '</b> ' + esc(CX.flowCap[1]) + '</p>' +
-      '<div class="pair2"><div class="q"><label class="lbl" for="p-sym">' + esc(CX.sym[0]) + ' <span class="opt">(optional)</span></label><input type="text" id="p-sym" data-p="sym" maxlength="120" placeholder="' + esc(CX.sym[1]) + '" autocomplete="off" value="' + esc(p.sym) + '">' + exampleFold() + '</div>' +
+      '<div class="pair2"><div class="q"><label class="lbl" for="p-sym">' + esc(CX.sym[0]) + ' <span class="opt">(optional)</span></label><input type="text" id="p-sym" data-p="sym" maxlength="120" aria-describedby="p-sym-h" autocomplete="off" value="' + esc(p.sym) + '"><p class="small hintl" id="p-sym-h">' + esc(CX.sym[1]) + '</p>' + exampleFold() + '</div>' +
       '<span class="arr" aria-hidden="true">→</span>' +
-      '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '" id="w-step"><label class="lbl" for="p-name">' + esc(CX.step[0]) + '</label><input type="text" id="p-name" data-p="name" maxlength="80" placeholder="' + esc(CX.step[1]) + '" autocomplete="off" value="' + esc(p.name) + '">' +
+      '<div class="q' + (sm && !p.name.trim() ? ' missing' : '') + '" id="w-step"><label class="lbl" for="p-name">' + esc(CX.step[0]) + '</label><input type="text" id="p-name" data-p="name" maxlength="80" aria-describedby="p-name-h" autocomplete="off" value="' + esc(p.name) + '"><p class="small hintl" id="p-name-h">' + esc(CX.step[1]) + '</p>' +
         '<details class="fold tiny exf"><summary>What could be a bottleneck?</summary><p>Look for a step where:</p><ul class="signs">' + CX.signs.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul><p class="small">' + esc(CX.signsNote) + '</p></details></div></div></div>' +
       '<div class="qs">' + PQS.map(function (q, i) {
         var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
         return '<fieldset class="q' + (mi ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend>' +
           (q.yes && CX.questions[q.id].yes ? '<p class="qex"><span><b>Yes:</b> ' + esc(q.yes) + '</span><span><b>No:</b> ' + esc(q.no) + '</span></p>' : '') +
-          ans('p-' + q.id, RC.Q1_ANSWERS, p.Q[q.id], 'data-pq') +
+          ans('p-' + q.id, CX.q1Answers, p.Q[q.id], 'data-pq') +
           '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.why) + '</p><p class="ask">Not sure? Ask ' + esc(q.who) + '.</p></details></fieldset>';
       }).join('') + '</div>' +
       (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') + '<div id="verdict">' + box + '</div>' + nav + '</section>';
@@ -582,7 +585,7 @@
   }
   function ownAnswers() {
     var Q = HR.ownOf(st.r).Q;
-    return '<ul class="answ">' + PQS.map(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (x) { return x[0] === Q[q.id]; })[0]; return '<li><span>' + esc(q.q) + '</span><b>' + esc(w ? w[1] : 'Not answered') + '</b></li>'; }).join('') + '</ul>';
+    return '<ul class="answ">' + PQS.map(function (q) { var w = (q.id === 'q1' ? CX.q1Answers : RC.Q_ANSWERS).filter(function (x) { return x[0] === Q[q.id]; })[0]; return '<li><span>' + esc(q.q) + '</span><b>' + esc(w ? w[1] : 'Not answered') + '</b></li>'; }).join('') + '</ul>';
   }
   // ---------- section 3: implementation (owner 10–11 Dec 2026, brief 7.0): a pool of vendors, not a recommendation ----------
   var ISEQ = ['i1', 'i2', 'i3', 'i4'];

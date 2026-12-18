@@ -132,7 +132,7 @@
       if (ev.sensitive) { y += 1; para(RC.SENSITIVE_FLAG, 9, 'normal', COL.ink); }
       if (ev.own && Object.keys(HR.ownOf(r).Q).length) {
         head('Is AI the answer? Your answers', 11); var OQ = HR.ownOf(r).Q;
-        RC.QUESTIONS.forEach(function (q) { var w = (q.id === 'q1' ? RC.Q1_ANSWERS : RC.Q_ANSWERS).filter(function (z) { return z[0] === OQ[q.id]; })[0]; para(q.q, 9, 'normal', COL.ink2); para(w ? w[1] : 'Not answered', 9.5, 'bold'); y += 1; });
+        RC.QUESTIONS.forEach(function (q) { var w = (q.id === 'q1' ? C.intro.q1Answers : RC.Q_ANSWERS).filter(function (z) { return z[0] === OQ[q.id]; })[0]; para((C.intro.questions[q.id] || {}).q || q.q, 9, 'normal', COL.ink2); para(w ? w[1] : 'Not answered', 9.5, 'bold'); y += 1; });
       }
       head('What to do for this idea', 11);
       if (acts.length) list(acts.map(function (q) { return { tag: who(q.who) + ' · ' + q.word, text: q.text }; })); else para('Nothing open for this idea\'s own questions.', 9.5);

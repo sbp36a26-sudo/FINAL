@@ -1,4 +1,6 @@
-# The Hotel AI Guide (`tools/suite/`), v0.12.1
+# The Hotel AI Guide (`tools/suite/`), v0.12.2
+
+v0.12.2 (18 Dec 2026, council fixes, owner yes): Welcome and Introduction no longer repeat the page name as a kicker; Welcome says what you do (problem check, strategy, readiness, 90-day plan) and carries the draft note under the lead; the Introduction says what counts as AI and offers "Start with the strategy instead" for problems that are staffing or demand, not one step; the example is open from the start; hints under the two fields replace the grey placeholders; question 1 now asks "Does this step need judgement, because each case is different?", so Yes points towards AI like the other four (only the labels turn: saved values keep the shared rule's meaning). Questions 2 and 4 unchanged (owner). Screens: `reports/suite-design/v0.12.2/`.
 
 v0.12.1 (18 Dec 2026, owner): the strategy results say "Potential use cases" instead of "AI ideas" (tile, heading, "Another use case in mind?", PDF); the "Reaching your target" time line is gone from the strategy results (the timeline stays in Implementation); the ambition step is answered on a line with four points again, from the team copy of 18 Dec (short names under the points, the meaning in a box under the line that changes while dragging; same 0–3 values). Screens: `reports/suite-design/v0.12.1/`.
 

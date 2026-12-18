@@ -17,7 +17,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.reload();
   // design v0.9 (owner, 12 Dec 2026): a Welcome page comes first; its button opens the introduction ("Is AI the answer?")
   // v0.9.1 (owner): a short description and one button; opening the link always lands here, after a short logo animation
-  ok(await pg.isVisible('h1:text-is("The Hotel AI Guide")') && await pg.isVisible('#hdr .secw.on') && /whether AI is the right solution/.test(await pg.textContent('#view .lead')) && !(await pg.$('#view .tiles')), 'the guide opens on the Welcome page: short description, no numbers');
+  ok(await pg.isVisible('h1:text-is("The Hotel AI Guide")') && await pg.isVisible('#hdr .secw.on') && /whether AI fits one problem/.test(await pg.textContent('#view .lead')) && !(await pg.$('#view .tiles')) && !(await pg.$('#view .kicker')) && await pg.isVisible('#view .draftnote'), 'the guide opens on the Welcome page: short description, draft note, no numbers, no kicker');
   { const c2 = await br.newContext(), p2 = await c2.newPage(); await p2.goto(base + '/suite/'); ok(await p2.isVisible('.intro .intro-logo svg'), 'opening the link plays the logo animation');
     await p2.waitForSelector('.intro', { state: 'detached', timeout: 5000 }); ok(await p2.isVisible('#hdr .secw.on'), 'then shows the Welcome page'); await c2.close(); }
   await pg.click('[data-act=wstart]');
@@ -25,11 +25,15 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   ok(await pg.locator('#hdr .sec').count() === 4 && !(await pg.isVisible('#hdr .sec1.on')), 'four sections; the strategy is not marked');
   // v0.12.0 (owner yes, 18 Dec 2026): the team copies. Two fields (the symptom, optional, and the step that causes it); the answer shows once all is answered
   ok(await pg.isVisible('#p-sym') && await pg.isVisible('#p-name') && !(await pg.isVisible('.verdict')), 'introduction: the symptom and the step, no answer yet');
+  // v0.12.2 (council, owner yes 18 Dec 2026): no kicker; what AI means; a way out for problems that are not one step; example open; hints, not placeholders; question 1 the same way round
+  ok(!(await pg.$('#view .kicker')) && /Fixed rules and automatic messages are not AI/.test(await pg.textContent('#view .aimeans')) && await pg.isVisible('[data-act=pgo]:text("Start with the strategy instead")'), 'introduction: what AI means and the way to the strategy');
+  ok(await pg.isVisible('.exf .chain') && !(await pg.getAttribute('#p-sym', 'placeholder')) && !(await pg.getAttribute('#p-name', 'placeholder')) && /For example: planning the cleaning order/.test(await pg.textContent('#p-name-h')), 'example open, hints under the fields, no placeholders');
+  ok((await pg.textContent('label[for=x-p-q1-n]')).trim() === 'Yes' && (await pg.textContent('label[for=x-p-q1-y]')).trim() === 'No' && /need judgement/.test(await pg.textContent('fieldset.q legend')), 'question 1 asks about judgement: Yes points to AI');
   await pg.click('[data-act=pnext]');
   ok((await pg.textContent('.warnline')).includes('a step that causes it') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing step and questions are named');
   await pg.fill('#p-sym', 'Guests wait for answers'); await pg.fill('#p-name', 'Guest emails take all day');
   await pg.check('#x-p-q1-y', { force: true });
-  ok(await pg.isVisible('text=A simpler fix will do for') && await pg.isVisible('text=Continue to the strategy anyway') && !(await pg.isVisible('[data-act=pgo].btn')), 'question 1 Yes: simpler fix, the strategy still open');
+  ok(await pg.isVisible('text=A simpler fix will do for') && await pg.isVisible('text=Continue to the strategy anyway') && !(await pg.isVisible('[data-act=pgo].btn')), 'question 1 No (a rule will do): simpler fix, the strategy still open');
   if (shots) await pg.screenshot({ path: shots + '/ai-stop.png', fullPage: true });
   await pg.check('#x-p-q1-n', { force: true });
   for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-p-' + q + '-y', { force: true });
