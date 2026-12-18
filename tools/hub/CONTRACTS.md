@@ -166,8 +166,12 @@ One JSON object per browser, shared by the AI Register, the AI Act guide and "Do
   fnb?: 'yes' | 'no', spa?: 'yes' | 'no', pms?: <id in tools/suite/src/config.js>, systems?: [ids], connected?: 'none' | 'some' | 'most', connectedSystems?: [ids from systems], connectedNone?: boolean, aiTools?: { <id>: 'works' | 'not' },
   roomCount?: 1-5000 (v0.5.0, the exact number; rooms stays the group), pmsOther?: string (v0.5.0, the name of an "Other" PMS),
   strategy?: { service, pain: [4 area ids of the use-case catalogue (v0.5.0; 5 before), biggest headache first], departments: [catalogue department ids], ambition: { <area>: 0-3 }, connectivity: 0-3,
-               today: { agency, conn, quadrant }, target: { agency, conn, quadrant }, recommended: [use ids], at } }
+               today: { agency, conn, quadrant }, target: { agency, conn, quadrant }, recommended: [use ids], at,
+               insideUse?: 'yes' | 'no' | 'unsure', insideAreas?: [area ids], insideOn?: 'yes' | 'no', chatUse?: 'yes' | 'no',
+               chatAccounts?: 'company' | 'personal' | 'both', ownTools?: [{ name, area, rate: 'works' | 'not' }] } }
 ```
+
+**Added 18 Dec 2026 (guide v0.12.0):** `aiTools` may also hold `inside` (AI inside the hotel's own software) and `chatgpt` (general AI assistants); "Other" is no longer an `aiTools` id (own tools go to `strategy.ownTools`). `strategy` carries the six optional fields above. Optional and additive: no other tool reads them.
 
 The guide fills only empty answers from the profile. Old values are read as: `model` owned → owner-operated, managed → management-company, franchised → franchise; else `type` independent → owner-operated, managed → management-company; `group` is asked again. It writes `type` (independent / managed) and `model` (owned / managed / franchised) only when they are empty, so the live readiness check and the AI Register keep working as before.
 

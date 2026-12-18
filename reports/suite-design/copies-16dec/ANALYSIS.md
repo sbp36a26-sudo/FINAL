@@ -117,7 +117,7 @@ The rule is the same as live (`R2Logic.verdict` without "Don't know yet"): Q1 Ye
 | Today, connected | None 0 / Some 40 / Most 80 (+20 open PMS), Most = over half | same numbers; unanswered switch = not connected | L (small) |
 | Today, AI decides | best working tool per area, average of 4 | same rule, **new inputs**: "inside your software" = 33 in **each** ticked area; general assistants 0; up to five own tools at 33 each in their area; only "In daily use" counts | L |
 | **Ideas** | every area takes ideas from the **overall target quadrant** | each area takes ideas from **its own quadrant** (its own level × the connectivity target). Same picks 2/2/1/0, same carry-over, same department and service sorting | **L** (changes which ideas show) |
-| Idea list | 99 catalogue uses | the "Another idea" list has 98: **lg-2 (GDPR / data-request handling and AI Act compliance tooling) is missing**, probably a stale copy | ↓ |
+| Idea list | 99 catalogue uses | the "Another idea" list has 98. *Correction (18 Dec 2026): lg-2 is marked removed in the readiness data on purpose, so 98 is right and nothing is missing.* | ↓ |
 | Orchestrate text | "…People set the rules and review the results." | "…People set the limits beforehand and check the results afterwards, not each decision." | W |
 | Quadrants | name, text, example | plus a short "mean" line each (used as the band lead) and axis tags ("AI suggests / AI decides, within limits", "Tools work alone / Tools share data") | W |
 

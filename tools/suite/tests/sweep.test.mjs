@@ -19,8 +19,10 @@ function hotel() {
     depts: shuffle(ids(C.departments)).slice(0, Math.floor(rnd() * 4)), pms: pick(ids(C.pms)), systems: shuffle(ids(C.systems)).slice(0, 3), connected: pick(ids(C.connected)), conn: Math.floor(rnd() * 4) });
   if (a.role === 'other') a.roleOther = 'IT';
   a.rooms = S.roomBucket(C, a.roomCount); if (a.pms === 'other') a.pmsOther = 'Some PMS';
-  a.otherArea = pick(ids(C.areas));
-  shuffle(ids(C.aiTools)).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); });
+  a.insideUse = pick(['yes', 'no', 'unsure']); if (a.insideUse === 'yes') { a.insideAreas = shuffle(ids(C.areas)).slice(0, 1 + Math.floor(rnd() * 2)); a.insideOn = pick(['yes', 'no']); }
+  a.chatUse = pick(['yes', 'no']); if (a.chatUse === 'yes') a.chatAcc = pick(['company', 'personal', 'both']);
+  if (rnd() < 0.3) a.others = [{ name: 'Own tool', area: pick(ids(C.areas)), rate: pick(['works', 'not']) }];
+  shuffle(C.jobTools.slice()).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); }); if (a.insideUse === 'yes') a.tools.inside = pick(['works', 'not']); if (a.chatUse === 'yes') a.tools.chatgpt = pick(['works', 'not']);
   ids(C.areas).forEach(x => { a.ambition[x] = Math.floor(rnd() * 4); });
   return a;
 }
@@ -38,8 +40,8 @@ const note = (i, what, d) => { if (problems.length < 400) problems.push(`#${i} $
 test(`strategy: ${N} random hotels`, () => {
   for (let i = 0; i < N; i++) {
     const a = hotel(), sc = S.score(C, a), recs = S.recommend(C, a, sc.target.q);
-    // every recommendation from the target quadrant, allowed for this hotel, no duplicates, 5 picks unless the quadrant runs out
-    recs.forEach(x => { if ((C.mapping[x.area][sc.target.q] || []).indexOf(x.id) < 0) note(i, 'recommendation outside target quadrant', x.id); });
+    // every recommendation from its own area's quadrant (v0.12.0: level × connectivity per area), allowed for this hotel, no duplicates, 5 picks unless the quadrant runs out
+    recs.forEach(x => { if (!C.quadrants[x.q]) note(i, 'unknown quadrant', x.q); if ((C.mapping[x.area][x.q] || []).indexOf(x.id) < 0) note(i, 'recommendation outside its area quadrant', x.id); });
     if (new Set(recs.map(x => x.id)).size !== recs.length) note(i, 'duplicate recommendation', recs.map(x => x.id));
     if (a.fnb === 'no' && recs.some(x => /^(fb|kc)-/.test(x.id))) note(i, 'F&B idea without restaurant', recs.map(x => x.id));
     if (a.spa === 'no' && recs.some(x => x.id === 'rm-8')) note(i, 'spa idea without spa', '');
@@ -51,7 +53,7 @@ test(`strategy: ${N} random hotels`, () => {
     if (!why.endsWith(C.quadrants[sc.target.q].name + '.')) note(i, 'reason sentence names another quadrant', why);
     // raising one ambition never lowers the target; a working AI tool never lowers today
     const area = pick(ids(C.areas)); if (a.ambition[area] < 3) { const b = structuredClone(a); b.ambition[area]++; if (S.score(C, b).target.agency < sc.target.agency) note(i, 'more ambition lowered the target', area); }
-    { const t = pick(ids(C.aiTools)); if (a.tools[t] !== 'works') { const b = structuredClone(a); b.tools[t] = 'works'; if (t === 'other') b.otherArea = pick(ids(C.areas)); if (S.score(C, b).today.agency < S.score(C, Object.assign(structuredClone(a), { otherArea: b.otherArea })).today.agency) note(i, 'a working tool lowered today', t); } }
+    { const t = pick(C.jobTools); if (a.tools[t] !== 'works') { const b = structuredClone(a); b.tools[t] = 'works'; if (S.score(C, b).today.agency < S.score(C, Object.assign(structuredClone(a), { otherArea: b.otherArea })).today.agency) note(i, 'a working tool lowered today', t); } }
     if (a.conn < 3) { const b = structuredClone(a); b.conn++; if (S.score(C, b).target.conn < sc.target.conn) note(i, 'more connectivity lowered the target', ''); }
     // the profile round-trip: a blank answer set adopts back what the profile keeps
     const p = S.toProfile(C, { type: 'independent' }, a, sc, recs, 'now'), b = S.blank(); S.adopt(C, b, p);

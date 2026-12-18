@@ -11,7 +11,8 @@
   /* The empty answer set. */
   function blank() {
     return { name: '', roomCount: '', rooms: '', cls: '', location: '', country: '', fnb: '', spa: '', structure: '', role: '', roleOther: '',
-      service: '', rank: [], rankSet: false, depts: [], pms: '', pmsOther: '', systems: [], connSys: [], connNone: false, connSet: false, connected: '', tools: {}, otherArea: '', ambition: {}, conn: null };
+      service: '', rank: [], rankSet: false, depts: [], pms: '', pmsOther: '', systems: [], connSys: [], connNone: false, connSet: false, connected: '', tools: {}, otherArea: '', ambition: {}, conn: null,
+      insideUse: '', insideAreas: [], insideOn: '', chatUse: '', chatAcc: '', others: [] };
   }
 
   /* v0.5.0: the exact number of rooms (1 to roomsMax) and its bucket ('' when not a whole number in range). */
@@ -42,6 +43,14 @@
     if (Array.isArray(a.systems)) a.systems = a.systems.filter(function (x) { return !!label(C.systems, x); });
     if (a.roomCount == null) a.roomCount = '';
     if (a.pmsOther == null) a.pmsOther = '';
+    /* v0.12.0: three AI questions. An old "Other" tool becomes the first own tool (name asked again); a ticked ChatGPT answers
+       "General AI assistants: Yes" (whose accounts asked again). Idempotent. */
+    if (!Array.isArray(a.others)) a.others = [];
+    if (!Array.isArray(a.insideAreas)) a.insideAreas = [];
+    ['insideUse', 'insideOn', 'chatUse', 'chatAcc'].forEach(function (k) { if (typeof a[k] !== 'string') a[k] = ''; });
+    if (a.tools && own(a.tools, 'other')) { if (a.others.length < C.ownToolsMax) a.others.push({ name: '', area: isArea(a.otherArea) ? a.otherArea : '', rate: a.tools.other === 'works' || a.tools.other === 'not' ? a.tools.other : '' }); delete a.tools.other; a.otherArea = ''; }
+    if (a.tools && own(a.tools, 'chatgpt') && !a.chatUse) a.chatUse = 'yes';
+    if (a.tools && own(a.tools, 'inside') && !a.insideUse) a.insideUse = 'yes';
     if (!Array.isArray(a.connSys)) a.connSys = []; if (typeof a.connNone !== 'boolean') a.connNone = false; if (typeof a.connSet !== 'boolean') a.connSet = false;
     return a;
   }
@@ -49,12 +58,16 @@
   /* v0.6.0: how connected the hotel is today, from question 14 (which of the systems ticked in question 13 pass data on by
      themselves). Before the GM answers it, an older None / Some / Most answer counts; with no systems ticked it is None. */
   function connSysOf(a) { var sys = arr(a.systems); return arr(a.connSys).filter(function (x) { return sys.indexOf(x) >= 0; }); }
+  /* v0.12.0 (owner yes, 18 Dec 2026): a ticked system not switched on counts as not connected, so the answer is never missing.
+     An older None / Some / Most answer (or one from the profile) still counts while no system is switched on and question 6 was
+     never touched. */
   function connectedOf(C, a) {
     var sys = arr(a.systems), cs = connSysOf(a);
-    if (a.connSet) { if (cs.length) return cs.length / sys.length > C.connMost ? 'most' : 'some'; return a.connNone || !sys.length ? 'none' : ''; }
-    if (label(C.connected, a.connected)) return a.connected;
-    return sys.length ? '' : 'none';
+    if (cs.length) return cs.length / sys.length > C.connMost ? 'most' : 'some';
+    if (!a.connSet && label(C.connected, a.connected)) return a.connected;
+    return 'none';
   }
+
 
   function quadrant(C, agency, conn) {
     var decide = agency >= C.cut, inter = conn >= C.cut;
@@ -79,12 +92,16 @@
        raise its area, never lower anything; AI in one area only keeps the hotel low overall. */
     var best = {}, used = [];
     C.areas.forEach(function (x) { best[x[0]] = 0; });
+    function up(id, ar, v) { if (!label(C.areas, ar)) return; used.push({ id: id, v: v, area: ar }); if (v > best[ar]) best[ar] = v; }
+    /* v0.12.0: only "In daily use" counts. AI inside your software counts in each area ticked; own tools in their own area. */
     Object.keys(a.tools || {}).forEach(function (id) {
-      var r = a.tools[id], w = r === 'works' ? 1 : r === 'not' ? C.notReallyWeight : 0, ar = toolArea(C, a, id);
-      if (!label(C.aiTools, id) || !ar || !(w > 0)) return;
-      var v = w * toolAgency(C, id); used.push({ id: id, v: v, area: ar });
-      if (v > best[ar]) best[ar] = v;
+      var r = a.tools[id], w = r === 'works' ? 1 : r === 'not' ? C.notReallyWeight : 0;
+      if (!label(C.aiTools, id) || !(w > 0)) return;
+      if (id === 'inside') { if (a.insideUse === 'yes') arr(a.insideAreas).forEach(function (ar) { up(id, ar, w * toolAgency(C, id)); }); return; }
+      if (id === 'chatgpt' && a.chatUse !== 'yes') return;
+      up(id, toolArea(C, a, id), w * toolAgency(C, id));
     });
+    arr(a.others).forEach(function (o, k) { var w = o && o.rate === 'works' ? 1 : o && o.rate === 'not' ? C.notReallyWeight : 0; if (w > 0) up('own' + k, o.area, w * C.ownToolAgency); });
     var sum = 0; C.areas.forEach(function (x) { sum += best[x[0]]; });
     var dAg = Math.round(sum / C.areas.length);
     return {
@@ -116,11 +133,11 @@
   /* "How we placed you": one line per score. */
   function placement(C, a, S) {
     var P = S.parts, rank = rankOf(C, a), L = [];
-    L.push({ k: 'Target: how much AI decides', v: S.target.agency, t: 'Your ' + WORDS[C.areas.length] + ' ambition answers, weighted by how much each area hurts: your biggest headache (' + lower(label(C.areas, rank[0])) + ') counts ' + C.rankWeights[0] + ' times, the smallest once.' });
-    L.push({ k: 'Target: how connected', v: S.target.conn, t: 'Your answer to the spa booking scenario: "' + (C.connStops[a.conn] || 'not answered') + '".' });
+    L.push({ k: 'Target: how much AI decides', v: S.target.agency, t: 'Your ' + WORDS[C.areas.length] + ' ambition answers, weighted by your ranking: the area ranked 1st (' + lower(label(C.areas, rank[0])) + ') counts ' + C.rankWeights[0] + ' times, the 4th once.' });
+    L.push({ k: 'Target: how connected', v: S.target.conn, t: 'Your answer to the allergy note: "' + (C.connStops[a.conn] || 'not answered') + '".' });
     var pms = pmsName(C, a);
     L.push({ k: 'Today: how connected', v: S.today.conn, t: connLine(C, a, P.base) + (P.bonus ? ', plus ' + P.bonus + ' because ' + pms + ' has an open interface' : '') + '.' });
-    L.push({ k: 'Today: how much AI decides', v: S.today.agency, t: P.used.length ? 'The average of your ' + WORDS[C.areas.length] + ' areas, each at the best AI tool that works well there (0 where none does): ' + C.areas.map(function (x) { return shortArea(C, x[0]) + ' ' + Math.round(P.areas[x[0]]); }).join(', ') + '.' : 'No AI tool works well for you yet, so this starts at 0.' });
+    L.push({ k: 'Today: how much AI decides', v: S.today.agency, t: P.used.length ? 'The average of your ' + WORDS[C.areas.length] + ' areas, each at its most capable AI tool in daily use (0 where none is): ' + C.areas.map(function (x) { return shortArea(C, x[0]) + ' ' + Math.round(P.areas[x[0]]); }).join(', ') + '.' : 'No AI tool is in daily use yet, so this starts at 0.' });
     return L;
   }
 
@@ -148,11 +165,14 @@
     var rank = rankOf(C, a), out = [], carry = 0;
     rank.forEach(function (area, i) {
       var want = (C.pick[i] || 0) + carry;
-      var cand = ((C.mapping[area] || {})[q] || []).filter(function (u) { return allowed(C, a, u); });
+      /* v0.12.0 (owner yes, 18 Dec 2026): each area takes ideas from its own quadrant (its own level and the connectivity target);
+         q (the overall target) only stands in while the area's level is not answered. */
+      var lv = stop(C, a.ambition && a.ambition[area]), tc = stop(C, a.conn), aq = lv == null ? q : quadrant(C, lv, tc == null ? 0 : tc);
+      var cand = ((C.mapping[area] || {})[aq] || []).filter(function (u) { return allowed(C, a, u); });
       cand = cand.map(function (u, j) { return { u: u, j: j, s: (deptHit(C, a, u) ? 2 : 0) + (serviceHit(C, a, u) ? 1 : 0) }; })
         .sort(function (x, y) { return y.s - x.s || x.j - y.j; }).map(function (x) { return x.u; });
       var got = cand.slice(0, want);
-      got.forEach(function (u) { out.push({ id: u, area: area, loop: a.service === 'high-touch' && C.guestBots.indexOf(u) >= 0 }); });
+      got.forEach(function (u) { out.push({ id: u, area: area, q: aq, rank: i, loop: a.service === 'high-touch' && C.guestBots.indexOf(u) >= 0 }); });
       carry = want - got.length;
     });
     return out;
@@ -164,18 +184,76 @@
   }
 
   /* What is still missing on a step (1-5). Empty list = the step is complete. */
+  /* v0.12.0 (team copy, owner yes): steps 1 What matters, 2 Systems, 3 AI you use, 4 Ambition, 5 About your hotel (last). */
   function missing(C, a, step) {
     var m = [];
-    if (step === 1) {
-      if (!a.rooms) m.push('number of rooms'); if (!a.cls) m.push('class'); if (!a.location) m.push('location'); if (!own(C.countries, a.country)) m.push('country');
+    if (step === 1) { if (!a.service) m.push('service'); if (!a.rankSet) m.push('confirm the order of the areas'); }
+    if (step === 2) { if (!a.pms) m.push('PMS'); else if (a.pms === 'other' && !String(a.pmsOther || '').trim()) m.push('the name of your PMS'); }
+    if (step === 3) {
+      if (!a.insideUse) m.push('AI inside your software');
+      else if (a.insideUse === 'yes') { if (!arr(a.insideAreas).length) m.push('which areas'); if (a.tools.inside !== 'works' && a.tools.inside !== 'not') m.push('whether it is used'); if (!a.insideOn) m.push('whether someone switched it on'); }
+      if (!a.chatUse) m.push('general AI assistants');
+      else if (a.chatUse === 'yes') { if (!a.chatAcc) m.push('whose accounts'); if (a.tools.chatgpt !== 'works' && a.tools.chatgpt !== 'not') m.push('whether assistants are used'); }
+      C.jobTools.forEach(function (id) { if (own(a.tools, id) && a.tools[id] !== 'works' && a.tools[id] !== 'not') m.push(label(C.aiTools, id) + ': used or not'); });
+      arr(a.others).forEach(function (o, i) { if (!String(o.name || '').trim() || !label(C.areas, o.area) || (o.rate !== 'works' && o.rate !== 'not')) m.push('other tool ' + (i + 1)); });
+    }
+    if (step === 4) { rankOf(C, a).forEach(function (r) { if (stop(C, a.ambition && a.ambition[r]) == null) m.push(label(C.areas, r)); }); if (stop(C, a.conn) == null) m.push('how connected'); }
+    if (step === 5) {
       if (!a.fnb) m.push('restaurant or bar'); if (!a.spa) m.push('spa'); if (!a.structure) m.push('how your hotel is run');
+      if (!a.rooms) m.push('number of rooms'); if (!a.cls) m.push('class'); if (!a.location) m.push('location'); if (!own(C.countries, a.country)) m.push('country');
       if (!a.role || !roleOptions(C, a.structure).some(function (r) { return r[0] === a.role; })) m.push('your role');
     }
-    if (step === 2) { if (!a.service) m.push('service'); if (!a.rankSet) m.push('ranking'); }
-    if (step === 3) { if (!a.pms) m.push('PMS'); else if (a.pms === 'other' && !String(a.pmsOther || '').trim()) m.push('the name of your PMS'); if (!connectedOf(C, a)) m.push('which systems are connected'); }
-    if (step === 4) { Object.keys(a.tools || {}).forEach(function (id) { if (a.tools[id] !== 'works' && a.tools[id] !== 'not') m.push(label(C.aiTools, id)); }); if (own(a.tools, 'other') && !label(C.areas, a.otherArea)) m.push('the area of your other tool'); }
-    if (step === 5) { C.areas.forEach(function (x) { if (stop(C, a.ambition && a.ambition[x[0]]) == null) m.push(x[1]); }); if (stop(C, a.conn) == null) m.push('connectivity'); }
     return m;
+  }
+
+  /* ---------- v0.12.0 results texts (team copy 16 Dec 2026, owner yes) ---------- */
+  var ORD = ['1st', '2nd', '3rd', '4th'];
+  function isShadow(a) { return a.chatUse === 'yes' && (a.chatAcc === 'personal' || a.chatAcc === 'both'); }
+  /* The AI in daily use in one area, by name. */
+  function toolsIn(C, a, r) {
+    var out = [];
+    C.aiTools.forEach(function (t) {
+      if (!a.tools || a.tools[t[0]] !== 'works') return;
+      if (t[0] === 'inside') { if (a.insideUse === 'yes' && arr(a.insideAreas).indexOf(r) >= 0) out.push('AI features in your software'); }
+      else if (t[0] === 'chatgpt') { if (a.chatUse === 'yes' && t[3] === r) out.push('general AI assistants'); }
+      else if (t[3] === r) out.push(lower(t[1]));
+    });
+    arr(a.others).forEach(function (o) { if (o.rate === 'works' && o.area === r && String(o.name || '').trim()) out.push(String(o.name).trim()); });
+    return out;
+  }
+  /* "Why, and what it means for you" for one area (i: its rank). */
+  function areaWhy(C, a, r, i) {
+    var v = a.ambition[r], out = [], cn = connectedOf(C, a), sys = arr(a.systems), cs = connSysOf(a), now = toolsIn(C, a, r);
+    out.push(C.scenarios[r] + ' ' + C.scenarioLevels[r][v]);
+    var wsum = C.rankWeights.reduce(function (x, y) { return x + y; }, 0);
+    out.push('Ranked ' + ORD[i] + ', so it makes up ' + Math.round(C.rankWeights[i] / wsum * 100) + '% of your target for how much AI decides.');
+    out.push(now.length ? 'In daily use here today: ' + list(now) + '.' : 'No AI tool is in daily use here yet.');
+    if (r === 'guest' && a.service === 'high-touch') out.push(v >= 2 ? 'Your guests expect a person who knows them. If AI answers guests on its own, keep it to routine requests and hand everything else to a person.' : 'Your guests expect a person who knows them: a person stays in front of the guest, and AI works behind the scenes.');
+    if (r === 'guest' && a.service === 'self') out.push(v <= 1 ? 'Your guests like to do things themselves, so they may welcome AI that answers routine requests directly. A higher level could suit you here.' : 'Your guests like to do things themselves, which suits AI that handles routine requests.');
+    if (v >= 2 && cn !== 'most') out.push('AI that acts on its own needs the right data: today ' + (sys.length ? cs.length + ' of your ' + sys.length + ' other systems pass data on by themselves' : 'your other systems pass no data on by themselves') + '.');
+    if (r === 'guest' && v >= 2 && (a.structure === 'management-company' || a.structure === 'franchise')) out.push('Guest-facing AI that acts on its own may need approval from your brand or management company.');
+    return out;
+  }
+  function connWhy(C, a, sc) {
+    var sys = arr(a.systems), cs = connSysOf(a), out = [C.connText[a.conn]];
+    out.push('Today: ' + (sys.length ? cs.length + ' of your ' + sys.length + ' other systems pass data to ' + (a.pms === 'none' ? 'another system' : 'your PMS') + ' by themselves' : 'no other systems ticked') + (sc.parts.bonus ? '; your PMS has an open interface, which makes new links easier' : '') + '.');
+    if (a.conn === 3) out.push(C.cdpNote);
+    return out;
+  }
+  /* AI already running that belongs in the AI Register. */
+  function registerList(C, a) {
+    var R = C.register, out = [];
+    if (isShadow(a)) out.push(R.shadow);
+    if (a.insideUse === 'yes' && a.insideOn === 'no') out.push(R.switchedOn);
+    if (a.insideUse === 'unsure') out.push(R.unsure);
+    arr(a.others).forEach(function (o) { if (String(o.name || '').trim()) out.push(String(o.name).trim() + R.own); });
+    return out;
+  }
+  /* Today and the target on opposite corners of the map: the quadrant to aim for first (the line with the bigger gap). '' otherwise. */
+  function firstStep(sc) {
+    var diag = { explore: 'orchestrate', orchestrate: 'explore' };
+    if (diag[sc.today.q] !== sc.target.q) return '';
+    return sc.target.agency - sc.today.agency >= sc.target.conn - sc.today.conn ? 'automate' : 'integrate';
   }
 
   /* ---------- Shared hotel profile (localStorage 'hftp-hotel-profile-v1', see tools/hub/CONTRACTS.md) ---------- */
@@ -217,7 +295,7 @@
     var t = null;
     if (p.aiTools && typeof p.aiTools === 'object' && !Object.keys(a.tools || {}).length) {
       t = {}; Object.keys(p.aiTools).forEach(function (k) { if (label(C.aiTools, k) && (p.aiTools[k] === 'works' || p.aiTools[k] === 'not')) t[k] = p.aiTools[k]; });
-      if (Object.keys(t).length) { a.tools = t; filled.push('tools'); }
+      if (Object.keys(t).length) { a.tools = t; filled.push('tools'); if (t.chatgpt && !a.chatUse) a.chatUse = 'yes'; if (t.inside && !a.insideUse) { a.insideUse = 'yes'; a.insideAreas = arr(p.strategy && p.strategy.insideAreas).filter(function (x) { return !!label(C.areas, x); }); } }
     }
     var oa = p.strategy && (label(C.areas, p.strategy.otherToolArea) ? p.strategy.otherToolArea : C.oldAreas[p.strategy.otherToolArea]);
     if (t && t.other && oa) put('otherArea', oa, true);
@@ -236,7 +314,7 @@
     p.aiTools = {}; Object.keys(a.tools || {}).forEach(function (k) { p.aiTools[k] = a.tools[k]; });
     if (!p.type && TO_TYPE[a.structure]) p.type = TO_TYPE[a.structure];
     if (!p.model && TO_MODEL[a.structure]) p.model = TO_MODEL[a.structure];
-    p.strategy = { service: a.service, otherToolArea: own(a.tools, 'other') ? a.otherArea : '', pain: rankOf(C, a), departments: arr(a.depts).slice(), ambition: Object.assign({}, a.ambition), connectivity: a.conn,
+    p.strategy = { service: a.service, otherToolArea: '', insideUse: a.insideUse, insideAreas: arr(a.insideAreas).slice(), insideOn: a.insideOn, chatUse: a.chatUse, chatAccounts: a.chatAcc, ownTools: arr(a.others).map(function (o) { return { name: o.name, area: o.area, use: o.rate }; }), pain: rankOf(C, a), departments: arr(a.depts).slice(), ambition: Object.assign({}, a.ambition), connectivity: a.conn,
       today: { agency: S.today.agency, conn: S.today.conn, quadrant: S.today.q }, target: { agency: S.target.agency, conn: S.target.conn, quadrant: S.target.q },
       recommended: recs.map(function (r) { return r.id; }), at: now };
     p.updatedAt = now; p.from = 'strategy';
@@ -244,7 +322,7 @@
   }
 
   var API = { QUADS: QUADS, blank: blank, quadrant: quadrant, score: score, reason: reason, placement: placement, recommend: recommend,
-    roleOptions: roleOptions, missing: missing, toolArea: toolArea, structureOf: structureOf, adopt: adopt, migrate: migrate, connectedOf: connectedOf, connSysOf: connSysOf, roomCount: roomCount, roomBucket: roomBucket, pmsName: pmsName, toProfile: toProfile, label: label, rankOf: rankOf };
+    roleOptions: roleOptions, missing: missing, areaWhy: areaWhy, connWhy: connWhy, registerList: registerList, isShadow: isShadow, firstStep: firstStep, toolsIn: toolsIn, toolArea: toolArea, structureOf: structureOf, adopt: adopt, migrate: migrate, connectedOf: connectedOf, connSysOf: connSysOf, roomCount: roomCount, roomBucket: roomBucket, pmsName: pmsName, toProfile: toProfile, label: label, rankOf: rankOf };
   root.HGStrategy = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof window !== 'undefined' ? window : globalThis);

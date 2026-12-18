@@ -23,80 +23,91 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await pg.click('[data-act=wstart]');
   ok(await pg.isVisible('h1:text-is("Is AI the answer?")') && await pg.isVisible('#hdr .sec0.on'), 'Welcome leads to the introduction section');
   ok(await pg.locator('#hdr .sec').count() === 4 && !(await pg.isVisible('#hdr .sec1.on')), 'four sections; the strategy is not marked');
+  // v0.12.0 (owner yes, 18 Dec 2026): the team copies. Two fields (the symptom, optional, and the step that causes it); the answer shows once all is answered
+  ok(await pg.isVisible('#p-sym') && await pg.isVisible('#p-name') && !(await pg.isVisible('.verdict')), 'introduction: the symptom and the step, no answer yet');
   await pg.click('[data-act=pnext]');
-  ok((await pg.textContent('.warnline')).includes('your problem in a few words') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing name and questions are named');
-  await pg.fill('#p-name', 'Guest emails take all day');
+  ok((await pg.textContent('.warnline')).includes('a step that causes it') && (await pg.textContent('.warnline')).includes('question 5'), 'problem check: missing step and questions are named');
+  await pg.fill('#p-sym', 'Guests wait for answers'); await pg.fill('#p-name', 'Guest emails take all day');
   await pg.check('#x-p-q1-y', { force: true });
-  ok(await pg.isVisible('text=This is not suitable for AI.') && await pg.isVisible('text=Continue to the strategy anyway') && !(await pg.isVisible('text=Continue to your AI strategy')), 'question 1 Yes: stop advice, the strategy still open');
+  ok(await pg.isVisible('text=A simpler fix will do for') && await pg.isVisible('text=Continue to the strategy anyway') && !(await pg.isVisible('[data-act=pgo].btn')), 'question 1 Yes: simpler fix, the strategy still open');
   if (shots) await pg.screenshot({ path: shots + '/ai-stop.png', fullPage: true });
   await pg.check('#x-p-q1-n', { force: true });
   for (const q of ['q2', 'q3', 'q4', 'q5']) await pg.check('#x-p-' + q + '-y', { force: true });
-  ok(await pg.isVisible('.verdict >> text=Worth exploring with AI.'), 'all good answers: worth exploring');
+  ok(await pg.isVisible('.verdict >> text=Worth exploring with AI for') && await pg.isVisible('.verdict >> text=✓'), 'all good answers: worth exploring, word and icon');
   if (shots) await pg.screenshot({ path: shots + '/ai-go.png', fullPage: true });
-  if (shots) await pg.screenshot({ path: shots + '/ai-go-375.png', fullPage: false });
   await pg.click('text=Continue to 1: AI strategy');
   ok(await pg.isVisible('text=Set your AI strategy') && await pg.isVisible('#hdr .sec1.on') && await pg.isVisible('#hdr .sec0.done'), 'continue leads to the strategy cover; the introduction is marked done');
   ok(!(await pg.isVisible('text=five questions check')), 'the strategy cover does not hold the introduction');
   if (shots) await pg.screenshot({ path: shots + '/0-cover.png', fullPage: true });
   await pg.click('text=Start');
+  // step 1: what matters
+  ok(await pg.isVisible('h2:text("What matters to you")'), 'step 1 is What matters to you (v0.12.0 order)');
+  await pg.click('[data-act=next]'); ok((await pg.locator('.warnline').allTextContents()).some(t => /confirm the order of the areas/.test(t)), 'the ranking must be confirmed');
+  await pg.check('#r-service-standard', { force: true });
+  ok((await pg.locator('.rank .rn').allTextContents()).map(t => t.split(/(?=[A-Z][a-z]+ing |Selling|Serving|Running|Finance,)/)[0]).join('|') === 'Commercial|Guest-facing|Operational|Administrative', 'the catalogue\'s four areas');
+  await pg.click('text=This order is right');
+  { const h = await pg.locator('.rank .rh').nth(3).boundingBox(), t = await pg.locator('.rank li').nth(0).boundingBox();
+    await pg.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await pg.mouse.down(); await pg.mouse.move(h.x + h.width / 2, t.y + 4, { steps: 8 }); await pg.mouse.up();
+    ok(/^Administrative/.test(await pg.locator('.rank .rn').first().textContent()), 'drag to rank moves an area to the top');
+    for (let k = 0; k < 3; k++) await pg.click('[aria-label="Move Administrative down"]'); }
+  await pg.click('[aria-label="Move Guest-facing up"]');
+  ok(/^Guest-facing/.test(await pg.locator('.rank .rn').first().textContent()), 'ranking moves');
+  ok(await pg.locator('[data-dept]').count() === 15 && await pg.locator('.grph').count() === 4, 'the catalogue\'s 15 departments under its 4 areas');
+  if (shots) await pg.screenshot({ path: shots + '/1-matters.png', fullPage: true });
+  await pg.click('[data-act=next]');
+  // step 2: systems
+  await pg.selectOption('#f-pms', 'other'); ok(await pg.isVisible('#f-pmsother'), 'Other PMS asks for its name');
+  await pg.click('[data-act=next]'); const wl = await pg.locator('.warnline').allTextContents(); ok(wl.some(t => /the name of your PMS/.test(t)), 'an unnamed Other PMS is flagged');
+  await pg.fill('#f-pmsother', 'Hotelkit'); ok(await pg.inputValue('#f-pmsother') === 'Hotelkit', 'PMS name typed');
+  ok(await pg.locator('#s-gds').count() === 1 && await pg.locator('#s-crs').count() === 1 && await pg.locator('#s-door-locks').count() === 1, 'GDS, CRS and door locks among the systems');
+  await pg.selectOption('#f-pms', 'mews'); await pg.check('#s-channel-manager', { force: true }); await pg.check('#s-pos', { force: true });
+  ok(await pg.locator('[data-csys]').count() === 2, 'a Connected switch on each ticked system');
+  await pg.click('[data-act=allon]'); ok(await pg.locator('[data-csys]:checked').count() === 2, 'All connected switches both on');
+  await pg.click('[data-act=alloff]'); await pg.check('#c-channel-manager', { force: true });
+  ok(await pg.isVisible('.hubfig svg'), 'the hub drawing shows what is connected');
+  if (shots) await pg.screenshot({ path: shots + '/2-systems.png', fullPage: true });
+  await pg.click('[data-act=next]');
+  // step 3: AI you already use
+  await pg.click('[data-act=next]'); ok(await pg.isVisible('.warnline'), 'unanswered AI questions are flagged');
+  await pg.check('#r-insideUse-no', { force: true }); await pg.check('#r-chatUse-yes', { force: true });
+  await pg.check('#r-chatAcc-company', { force: true }); await pg.check('#u-chatgpt-works', { force: true });
+  await pg.check('#t-reviews', { force: true }); await pg.check('#t-chatbot', { force: true });
+  await pg.click('[data-act=next]'); ok((await pg.locator('.warnline').allTextContents()).some(t => /used or not/.test(t)), 'unrated tools are flagged');
+  await pg.check('#u-reviews-works', { force: true }); await pg.check('#u-chatbot-not', { force: true });
+  if (shots) await pg.screenshot({ path: shots + '/3-tools.png', fullPage: true });
+  await pg.click('[data-act=next]');
+  // step 4: ambition, four levels per area and the allergy scenario for connectivity
+  ok(await pg.locator('.amb4').count() === 5, 'ambition: four areas and the tools question');
+  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.check('#a-' + k + '-' + v, { force: true });
+  ok(/nut allergy/.test(await pg.textContent('#view')), 'connectivity asks with the allergy example');
+  if (shots) await pg.screenshot({ path: shots + '/4-ambition.png', fullPage: true });
+  await pg.click('[data-act=next]');
+  // step 5: about your hotel, prefilled from the profile
   ok(await pg.inputValue('#f-name') === 'Hotel Test', 'name prefilled from the profile');
   ok(await pg.inputValue('#f-country') === 'DE', 'country prefilled');
   ok(await pg.isChecked('#r-structure-owner-operated'), 'structure migrated from model "owned"');
   ok(await pg.locator('.tag.pre').count() >= 3, 'prefilled answers are tagged');
-  await pg.click('text=Next'); ok(await pg.isVisible('.warnline'), 'missing answers are listed');
+  await pg.click('text=See my AI strategy'); ok(await pg.isVisible('.warnline'), 'missing answers are listed');
   await pg.fill('#f-rooms', '0'); ok(/whole number from 1/.test(await pg.textContent('#rooms-b')), 'rooms: 0 is refused with a plain line');
   await pg.fill('#f-rooms', '80'); ok((await pg.textContent('#rooms-b')).trim() === '' && !/50–100/.test(await pg.textContent('#view')), 'rooms: 80 accepted, no size group shown');
   for (const id of ['#r-cls-upscale', '#r-location-city', '#r-fnb-yes', '#r-spa-no']) await pg.check(id, { force: true });
   ok(await pg.locator('[name=role]').count() === 4, 'owner-operated: 4 role options');
   await pg.check('#r-role-other', { force: true }); ok(await pg.isVisible('#f-roleother'), 'role Other opens a text box');
   await pg.check('#r-role-gm', { force: true });
-  if (shots) await pg.screenshot({ path: shots + '/1-hotel.png', fullPage: true });
-  await pg.click('text=Next'); ok(await pg.isVisible('h2:text("What matters to you")'), 'step 2');
-  await pg.check('#r-service-standard', { force: true });
-  // v0.5.0: the catalogue's four areas, in its order; the example ranks Guest-facing first
-  ok((await pg.locator('.rank .rn').allTextContents()).map(t => t.split(/(?=[A-Z][a-z]+ing |Selling|Serving|Running|Finance,)/)[0]).join('|') === 'Commercial|Guest-facing|Operational|Administrative', 'the catalogue\'s four areas');
-  await pg.click('text=This order is right');
-  { const h = await pg.locator('.rank .rh').nth(3).boundingBox(), t = await pg.locator('.rank li').nth(0).boundingBox();
-    await pg.mouse.move(h.x + h.width / 2, h.y + h.height / 2); await pg.mouse.down(); await pg.mouse.move(h.x + h.width / 2, t.y + 4, { steps: 8 }); await pg.mouse.up();
-    ok(/^Administrative/.test(await pg.locator('.rank .rn').first().textContent()), 'drag to rank moves an area to the top (v0.10.0)');
-    await pg.click('[aria-label="Move Administrative down"]'); await pg.click('[aria-label="Move Administrative down"]'); await pg.click('[aria-label="Move Administrative down"]'); }
-  await pg.click('[aria-label="Move Guest-facing up"]');
-  ok(/^Guest-facing/.test(await pg.locator('.rank .rn').first().textContent()), 'ranking moves');
-  ok(await pg.locator('[data-dept]').count() === 15 && await pg.locator('.grph').count() === 4, 'the catalogue\'s 15 departments under its 4 areas');
-  if (shots) await pg.screenshot({ path: shots + '/2-matters.png', fullPage: true });
-  await pg.click('text=Next');
-  await pg.selectOption('#f-pms', 'other'); ok(await pg.isVisible('#f-pmsother'), 'Other PMS asks for its name');
-  await pg.click('text=Next'); const wl = await pg.locator('.warnline').allTextContents(); ok(wl.some(t => /the name of your PMS/.test(t)), 'an unnamed Other PMS is flagged: ' + wl.join(' / '));
-  await pg.fill('#f-pmsother', 'Hotelkit'); ok(await pg.inputValue('#f-pmsother') === 'Hotelkit', 'PMS name typed');
-  ok(await pg.locator('#s-gds').count() === 1 && await pg.locator('#s-crs').count() === 1 && await pg.locator('#s-door-locks').count() === 1, 'GDS, CRS and door locks among the systems');
-  await pg.selectOption('#f-pms', 'mews'); await pg.check('#s-channel-manager', { force: true }); await pg.check('#s-pos', { force: true });
-  ok(/which are connected\?/.test(await pg.textContent('[data-field="systems"] legend')), 'question 13 asks which systems are used and connected (v0.10.0)');
-  ok(await pg.locator('[data-csys]').count() === 3, 'a Connected switch on each of the two ticked systems, and None of them');
-  await pg.check('#c-none', { force: true }); await pg.check('#c-channel-manager', { force: true });
-  ok(!(await pg.isChecked('#c-none')), 'ticking a system clears None of them');
-  await pg.click('text=Next');
-  for (const t of ['chatgpt', 'reviews', 'chatbot']) await pg.check('#t-' + t);
-  await pg.click('text=Next'); ok(await pg.isVisible('.warnline'), 'unrated tools are flagged');
-  await pg.check('[name=rate-chatgpt][value=works]', { force: true }); await pg.check('[name=rate-reviews][value=works]', { force: true }); await pg.check('[name=rate-chatbot][value=not]', { force: true });
-  if (shots) await pg.screenshot({ path: shots + '/4-tools.png', fullPage: true });
-  await pg.click('text=Next');
-  ok(/drafts/i.test(await pg.textContent('.qbox.explain')) && /Approve/.test(await pg.textContent('.qbox.explain')) && await pg.locator('.qbox.explain dt').count() === 4, 'ambition: the four answers explained with an example');
-  ok(await pg.locator('.sld.unset').count() === 5, 'ambition: five sliders, none answered yet');
-  for (const [k, v] of [['guest', 2], ['commercial', 3], ['ops', 1], ['admin', 2], ['conn', 2]]) await pg.fill('#a-' + k, String(v));
-  ok(/AI acts, we check afterwards/.test(await pg.textContent('[data-sld="guest"] .slive')), 'the slider text says what the chosen stop means');
-  if (shots) await pg.screenshot({ path: shots + '/5-ambition.png', fullPage: true });
+  if (shots) await pg.screenshot({ path: shots + '/5-hotel.png', fullPage: true });
   await pg.click('text=See my AI strategy');
   ok((await pg.textContent('.headline')) === 'Orchestrate', 'target Orchestrate'); ok(await pg.isVisible('.reach') && /^About \d/.test(await pg.textContent('.reach .num')), 'the strategy results say how long until the target');
-  ok((await pg.textContent('.pline')).includes('Guest emails take all day') && (await pg.textContent('.pline')).includes('Worth exploring with AI.'), 'results name the problem checked at the start');
-  ok(/already talk to each other/.test(await pg.textContent('.results .lead')), 'plain reason');
+  ok(await pg.locator('.tiles .tile').count() === 3 && await pg.isVisible('.gaps'), 'three number tiles, then the gap bars');
+  ok((await pg.textContent('.pline')).includes('Guest emails take all day'), 'results name the step checked at the start');
   await pg.click('summary:text("How we placed you")');
-  const placed = await pg.textContent('.placed'); ok(/1 of your 2 other systems/.test(placed) && /70/.test(placed) && /67/.test(placed) && /60/.test(placed) && /\b8\b/.test(placed) && /guest-facing 33/.test(placed), 'scores 70 / 67 / 60 / 8, today explained by area');
+  const placed = await pg.textContent('.placed'); ok(/1 of your 2 other systems/.test(placed) && /counts 4 times/.test(placed), 'placement explained: connected systems, ranking weights');
+  ok(await pg.locator('.rsec .arows > li').count() === 5, 'how much AI in each area: four areas and your tools');
   ok(await pg.locator('.recs li').count() === 5, '5 ideas');
   ok(await pg.getAttribute('.recs li >> nth=0 >> .rc', 'data-use') === 'fo-4', 'each idea has a Check readiness button for this guide');
-  ok(await pg.locator('.warn').count() === 0, 'no brand warning for owner-operated');
+  ok(await pg.locator('.warn').count() === 0 && !(await pg.isVisible('.shadow')), 'no brand or shadow-AI warning (owner-operated, company accounts)');
   if (shots) await pg.screenshot({ path: shots + '/6-results.png', fullPage: true });
   const prof = await pg.evaluate(() => JSON.parse(localStorage.getItem('hftp-hotel-profile-v1')));
-  ok(prof.reps === 2 && prof.model === 'owned' && prof.type === 'independent' && prof.structure === 'owner-operated' && prof.strategy.target.quadrant === 'orchestrate', 'profile written, other fields kept');
+  ok(prof.reps === 2 && prof.model === 'owned' && prof.type === 'independent' && prof.structure === 'owner-operated' && prof.strategy.target.quadrant === 'orchestrate' && prof.strategy.chatAccounts === 'company', 'profile written, other fields kept');
   const [dl] = await Promise.all([pg.waitForEvent('download'), pg.click('text=Download strategy summary (PDF)')]);
   const pdfPath = (shots || '/tmp') + '/strategy.pdf'; await dl.saveAs(pdfPath);
   ok(dl.suggestedFilename() === 'hotel-test_ai-strategy.pdf' && fs.statSync(pdfPath).size > 20000, 'PDF downloads (' + dl.suggestedFilename() + ')');
@@ -105,7 +116,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   if (shots) await pg.screenshot({ path: shots + '/r0-cover.png', fullPage: true });
   await pg.click('text=Start the check');
   ok(await pg.locator('.idea.on').count() === 5, 'step 1: the 5 recommended ideas are ticked');
-  await pg.uncheck('#i-hk-4');                                  // remove one
+  await pg.uncheck('#i-kc-4');                                  // remove one
   await pg.click('summary:has-text("Guest Experience")'); await pg.check('#i-gx-3'); // add one outside the target (Explore)
   ok(await pg.isVisible('.off'), 'off-strategy warning on an idea outside the target');
   await pg.click('[data-keep="gx-3"]'); ok(!(await pg.isVisible('.off')), 'Keep it hides the warning');
@@ -188,7 +199,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   const one = await pg.getAttribute('.recs li >> nth=4 >> .rc', 'data-use'); await pg.click('.recs li >> nth=4 >> .rc');
   ok(await pg.isVisible('h2:text("Choose your ideas")') && await pg.isChecked('#i-' + one), '"Check readiness" opens step 1 with ' + one + ' ticked');
   // franchise: brand warning and head office role
-  await pg.goto(base + '/suite/'); await pg.click('#hdr [data-go=strategy]'); await pg.click('text=Change my answers'); await pg.check('#r-structure-franchise', { force: true });
+  await pg.goto(base + '/suite/'); await pg.click('#hdr [data-go=strategy]'); await pg.click('text=Change my answers'); for (let k = 0; k < 4; k++) await pg.click('[data-act=next]'); await pg.check('#r-structure-franchise', { force: true });
   ok(await pg.locator('[name=role]').count() === 5, 'franchise: 5 role options');
   await pg.click('[data-go=readiness]'); await pg.click('#hdr [data-go=strategy]');
   ok(await pg.isVisible('.warn'), 'franchise shows the brand warning');
@@ -200,7 +211,7 @@ const srv = http.createServer((q, r) => { const f = files[q.url.split('#')[0].sp
   await ph.reload(); if (!(await ph.isVisible('.headline'))) await ph.click('text=See my AI strategy');
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'no horizontal scroll at 375 px');
   if (shots) await ph.screenshot({ path: shots + '/8-phone-results.png', fullPage: true });
-  await ph.click('text=Change my answers'); await ph.click('text=Next'); await ph.click('text=Next'); await ph.click('text=Next'); await ph.click('text=Next');
+  await ph.click('text=Change my answers'); await ph.click('text=Next'); await ph.click('text=Next'); await ph.click('text=Next');
   ok(await ph.evaluate(() => document.documentElement.scrollWidth <= 376), 'ambition step fits 375 px');
   if (shots) await ph.screenshot({ path: shots + '/9-phone-ambition.png', fullPage: true });
   ok(!errs.filter(e => !/script\.google|ERR_FAILED|Failed to load resource/.test(e)).length, 'no page errors ' + errs.join(' | '));

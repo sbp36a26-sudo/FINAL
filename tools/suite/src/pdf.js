@@ -1,4 +1,4 @@
-/* Hotel AI guide: the strategy summary PDF (one A4 page). jsPDF and the "Register Sans" font are inlined by build.mjs. */
+/* Hotel AI guide: the strategy summary PDF (v0.12.0: flows over pages). jsPDF and the "Register Sans" font are inlined by build.mjs. */
 (function (root) {
   var COL = { ink: [30, 36, 39], ink2: [62, 74, 78], ink3: [85, 101, 106], line: [201, 209, 211], green: [46, 125, 91], greenS: [255, 255, 255], amber: [154, 91, 16], amberS: [255, 255, 255], cell: [255, 255, 255], plum: [123, 74, 143] }; // design v0.9: skill neutrals, no tints
   function safe(t) { return String(t == null ? '' : t).replace(/[→←↑↓]/g, '-').replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...'); }
@@ -11,7 +11,8 @@
     }
     function f(st, sz, col) { doc.setFont(FACE, st); doc.setFontSize(sz); var c = COL[col || 'ink']; doc.setTextColor(c[0], c[1], c[2]); }
     function lh(sz) { return sz * 0.3528 * 1.3; }
-    function para(t, x, w, sz, st, col) { f(st, sz, col); var ls = doc.splitTextToSize(safe(t), w); ls.forEach(function (l) { doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
+    var BOT = 276; function room(h) { if (y + h > BOT) { doc.addPage(); y = 18; } }
+    function para(t, x, w, sz, st, col) { f(st, sz, col); var ls = doc.splitTextToSize(safe(t), w); ls.forEach(function (l) { room(lh(sz)); doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
     function fill(c) { c = COL[c]; doc.setFillColor(c[0], c[1], c[2]); }
     function stroke(c, w) { c = COL[c]; doc.setDrawColor(c[0], c[1], c[2]); doc.setLineWidth(w); }
     var L = S.label, Q = C.quadrants[sc.target.q];
@@ -22,7 +23,7 @@
     var hotel = [(S.roomCount(C, a.roomCount) != null ? S.roomCount(C, a.roomCount) + ' rooms' : ''), L(C.classes, a.cls), L(C.locations, a.location).toLowerCase(), C.countries[a.country], L(C.structures, a.structure).toLowerCase(), S.pmsName(C, a)].filter(Boolean).join(' · ');
     para(hotel, M, TW, 9, 'normal', 'ink3');
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), M, TW, 9, 'normal', 'ink3');
-    if (pc) { y += 1.5; para('Is AI the answer? Your problem "' + pc.name + '": ' + pc.verdict, M, TW, 9, 'bold', 'ink2'); }
+    if (pc) { y += 1.5; para('Is AI the answer? The step you checked, "' + pc.name + '": ' + pc.verdict, M, TW, 9, 'bold', 'ink2'); }
     y += 4;
 
     // matrix (left) and target box (right)
@@ -35,39 +36,51 @@
     if (d > 6) { stroke('ink2', 0.35); doc.setLineDashPattern([1.2, 1], 0); var ux = (tx - dx) / d, uy = (ty - dy) / d; doc.line(dx + ux * 2.5, dy + uy * 2.5, tx - ux * 4, ty - uy * 4); doc.setLineDashPattern([], 0); }
     stroke('ink', 0.5); doc.setFillColor(255, 255, 255); doc.circle(dx, dy, 1.8, 'FD'); fill('green'); doc.circle(tx, ty, 3, 'F');
     f('normal', 7, 'ink3'); doc.text('AI suggests', mx, my + ms + 4); doc.text('AI decides', mx + ms, my + ms + 4, { align: 'right' });
-    doc.text('Standalone', mx - 2, my + ms, { angle: 90 }); doc.text('Interconnected', mx - 2, my + doc.getTextWidth('Interconnected'), { angle: 90 });
+    doc.text('Standalone', mx - 2, my + ms, { angle: 90 }); doc.text('Connected', mx - 2, my + doc.getTextWidth('Connected'), { angle: 90 });
     stroke('ink', 0.4); doc.setFillColor(255, 255, 255); doc.circle(mx + 1.2, my + ms + 7.3, 1.1, 'FD'); fill('green'); doc.circle(mx + 15, my + ms + 7.3, 1.6, 'F');
     f('normal', 7, 'ink3'); doc.text('today', mx + 3.2, my + ms + 8.3); doc.text('target', mx + 17.5, my + ms + 8.3);
 
     var bx = M + ms + 10, bw = TW - ms - 10; y = my;
     f('bold', 8, 'green'); doc.text('YOUR AI TARGET', bx, y + 3); y += 5;
     para(Q.name, bx, bw, 18, 'bold', 'green'); y += 1;
-    para(S.reason(C, a, sc), bx, bw, 9.5, 'normal', 'ink'); y += 2;
+    para(Q.mean, bx, bw, 9.5, 'normal', 'ink'); y += 2;
     para(Q.text, bx, bw, 9, 'normal', 'ink2'); y += 1.5;
     para('Example: ' + Q.example, bx, bw, 8.5, 'normal', 'ink2');
     para(C.exampleNote, bx, bw, 7, 'normal', 'ink3'); y += 1.5;
-    para('Target: ' + sc.target.agency + ' on "how much AI decides", ' + sc.target.conn + ' on "how connected". Today: ' + sc.today.agency + ' and ' + sc.today.conn + ' (' + C.quadrants[sc.today.q].name + '). Both lines are cut at 50.', bx, bw, 8, 'normal', 'ink3');
+    para('Target: ' + sc.target.agency + ' on "how much AI decides", ' + sc.target.conn + ' on "how connected". Today: ' + sc.today.agency + ' and ' + sc.today.conn + ' (' + C.quadrants[sc.today.q].name + '). Both lines are cut at 50.', bx, bw, 8, 'normal', 'ink3'); y += 1;
+    para(C.ceiling, bx, bw, 8, 'normal', 'ink2');
     y = Math.max(y, my + ms + 12) + 4;
 
+    /* v0.12.0 (team copy, owner yes): each area with its level and why; your tools; what to watch out for; ideas by area. */
+    function head(t) { room(14); y += 3; para(t, M, TW, 13, 'bold'); y += 0.5; }
+    function bullets(xs, sz) { xs.forEach(function (t) { f('normal', sz || 8.5, 'ink2'); room(lh(sz || 8.5)); doc.text('-', M + 4, y + lh(sz || 8.5) * 0.75); para(t, M + 8, TW - 8, sz || 8.5, 'normal', 'ink2'); }); }
+    var rank = S.rankOf(C, a);
+    head('How much AI in each area');
+    rank.forEach(function (r, i) { room(12); para((i + 1) + '. ' + L(C.areas, r) + ': ' + C.agencyStops[a.ambition[r]], M, TW, 10, 'bold'); bullets(S.areaWhy(C, a, r, i)); y += 1.5; });
+    room(12); para('Your tools: ' + C.connStops[a.conn], M, TW, 10, 'bold'); bullets(S.connWhy(C, a, sc));
     var brand = a.structure === 'management-company' || a.structure === 'franchise' ? C.brandWarning : a.structure === 'soft-brand-consortium' ? C.softBrandNote : '';
-    if (brand) { var y0 = y; f('normal', 9); var bl = doc.splitTextToSize(safe(brand), TW - 10), bh = bl.length * lh(9) + 6; stroke('line', 0.3); doc.rect(M, y0, TW, bh); fill('green'); doc.rect(M, y0, 1.2, bh, 'F'); y = y0 + 3; para(brand, M + 5, TW - 10, 9, 'normal', 'ink'); y = y0 + bh + 5; }
-
-    para('AI ideas to check next', M, TW, 13, 'bold'); y += 0.5;
-    para('From your target and your biggest headaches (' + S.rankOf(C, a).slice(0, 2).map(function (r) { return L(C.areas, r).toLowerCase(); }).join(', ') + ').', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
-    recs.forEach(function (r, i) {
-      f('bold', 9.5, 'green'); doc.text(String(i + 1), M, y + lh(9.5) * 0.75);
-      para(names[r.id] || r.id, M + 6, TW - 6, 9.5, 'bold');
-      para(L(C.areas, r.area) + (r.loop ? '. ' + C.loopNote : ''), M + 6, TW - 6, 8, 'normal', 'ink3'); y += 1.5;
+    var watch = [].concat(brand ? [brand] : [], S.isShadow(a) ? [C.shadow.head + ': ' + C.shadow.text + ' ' + C.shadow.steps.join(' ')] : []), reg = S.registerList(C, a);
+    if (watch.length) { head('Watch out'); bullets(watch, 9); }
+    if (reg.length) { head(C.register.head); bullets(reg, 9); }
+    head('AI ideas to check next');
+    para('Each area’s ideas match the level you chose for it; most go to the areas you ranked first.', M, TW, 8.5, 'normal', 'ink3'); y += 1.5;
+    var n = 0;
+    rank.forEach(function (r) {
+      var xs = recs.filter(function (x) { return x.area === r; }); if (!xs.length) return;
+      room(14); para(L(C.areas, r) + ' (' + C.quadrants[xs[0].q || sc.target.q].name + ')', M, TW, 9.5, 'bold', 'green');
+      xs.forEach(function (x) { n++; f('bold', 9.5, 'green'); room(lh(9.5)); doc.text(String(n), M, y + lh(9.5) * 0.75); para(names[x.id] || x.id, M + 6, TW - 6, 9.5, 'bold'); if (x.loop) para(C.loopNote, M + 6, TW - 6, 8, 'normal', 'ink3'); y += 1; });
+      y += 1.5;
     });
-    y += 3;
+    y += 2; room(14);
     para('Next step', M, TW, 11, 'bold');
     para('Check each idea in the readiness check (section 2): it shows what your hotel needs in place and what to ask vendors.', M, TW, 9, 'normal', 'ink2');
 
-    stroke('line', 0.2); doc.line(M, 282, W - M, 282);
-    f('normal', 7, 'ink3'); doc.text(doc.splitTextToSize(safe(C.disclaimer + ' Hotel AI guide v' + C.version + '.'), TW), M, 286);
+    for (var pg = 1, np = doc.getNumberOfPages(); pg <= np; pg++) {
+      doc.setPage(pg); stroke('line', 0.2); doc.line(M, 282, W - M, 282);
+      f('normal', 7, 'ink3'); doc.text(doc.splitTextToSize(safe(C.disclaimer + ' Hotel AI guide v' + C.version + '.' + (np > 1 ? ' Page ' + pg + ' of ' + np + '.' : '')), TW), M, 286);
+    }
     return doc;
   }
-
   function strategy(C, S, a, sc, recs, names, pc) {
     var fe = document.getElementById('hg-font'), font = null; try { font = fe ? JSON.parse(fe.textContent) : null; } catch (e) { font = null; }
     var doc = build(C, S, a, sc, recs, names, window.jspdf, font, pc);

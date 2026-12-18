@@ -25,7 +25,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     const C = window.HG_CFG, TQ = JSON.parse(document.getElementById('hg-tq').textContent), D = JSON.parse(document.getElementById('hg-data').textContent);
     return { countries: Object.keys(C.countries), rooms: C.rooms.map(x => x[0]), classes: C.classes.map(x => x[0]), locations: C.locations.map(x => x[0]),
       structures: C.structures.map(x => x[0]), rolesBy: C.rolesByStructure, service: C.service.map(x => x[0]), areas: C.areas.map(x => x[0]), depts: C.departments.map(x => x[0]),
-      pms: C.pms.map(x => x[0]), systems: C.systems.map(x => x[0]), connected: C.connected.map(x => x[0]), tools: C.aiTools.map(x => x[0]),
+      pms: C.pms.map(x => x[0]), systems: C.systems.map(x => x[0]), connected: C.connected.map(x => x[0]), tools: C.jobTools.slice(), chatAcc: C.chatAccounts.map(x => x[0]),
       vend: (V => Object.fromEntries(Object.keys(V.u).map(u => [u, V.u[u].map(r => r[0])])))(JSON.parse(document.getElementById('hg-vend').textContent)), uses: Object.keys(TQ.uses), qs: Object.fromEntries(Object.keys(TQ.uses).map(u => [u, TQ.uses[u].qs.map(q => q.id)])), musts: window.R2Content.MUSTS.map(m => m.id), qids: window.R2Logic.QIDS, names: D.names };
   });
   const findings = []; let checks = 0;
@@ -39,6 +39,12 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
     a.pmsOther = a.pms === 'other' ? pick(['Hotelkit', 'Ein sehr langer PMS-Name GmbH & Co. KG 2026', '<b>x</b>']) : '';
     if (a.role === 'other') a.roleOther = pick(['Revenue analyst', 'IT', 'A very long role name xx'.slice(0, 32)]);
     shuffle(M.tools).slice(0, Math.floor(rnd() * 4)).forEach(t => { a.tools[t] = pick(['works', 'not']); });
+    // v0.12.0: AI inside the software, general assistants, own tools; connected systems by switch
+    a.insideUse = pick(['yes', 'no', 'unsure']); a.insideAreas = []; a.insideOn = '';
+    if (a.insideUse === 'yes') { a.insideAreas = shuffle(M.areas).slice(0, 1 + Math.floor(rnd() * 3)); a.insideOn = pick(['yes', 'no']); a.tools.inside = pick(['works', 'not']); }
+    a.chatUse = pick(['yes', 'no']); a.chatAcc = ''; if (a.chatUse === 'yes') { a.chatAcc = pick(M.chatAcc); a.tools.chatgpt = pick(['works', 'not']); }
+    a.others = chance(0.3) ? [{ name: pick(['Energy saving', 'Ein sehr langes eigenes Werkzeug XYZ', '<i>x</i>']), area: pick(M.areas), rate: pick(['works', 'not']) }] : [];
+    a.connSet = true; a.connSys = a.systems.filter(() => chance(0.5));
     const style = pick(['low', 'mid', 'high', 'mixed']);
     M.areas.forEach(x => { a.ambition[x] = style === 'low' ? Math.floor(rnd() * 2) : style === 'high' ? 2 + Math.floor(rnd() * 2) : Math.floor(rnd() * 4); });
     // readiness
@@ -164,7 +170,7 @@ const OWN = ['Sort supplier invoices', 'x', 'Predict which guests <script>alert(
           } catch (e) { return { ok: false, e: String(e && e.stack || e).slice(0, 300) }; }
         });
         if (!pdf.ok) flag(sc, where, 'PDF failed', pdf.e);
-        else { if (pdf.p1 !== 1) flag(sc, where, 'strategy PDF not one page', pdf.p1); if (pdf.p2 < pdf.n + 1) flag(sc, where, 'readiness PDF too short', pdf.p2 + ' pages for ' + pdf.n + ' ideas'); }
+        else { if (pdf.p1 < 1 || pdf.p1 > 4) flag(sc, where, 'strategy PDF pages out of range (v0.12.0: flows over 1 to 4)', pdf.p1); if (pdf.p2 < pdf.n + 1) flag(sc, where, 'readiness PDF too short', pdf.p2 + ' pages for ' + pdf.n + ' ideas'); }
       }
     }
     if (i % 50 === 0) console.log(i + ' scenarios, ' + checks + ' screens, ' + findings.length + ' findings');
