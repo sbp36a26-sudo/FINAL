@@ -106,22 +106,25 @@
     function para(t, sz, stl, col, x, w) { x = x || M; w = w || TW; f(stl || 'normal', sz, col); doc.splitTextToSize(safe(t), w).forEach(function (l) { room(lh(sz)); doc.text(l, x, y + lh(sz) * 0.75); y += lh(sz); }); }
     function head(t, sz) { room(16); y += 4; para(t, sz || 13, 'bold'); y += 1; }
     function sub(t) { room(lh(10.5) * 3); y += 1.5; para(t, 10.5, 'bold', BLUE); y += 0.5; }
-    function steps(xs) { xs.forEach(function (x) { room(lh(9.5) * 2 + 2); f('bold', 7.5, COL.ink3); doc.text(safe((x[0] + ' · ' + x[1]).toUpperCase()), M + 4, y + lh(7.5) * 0.75); y += lh(7.5); para(x[2], 9.5, 'normal', COL.ink, M + 4, TW - 4); y += 1.2; }); }
+    /* v0.13.1 (team copy 18 Dec 2026): the plan as a to-do list: a box per line, ticked when ticked in the guide; who, then why. */
+    function steps(xs) { xs.forEach(function (x) { room(lh(9.5) * 2 + 2); doc.setDrawColor(85, 101, 106); doc.setLineWidth(0.3); doc.rect(M + 0.5, y + 1, 3, 3);
+      if (x[3]) { doc.setDrawColor(BLUE[0], BLUE[1], BLUE[2]); doc.setLineWidth(0.5); doc.line(M + 1, y + 2.6, M + 1.8, y + 3.6); doc.line(M + 1.8, y + 3.6, M + 3.2, y + 1.4); }
+      para(x[2], 9.5, 'bold', COL.ink, M + 6, TW - 6); para(x[1] + (x[0] ? ' · ' + x[0] : ''), 8.5, 'normal', COL.ink3, M + 6, TW - 6); y += 1.2; }); }
     function bullets(xs) { xs.forEach(function (t) { room(lh(9.5)); f('normal', 9.5, COL.ink2); doc.text('–', M + 4, y + lh(9.5) * 0.75); para(t, 9.5, 'normal', COL.ink2, M + 9, TW - 9); y += 0.6; }); }
     f('bold', 8, BLUE); doc.text('THE HOTEL AI GUIDE · 2 OF 3: AI READINESS', M, y); y += 5;
-    para('Your AI readiness', 20, 'bold');
+    para(m.headline || 'Your AI readiness', 20, 'bold');
     if (m.hotel) para(m.hotel, 9, 'normal', COL.ink3);
     para('Made on ' + new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }), 9, 'normal', COL.ink3); y += 3;
     para('The basics for the whole hotel: ' + m.mustYes + ' of ' + m.mustN + ' must-haves in place', 13, 'bold', BLUE);
     if (m.mustTodo.length) para('Still to do: ' + m.mustTodo.join('; ') + '.', 9.5);
     head('Your AI ideas');
     m.ideas.forEach(function (x) { para(x.letter + '. ' + x.name + ': ' + x.level + (x.pct == null ? '' : ' (' + x.pct + '%)'), 10, 'bold'); if (x.answers) para('Answers: ' + x.answers, 9, 'normal', COL.ink3); y += 0.8; });
-    head('Your plan'); sub('A. For the whole hotel'); if (m.ha.length) steps(m.ha); else para('Every must-have is in place.', 9.5);
+    head('Your plan'); para('Tick things off as you go.', 9, 'normal', COL.ink3); sub('A. For the whole hotel'); if (m.ha.length) steps(m.ha); else para('Every must-have is in place.', 9.5);
     m.ideas.forEach(function (x) {
       var n = 0;
       head(x.letter + '. ' + x.name + ': ' + x.level + (x.pct == null ? '' : ' (' + x.pct + '%)'));
       para(x.reason, 9.5, 'normal', COL.ink2); x.notes.forEach(function (t) { para(t, 9, 'normal', COL.ink3); });
-      if (x.before.length) { sub((++n) + '. Check what you already have'); steps(x.before.map(function (t) { return ['Check', 'General manager', t]; })); }
+      if (x.before.length) { sub((++n) + '. Check what you already have'); steps(x.before.map(function (b) { return ['from your strategy', 'General manager', b[0], b[1]]; })); }
       sub((++n) + '. Close the gaps before a pilot'); if (x.acts.length) steps(x.acts); else para('Nothing open for this AI idea’s own questions.', 9.5);
       if (x.vendor.length) { sub((++n) + '. Ask vendors before you sign'); bullets(x.vendor); }
     });

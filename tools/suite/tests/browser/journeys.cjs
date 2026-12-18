@@ -102,7 +102,7 @@ const BAD = [/\bundefined\b/, /\bNaN\b/, /\bnull\b/, /\[object /, /\b1 ideas\b/,
         if (bad) flag('result differs from logic', bad);
         const [dl] = await Promise.all([pg.waitForEvent('download', { timeout: 15000 }).catch(() => null), click('text=Download readiness (PDF)', 'pdf')]);
         if (!dl) flag('readiness PDF did not download', '');
-        await click('text=Change my AI ideas', 'change ideas'); await click('[data-ract=next]', 'next'); await click('#hdr [data-go=readiness]', 'header');
+        await click('text=Change my potential use cases', 'change ideas'); await click('[data-ract=next]', 'next'); await click('#hdr [data-go=readiness]', 'header');
         // v0.8.0: implementation, clicked at random until the plan shows (or 40 steps)
         await click('#hdr [data-go=impl]', 'impl');
         // only elements a person can see (closed folds hold hidden ones)

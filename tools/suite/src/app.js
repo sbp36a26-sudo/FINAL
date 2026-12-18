@@ -23,7 +23,7 @@
   function ucName(id) { return id === 'own' ? (st && st.r && HR.ownOf(st.r).name.trim() || 'Your own idea') : NAMES[id] || id; }
 
   // ---------- storage ----------
-  function fresh() { return { v: 1, a: S.blank(), screen: 'welcome',pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP(), i: blankI() }; }
+  function fresh() { return { v: 1, qfix: 1, a: S.blank(), screen: 'welcome',pre: [], done: false, showMissing: 0, r: HR.blank(), p: blankP(), i: blankI() }; }
   /* v0.8.0: section 3, implementation. uses: the use cases looked at; short[use]: vendor ids on the shortlist; ans['use|vendor|n']: the
      hotel's notes on question n (n 'note' = free note); pick[use]: the vendor chosen for the pilot; f: the GM's filters. */
   function blankI() { return { uses: [], seeded: false, cur: '', f: {}, short: {}, ans: {}, pick: {}, screen: '' }; }
@@ -63,6 +63,9 @@
     // v0.12.0: new questions (AI inside your software, general AI assistants): a strategy finished before them is opened again
     if (s.done && [1, 2, 3, 4, 5].some(function (k) { return S.missing(C, s.a, k).length; })) s.done = false;
     s.showMissing = 0; s.p = pOf(s); s.i = iOf(s);
+    /* v0.13.1: v0.12.2 to v0.13.0 saved "Yes" as "No" on questions 2 to 5 of "Is AI the answer?". Those answers are cleared once, so they are asked again. */
+    if (!s.qfix) { [s.p && s.p.Q, s.r && s.r.own && s.r.own.from === 'start' && s.r.own.Q].forEach(function (Q) { if (Q) ['q2', 'q3', 'q4', 'q5'].forEach(function (k) { delete Q[k]; }); }); s.qfix = 1; }
+    if (s.r && !s.r.ticks) s.r.ticks = {};
     if (!s.r || typeof s.r !== 'object') s.r = HR.blank();
     var rb = HR.blank(); Object.keys(rb).forEach(function (k) { if (!(k in s.r)) s.r[k] = rb[k]; });
     s.r.own = HR.ownOf(s.r); delete s.r.Q; delete s.r.goOn; // v0.3.0: the five questions belong to an own idea only
@@ -123,6 +126,16 @@
       '<div class="nav"><button type="button" class="btn ghost" data-act="back">Back</button><button type="button" class="btn" data-act="next">' + (i === 5 ? 'See my AI strategy' : 'Next') + '</button></div>';
   }
 
+  /* v0.13.1 (owner): a missing answer is marked in red and the page goes to it. */
+  function toMissing(scope) {
+    var root = scope || view, all = [].slice.call(root.querySelectorAll('.missing')), f = all.filter(function (x) { return !x.querySelector('.missing'); })[0] || all[0] || root.querySelector('.warnline');
+    if (!f) return;
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    f.scrollIntoView({ block: 'center' });
+    var inp = f.querySelector('[data-mf]') || f.querySelector('input:not([disabled]):not([type=hidden]), select, textarea, button:not([disabled])'); if (inp) inp.focus({ preventScroll: true });
+    if (!calm) { f.classList.remove('flash'); void f.offsetWidth; f.classList.add('flash'); }
+  }
+
   // ---------- screens ----------
   /* Openers (design v0.9.1, owner): one framed card; no "In this guide" list. */
   function opener(tab, inner) { return '<section class="opener"><div class="framed main"><span class="ftab">' + esc(tab) + '</span>' + inner + '</div></section>'; }
@@ -165,9 +178,11 @@
           '<p class="small">' + esc(CX.fixFirst) + '</p><p class="small">' + esc(CX.guess) + '</p>' + pCard(p) + '</div>';
       }
     }
+    /* v0.13.1 (owner): the strategy is the real next step, so its button is the big one, whatever the verdict. */
+    var big = '<div class="nav nextbig"><button type="button" class="btn big" data-act="pgo">Continue to 1: AI strategy →</button></div>';
     var nav = !done ? '<div class="nav end"><button type="button" class="btn" data-act="pnext">See the answer</button></div>'
-      : good ? '<div class="nav"><button type="button" class="btn ghost" data-act="pstep">Check another step</button><button type="button" class="btn" data-act="pgo">Continue to 1: AI strategy</button></div>'
-      : '<div class="nav"><button type="button" class="btn ghost" data-act="pstep">Check another step</button><button type="button" class="btn ghost" data-act="pnew">Start again</button></div><p class="small">The strategy looks at the whole hotel, so you can still set it: <button type="button" class="linkbtn" data-act="pgo">Continue to the strategy anyway</button>.</p>';
+      : good ? big + '<div class="nav after"><button type="button" class="btn ghost" data-act="pstep">Check another step</button></div>'
+      : '<p class="small">The strategy looks at the whole hotel, so you can still set it.</p>' + big + '<div class="nav after"><button type="button" class="btn ghost" data-act="pstep">Check another step</button><button type="button" class="btn ghost" data-act="pnew">Start again</button></div>';
     var flow = '<div class="flow" aria-hidden="true"><span class="pill">Start</span>' + ['', ' hot', '', ' hot', ''].map(function (h) { return '<span class="sg"></span><span class="dot' + h + '"><i>' + (h ? 'cause' : 'step') + '</i></span>'; }).join('') + '<span class="sg"></span><span class="pill">End</span></div>';
     return opener('Introduction', '<h1>Is AI the answer?</h1><p class="lead">' + esc(CX.lead) + '</p><p class="small aimeans">' + esc(CX.aiMeans) + '</p>' +
       '<p class="small">' + esc(CX.notStep[0]) + ' <button type="button" class="linkbtn" data-act="pgo">' + esc(CX.notStep[1]) + '</button>.</p>') + '<section class="panel aiq">' +
@@ -180,7 +195,7 @@
         var mi = sm && !v.stop && !RL.Q_OK[p.Q[q.id]];
         return '<fieldset class="q' + (mi ? ' missing' : '') + '"><legend><span class="qn">' + (i + 1) + '</span> ' + esc(q.q) + '</legend>' +
           (q.yes && CX.questions[q.id].yes ? '<p class="qex"><span><b>Yes:</b> ' + esc(q.yes) + '</span><span><b>No:</b> ' + esc(q.no) + '</span></p>' : '') +
-          ans('p-' + q.id, CX.q1Answers, p.Q[q.id], 'data-pq') +
+          ans('p-' + q.id, q.id === 'q1' ? CX.q1Answers : RC.Q1_ANSWERS, p.Q[q.id], 'data-pq') +
           '<details class="fold tiny"><summary>Why this matters</summary><p>' + esc(q.why) + '</p><p class="ask">Not sure? Ask ' + esc(q.who) + '.</p></details></fieldset>';
       }).join('') + '</div>' +
       (m.length ? '<p class="warnline" role="alert">Still to answer: ' + esc(m.join(', ')) + '.</p>' : '') + '<div id="verdict">' + box + '</div>' + nav + '</section>';
@@ -441,8 +456,15 @@
   var BRAND_MUST = { 'management-company': ['m2', 'm3', 'm4', 'm5'], 'franchise': ['m2', 'm3', 'm4', 'm5'], 'soft-brand-consortium': ['m4'] };
   var BRAND_TXT = { 'management-company': 'Agree with your management company', 'franchise': 'Agree with your brand', 'soft-brand-consortium': 'Check with your brand or consortium' };
   var RF = { q: '', area: '', open: {} }; // the picker's search and folds (not saved)
-  /* "AI idea" everywhere in this section, also in the texts of the live rules ("use case", "idea"). */
-  function W(t) { return String(t).replace(/\buse cases\b/gi, 'AI ideas').replace(/\buse case\b/gi, 'AI idea').replace(/(^|[^A-Za-z])(?<!AI )([Ii])dea(s?)\b/g, function (m0, pre, i, pl) { return pre + 'AI idea' + pl; }).replace(/AI AI/g, 'AI'); }
+  /* v0.13.1 (team copy 18 Dec 2026): "potential use case" everywhere in this section, replacing "AI idea", also in the texts of the live rules ("use case", "idea"). */
+  function W(t) {
+    return String(t).replace(/(^|[^A-Za-z])(?:(an?|An?) )?(?<!potential )(AI ideas?|[Ii]deas?|[Uu]se cases?)\b/g, function (m, pre, art, w, off, all) {
+      var before = all.slice(0, off + pre.length).replace(/\s+$/, ''), start = !before || /[.!?:“"(•·]$/.test(before);
+      var out = /s$/.test(w) ? 'potential use cases' : 'potential use case';
+      if (art) out = (art[0] === 'A' ? 'A' : 'a') + ' ' + out; else if (start || /^[IU]/.test(w)) out = out[0].toUpperCase() + out.slice(1);
+      return pre + out;
+    });
+  }
   function wordPass(root) { var tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), n; while ((n = tw.nextNode())) { if (n.parentNode && /^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) continue; var v = W(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; } }
   function rName(id) { return id === HR.OWN ? ucName(id) : TEAM.names[id] || NAMES[id] || id; }
   function areaOf(id) { var d = C.departments.filter(function (x) { return x[0] === String(id).split('-')[0]; })[0]; return d ? d[2] : ''; }
@@ -609,21 +631,36 @@
   }
   var VICON = { ready: '✓', almost: '◐', notready: '✕', noinfo: '?' };
   function lvlTag(level) { return '<span class="lvl ' + level + '">' + esc(RC.LEVELS[level].name) + '</span>'; } // the icon comes from CSS (.lvl::before), so the text stays the verdict
-  var STW = { no: 'No', planned: 'Planned', unknown: 'Not answered' }, SEGW = { yes: 'In place', planned: 'Planned', no: 'Missing', unknown: 'Not answered' }, ANSW = { yes: 'Yes', planned: 'Planned', no: 'No', unknown: 'not answered' };
+  var STW = { no: 'You answered No', planned: 'You marked it as planned: finish it', unknown: 'Not answered yet: find out' }, SEGW = { yes: 'In place', planned: 'Planned', no: 'Missing', unknown: 'Not answered' }, ANSW = { yes: 'Yes', planned: 'Planned', no: 'No', unknown: 'not answered' };
   function rwho(k) { return RC.WHO[k] || k; }
   function brandOf(key) { var s = structureOf(); return (BRAND_MUST[s] || []).indexOf(key) >= 0 ? BRAND_TXT[s] : ''; }
-  function planText(a) { return a.state === 'unknown' && !a.old ? '“' + a.q + '”' : String(a.text).replace(/^Finish: /, ''); }
+  function planText(a) { return a.state === 'unknown' && !a.old ? 'Find out: ' + a.q : String(a.text).replace(/^Finish: /, ''); }
   function planWho(a) { return a.must ? rwho(a.who) : (QLAB[a.key] || rwho(a.who)); }
-  function planLi(a) { var b = a.must ? brandOf(a.key) : ''; return '<li><span class="st ' + a.state + '">' + esc(STW[a.state] || a.word) + '</span><div><span class="pw">' + esc(planWho(a)) + '</span>' + esc(planText(a)) + (b ? ' <span class="btag">' + esc(b) + '</span>' : '') + '</div></li>'; }
+  /* v0.13.1 (team copy 18 Dec 2026): the plan is a to-do list. A tick is kept in this browser (st.r.ticks) and shown in the PDF; it changes no verdict. */
+  function tickKey(a, id) { return (a.must && !HR.isD(st.r, a.key) ? '' : id + ':') + a.key; }
+  function todo(text, wl, note, extra, k) {
+    var on = !!(k && st.r.ticks && st.r.ticks[k]), id = 'dn-' + String(k || '').replace(/[^A-Za-z0-9_-]/g, '_');
+    return '<li' + (on ? ' class="done"' : '') + '>' + (k ? '<input type="checkbox" class="ck" id="' + id + '" data-done="' + esc(k) + '"' + (on ? ' checked' : '') + ' aria-label="Done: ' + esc(text) + '">' : '<span class="ck" aria-hidden="true"></span>') +
+      '<div><p class="at">' + esc(text) + (extra || '') + '</p><p class="am"><span>' + esc(wl) + '</span>' + (note ? ' · ' + esc(note) : '') + '</p></div></li>';
+  }
+  function planLi(a, id) { var b = a.must ? brandOf(a.key) : ''; return todo(planText(a), planWho(a), STW[a.state] || '', b ? ' <span class="btag">' + esc(b) + '</span>' : '', tickKey(a, id)); }
   function counts(ev) { var c = { yes: 0, planned: 0, no: 0, unknown: 0 }; ev.items.forEach(function (it) { if (c[it.state] != null) c[it.state]++; }); return c; }
   function legend(c, words) { return '<p class="ov-lg">' + ['yes', 'planned', 'no', 'unknown'].filter(function (k) { return c[k]; }).map(function (k) { return '<span><i class="ov-sw ' + k + '" aria-hidden="true"></i>' + c[k] + ' ' + esc(words[k]) + '</span>'; }).join('') + '</p>'; }
   function vendorBase(id, ev) { return RL.vendorQs(HR.rec(st.r, id), ev).map(function (q) { return typeof q === 'string' ? q : q.q || q.text || ''; }); }
+  var SORDER = ['yes', 'planned', 'no', 'unknown'];
+  function byState(p, q) { return SORDER.indexOf(p.state) - SORDER.indexOf(q.state); }
+  /* v0.13.1 (team copy 18 Dec 2026): a title band like the strategy's. */
+  function rHead(rows) {
+    var best = ['ready', 'almost', 'notready', 'noinfo'].filter(function (l) { return rows.some(function (x) { return x.ev.level === l; }); })[0] || 'noinfo', nb = rows.filter(function (x) { return x.ev.level === best; }).length;
+    return !rows.length ? 'No AI idea checked yet' : best === 'notready' || best === 'noinfo' ? (rows.length === 1 ? 'Your AI idea is ' : 'Your AI ideas are ') + RC.LEVELS[best].name.toLowerCase()
+      : nb + ' of ' + rows.length + ' AI idea' + (rows.length === 1 ? ' ' : 's ') + (best === 'ready' ? 'ready to start a pilot' : 'almost ready');
+  }
   function rres() {
     var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h, r), rows = HR.overview(r, TQ);
     try { var p = readProfile() || {}; p.readiness = HR.toProfile(r, TQ, new Date().toISOString()); p.updatedAt = p.readiness.at; localStorage.setItem(PROFILE, JSON.stringify(p)); } catch (e) { /* stays here */ }
     var mi = h.items.filter(function (it) { return it.grp === 'must'; }), mc = { yes: 0, planned: 0, no: 0, unknown: 0 }; mi.forEach(function (it) { mc[it.state]++; });
     var basics = '<div class="ov-gl"><p class="ov-kick">The basics for the whole hotel</p><p class="ov-big">' + mc.yes + ' of ' + mi.length + ' <span>must-haves in place</span></p>' +
-      '<div class="ov-segs" role="img" aria-label="' + mc.yes + ' of ' + mi.length + ' must-haves in place">' + mi.map(function (it) { return '<span class="ov-seg ' + it.state + '" title="' + esc(it.name + ': ' + SEGW[it.state]) + '"></span>'; }).join('') + '</div>' +
+      '<div class="ov-segs" role="img" aria-label="' + mc.yes + ' of ' + mi.length + ' must-haves in place">' + mi.slice().sort(byState).map(function (it) { return '<span class="ov-seg ' + it.state + '" title="' + esc(it.name + ': ' + SEGW[it.state]) + '"></span>'; }).join('') + '</div>' +
       legend(mc, SEGW) + (mi.length - mc.yes ? '<p class="ov-todo">Still to do: ' + mi.filter(function (it) { return it.state !== 'yes'; }).map(function (it) { return esc(it.name); }).join(' · ') + '. <a href="#plan-a">See the plan</a></p>' : '<p class="ov-todo">Every must-have is in place. These count for every AI idea below.</p>') + '</div>';
     var ideas = '<div class="ov-gi"><p class="ov-kick">Your AI ideas</p>' + rows.map(function (x, i) {
       var ev = x.ev, pc = ev.pct == null ? 0 : ev.pct;
@@ -639,43 +676,44 @@
       '<li><b>' + esc(RC.LEVELS.almost.name) + ':</b> a score of 50 to 74%, with at least half the must-haves Yes. <b>' + esc(RC.LEVELS.notready.name) + ':</b> below that.</li>' +
       '<li><b>' + esc(RC.LEVELS.noinfo.name) + ':</b> more than half of all its questions, must-haves included, are not answered.</li></ul>' +
       '<p class="small">The cut-offs are the team’s judgement and not yet tested with hotels.</p></details>';
-    var plan = '<section class="rsec"><h2>Your plan</h2><p class="hint">Everything to do, in order: first the must-haves for the whole hotel, then each AI idea. Each line says who does it.</p>' +
-      '<div class="pblock" id="plan-a"><h3 class="ph"><span class="pn">A</span> For the whole hotel</h3>' + (ha.length ? '<p class="small">These must-haves apply to every AI idea. Do them first.</p><ol class="plan">' + ha.map(planLi).join('') + '</ol>' : '<p>Every must-have is in place.</p>') + '</div>' +
+    var plan = '<section class="rsec"><h2>Your plan</h2><p class="hint">Everything to do, in order: first the must-haves for the whole hotel, then each AI idea. Each line says who does it. Tick things off as you go.</p>' +
+      '<div class="pblock" id="plan-a"><h3 class="ph"><span class="pn">A</span> For the whole hotel</h3>' + (ha.length ? '<p class="small">These must-haves apply to every AI idea. Do them first.</p><ol class="plan">' + ha.map(function (a) { return planLi(a, 'hotel'); }).join('') + '</ol>' : '<p>Every must-have is in place.</p>') + '</div>' +
       rows.map(function (x, i) {
         var ev = x.ev, acts = HR.ideaActions(ev, r), bb = beforeBuy(x.id), n = 0, kn = acts.filter(function (a) { return a.state !== 'unknown'; }), un = acts.filter(function (a) { return a.state === 'unknown'; });
         var ph = function (t) { return '<h4 class="ph2"><span class="pn2">' + (++n) + '</span> ' + esc(t) + '</h4>'; }, vb = vendorBase(x.id, ev), vc = x.id === HR.OWN ? [] : VQ[x.id] || [];
-        return '<details class="fold ideac" id="idea-' + x.id + '"' + (i === 0 ? ' open' : '') + '><summary><span class="pn">' + String.fromCharCode(66 + i) + '</span><span class="cn">' + esc(rName(x.id)) + '</span><span class="sv">' + lvlTag(ev.level) + (ev.pct == null ? '' : ' <span class="small">' + ev.pct + '%</span>') + '</span></summary><div class="ib">' +
+        return '<details class="fold ideac" id="idea-' + x.id + '""><summary><span class="pn">' + String.fromCharCode(66 + i) + '</span><span class="cn">' + esc(rName(x.id)) + '</span><span class="sv">' + lvlTag(ev.level) + (ev.pct == null ? '' : ' <span class="small">' + ev.pct + '%</span>') + '</span></summary><div class="ib">' +
           (ev.kind === 'mustNo' || ev.kind === 'fewMust' ? '<p class="why">Held back by the must-haves for the whole hotel (A).</p>' + (HR.ownLine(ev) ? '<p>' + esc(HR.ownLine(ev)) + '</p>' : '') : (ev.box ? '<p class="boxl">' + esc(ev.box) + '</p>' : '') + '<p class="why">' + esc(ev.reasonShown || ev.reason) + '</p>') +
           beyond(x.id).map(function (t) { return '<p class="fit">' + esc(t) + '</p>'; }).join('') + (ev.sensitive ? '<p class="warn">' + esc(RC.SENSITIVE_FLAG) + '</p>' : '') +
-          (bb.length ? ph('Check what you already have') + '<ol class="plan">' + bb.map(function (t) { return '<li><span class="st chk">Check</span><div><span class="pw">General manager · from your strategy</span>' + esc(t) + '</div></li>'; }).join('') + '</ol>' : '') +
-          ph('Close the gaps before a pilot') + (kn.length ? '<ol class="plan">' + kn.map(planLi).join('') + '</ol>' : '') +
-          (un.length ? '<div class="unans"><p><span class="st unknown">Not answered</span> ' + un.length + ' question' + (un.length === 1 ? '' : 's') + ' about this AI idea ' + (un.length === 1 ? 'is' : 'are') + ' not answered yet. <button type="button" class="linkbtn" data-rgo="r4" data-gocur="' + x.id + '">Answer ' + (un.length === 1 ? 'it' : 'them') + ' now</button></p><details class="fold tiny"><summary>See ' + (un.length === 1 ? 'it' : 'them') + '</summary><ol class="plan">' + un.map(planLi).join('') + '</ol></details></div>' : '') +
+          (bb.length ? ph('Check what you already have') + '<ol class="plan">' + bb.map(function (t, k) { return todo(t, 'General manager', 'from your strategy', '', 'bb:' + x.id + ':' + k); }).join('') + '</ol>' : '') +
+          ph('Close the gaps before a pilot') + (kn.length ? '<ol class="plan">' + kn.map(function (a) { return planLi(a, x.id); }).join('') + '</ol>' : '') +
+          (un.length ? '<ol class="plan">' + todo('Answer the ' + un.length + ' open question' + (un.length === 1 ? '' : 's') + ' about this AI idea', 'Several people', 'not answered yet', ' <button type="button" class="linkbtn" data-rgo="r4" data-gocur="' + x.id + '">Answer now</button>', 'un:' + x.id) + '</ol>' +
+            '<details class="fold tiny unl"><summary>See the open questions</summary><ol class="plan">' + un.map(function (a) { return planLi(a, x.id); }).join('') + '</ol></details>' : '') +
           (!acts.length ? '<p class="small">Nothing open for this AI idea’s own questions.</p>' : '') +
           (ha.length ? '<p class="small">Plus the ' + ha.length + ' must-have' + (ha.length === 1 ? '' : 's') + ' for the whole hotel (A).</p>' : '') +
           (x.id === HR.OWN ? '' : ph('Ask vendors before you sign') + (vc.length ? '<p class="small">For this AI idea:</p><ul class="vlist">' + vc.map(function (q) { return '<li class="vc">' + esc(q) + '</li>'; }).join('') + '</ul>' : '') +
             '<details class="fold tiny"><summary>' + vb.length + ' questions to ask every vendor</summary><ul class="vlist">' + vb.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></details>') +
           (x.id === HR.OWN && Object.keys(HR.ownOf(st.r).Q).length ? '<details class="fold tiny"><summary>Is AI the answer? Your answers</summary>' + ownAnswers() + '</details>' : '') +
-          (x.id === HR.OWN ? '' : '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</div></details>';
+          (x.id === HR.OWN ? '' : '<details class="fold tiny"><summary>Your answers</summary><ul class="answ">' + ev.items.filter(function (it) { return it.grp === 'tail'; }).sort(byState).map(function (it) { return '<li><span>' + esc(it.q) + '</span><b>' + esc(RL.answerWord(it)) + '</b></li>'; }).join('') + '</ul></details>') + '</div></details>';
       }).join('') + '</section>';
-    return '<section class="panel p2 results res">' + rProg(4) + '<h1 class="ov-rh">Your readiness</h1>' + basics + ideas + how + plan +
+    return '<section class="panel p2 results res">' + rProg(4) + '<div class="band rband"><p class="kicker">Your AI readiness</p><h1 class="headline">' + esc(rHead(rows)) + '</h1><p class="lead">' + mc.yes + ' of ' + mi.length + ' must-haves are in place for the whole hotel. Below: where each AI idea stands, and your plan for what to do next.</p></div>' + basics + ideas + how + plan +
       '<p class="small disc">' + esc(RC.DISCLAIMER) + '</p>' +
       '<div class="nav actbar"><button type="button" class="btn ghost" data-ract="rpdf">Download readiness (PDF)</button><button type="button" class="linkbtn" data-rgo="r1">Change my AI ideas</button><button type="button" class="linkbtn" data-rgo="r3">Change my answers</button><button type="button" class="btn primary" data-go="impl">Continue to implementation →</button></div></section>';
   }
   /* Everything the readiness PDF shows, worked out here so the PDF stays a layout. */
   function readinessModel() {
     var r = st.r, h = HR.hotel(r, TQ), ha = HR.hotelActions(h, r), rows = HR.overview(r, TQ), mi = h.items.filter(function (it) { return it.grp === 'must'; });
-    var row = function (a) { return [STW[a.state] || a.word, planWho(a), planText(a) + (a.must && brandOf(a.key) ? ' (' + brandOf(a.key) + ')' : '')]; };
+    var T = st.r.ticks || {}, row = function (id) { return function (a) { return [STW[a.state] || a.word, planWho(a), planText(a) + (a.must && brandOf(a.key) ? ' (' + brandOf(a.key) + ')' : ''), !!T[tickKey(a, id)]]; }; };
     var base = [];
     var m = {
       name: st.a.name || '', hotel: hotelLine() || [st.a.name, S.label(C.structures, structureOf())].filter(Boolean).join(' · '),
       mustYes: mi.filter(function (it) { return it.state === 'yes'; }).length, mustN: mi.length, mustTodo: mi.filter(function (it) { return it.state !== 'yes'; }).map(function (it) { return it.name; }),
-      ha: ha.map(row),
+      headline: rHead(rows), ha: ha.map(row('hotel')),
       ideas: rows.map(function (x, i) {
         var ev = x.ev, c = counts(ev); if (x.id !== HR.OWN) base = vendorBase(x.id, ev);
         return { letter: String.fromCharCode(66 + i), name: rName(x.id), level: RC.LEVELS[ev.level].name, pct: ev.pct,
           answers: [['yes', 'Yes'], ['planned', 'Planned'], ['no', 'No'], ['unknown', 'not answered']].filter(function (k) { return c[k[0]]; }).map(function (k) { return c[k[0]] + ' ' + k[1]; }).join(', '),
           reason: ev.kind === 'mustNo' || ev.kind === 'fewMust' ? 'Held back by the must-haves for the whole hotel (A).' : (ev.reasonShown || ev.reason),
-          notes: beyond(x.id).concat(ev.sensitive ? [RC.SENSITIVE_FLAG] : []), before: beforeBuy(x.id), acts: HR.ideaActions(ev, r).map(row), vendor: x.id === HR.OWN ? [] : VQ[x.id] || [] };
+          notes: beyond(x.id).concat(ev.sensitive ? [RC.SENSITIVE_FLAG] : []), before: beforeBuy(x.id).map(function (t, k) { return [t, !!T['bb:' + x.id + ':' + k]]; }), acts: HR.ideaActions(ev, r).map(row(x.id)), vendor: x.id === HR.OWN ? [] : VQ[x.id] || [] };
       }),
       disclaimer: RC.DISCLAIMER
     };
@@ -944,7 +982,7 @@
     if (act === 'go0' || act === 'wstart') return go('ai');
     if (act === 'go1') { adoptOnce(); return go('s1'); }
     if (act === 'resume') { adoptOnce(); return go(firstOpen()); }
-    if (act === 'pnext') { if (!pDone()) { st.showMissing = 20; render(); var pm = view.querySelector('.missing, .warnline'); if (pm) { pm.scrollIntoView({ block: 'center' }); var pi = pm.querySelector('input'); if (pi) pi.focus({ preventScroll: true }); } } return; }
+    if (act === 'pnext') { if (!pDone()) { st.showMissing = 20; render(); toMissing(); } return; }
     if (act === 'pnew') { st.p = blankP(); st.showMissing = 0; save(); render(true); var pn = document.getElementById('p-sym'); if (pn) pn.focus(); return; }
     if (act === 'pstep') { st.p = { name: '', sym: st.p.sym, Q: {} }; st.showMissing = 0; save(); render(); var ps = document.getElementById('p-name'); if (ps) { ps.scrollIntoView({ block: 'center' }); ps.focus({ preventScroll: true }); } return; }
     if (act === 'pgo') return go(st.done ? 'results' : 'cover');
@@ -965,9 +1003,7 @@
     if (act === 'next') {
       var k = stepNo(), m = S.missing(C, st.a, k);
       if (m.length) {
-        st.showMissing = k; render();
-        var all = [].slice.call(view.querySelectorAll('.missing')), f = all.filter(function (x) { return !x.querySelector('.missing'); })[0] || all[0] || view.querySelector('.warnline'); // the exact line that is missing
-        if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('[data-mf]') || f.querySelector('input:not([disabled]), select, button:not([disabled])'); if (inp) inp.focus({ preventScroll: true }); }
+        st.showMissing = k; render(); toMissing(); // the exact line that is missing
         return;
       }
       if (k === 5) { st.done = true; return go('results'); }
@@ -1008,13 +1044,13 @@
     else if (ra === 'rreset') { if (window.confirm('Start the readiness check again? Your readiness answers in this browser will be cleared.')) { st.r = HR.blank(); go('readiness'); } }
     else if (ra === 'back') { var bi = RSEQ.indexOf('r' + k); go(bi > 0 ? RSEQ[bi - 1] : 'readiness'); }
     else if (ra === 'ownAdd') {
-      if (!HR.ownReady(r)) { st.showMissing = 19; render(); var fm = view.querySelector('#own .missing, #own .warnline'); if (fm) fm.scrollIntoView({ block: 'center' }); if (!HR.ownOf(r).name.trim()) document.getElementById('own-name').focus({ preventScroll: true }); return true; }
+      if (!HR.ownReady(r)) { st.showMissing = 19; render(); toMissing(document.getElementById('own')); return true; }
       if (r.uses.indexOf(HR.OWN) < 0) r.uses.push(HR.OWN); st.showMissing = 0; save(); render(); var ob = view.querySelector('[data-ract=ownDrop]'); if (ob) ob.focus({ preventScroll: true });
     }
     else if (ra === 'ownDrop') { r.uses = r.uses.filter(function (x) { return x !== HR.OWN; }); if (!r.uses.length) r.done = false; save(); render(); var oa = view.querySelector('[data-ract=ownAdd]'); if (oa) oa.focus({ preventScroll: true }); }
     else if (ra === 'next') {
       var m = rMiss(k);
-      if (m.length) { st.showMissing = 10 + k; render(); var f = view.querySelector('.missing, .warnline'); if (f) { f.scrollIntoView({ block: 'center' }); var inp = f.querySelector('input, button'); if (inp) inp.focus({ preventScroll: true }); } return true; }
+      if (m.length) { st.showMissing = 10 + k; render(); toMissing(); return true; }
       if (k === 4) { r.done = true; return go('rres') || true; }
       if (k === 3) r.cur = r.uses[0];
       go(RSEQ[RSEQ.indexOf('r' + k) + 1]);
@@ -1040,7 +1076,7 @@
     else if (ia === 'ireset') { if (window.confirm('Start this section again? Your shortlist and notes in this browser will be cleared.')) { st.i = blankI(); go('impl'); } }
     else if (ia === 'back') go(k > 0 ? ISEQ[k - 1] : 'impl');
     else if (ia === 'next') {
-      if (k === 0 && !I.uses.length) { st.showMissing = 31; render(); var w = view.querySelector('.warnline'); if (w) w.scrollIntoView({ block: 'center' }); return true; }
+      if (k === 0 && !I.uses.length) { st.showMissing = 31; render(); toMissing(); return true; }
       if (k === 0) I.cur = I.uses[0];
       go(ISEQ[Math.min(k + 1, 3)]);
     }
@@ -1070,6 +1106,7 @@
   }
   view.addEventListener('change', function (e) {
     var t = e.target, a = st.a;
+    if (t.hasAttribute('data-done')) { st.r.ticks = st.r.ticks || {}; if (t.checked) st.r.ticks[t.getAttribute('data-done')] = true; else delete st.r.ticks[t.getAttribute('data-done')]; var dl = t.closest('li'); if (dl) dl.classList.toggle('done', t.checked); save(); return; }
     if (t.hasAttribute('data-iuse')) { var iu = t.getAttribute('data-iuse'); toggle(st.i.uses, iu, t.checked); if (st.showMissing === 31 && st.i.uses.length) st.showMissing = 0; save(); render(); var ib = document.getElementById('iu-' + iu); if (ib) ib.focus({ preventScroll: true }); return; }
     if (t.hasAttribute('data-if')) { st.i.f[t.getAttribute('data-if')] = t.checked; save(); var fid = t.id; render(); var fb = document.getElementById(fid); if (fb) fb.focus({ preventScroll: true }); return; }
     if (t.hasAttribute('data-ipick')) { st.i.pick[t.getAttribute('data-ipick')] = t.value; save(); var pid = t.id; render(); var pb = document.getElementById(pid); if (pb) pb.focus({ preventScroll: true }); return; }

@@ -751,11 +751,11 @@
    },
    "m8": {
     "name": "The team using it is prepared",
-    "q": "Do the staff who will work with the tool know what is coming, why, and how it changes their work, and do they know whom to tell when it makes a mistake?",
+    "q": "Do the staff who will work with the tool know what is coming, why, and how it changes their work, and do they know who they report to about it?",
     "gloss": "Not the whole hotel: the people whose daily work changes.",
-    "why": "Staff who do not know why a tool is coming work around it, and mistakes nobody reports are never fixed.",
-    "good": "Their manager has explained the plan to them, they had a chance to ask questions, and they know who to tell about mistakes (the person in question 6).",
-    "act": "Explain the plan to the staff who will work with the tool (what changes for them, and why), and tell them who to report mistakes to."
+    "why": "Staff who do not know why a tool is coming work around it, and what nobody reports never gets fixed or improved.",
+    "good": "Their manager has explained the plan to them, they had a chance to ask questions, and they know who they report to about the tool (the people in question 6).",
+    "act": "Explain the plan to the staff who will work with the tool (what changes for them, and why), and tell them who they report to about it."
    }
   },
   "repl": [
@@ -795,7 +795,7 @@
  },
  "changes": [
   [
-   "Must-haves 1, 6 and 8: question 1 is the owner (the word the report uses): the person who decides on changes and answers for the results; the guide leaves open who that is. Question 6 is who checks the AI during daily operations, usually the staff or shift leaders who run the task; they report to the owner. Question 8 asks whether the staff who will work with the tool know what is coming, why, how their work changes and whom to tell about mistakes.",
+   "Must-haves 1, 6 and 8: question 1 is the owner (the word the report uses): the person who decides on changes and answers for the results; the guide leaves open who that is. Question 6 is who checks the AI during daily operations, usually the staff or shift leaders who run the task; they report to the owner. Question 8 asks whether the staff who will work with the tool know what is coming, why, how their work changes and who they report to about it.",
    "Team feedback, 18 Dec"
   ],
   [
@@ -807,11 +807,11 @@
    "Team feedback, 18 Dec"
   ],
   [
-   "The must-haves are answered once and count for every AI idea, as in the live guide, so an AI idea can show a score before its own questions are answered. “How the verdict and the score work” explains the rules.",
+   "The must-haves are answered once and count for every potential use case, as in the live guide, so a potential use case can show a score before its own questions are answered. “How the verdict and the score work” explains the rules.",
    "Team feedback, 18 Dec"
   ],
   [
-   "The results open with a visual overview instead of a verdict band and number tiles: the ten must-haves as ten blocks (in place, planned, missing, not answered), then each AI idea with its score on a bar marked where “Almost ready” and “Ready” start, and the answers behind the score. Then one plan: A for the whole hotel, and each AI idea in up to three parts: check what you already have, close the gaps before a pilot (every open point, each with who and its status), and ask vendors before you sign.",
+   "The results open with a title band like the strategy’s (how many potential use cases are ready or almost ready, and how many must-haves are in place), then a visual overview: the ten must-haves as ten blocks, those in place on the left, then planned, missing and not answered; then each potential use case with its score on a bar marked where “Almost ready” and “Ready” start, and the answers behind the score. Then one plan, as a to-do list in panels, each potential use case closed until you open it: A for the whole hotel, and each potential use case in up to three parts (check what you already have, close the gaps before a pilot, ask vendors before you sign). Each to-do is an action with a tick box you can tick off while the page is open (the guide would keep it in the browser), then who does it and why it is there (“You answered No”, “planned: finish it”, “not answered yet: find out”).",
    "Team feedback, 18 Dec"
   ],
   [
@@ -819,11 +819,11 @@
    "Team feedback, 17 Dec"
   ],
   [
-   "Must-haves: click a chosen answer again to clear it. Clearer titles for must-haves 1, 3, 5 and 7, so each makes sense without the question under it. With two or more AI ideas, owner, budget and target can be answered “Differs per AI idea”, which opens one answer per AI idea; each AI idea is scored with its own answer and its gaps show under that AI idea.",
+   "Must-haves: click a chosen answer again to clear it. Clearer titles for must-haves 1, 3, 5 and 7, so each makes sense without the question under it. With two or more potential use cases, owner, budget and target can be answered “Differs per potential use case”, which opens one answer per potential use case; each potential use case is scored with its own answer and its gaps show under that potential use case.",
    "Team feedback, 17 Dec"
   ],
   [
-   "No AI idea is ticked on arrival. The page suggests one to three at a time, since each needs its own owner and budget and adds about 3 minutes of questions, but there is no limit: past three, a note says the check gets longer.",
+   "No potential use case is ticked on arrival. The page suggests one to three at a time, since each needs its own owner and budget and adds about 3 minutes of questions, but there is no limit: past three, a note says the check gets longer.",
    "Team feedback, 17 Dec"
   ],
   [
@@ -831,15 +831,15 @@
    "Team feedback, 17 Dec"
   ],
   [
-   "The strategy’s AI ideas are a plain list: a tick box, the name, the area and rank in grey and what the AI does. The description opens once you tick it.",
+   "The strategy’s potential use cases are a plain list: a tick box, the name, the area and rank in grey and what the AI does. The description opens once you tick it.",
    "Team feedback, 17 Dec"
   ],
   [
-   "Every other AI idea is the same kind of row, with the description on one line (in full once ticked). Tick boxes are drawn white until ticked. The list opens when you pick one of the four areas or “All 98”; each department is then a fold showing how many AI ideas it holds and how many you chose. A search always looks through all 98, whatever area is selected, and opens the folds with results. No lines between rows: departments are light grey bands, rows are set apart by space.",
+   "Every other potential use case is the same kind of row, with the description on one line (in full once ticked). Tick boxes are drawn white until ticked. The list opens when you pick one of the four areas or “All 98”; each department is then a fold showing how many potential use cases it holds and how many you chose. A search always looks through all 98, whatever area is selected, and opens the folds with results. No lines between rows: departments are light grey bands, rows are set apart by space.",
    "Team feedback, 17 Dec"
   ],
   [
-   "“More than you chose in your strategy” marks an idea that needs more than you chose in your strategy for that area, so it needs no legend. It says “chose” because the strategy records your choice; it does not forbid anything. Once you tick it, the row says what and why. An idea that needs less raises nothing.",
+   "“More than you chose in your strategy” marks a potential use case that needs more than you chose in your strategy for that area, so it needs no legend. It says “chose” because the strategy records your choice; it does not forbid anything. Once you tick it, the row says what and why. An potential use case that needs less raises nothing.",
    "Team feedback, 17 Dec"
   ],
   [
@@ -847,11 +847,11 @@
    "Team feedback, 17 Dec; Ira Vouk review, 14 Dec; interview dashboard 002CHEB (AI sold as paid add-ons)"
   ],
   [
-   "“AI idea” everywhere: in headings, buttons, results, the PDF, and in the texts that come from the live rules (which say “use case” or “idea”).",
-   "Team feedback, 17 Dec"
+   "“Potential use case” everywhere, replacing “AI idea” (18 Dec): in headings, buttons, results, the PDF, and in the texts that come from the live rules (which say “use case” or “potential use case”).",
+   "Team feedback, 17 and 18 Dec"
   ],
   [
-   "Vendor questions are no longer part of the check: you do not need to have chosen a tool to answer it. The 61 questions about what a tool can do (55 from the live set plus 6 it missed) move to “Ask vendors before you sign” under each AI idea, with the questions to ask every vendor below them. They are not scored.",
+   "Vendor questions are no longer part of the check: you do not need to have chosen a tool to answer it. The 61 questions about what a tool can do (55 from the live set plus 6 it missed) move to “Ask vendors before you sign” under each potential use case, with the questions to ask every vendor below them. They are not scored.",
    "Team feedback, 18 Dec"
   ],
   [
@@ -863,7 +863,7 @@
    "Team feedback, 17 Dec"
   ],
   [
-   "Kept from the live guide: the questions per AI idea (same IDs), every verdict rule and score cut-off, and the general vendor questions. Changed on top: see above.",
+   "Kept from the live guide: the questions per potential use case (same IDs), every verdict rule and score cut-off, and the general vendor questions. Changed on top: see above.",
    "Live guide v0.11.0"
   ]
  ]
